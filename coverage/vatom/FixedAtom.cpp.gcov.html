@@ -1,0 +1,236 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - vatom/FixedAtom.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory vatom">vatom</a> - FixedAtom.cpp<span style="font-size: 80%;"> (source / <a href="FixedAtom.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">95.3&nbsp;%</td>
+            <td class="headerCovTableEntry">43</td>
+            <td class="headerCovTableEntry"><a href="#L94" title="goto first Hit line">41</a></td>
+            <td class="headerCovTableEntry"><a href="#L109" title="goto first Missed line">2</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">3</td>
+            <td class="headerCovTableEntry">3</td>
+            <td class="headerCovTableEntry"></td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2015-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #include &quot;ActionWithVirtualAtom.h&quot;</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #include &quot;core/ActionRegister.h&quot;</span>
+<span id="L24"><span class="lineNum">      24</span>                 : #include &quot;tools/Vector.h&quot;</span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &quot;tools/Exception.h&quot;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : </span>
+<span id="L27"><span class="lineNum">      27</span>                 : namespace PLMD {</span>
+<span id="L28"><span class="lineNum">      28</span>                 : namespace vatom {</span>
+<span id="L29"><span class="lineNum">      29</span>                 : </span>
+<span id="L30"><span class="lineNum">      30</span>                 : //+PLUMEDOC VATOM FIXEDATOM</span>
+<span id="L31"><span class="lineNum">      31</span>                 : /*</span>
+<span id="L32"><span class="lineNum">      32</span>                 : Add a virtual atom in a fixed position.</span>
+<span id="L33"><span class="lineNum">      33</span>                 : </span>
+<span id="L34"><span class="lineNum">      34</span>                 : This action creates [a virtual atom](specifying_atoms.md) at a fixed position.  The example input below illustrates</span>
+<span id="L35"><span class="lineNum">      35</span>                 : how this idea can be used to compute the angle between the vector connecting atoms 15 and 20 and the z axis and how this</span>
+<span id="L36"><span class="lineNum">      36</span>                 : quantity can then be restrained so that the angle stays close to zero.</span>
+<span id="L37"><span class="lineNum">      37</span>                 : </span>
+<span id="L38"><span class="lineNum">      38</span>                 : ```plumed</span>
+<span id="L39"><span class="lineNum">      39</span>                 : a: FIXEDATOM AT=0,0,0</span>
+<span id="L40"><span class="lineNum">      40</span>                 : b: FIXEDATOM AT=0,0,1</span>
+<span id="L41"><span class="lineNum">      41</span>                 : an: ANGLE ATOMS=a,b,15,20</span>
+<span id="L42"><span class="lineNum">      42</span>                 : RESTRAINT ARG=an AT=0.0 KAPPA=100.0</span>
+<span id="L43"><span class="lineNum">      43</span>                 : ```</span>
+<span id="L44"><span class="lineNum">      44</span>                 : </span>
+<span id="L45"><span class="lineNum">      45</span>                 : By default PLUMED assumes that any coordinates specified using the AT keyword specified are the cartesian coordinates of the fixed atom.</span>
+<span id="L46"><span class="lineNum">      46</span>                 : However, if you use the SCALED_COMPONENTS flag as shown below:</span>
+<span id="L47"><span class="lineNum">      47</span>                 : </span>
+<span id="L48"><span class="lineNum">      48</span>                 : ```plumed</span>
+<span id="L49"><span class="lineNum">      49</span>                 : a: FIXEDATOM AT=0.25,0.25,0.25 SCALED_COMPONENTS</span>
+<span id="L50"><span class="lineNum">      50</span>                 : DUMPATOMS ATOMS=a FILE=vatom.xyz</span>
+<span id="L51"><span class="lineNum">      51</span>                 : ```</span>
+<span id="L52"><span class="lineNum">      52</span>                 : </span>
+<span id="L53"><span class="lineNum">      53</span>                 : the coordinates specified using the AT keyword are interpreted as scaled coordinates. The positions output to the `vatom.xyz` file</span>
+<span id="L54"><span class="lineNum">      54</span>                 : in the input above is thus obtained by multiplying the input vector by the cell vectors on every step.  The position of the atom `a`</span>
+<span id="L55"><span class="lineNum">      55</span>                 : thus changes as the box size changes.</span>
+<span id="L56"><span class="lineNum">      56</span>                 : </span>
+<span id="L57"><span class="lineNum">      57</span>                 : It is also possible to assign a predefined charge or mass to the atom by using the `SET_MASS` and `SET_CHARGE` keywords.</span>
+<span id="L58"><span class="lineNum">      58</span>                 : </span>
+<span id="L59"><span class="lineNum">      59</span>                 : !!! caution &quot;&quot;</span>
+<span id="L60"><span class="lineNum">      60</span>                 : </span>
+<span id="L61"><span class="lineNum">      61</span>                 :     This action, like [POSITION](POSITION.md) is not invariant for translation of the system so adding a force on it can cause trouble.</span>
+<span id="L62"><span class="lineNum">      62</span>                 : </span>
+<span id="L63"><span class="lineNum">      63</span>                 : The problem is that the vector connecting any atom and a virtual atom created using the FIXEDATOM atoms command is not invariant to translation.</span>
+<span id="L64"><span class="lineNum">      64</span>                 : However, if, as has been done in the following example input, one first aligns atoms to a reference using [FIT_TO_TEMPLATE](FIT_TO_TEMPLATE.md),</span>
+<span id="L65"><span class="lineNum">      65</span>                 : then it is safe to add further fixed atoms without breaking translational invariance.</span>
+<span id="L66"><span class="lineNum">      66</span>                 : </span>
+<span id="L67"><span class="lineNum">      67</span>                 : ```plumed</span>
+<span id="L68"><span class="lineNum">      68</span>                 : #SETTINGS INPUTFILES=regtest/basic/rt63/align.pdb</span>
+<span id="L69"><span class="lineNum">      69</span>                 : FIT_TO_TEMPLATE STRIDE=1 REFERENCE=regtest/basic/rt63/align.pdb TYPE=SIMPLE</span>
+<span id="L70"><span class="lineNum">      70</span>                 : a: FIXEDATOM AT=10,20,30</span>
+<span id="L71"><span class="lineNum">      71</span>                 : d: DISTANCE ATOMS=a,20</span>
+<span id="L72"><span class="lineNum">      72</span>                 : PRINT ARG=d FILE=colvar</span>
+<span id="L73"><span class="lineNum">      73</span>                 : ```</span>
+<span id="L74"><span class="lineNum">      74</span>                 : </span>
+<span id="L75"><span class="lineNum">      75</span>                 : */</span>
+<span id="L76"><span class="lineNum">      76</span>                 : //+ENDPLUMEDOC</span>
+<span id="L77"><span class="lineNum">      77</span>                 : </span>
+<span id="L78"><span class="lineNum">      78</span>                 : </span>
+<span id="L79"><span class="lineNum">      79</span>                 : class FixedAtom:</span>
+<span id="L80"><span class="lineNum">      80</span>                 :   public ActionWithVirtualAtom {</span>
+<span id="L81"><span class="lineNum">      81</span>                 :   Vector coord;</span>
+<span id="L82"><span class="lineNum">      82</span>                 :   std::vector&lt;Tensor&gt; deriv;</span>
+<span id="L83"><span class="lineNum">      83</span>                 :   double mass,charge;</span>
+<span id="L84"><span class="lineNum">      84</span>                 :   bool scaled_components;</span>
+<span id="L85"><span class="lineNum">      85</span>                 :   bool warnedNoBox=false;</span>
+<span id="L86"><span class="lineNum">      86</span>                 : public:</span>
+<span id="L87"><span class="lineNum">      87</span>                 :   explicit FixedAtom(const ActionOptions&amp;ao);</span>
+<span id="L88"><span class="lineNum">      88</span>                 :   void calculate() override;</span>
+<span id="L89"><span class="lineNum">      89</span>                 :   static void registerKeywords( Keywords&amp; keys );</span>
+<span id="L90"><span class="lineNum">      90</span>                 : };</span>
+<span id="L91"><span class="lineNum">      91</span>                 : </span>
+<span id="L92"><span class="lineNum">      92</span>                 : PLUMED_REGISTER_ACTION(FixedAtom,&quot;FIXEDATOM&quot;)</span>
+<span id="L93"><span class="lineNum">      93</span>                 : </span>
+<span id="L94"><span class="lineNum">      94</span> <a href="#L112" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         100 : void FixedAtom::registerKeywords(Keywords&amp; keys) {</span></span>
+<span id="L95"><span class="lineNum">      95</span> <span class="tlaGNC">            100 :   ActionWithVirtualAtom::registerKeywords(keys);</span></span>
+<span id="L96"><span class="lineNum">      96</span> <span class="tlaGNC">            100 :   keys.add(&quot;compulsory&quot;,&quot;AT&quot;,&quot;coordinates of the virtual atom&quot;);</span></span>
+<span id="L97"><span class="lineNum">      97</span> <span class="tlaGNC">            100 :   keys.add(&quot;compulsory&quot;,&quot;SET_MASS&quot;,&quot;1&quot;,&quot;mass of the virtual atom&quot;);</span></span>
+<span id="L98"><span class="lineNum">      98</span> <span class="tlaGNC">            100 :   keys.add(&quot;compulsory&quot;,&quot;SET_CHARGE&quot;,&quot;0&quot;,&quot;charge of the virtual atom&quot;);</span></span>
+<span id="L99"><span class="lineNum">      99</span> <span class="tlaGNC">            100 :   keys.addFlag(&quot;SCALED_COMPONENTS&quot;,false,&quot;use scaled components&quot;);</span></span>
+<span id="L100"><span class="lineNum">     100</span> <span class="tlaGNC">            200 :   keys.reset_style(&quot;ATOMS&quot;,&quot;hidden&quot;);</span></span>
+<span id="L101"><span class="lineNum">     101</span> <span class="tlaGNC">            100 : }</span></span>
+<span id="L102"><span class="lineNum">     102</span>                 : </span>
+<span id="L103"><span class="lineNum">     103</span> <span class="tlaGNC">             61 : FixedAtom::FixedAtom(const ActionOptions&amp;ao):</span></span>
+<span id="L104"><span class="lineNum">     104</span>                 :   Action(ao),</span>
+<span id="L105"><span class="lineNum">     105</span> <span class="tlaGNC">             61 :   ActionWithVirtualAtom(ao) {</span></span>
+<span id="L106"><span class="lineNum">     106</span> <span class="tlaGNC">             61 :   std::vector&lt;AtomNumber&gt; atoms;</span></span>
+<span id="L107"><span class="lineNum">     107</span> <span class="tlaGNC">            122 :   parseAtomList(&quot;ATOMS&quot;,atoms);</span></span>
+<span id="L108"><span class="lineNum">     108</span> <span class="tlaGNC">             61 :   if(atoms.size()!=0) {</span></span>
+<span id="L109"><span class="lineNum">     109</span> <a href="#L117" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     error(&quot;ATOMS should be empty&quot;);</span></span>
+<span id="L110"><span class="lineNum">     110</span>                 :   }</span>
+<span id="L111"><span class="lineNum">     111</span>                 : </span>
+<span id="L112"><span class="lineNum">     112</span> <a href="#L120" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          61 :   parseFlag(&quot;SCALED_COMPONENTS&quot;,scaled_components);</span></span>
+<span id="L113"><span class="lineNum">     113</span>                 : </span>
+<span id="L114"><span class="lineNum">     114</span> <span class="tlaGNC">             61 :   std::vector&lt;double&gt; at;</span></span>
+<span id="L115"><span class="lineNum">     115</span> <span class="tlaGNC">            122 :   parseVector(&quot;AT&quot;,at);</span></span>
+<span id="L116"><span class="lineNum">     116</span> <span class="tlaGNC">             61 :   if(at.size()!=3) {</span></span>
+<span id="L117"><span class="lineNum">     117</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     error(&quot;AT should be a list of three real numbers&quot;);</span></span>
+<span id="L118"><span class="lineNum">     118</span>                 :   }</span>
+<span id="L119"><span class="lineNum">     119</span>                 : </span>
+<span id="L120"><span class="lineNum">     120</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          61 :   parse(&quot;SET_MASS&quot;,mass);</span></span>
+<span id="L121"><span class="lineNum">     121</span> <span class="tlaGNC">            122 :   parse(&quot;SET_CHARGE&quot;,charge);</span></span>
+<span id="L122"><span class="lineNum">     122</span>                 : </span>
+<span id="L123"><span class="lineNum">     123</span> <span class="tlaGNC">             61 :   coord[0]=at[0];</span></span>
+<span id="L124"><span class="lineNum">     124</span> <span class="tlaGNC">             61 :   coord[1]=at[1];</span></span>
+<span id="L125"><span class="lineNum">     125</span> <span class="tlaGNC">             61 :   coord[2]=at[2];</span></span>
+<span id="L126"><span class="lineNum">     126</span>                 : </span>
+<span id="L127"><span class="lineNum">     127</span> <span class="tlaGNC">             61 :   checkRead();</span></span>
+<span id="L128"><span class="lineNum">     128</span> <span class="tlaGNC">             61 :   log&lt;&lt;&quot;  AT position &quot;&lt;&lt;coord[0]&lt;&lt;&quot; &quot;&lt;&lt;coord[1]&lt;&lt;&quot; &quot;&lt;&lt;coord[2]&lt;&lt;&quot;\n&quot;;</span></span>
+<span id="L129"><span class="lineNum">     129</span> <span class="tlaGNC">             61 :   if(scaled_components) {</span></span>
+<span id="L130"><span class="lineNum">     130</span> <span class="tlaGNC">              1 :     log&lt;&lt;&quot;  position is in scaled components\n&quot;;</span></span>
+<span id="L131"><span class="lineNum">     131</span>                 :   }</span>
+<span id="L132"><span class="lineNum">     132</span> <span class="tlaGNC">             61 : }</span></span>
+<span id="L133"><span class="lineNum">     133</span>                 : </span>
+<span id="L134"><span class="lineNum">     134</span> <span class="tlaGNC">          30942 : void FixedAtom::calculate() {</span></span>
+<span id="L135"><span class="lineNum">     135</span> <span class="tlaGNC">          30942 :   deriv.resize(getNumberOfAtoms());</span></span>
+<span id="L136"><span class="lineNum">     136</span> <span class="tlaGNC">          30942 :   if(scaled_components) {</span></span>
+<span id="L137"><span class="lineNum">     137</span>                 :     // without a cell the scaled components cannot be converted: the atom ends up in the origin</span>
+<span id="L138"><span class="lineNum">     138</span> <span class="tlaGNC">              5 :     if(!getPbc().isSet() &amp;&amp; !warnedNoBox) {</span></span>
+<span id="L139"><span class="lineNum">     139</span> <span class="tlaGNC">              1 :       warning(&quot;SCALED_COMPONENTS was used but the cell is not set: the position of the atom is set to the origin&quot;);</span></span>
+<span id="L140"><span class="lineNum">     140</span> <span class="tlaGNC">              1 :       warnedNoBox=true;</span></span>
+<span id="L141"><span class="lineNum">     141</span>                 :     }</span>
+<span id="L142"><span class="lineNum">     142</span> <span class="tlaGNC">              5 :     setPosition(getPbc().scaledToReal(coord));</span></span>
+<span id="L143"><span class="lineNum">     143</span>                 :   } else {</span>
+<span id="L144"><span class="lineNum">     144</span> <span class="tlaGNC">          30937 :     setPosition(coord);</span></span>
+<span id="L145"><span class="lineNum">     145</span>                 :   }</span>
+<span id="L146"><span class="lineNum">     146</span> <span class="tlaGNC">          30942 :   setMass(mass);</span></span>
+<span id="L147"><span class="lineNum">     147</span> <span class="tlaGNC">          30942 :   setCharge(charge);</span></span>
+<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC">          30942 :   setAtomsDerivatives(deriv);</span></span>
+<span id="L149"><span class="lineNum">     149</span>                 : // Virial contribution</span>
+<span id="L150"><span class="lineNum">     150</span> <span class="tlaGNC">          30942 :   if(!scaled_components) {</span></span>
+<span id="L151"><span class="lineNum">     151</span> <span class="tlaGNC">          30937 :     setBoxDerivativesNoPbc();</span></span>
+<span id="L152"><span class="lineNum">     152</span>                 :   }</span>
+<span id="L153"><span class="lineNum">     153</span>                 : // notice that with scaled components there is no additional virial contribution</span>
+<span id="L154"><span class="lineNum">     154</span> <span class="tlaGNC">          30942 : }</span></span>
+<span id="L155"><span class="lineNum">     155</span>                 : </span>
+<span id="L156"><span class="lineNum">     156</span>                 : }</span>
+<span id="L157"><span class="lineNum">     157</span>                 : }</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - isdb/OnebeadMapping.h</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory isdb">isdb</a> - OnebeadMapping.h</td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">7</td>
+            <td class="headerCovTableEntry"><a href="#L93" title="goto first Hit line">7</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">-</td>
+            <td class="headerCovTableEntry">0</td>
+            <td class="headerCovTableEntry"></td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2017-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #ifndef __PLUMED_isdb_OnebeadMapping_h</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #define __PLUMED_isdb_OnebeadMapping_h</span>
+<span id="L24"><span class="lineNum">      24</span>                 : </span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &quot;tools/AtomNumber.h&quot;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : #include &quot;tools/Vector.h&quot;</span>
+<span id="L27"><span class="lineNum">      27</span>                 : </span>
+<span id="L28"><span class="lineNum">      28</span>                 : #include &lt;functional&gt;</span>
+<span id="L29"><span class="lineNum">      29</span>                 : #include &lt;string&gt;</span>
+<span id="L30"><span class="lineNum">      30</span>                 : #include &lt;vector&gt;</span>
+<span id="L31"><span class="lineNum">      31</span>                 : </span>
+<span id="L32"><span class="lineNum">      32</span>                 : namespace PLMD {</span>
+<span id="L33"><span class="lineNum">      33</span>                 : </span>
+<span id="L34"><span class="lineNum">      34</span>                 : class Log;</span>
+<span id="L35"><span class="lineNum">      35</span>                 : class PDB;</span>
+<span id="L36"><span class="lineNum">      36</span>                 : </span>
+<span id="L37"><span class="lineNum">      37</span>                 : namespace isdb {</span>
+<span id="L38"><span class="lineNum">      38</span>                 : </span>
+<span id="L39"><span class="lineNum">      39</span>                 : /// Identifiers of the ONEBEAD bead types and of the monoatomic ions, with the</span>
+<span id="L40"><span class="lineNum">      40</span>                 : /// residue-name helpers that classify the residues of an all-atom structure.</span>
+<span id="L41"><span class="lineNum">      41</span>                 : /// The enumerators are used as indices of parameter tables (e.g. the SAXS/SANS</span>
+<span id="L42"><span class="lineNum">      42</span>                 : /// form factors), so their order must not change.</span>
+<span id="L43"><span class="lineNum">      43</span>                 : struct OnebeadTypes {</span>
+<span id="L44"><span class="lineNum">      44</span>                 :   /// Canonical ion identifiers. The ATOMISTIC (AFF_*) and ONEBEAD (OB_*) ion</span>
+<span id="L45"><span class="lineNum">      45</span>                 :   /// slots of SAXS are listed in this same order.</span>
+<span id="L46"><span class="lineNum">      46</span>                 :   enum { ION_NA, ION_K, ION_CL, ION_CA, ION_MG, ION_ZN, ION_FE2, ION_FE3, ION_MN, NIONS };</span>
+<span id="L47"><span class="lineNum">      47</span>                 :   /// Bead types of the ONEBEAD model.</span>
+<span id="L48"><span class="lineNum">      48</span>                 :   enum { TRP,</span>
+<span id="L49"><span class="lineNum">      49</span>                 :          TYR,</span>
+<span id="L50"><span class="lineNum">      50</span>                 :          PHE,</span>
+<span id="L51"><span class="lineNum">      51</span>                 :          HIS,</span>
+<span id="L52"><span class="lineNum">      52</span>                 :          HIP,</span>
+<span id="L53"><span class="lineNum">      53</span>                 :          ARG,</span>
+<span id="L54"><span class="lineNum">      54</span>                 :          LYS,</span>
+<span id="L55"><span class="lineNum">      55</span>                 :          CYS,</span>
+<span id="L56"><span class="lineNum">      56</span>                 :          CYX,</span>
+<span id="L57"><span class="lineNum">      57</span>                 :          ASP,</span>
+<span id="L58"><span class="lineNum">      58</span>                 :          GLU,</span>
+<span id="L59"><span class="lineNum">      59</span>                 :          ILE,</span>
+<span id="L60"><span class="lineNum">      60</span>                 :          LEU,</span>
+<span id="L61"><span class="lineNum">      61</span>                 :          MET,</span>
+<span id="L62"><span class="lineNum">      62</span>                 :          ASN,</span>
+<span id="L63"><span class="lineNum">      63</span>                 :          PRO,</span>
+<span id="L64"><span class="lineNum">      64</span>                 :          GLN,</span>
+<span id="L65"><span class="lineNum">      65</span>                 :          SER,</span>
+<span id="L66"><span class="lineNum">      66</span>                 :          THR,</span>
+<span id="L67"><span class="lineNum">      67</span>                 :          VAL,</span>
+<span id="L68"><span class="lineNum">      68</span>                 :          ALA,</span>
+<span id="L69"><span class="lineNum">      69</span>                 :          GLY,</span>
+<span id="L70"><span class="lineNum">      70</span>                 :          BB_PO2,</span>
+<span id="L71"><span class="lineNum">      71</span>                 :          BB_PO3,</span>
+<span id="L72"><span class="lineNum">      72</span>                 :          BB_DNA,</span>
+<span id="L73"><span class="lineNum">      73</span>                 :          BB_DNA_5,</span>
+<span id="L74"><span class="lineNum">      74</span>                 :          BB_DNA_3,</span>
+<span id="L75"><span class="lineNum">      75</span>                 :          BB_RNA,</span>
+<span id="L76"><span class="lineNum">      76</span>                 :          BB_RNA_5,</span>
+<span id="L77"><span class="lineNum">      77</span>                 :          BB_RNA_3,</span>
+<span id="L78"><span class="lineNum">      78</span>                 :          BASE_A,</span>
+<span id="L79"><span class="lineNum">      79</span>                 :          BASE_C,</span>
+<span id="L80"><span class="lineNum">      80</span>                 :          BASE_T,</span>
+<span id="L81"><span class="lineNum">      81</span>                 :          BASE_G,</span>
+<span id="L82"><span class="lineNum">      82</span>                 :          BASE_U,</span>
+<span id="L83"><span class="lineNum">      83</span>                 :          // Monosaccharide bead types (one bead per residue, exactly as for the</span>
+<span id="L84"><span class="lineNum">      84</span>                 :          // amino acids). GLYC_NAG/GLYC_NGA are the N-acetylated hexosamines</span>
+<span id="L85"><span class="lineNum">      85</span>                 :          // (GlcNAc/GalNAc).</span>
+<span id="L86"><span class="lineNum">      86</span>                 :          GLYC_FUC, GLYC_MAN, GLYC_BMA, GLYC_GAL, GLYC_GLC, GLYC_NAG, GLYC_NGA, GLYC_SIA,</span>
+<span id="L87"><span class="lineNum">      87</span>                 :          // Monoatomic-ion bead types (one atom per bead), in the same order as ION_*.</span>
+<span id="L88"><span class="lineNum">      88</span>                 :          OB_NA, OB_K, OB_CL, OB_CA, OB_MG, OB_ZN, OB_FE2, OB_FE3, OB_MN,</span>
+<span id="L89"><span class="lineNum">      89</span>                 :          NONEBEAD</span>
+<span id="L90"><span class="lineNum">      90</span>                 :        };</span>
+<span id="L91"><span class="lineNum">      91</span>                 :   /// The ONEBEAD bead type of an ion</span>
+<span id="L92"><span class="lineNum">      92</span>                 :   static unsigned obSlot(unsigned ion) {</span>
+<span id="L93"><span class="lineNum">      93</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">        1077 :     return OB_NA + ion;</span></span>
+<span id="L94"><span class="lineNum">      94</span>                 :   }</span>
+<span id="L95"><span class="lineNum">      95</span>                 :   /// The canonical ION_* id for a residue name, or -1 if it is not a known ion.</span>
+<span id="L96"><span class="lineNum">      96</span>                 :   static int ionTypeFromResname(const std::string &amp;resname);</span>
+<span id="L97"><span class="lineNum">      97</span>                 :   /// The atomic mass (g/mol) of an ion.</span>
+<span id="L98"><span class="lineNum">      98</span>                 :   static double ionMass(unsigned ion);</span>
+<span id="L99"><span class="lineNum">      99</span>                 :   /// The canonical name of a residue whose name encodes a glycosylation site</span>
+<span id="L100"><span class="lineNum">     100</span>                 :   /// (e.g. NLN -&gt; ASN); other names are returned unchanged.</span>
+<span id="L101"><span class="lineNum">     101</span>                 :   static std::string onebeadResidueAlias(const std::string &amp;resname);</span>
+<span id="L102"><span class="lineNum">     102</span>                 :   /// True when the residue is an amino acid (a single bead), CYX included.</span>
+<span id="L103"><span class="lineNum">     103</span>                 :   static bool isOnebeadProteinResidue(const PDB &amp;pdb, const std::string &amp;resname);</span>
+<span id="L104"><span class="lineNum">     104</span>                 :   /// The GLYC_* bead type of a monosaccharide residue name, or -1 if the residue</span>
+<span id="L105"><span class="lineNum">     105</span>                 :   /// is not a supported glycan. hasN must be true when the residue carries an</span>
+<span id="L106"><span class="lineNum">     106</span>                 :   /// amide nitrogen: that is what distinguishes GlcNAc from Glc and GalNAc from</span>
+<span id="L107"><span class="lineNum">     107</span>                 :   /// Gal when the input file names an N-acetylhexosamine after its parent hexose.</span>
+<span id="L108"><span class="lineNum">     108</span>                 :   static int glycanTypeFromResname(const std::string &amp;resname, bool hasN);</span>
+<span id="L109"><span class="lineNum">     109</span>                 :   /// True for monosaccharides that are recognised but not parameterised.</span>
+<span id="L110"><span class="lineNum">     110</span>                 :   static bool isUnsupportedGlycan(const std::string &amp;resname);</span>
+<span id="L111"><span class="lineNum">     111</span>                 : };</span>
+<span id="L112"><span class="lineNum">     112</span>                 : </span>
+<span id="L113"><span class="lineNum">     113</span>                 : /// The ONEBEAD coarse-grained mapping of an all-atom structure.</span>
+<span id="L114"><span class="lineNum">     114</span>                 : ///</span>
+<span id="L115"><span class="lineNum">     115</span>                 : /// Every amino acid is one bead, every nucleotide is two or three beads (sugar,</span>
+<span id="L116"><span class="lineNum">     116</span>                 : /// base and, when present, phosphate), every monosaccharide is one bead and every</span>
+<span id="L117"><span class="lineNum">     117</span>                 : /// monoatomic ion is one bead. A bead is the centre of mass of its atoms.</span>
+<span id="L118"><span class="lineNum">     118</span>                 : ///</span>
+<span id="L119"><span class="lineNum">     119</span>                 : /// The mapping is built from an all-atom structure (e.g. that of MOLINFO, restricted</span>
+<span id="L120"><span class="lineNum">     120</span>                 : /// to the atoms of interest with PDB::selectAtoms), read chain by chain and, within</span>
+<span id="L121"><span class="lineNum">     121</span>                 : /// a chain, residue by residue. The structure must contain exactly the atoms of the</span>
+<span id="L122"><span class="lineNum">     122</span>                 : /// list passed to the constructor, in the same order. Atom indices in this class are</span>
+<span id="L123"><span class="lineNum">     123</span>                 : /// positions in that list.</span>
+<span id="L124"><span class="lineNum">     124</span>                 : class OnebeadMapping :</span>
+<span id="L125"><span class="lineNum">     125</span>                 :   public OnebeadTypes {</span>
+<span id="L126"><span class="lineNum">     126</span>                 : public:</span>
+<span id="L127"><span class="lineNum">     127</span>                 :   /// Called with a message when the input is not valid. It must not return</span>
+<span id="L128"><span class="lineNum">     128</span>                 :   /// (e.g. Action::error); if it does, the constructor throws.</span>
+<span id="L129"><span class="lineNum">     129</span>                 :   typedef std::function&lt;void(const std::string &amp;)&gt; ErrorHandler;</span>
+<span id="L130"><span class="lineNum">     130</span>                 :   /// Build the mapping of atoms. The positions of the structure must be in</span>
+<span id="L131"><span class="lineNum">     131</span>                 :   /// Angstrom. A summary of the residue-name aliases and of the glycans is</span>
+<span id="L132"><span class="lineNum">     132</span>                 :   /// written to log.</span>
+<span id="L133"><span class="lineNum">     133</span>                 :   OnebeadMapping(const PDB &amp;tmpl, const std::vector&lt;AtomNumber&gt; &amp;atoms, Log &amp;log, const ErrorHandler &amp;error);</span>
+<span id="L134"><span class="lineNum">     134</span>                 :   unsigned getNumberOfAtoms() const {</span>
+<span id="L135"><span class="lineNum">     135</span>                 :     return bead_of_.size();</span>
+<span id="L136"><span class="lineNum">     136</span>                 :   }</span>
+<span id="L137"><span class="lineNum">     137</span>                 :   unsigned getNumberOfBeads() const {</span>
+<span id="L138"><span class="lineNum">     138</span> <span class="tlaGNC">            112 :     return bead_type_.size();</span></span>
+<span id="L139"><span class="lineNum">     139</span>                 :   }</span>
+<span id="L140"><span class="lineNum">     140</span>                 :   /// The bead of atom a.</span>
+<span id="L141"><span class="lineNum">     141</span>                 :   unsigned getBead(unsigned a) const {</span>
+<span id="L142"><span class="lineNum">     142</span> <span class="tlaGNC">         235938 :     return bead_of_[a];</span></span>
+<span id="L143"><span class="lineNum">     143</span>                 :   }</span>
+<span id="L144"><span class="lineNum">     144</span>                 :   /// The bead type (TRP, ..., OB_MN) of bead b.</span>
+<span id="L145"><span class="lineNum">     145</span>                 :   unsigned getBeadType(unsigned b) const {</span>
+<span id="L146"><span class="lineNum">     146</span> <span class="tlaGNC">           5276 :     return bead_type_[b];</span></span>
+<span id="L147"><span class="lineNum">     147</span>                 :   }</span>
+<span id="L148"><span class="lineNum">     148</span>                 :   /// The atoms of bead b are getBeadAtoms()[k] for getBeadOffsets()[b] &lt;= k &lt; getBeadOffsets()[b+1],</span>
+<span id="L149"><span class="lineNum">     149</span>                 :   /// in increasing order.</span>
+<span id="L150"><span class="lineNum">     150</span>                 :   const std::vector&lt;unsigned&gt; &amp; getBeadOffsets() const {</span>
+<span id="L151"><span class="lineNum">     151</span>                 :     return bead_off_;</span>
+<span id="L152"><span class="lineNum">     152</span>                 :   }</span>
+<span id="L153"><span class="lineNum">     153</span>                 :   const std::vector&lt;unsigned&gt; &amp; getBeadAtoms() const {</span>
+<span id="L154"><span class="lineNum">     154</span>                 :     return bead_atoms_;</span>
+<span id="L155"><span class="lineNum">     155</span>                 :   }</span>
+<span id="L156"><span class="lineNum">     156</span>                 :   /// The mass of atom a (g/mol), from its element.</span>
+<span id="L157"><span class="lineNum">     157</span>                 :   double getAtomMass(unsigned a) const {</span>
+<span id="L158"><span class="lineNum">     158</span>                 :     return mass_[a];</span>
+<span id="L159"><span class="lineNum">     159</span>                 :   }</span>
+<span id="L160"><span class="lineNum">     160</span>                 :   /// The mass of atom a divided by the mass of its bead: the derivative of the</span>
+<span id="L161"><span class="lineNum">     161</span>                 :   /// bead position with respect to the position of the atom.</span>
+<span id="L162"><span class="lineNum">     162</span>                 :   double getAtomWeight(unsigned a) const {</span>
+<span id="L163"><span class="lineNum">     163</span> <span class="tlaGNC">         181010 :     return atom_weight_[a];</span></span>
+<span id="L164"><span class="lineNum">     164</span>                 :   }</span>
+<span id="L165"><span class="lineNum">     165</span>                 :   /// The atom name of atom a, as in the structure.</span>
+<span id="L166"><span class="lineNum">     166</span>                 :   const std::string &amp; getAtomName(unsigned a) const {</span>
+<span id="L167"><span class="lineNum">     167</span> <span class="tlaGNC">          82358 :     return atom_name_[a];</span></span>
+<span id="L168"><span class="lineNum">     168</span>                 :   }</span>
+<span id="L169"><span class="lineNum">     169</span>                 :   /// The residue name of atom a, after onebeadResidueAlias().</span>
+<span id="L170"><span class="lineNum">     170</span>                 :   const std::string &amp; getResidueName(unsigned a) const {</span>
+<span id="L171"><span class="lineNum">     171</span>                 :     return residue_name_[a];</span>
+<span id="L172"><span class="lineNum">     172</span>                 :   }</span>
+<span id="L173"><span class="lineNum">     173</span>                 :   /// The GLYC_* bead type of atom a, or -1 if the atom is not in a monosaccharide.</span>
+<span id="L174"><span class="lineNum">     174</span>                 :   int getGlycanType(unsigned a) const {</span>
+<span id="L175"><span class="lineNum">     175</span> <span class="tlaGNC">          82358 :     return glyc_type_[a];</span></span>
+<span id="L176"><span class="lineNum">     176</span>                 :   }</span>
+<span id="L177"><span class="lineNum">     177</span>                 :   /// True for the oxygens bound to two heavy atoms in a monosaccharide (ring and</span>
+<span id="L178"><span class="lineNum">     178</span>                 :   /// glycosidic oxygens), and for the protein or nucleic-acid atoms that carry a</span>
+<span id="L179"><span class="lineNum">     179</span>                 :   /// glycan.</span>
+<span id="L180"><span class="lineNum">     180</span>                 :   bool isGlycanBridge(unsigned a) const {</span>
+<span id="L181"><span class="lineNum">     181</span>                 :     return glyc_bridge_[a];</span>
+<span id="L182"><span class="lineNum">     182</span>                 :   }</span>
+<span id="L183"><span class="lineNum">     183</span>                 :   /// The positions of the beads (centres of mass) from those of the atoms. The</span>
+<span id="L184"><span class="lineNum">     184</span>                 :   /// sums are done in the order of the atoms, so the result does not depend on</span>
+<span id="L185"><span class="lineNum">     185</span>                 :   /// the number of threads.</span>
+<span id="L186"><span class="lineNum">     186</span>                 :   void getBeadPositions(const std::vector&lt;Vector&gt; &amp;pos, std::vector&lt;Vector&gt; &amp;beads) const;</span>
+<span id="L187"><span class="lineNum">     187</span>                 : private:</span>
+<span id="L188"><span class="lineNum">     188</span>                 :   // per atom</span>
+<span id="L189"><span class="lineNum">     189</span>                 :   std::vector&lt;unsigned&gt; bead_of_;</span>
+<span id="L190"><span class="lineNum">     190</span>                 :   std::vector&lt;double&gt; mass_;</span>
+<span id="L191"><span class="lineNum">     191</span>                 :   std::vector&lt;double&gt; atom_weight_;</span>
+<span id="L192"><span class="lineNum">     192</span>                 :   std::vector&lt;std::string&gt; atom_name_;</span>
+<span id="L193"><span class="lineNum">     193</span>                 :   std::vector&lt;std::string&gt; residue_name_;</span>
+<span id="L194"><span class="lineNum">     194</span>                 :   std::vector&lt;int&gt; glyc_type_;</span>
+<span id="L195"><span class="lineNum">     195</span>                 :   std::vector&lt;bool&gt; glyc_bridge_;</span>
+<span id="L196"><span class="lineNum">     196</span>                 :   // per bead</span>
+<span id="L197"><span class="lineNum">     197</span>                 :   std::vector&lt;unsigned&gt; bead_type_;</span>
+<span id="L198"><span class="lineNum">     198</span>                 :   std::vector&lt;unsigned&gt; bead_off_;</span>
+<span id="L199"><span class="lineNum">     199</span>                 :   std::vector&lt;unsigned&gt; bead_atoms_;</span>
+<span id="L200"><span class="lineNum">     200</span>                 :   std::vector&lt;double&gt; bead_inv_mass_;</span>
+<span id="L201"><span class="lineNum">     201</span>                 :   // the bead types, from the residue and atom names</span>
+<span id="L202"><span class="lineNum">     202</span>                 :   void assignBeadTypes(const PDB &amp;tmpl, const std::vector&lt;AtomNumber&gt; &amp;atoms, const ErrorHandler &amp;error);</span>
+<span id="L203"><span class="lineNum">     203</span>                 : };</span>
+<span id="L204"><span class="lineNum">     204</span>                 : </span>
+<span id="L205"><span class="lineNum">     205</span>                 : }</span>
+<span id="L206"><span class="lineNum">     206</span>                 : }</span>
+<span id="L207"><span class="lineNum">     207</span>                 : </span>
+<span id="L208"><span class="lineNum">     208</span>                 : #endif</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

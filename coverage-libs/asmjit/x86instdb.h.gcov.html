@@ -1,0 +1,664 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage (other modules) - asmjit/x86instdb.h</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory asmjit">asmjit</a> - x86instdb.h<span style="font-size: 80%;"> (source / <a href="x86instdb.h.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage (other modules)</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryLo">30.0&nbsp;%</td>
+            <td class="headerCovTableEntry">20</td>
+            <td class="headerCovTableEntry"><a href="#L319" title="goto first Hit line">6</a></td>
+            <td class="headerCovTableEntry"><a href="#L53" title="goto first Missed line">14</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:48</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryLo">0.0&nbsp;%</td>
+            <td class="headerCovTableEntry">1</td>
+            <td class="headerCovTableEntry"></td>
+            <td class="headerCovTableEntry">1</td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 : Copyright (c) 2008-2017, Petr Kobalicek</span>
+<span id="L3"><span class="lineNum">       3</span>                 : </span>
+<span id="L4"><span class="lineNum">       4</span>                 : This software is provided 'as-is', without any express or implied</span>
+<span id="L5"><span class="lineNum">       5</span>                 : warranty. In no event will the authors be held liable for any damages</span>
+<span id="L6"><span class="lineNum">       6</span>                 : arising from the use of this software.</span>
+<span id="L7"><span class="lineNum">       7</span>                 : </span>
+<span id="L8"><span class="lineNum">       8</span>                 : Permission is granted to anyone to use this software for any purpose,</span>
+<span id="L9"><span class="lineNum">       9</span>                 : including commercial applications, and to alter it and redistribute it</span>
+<span id="L10"><span class="lineNum">      10</span>                 : freely, subject to the following restrictions:</span>
+<span id="L11"><span class="lineNum">      11</span>                 : </span>
+<span id="L12"><span class="lineNum">      12</span>                 : 1. The origin of this software must not be misrepresented; you must not</span>
+<span id="L13"><span class="lineNum">      13</span>                 :    claim that you wrote the original software. If you use this software</span>
+<span id="L14"><span class="lineNum">      14</span>                 :    in a product, an acknowledgment in the product documentation would be</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    appreciated but is not required.</span>
+<span id="L16"><span class="lineNum">      16</span>                 : 2. Altered source versions must be plainly marked as such, and must not be</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    misrepresented as being the original software.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : 3. This notice may not be removed or altered from any source distribution.</span>
+<span id="L19"><span class="lineNum">      19</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L20"><span class="lineNum">      20</span>                 : #ifdef __PLUMED_HAS_ASMJIT</span>
+<span id="L21"><span class="lineNum">      21</span>                 : // This file is part of AsmJit project &lt;https://asmjit.com&gt;</span>
+<span id="L22"><span class="lineNum">      22</span>                 : //</span>
+<span id="L23"><span class="lineNum">      23</span>                 : // See asmjit.h or LICENSE.md for license and copyright information</span>
+<span id="L24"><span class="lineNum">      24</span>                 : // SPDX-License-Identifier: Zlib</span>
+<span id="L25"><span class="lineNum">      25</span>                 : </span>
+<span id="L26"><span class="lineNum">      26</span>                 : #ifndef __PLUMED_asmjit_x86instdb_h</span>
+<span id="L27"><span class="lineNum">      27</span>                 : #define __PLUMED_asmjit_x86instdb_h</span>
+<span id="L28"><span class="lineNum">      28</span>                 : </span>
+<span id="L29"><span class="lineNum">      29</span>                 : #include &quot;x86globals.h&quot;</span>
+<span id="L30"><span class="lineNum">      30</span>                 : </span>
+<span id="L31"><span class="lineNum">      31</span>                 : ASMJIT_BEGIN_SUB_NAMESPACE(x86)</span>
+<span id="L32"><span class="lineNum">      32</span>                 : </span>
+<span id="L33"><span class="lineNum">      33</span>                 : //! \addtogroup asmjit_x86</span>
+<span id="L34"><span class="lineNum">      34</span>                 : //! \{</span>
+<span id="L35"><span class="lineNum">      35</span>                 : </span>
+<span id="L36"><span class="lineNum">      36</span>                 : //! Instruction database (X86).</span>
+<span id="L37"><span class="lineNum">      37</span>                 : namespace InstDB {</span>
+<span id="L38"><span class="lineNum">      38</span>                 : </span>
+<span id="L39"><span class="lineNum">      39</span>                 : //! Describes which operation mode is supported by an instruction.</span>
+<span id="L40"><span class="lineNum">      40</span>                 : enum class Mode : uint8_t {</span>
+<span id="L41"><span class="lineNum">      41</span>                 :   //! Invalid mode.</span>
+<span id="L42"><span class="lineNum">      42</span>                 :   kNone = 0x00u,</span>
+<span id="L43"><span class="lineNum">      43</span>                 :   //! X86 mode supported.</span>
+<span id="L44"><span class="lineNum">      44</span>                 :   kX86 = 0x01u,</span>
+<span id="L45"><span class="lineNum">      45</span>                 :   //! X64 mode supported.</span>
+<span id="L46"><span class="lineNum">      46</span>                 :   kX64 = 0x02u,</span>
+<span id="L47"><span class="lineNum">      47</span>                 :   //! Both X86 and X64 modes supported.</span>
+<span id="L48"><span class="lineNum">      48</span>                 :   kAny = 0x03u</span>
+<span id="L49"><span class="lineNum">      49</span>                 : };</span>
+<span id="L50"><span class="lineNum">      50</span>                 : ASMJIT_DEFINE_ENUM_FLAGS(Mode)</span>
+<span id="L51"><span class="lineNum">      51</span>                 : </span>
+<span id="L52"><span class="lineNum">      52</span>                 : //! Converts architecture to operation mode, see \ref Mode.</span>
+<span id="L53"><span class="lineNum">      53</span> <a href="#L378" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 : static constexpr Mode modeFromArch(Arch arch) noexcept {</span></span>
+<span id="L54"><span class="lineNum">      54</span> <span class="tlaUNC">              0 :   return arch == Arch::kX86 ? Mode::kX86 :</span></span>
+<span id="L55"><span class="lineNum">      55</span> <span class="tlaUNC">              0 :          arch == Arch::kX64 ? Mode::kX64 : Mode::kNone;</span></span>
+<span id="L56"><span class="lineNum">      56</span>                 : }</span>
+<span id="L57"><span class="lineNum">      57</span>                 : </span>
+<span id="L58"><span class="lineNum">      58</span>                 : //! Operand signature flags used by \ref OpSignature.</span>
+<span id="L59"><span class="lineNum">      59</span>                 : enum class OpFlags : uint64_t {</span>
+<span id="L60"><span class="lineNum">      60</span>                 :   //! No operand flags.</span>
+<span id="L61"><span class="lineNum">      61</span>                 :   kNone = 0u,</span>
+<span id="L62"><span class="lineNum">      62</span>                 : </span>
+<span id="L63"><span class="lineNum">      63</span>                 :   kRegGpbLo        = 0x0000000000000001u, //!&lt; Operand can be low 8-bit GPB register.</span>
+<span id="L64"><span class="lineNum">      64</span>                 :   kRegGpbHi        = 0x0000000000000002u, //!&lt; Operand can be high 8-bit GPB register.</span>
+<span id="L65"><span class="lineNum">      65</span>                 :   kRegGpw          = 0x0000000000000004u, //!&lt; Operand can be 16-bit GPW register.</span>
+<span id="L66"><span class="lineNum">      66</span>                 :   kRegGpd          = 0x0000000000000008u, //!&lt; Operand can be 32-bit GPD register.</span>
+<span id="L67"><span class="lineNum">      67</span>                 :   kRegGpq          = 0x0000000000000010u, //!&lt; Operand can be 64-bit GPQ register.</span>
+<span id="L68"><span class="lineNum">      68</span>                 :   kRegXmm          = 0x0000000000000020u, //!&lt; Operand can be 128-bit XMM register.</span>
+<span id="L69"><span class="lineNum">      69</span>                 :   kRegYmm          = 0x0000000000000040u, //!&lt; Operand can be 256-bit YMM register.</span>
+<span id="L70"><span class="lineNum">      70</span>                 :   kRegZmm          = 0x0000000000000080u, //!&lt; Operand can be 512-bit ZMM register.</span>
+<span id="L71"><span class="lineNum">      71</span>                 :   kRegMm           = 0x0000000000000100u, //!&lt; Operand can be 64-bit MM register.</span>
+<span id="L72"><span class="lineNum">      72</span>                 :   kRegKReg         = 0x0000000000000200u, //!&lt; Operand can be 64-bit K register.</span>
+<span id="L73"><span class="lineNum">      73</span>                 :   kRegSReg         = 0x0000000000000400u, //!&lt; Operand can be SReg (segment register).</span>
+<span id="L74"><span class="lineNum">      74</span>                 :   kRegCReg         = 0x0000000000000800u, //!&lt; Operand can be CReg (control register).</span>
+<span id="L75"><span class="lineNum">      75</span>                 :   kRegDReg         = 0x0000000000001000u, //!&lt; Operand can be DReg (debug register).</span>
+<span id="L76"><span class="lineNum">      76</span>                 :   kRegSt           = 0x0000000000002000u, //!&lt; Operand can be 80-bit ST register (X87).</span>
+<span id="L77"><span class="lineNum">      77</span>                 :   kRegBnd          = 0x0000000000004000u, //!&lt; Operand can be 128-bit BND register.</span>
+<span id="L78"><span class="lineNum">      78</span>                 :   kRegTmm          = 0x0000000000008000u, //!&lt; Operand can be 0..8192-bit TMM register.</span>
+<span id="L79"><span class="lineNum">      79</span>                 :   kRegMask         = 0x000000000000FFFFu, //!&lt; Mask of all possible register types.</span>
+<span id="L80"><span class="lineNum">      80</span>                 : </span>
+<span id="L81"><span class="lineNum">      81</span>                 :   kMemUnspecified  = 0x0000000000040000u, //!&lt; Operand can be a scalar memory pointer without size.</span>
+<span id="L82"><span class="lineNum">      82</span>                 :   kMem8            = 0x0000000000080000u, //!&lt; Operand can be an 8-bit memory pointer.</span>
+<span id="L83"><span class="lineNum">      83</span>                 :   kMem16           = 0x0000000000100000u, //!&lt; Operand can be a 16-bit memory pointer.</span>
+<span id="L84"><span class="lineNum">      84</span>                 :   kMem32           = 0x0000000000200000u, //!&lt; Operand can be a 32-bit memory pointer.</span>
+<span id="L85"><span class="lineNum">      85</span>                 :   kMem48           = 0x0000000000400000u, //!&lt; Operand can be a 48-bit memory pointer (FAR pointers only).</span>
+<span id="L86"><span class="lineNum">      86</span>                 :   kMem64           = 0x0000000000800000u, //!&lt; Operand can be a 64-bit memory pointer.</span>
+<span id="L87"><span class="lineNum">      87</span>                 :   kMem80           = 0x0000000001000000u, //!&lt; Operand can be an 80-bit memory pointer.</span>
+<span id="L88"><span class="lineNum">      88</span>                 :   kMem128          = 0x0000000002000000u, //!&lt; Operand can be a 128-bit memory pointer.</span>
+<span id="L89"><span class="lineNum">      89</span>                 :   kMem256          = 0x0000000004000000u, //!&lt; Operand can be a 256-bit memory pointer.</span>
+<span id="L90"><span class="lineNum">      90</span>                 :   kMem512          = 0x0000000008000000u, //!&lt; Operand can be a 512-bit memory pointer.</span>
+<span id="L91"><span class="lineNum">      91</span>                 :   kMem1024         = 0x0000000010000000u, //!&lt; Operand can be a 1024-bit memory pointer.</span>
+<span id="L92"><span class="lineNum">      92</span>                 :   kMemMask         = 0x000000001FFC0000u, //!&lt; Mask of all possible scalar memory types.</span>
+<span id="L93"><span class="lineNum">      93</span>                 : </span>
+<span id="L94"><span class="lineNum">      94</span>                 :   kVm32x           = 0x0000000040000000u, //!&lt; Operand can be a vm32x (vector) pointer.</span>
+<span id="L95"><span class="lineNum">      95</span>                 :   kVm32y           = 0x0000000080000000u, //!&lt; Operand can be a vm32y (vector) pointer.</span>
+<span id="L96"><span class="lineNum">      96</span>                 :   kVm32z           = 0x0000000100000000u, //!&lt; Operand can be a vm32z (vector) pointer.</span>
+<span id="L97"><span class="lineNum">      97</span>                 :   kVm64x           = 0x0000000200000000u, //!&lt; Operand can be a vm64x (vector) pointer.</span>
+<span id="L98"><span class="lineNum">      98</span>                 :   kVm64y           = 0x0000000400000000u, //!&lt; Operand can be a vm64y (vector) pointer.</span>
+<span id="L99"><span class="lineNum">      99</span>                 :   kVm64z           = 0x0000000800000000u, //!&lt; Operand can be a vm64z (vector) pointer.</span>
+<span id="L100"><span class="lineNum">     100</span>                 :   kVmMask          = 0x0000000FC0000000u, //!&lt; Mask of all possible vector memory types.</span>
+<span id="L101"><span class="lineNum">     101</span>                 : </span>
+<span id="L102"><span class="lineNum">     102</span>                 :   kImmI4           = 0x0000001000000000u, //!&lt; Operand can be signed 4-bit immediate.</span>
+<span id="L103"><span class="lineNum">     103</span>                 :   kImmU4           = 0x0000002000000000u, //!&lt; Operand can be unsigned 4-bit immediate.</span>
+<span id="L104"><span class="lineNum">     104</span>                 :   kImmI8           = 0x0000004000000000u, //!&lt; Operand can be signed 8-bit immediate.</span>
+<span id="L105"><span class="lineNum">     105</span>                 :   kImmU8           = 0x0000008000000000u, //!&lt; Operand can be unsigned 8-bit immediate.</span>
+<span id="L106"><span class="lineNum">     106</span>                 :   kImmI16          = 0x0000010000000000u, //!&lt; Operand can be signed 16-bit immediate.</span>
+<span id="L107"><span class="lineNum">     107</span>                 :   kImmU16          = 0x0000020000000000u, //!&lt; Operand can be unsigned 16-bit immediate.</span>
+<span id="L108"><span class="lineNum">     108</span>                 :   kImmI32          = 0x0000040000000000u, //!&lt; Operand can be signed 32-bit immediate.</span>
+<span id="L109"><span class="lineNum">     109</span>                 :   kImmU32          = 0x0000080000000000u, //!&lt; Operand can be unsigned 32-bit immediate.</span>
+<span id="L110"><span class="lineNum">     110</span>                 :   kImmI64          = 0x0000100000000000u, //!&lt; Operand can be signed 64-bit immediate.</span>
+<span id="L111"><span class="lineNum">     111</span>                 :   kImmU64          = 0x0000200000000000u, //!&lt; Operand can be unsigned 64-bit immediate.</span>
+<span id="L112"><span class="lineNum">     112</span>                 :   kImmMask         = 0x00003FF000000000u, //!&lt; Mask of all immediate types.</span>
+<span id="L113"><span class="lineNum">     113</span>                 : </span>
+<span id="L114"><span class="lineNum">     114</span>                 :   kRel8            = 0x0000400000000000u, //!&lt; Operand can be relative 8-bit  displacement.</span>
+<span id="L115"><span class="lineNum">     115</span>                 :   kRel32           = 0x0000800000000000u, //!&lt; Operand can be relative 32-bit displacement.</span>
+<span id="L116"><span class="lineNum">     116</span>                 :   kRelMask         = 0x0000C00000000000u, //!&lt; Mask of all relative displacement types.</span>
+<span id="L117"><span class="lineNum">     117</span>                 : </span>
+<span id="L118"><span class="lineNum">     118</span>                 :   kFlagMemBase     = 0x0001000000000000u, //!&lt; Flag: Only memory base is allowed (no index, no offset).</span>
+<span id="L119"><span class="lineNum">     119</span>                 :   kFlagMemDs       = 0x0002000000000000u, //!&lt; Flag: Implicit memory operand's DS segment.</span>
+<span id="L120"><span class="lineNum">     120</span>                 :   kFlagMemEs       = 0x0004000000000000u, //!&lt; Flag: Implicit memory operand's ES segment.</span>
+<span id="L121"><span class="lineNum">     121</span>                 : </span>
+<span id="L122"><span class="lineNum">     122</span>                 :   kFlagMib         = 0x0008000000000000u, //!&lt; Flag: Operand is MIB (base+index) pointer.</span>
+<span id="L123"><span class="lineNum">     123</span>                 :   kFlagTMem        = 0x0010000000000000u, //!&lt; Flag: Operand is TMEM (sib_mem), AMX memory pointer.</span>
+<span id="L124"><span class="lineNum">     124</span>                 : </span>
+<span id="L125"><span class="lineNum">     125</span>                 :   kFlagImplicit    = 0x0080000000000000u, //!&lt; Flag: Operand is implicit.</span>
+<span id="L126"><span class="lineNum">     126</span>                 :   kFlagMask        = 0x009F000000000000u, //!&lt; Mask of all flags.</span>
+<span id="L127"><span class="lineNum">     127</span>                 : </span>
+<span id="L128"><span class="lineNum">     128</span>                 :   //! Contains mask of all registers, memory operands, immediate operands, and displacement operands.</span>
+<span id="L129"><span class="lineNum">     129</span>                 :   kOpMask          = kRegMask | kMemMask | kVmMask | kImmMask | kRelMask</span>
+<span id="L130"><span class="lineNum">     130</span>                 : };</span>
+<span id="L131"><span class="lineNum">     131</span> <span class="tlaUNC">              0 : ASMJIT_DEFINE_ENUM_FLAGS(OpFlags)</span></span>
+<span id="L132"><span class="lineNum">     132</span>                 : </span>
+<span id="L133"><span class="lineNum">     133</span>                 : //! Operand signature.</span>
+<span id="L134"><span class="lineNum">     134</span>                 : //!</span>
+<span id="L135"><span class="lineNum">     135</span>                 : //! Contains all possible operand combinations, memory size information, and a fixed register id (or `BaseReg::kIdBad`</span>
+<span id="L136"><span class="lineNum">     136</span>                 : //! if fixed id isn't required).</span>
+<span id="L137"><span class="lineNum">     137</span>                 : struct OpSignature {</span>
+<span id="L138"><span class="lineNum">     138</span>                 :   //! \name Members</span>
+<span id="L139"><span class="lineNum">     139</span>                 :   //! \{</span>
+<span id="L140"><span class="lineNum">     140</span>                 : </span>
+<span id="L141"><span class="lineNum">     141</span>                 :   uint64_t _flags : 56;</span>
+<span id="L142"><span class="lineNum">     142</span>                 :   uint64_t _regMask : 8;</span>
+<span id="L143"><span class="lineNum">     143</span>                 : </span>
+<span id="L144"><span class="lineNum">     144</span>                 :   //! \}</span>
+<span id="L145"><span class="lineNum">     145</span>                 : </span>
+<span id="L146"><span class="lineNum">     146</span>                 :   //! \name Accessors</span>
+<span id="L147"><span class="lineNum">     147</span>                 :   //! \{</span>
+<span id="L148"><span class="lineNum">     148</span>                 : </span>
+<span id="L149"><span class="lineNum">     149</span>                 :   //! Returns operand signature flags.</span>
+<span id="L150"><span class="lineNum">     150</span> <span class="tlaUNC">              0 :   inline OpFlags flags() const noexcept { return (OpFlags)_flags; }</span></span>
+<span id="L151"><span class="lineNum">     151</span>                 : </span>
+<span id="L152"><span class="lineNum">     152</span>                 :   //! Tests whether the given `flag` is set.</span>
+<span id="L153"><span class="lineNum">     153</span> <span class="tlaUNC">              0 :   inline bool hasFlag(OpFlags flag) const noexcept { return (_flags &amp; uint64_t(flag)) != 0; }</span></span>
+<span id="L154"><span class="lineNum">     154</span>                 : </span>
+<span id="L155"><span class="lineNum">     155</span>                 :   //! Tests whether this signature contains at least one register operand of any type.</span>
+<span id="L156"><span class="lineNum">     156</span>                 :   inline bool hasReg() const noexcept { return hasFlag(OpFlags::kRegMask); }</span>
+<span id="L157"><span class="lineNum">     157</span>                 :   //! Tests whether this signature contains at least one scalar memory operand of any type.</span>
+<span id="L158"><span class="lineNum">     158</span>                 :   inline bool hasMem() const noexcept { return hasFlag(OpFlags::kMemMask); }</span>
+<span id="L159"><span class="lineNum">     159</span>                 :   //! Tests whether this signature contains at least one vector memory operand of any type.</span>
+<span id="L160"><span class="lineNum">     160</span>                 :   inline bool hasVm() const noexcept { return hasFlag(OpFlags::kVmMask); }</span>
+<span id="L161"><span class="lineNum">     161</span>                 :   //! Tests whether this signature contains at least one immediate operand of any type.</span>
+<span id="L162"><span class="lineNum">     162</span>                 :   inline bool hasImm() const noexcept { return hasFlag(OpFlags::kImmMask); }</span>
+<span id="L163"><span class="lineNum">     163</span>                 :   //! Tests whether this signature contains at least one relative displacement operand of any type.</span>
+<span id="L164"><span class="lineNum">     164</span>                 :   inline bool hasRel() const noexcept { return hasFlag(OpFlags::kRelMask); }</span>
+<span id="L165"><span class="lineNum">     165</span>                 : </span>
+<span id="L166"><span class="lineNum">     166</span>                 :   //! Tests whether the operand is implicit.</span>
+<span id="L167"><span class="lineNum">     167</span>                 :   inline bool isImplicit() const noexcept { return hasFlag(OpFlags::kFlagImplicit); }</span>
+<span id="L168"><span class="lineNum">     168</span>                 : </span>
+<span id="L169"><span class="lineNum">     169</span>                 :   //! Returns a physical register mask.</span>
+<span id="L170"><span class="lineNum">     170</span> <span class="tlaUNC">              0 :   inline RegMask regMask() const noexcept { return _regMask; }</span></span>
+<span id="L171"><span class="lineNum">     171</span>                 : </span>
+<span id="L172"><span class="lineNum">     172</span>                 :   //! \}</span>
+<span id="L173"><span class="lineNum">     173</span>                 : };</span>
+<span id="L174"><span class="lineNum">     174</span>                 : </span>
+<span id="L175"><span class="lineNum">     175</span>                 : ASMJIT_VARAPI const OpSignature _opSignatureTable[];</span>
+<span id="L176"><span class="lineNum">     176</span>                 : </span>
+<span id="L177"><span class="lineNum">     177</span>                 : //! Instruction signature.</span>
+<span id="L178"><span class="lineNum">     178</span>                 : //!</span>
+<span id="L179"><span class="lineNum">     179</span>                 : //! Contains a sequence of operands' combinations and other metadata that defines a single instruction. This data is</span>
+<span id="L180"><span class="lineNum">     180</span>                 : //! used by instruction validator.</span>
+<span id="L181"><span class="lineNum">     181</span>                 : struct InstSignature {</span>
+<span id="L182"><span class="lineNum">     182</span>                 :   //! \name Members</span>
+<span id="L183"><span class="lineNum">     183</span>                 :   //! \{</span>
+<span id="L184"><span class="lineNum">     184</span>                 : </span>
+<span id="L185"><span class="lineNum">     185</span>                 :   //! Count of operands in `opIndex` (0..6).</span>
+<span id="L186"><span class="lineNum">     186</span>                 :   uint8_t _opCount : 3;</span>
+<span id="L187"><span class="lineNum">     187</span>                 :   //! Architecture modes supported (X86 / X64).</span>
+<span id="L188"><span class="lineNum">     188</span>                 :   uint8_t _mode : 2;</span>
+<span id="L189"><span class="lineNum">     189</span>                 :   //! Number of implicit operands.</span>
+<span id="L190"><span class="lineNum">     190</span>                 :   uint8_t _implicitOpCount : 3;</span>
+<span id="L191"><span class="lineNum">     191</span>                 :   //! Reserved for future use.</span>
+<span id="L192"><span class="lineNum">     192</span>                 :   uint8_t _reserved;</span>
+<span id="L193"><span class="lineNum">     193</span>                 :   //! Indexes to `OpSignature` table.</span>
+<span id="L194"><span class="lineNum">     194</span>                 :   uint8_t _opSignatureIndexes[Globals::kMaxOpCount];</span>
+<span id="L195"><span class="lineNum">     195</span>                 : </span>
+<span id="L196"><span class="lineNum">     196</span>                 :   //! \}</span>
+<span id="L197"><span class="lineNum">     197</span>                 : </span>
+<span id="L198"><span class="lineNum">     198</span>                 :   //! \name Accessors</span>
+<span id="L199"><span class="lineNum">     199</span>                 :   //! \{</span>
+<span id="L200"><span class="lineNum">     200</span>                 : </span>
+<span id="L201"><span class="lineNum">     201</span>                 :   //! Returns instruction operation mode.</span>
+<span id="L202"><span class="lineNum">     202</span>                 :   inline Mode mode() const noexcept { return (Mode)_mode; }</span>
+<span id="L203"><span class="lineNum">     203</span>                 :   //! Tests whether the instruction supports the given operating mode.</span>
+<span id="L204"><span class="lineNum">     204</span> <span class="tlaUNC">              0 :   inline bool supportsMode(Mode mode) const noexcept { return (uint8_t(_mode) &amp; uint8_t(mode)) != 0; }</span></span>
+<span id="L205"><span class="lineNum">     205</span>                 : </span>
+<span id="L206"><span class="lineNum">     206</span>                 :   //! Returns the number of operands of this signature.</span>
+<span id="L207"><span class="lineNum">     207</span> <span class="tlaUNC">              0 :   inline uint32_t opCount() const noexcept { return _opCount; }</span></span>
+<span id="L208"><span class="lineNum">     208</span>                 :   //! Returns the number of implicit operands this signature has.</span>
+<span id="L209"><span class="lineNum">     209</span> <span class="tlaUNC">              0 :   inline uint32_t implicitOpCount() const noexcept { return _implicitOpCount; }</span></span>
+<span id="L210"><span class="lineNum">     210</span>                 :   //! Tests whether this instruction signature has at least one implicit operand.</span>
+<span id="L211"><span class="lineNum">     211</span>                 :   inline bool hasImplicitOperands() const noexcept { return _implicitOpCount != 0; }</span>
+<span id="L212"><span class="lineNum">     212</span>                 : </span>
+<span id="L213"><span class="lineNum">     213</span>                 :   //! Returns indexes to \ref _opSignatureTable for each operand of the instruction.</span>
+<span id="L214"><span class="lineNum">     214</span>                 :   //!</span>
+<span id="L215"><span class="lineNum">     215</span>                 :   //! \note The returned array always provides indexes for all operands (see \ref Globals::kMaxOpCount) even if the</span>
+<span id="L216"><span class="lineNum">     216</span>                 :   //! instruction provides less operands. Undefined operands have always index of zero.</span>
+<span id="L217"><span class="lineNum">     217</span>                 :   inline const uint8_t* opSignatureIndexes() const noexcept { return _opSignatureIndexes; }</span>
+<span id="L218"><span class="lineNum">     218</span>                 : </span>
+<span id="L219"><span class="lineNum">     219</span>                 :   //! Returns index to \ref _opSignatureTable, corresponding to the requested operand `index` of the instruction.</span>
+<span id="L220"><span class="lineNum">     220</span>                 :   inline uint8_t opSignatureIndex(size_t index) const noexcept {</span>
+<span id="L221"><span class="lineNum">     221</span>                 :     ASMJIT_ASSERT(index &lt; Globals::kMaxOpCount);</span>
+<span id="L222"><span class="lineNum">     222</span> <span class="tlaUNC">              0 :     return _opSignatureIndexes[index];</span></span>
+<span id="L223"><span class="lineNum">     223</span>                 :   }</span>
+<span id="L224"><span class="lineNum">     224</span>                 : </span>
+<span id="L225"><span class="lineNum">     225</span>                 :   //! Returns \ref OpSignature corresponding to the requested operand `index` of the instruction.</span>
+<span id="L226"><span class="lineNum">     226</span>                 :   inline const OpSignature&amp; opSignature(size_t index) const noexcept {</span>
+<span id="L227"><span class="lineNum">     227</span>                 :     ASMJIT_ASSERT(index &lt; Globals::kMaxOpCount);</span>
+<span id="L228"><span class="lineNum">     228</span> <span class="tlaUNC">              0 :     return _opSignatureTable[_opSignatureIndexes[index]];</span></span>
+<span id="L229"><span class="lineNum">     229</span>                 :   }</span>
+<span id="L230"><span class="lineNum">     230</span>                 : </span>
+<span id="L231"><span class="lineNum">     231</span>                 :   //! \}</span>
+<span id="L232"><span class="lineNum">     232</span>                 : };</span>
+<span id="L233"><span class="lineNum">     233</span>                 : </span>
+<span id="L234"><span class="lineNum">     234</span>                 : ASMJIT_VARAPI const InstSignature _instSignatureTable[];</span>
+<span id="L235"><span class="lineNum">     235</span>                 : </span>
+<span id="L236"><span class="lineNum">     236</span>                 : //! Instruction flags.</span>
+<span id="L237"><span class="lineNum">     237</span>                 : //!</span>
+<span id="L238"><span class="lineNum">     238</span>                 : //! Details about instruction encoding, operation, features, and some limitations.</span>
+<span id="L239"><span class="lineNum">     239</span>                 : enum class InstFlags : uint32_t {</span>
+<span id="L240"><span class="lineNum">     240</span>                 :   //! No flags.</span>
+<span id="L241"><span class="lineNum">     241</span>                 :   kNone = 0x00000000u,</span>
+<span id="L242"><span class="lineNum">     242</span>                 : </span>
+<span id="L243"><span class="lineNum">     243</span>                 :   // Instruction Family</span>
+<span id="L244"><span class="lineNum">     244</span>                 :   // ------------------</span>
+<span id="L245"><span class="lineNum">     245</span>                 :   //</span>
+<span id="L246"><span class="lineNum">     246</span>                 :   // Instruction family information.</span>
+<span id="L247"><span class="lineNum">     247</span>                 : </span>
+<span id="L248"><span class="lineNum">     248</span>                 :   //! Instruction that accesses FPU registers.</span>
+<span id="L249"><span class="lineNum">     249</span>                 :   kFpu = 0x00000100u,</span>
+<span id="L250"><span class="lineNum">     250</span>                 :   //! Instruction that accesses MMX registers (including 3DNOW and GEODE) and EMMS.</span>
+<span id="L251"><span class="lineNum">     251</span>                 :   kMmx = 0x00000200u,</span>
+<span id="L252"><span class="lineNum">     252</span>                 :   //! Instruction that accesses XMM registers (SSE, AVX, AVX512).</span>
+<span id="L253"><span class="lineNum">     253</span>                 :   kVec = 0x00000400u,</span>
+<span id="L254"><span class="lineNum">     254</span>                 : </span>
+<span id="L255"><span class="lineNum">     255</span>                 :   // FPU Flags</span>
+<span id="L256"><span class="lineNum">     256</span>                 :   // ---------</span>
+<span id="L257"><span class="lineNum">     257</span>                 :   //</span>
+<span id="L258"><span class="lineNum">     258</span>                 :   // Used to tell the encoder which memory operand sizes are encodable.</span>
+<span id="L259"><span class="lineNum">     259</span>                 : </span>
+<span id="L260"><span class="lineNum">     260</span>                 :   //! FPU instruction can address `word_ptr` (shared with M80).</span>
+<span id="L261"><span class="lineNum">     261</span>                 :   kFpuM16 = 0x00000800u,</span>
+<span id="L262"><span class="lineNum">     262</span>                 :   //! FPU instruction can address `dword_ptr`.</span>
+<span id="L263"><span class="lineNum">     263</span>                 :   kFpuM32 = 0x00001000u,</span>
+<span id="L264"><span class="lineNum">     264</span>                 :   //! FPU instruction can address `qword_ptr`.</span>
+<span id="L265"><span class="lineNum">     265</span>                 :   kFpuM64 = 0x00002000u,</span>
+<span id="L266"><span class="lineNum">     266</span>                 :   //! FPU instruction can address `tword_ptr` (shared with M16).</span>
+<span id="L267"><span class="lineNum">     267</span>                 :   kFpuM80 = 0x00000800u,</span>
+<span id="L268"><span class="lineNum">     268</span>                 : </span>
+<span id="L269"><span class="lineNum">     269</span>                 :   // Prefixes and Encoding Flags</span>
+<span id="L270"><span class="lineNum">     270</span>                 :   // ---------------------------</span>
+<span id="L271"><span class="lineNum">     271</span>                 :   //</span>
+<span id="L272"><span class="lineNum">     272</span>                 :   // These describe optional X86 prefixes that can be used to change the instruction's operation.</span>
+<span id="L273"><span class="lineNum">     273</span>                 : </span>
+<span id="L274"><span class="lineNum">     274</span>                 :   //! Instruction can be prefixed with using the REP(REPE) or REPNE prefix.</span>
+<span id="L275"><span class="lineNum">     275</span>                 :   kRep = 0x00004000u,</span>
+<span id="L276"><span class="lineNum">     276</span>                 :   //! Rep prefix is accepted, but it has no effect other than being emitted with the instruction (as an extra byte).</span>
+<span id="L277"><span class="lineNum">     277</span>                 :   kRepIgnored = 0x00008000u,</span>
+<span id="L278"><span class="lineNum">     278</span>                 :   //! Instruction can be prefixed with using the LOCK prefix.</span>
+<span id="L279"><span class="lineNum">     279</span>                 :   kLock = 0x00010000u,</span>
+<span id="L280"><span class="lineNum">     280</span>                 :   //! Instruction can be prefixed with using the XACQUIRE prefix.</span>
+<span id="L281"><span class="lineNum">     281</span>                 :   kXAcquire = 0x00020000u,</span>
+<span id="L282"><span class="lineNum">     282</span>                 :   //! Instruction can be prefixed with using the XRELEASE prefix.</span>
+<span id="L283"><span class="lineNum">     283</span>                 :   kXRelease = 0x00040000u,</span>
+<span id="L284"><span class="lineNum">     284</span>                 :   //! Instruction uses MIB (BNDLDX|BNDSTX) to encode two registers.</span>
+<span id="L285"><span class="lineNum">     285</span>                 :   kMib = 0x00080000u,</span>
+<span id="L286"><span class="lineNum">     286</span>                 :   //! Instruction uses VSIB instead of legacy SIB.</span>
+<span id="L287"><span class="lineNum">     287</span>                 :   kVsib = 0x00100000u,</span>
+<span id="L288"><span class="lineNum">     288</span>                 :   //! Instruction uses TSIB (or SIB_MEM) encoding (MODRM followed by SIB).</span>
+<span id="L289"><span class="lineNum">     289</span>                 :   kTsib = 0x00200000u,</span>
+<span id="L290"><span class="lineNum">     290</span>                 : </span>
+<span id="L291"><span class="lineNum">     291</span>                 :   // If both `kPrefixVex` and `kPrefixEvex` flags are specified it means that the instructions can be encoded</span>
+<span id="L292"><span class="lineNum">     292</span>                 :   // by either VEX or EVEX prefix. In that case AsmJit checks global options and also instruction options to decide</span>
+<span id="L293"><span class="lineNum">     293</span>                 :   // whether to emit VEX or EVEX prefix.</span>
+<span id="L294"><span class="lineNum">     294</span>                 : </span>
+<span id="L295"><span class="lineNum">     295</span>                 :   //! Instruction can be encoded by VEX|XOP (AVX|AVX2|BMI|XOP|...).</span>
+<span id="L296"><span class="lineNum">     296</span>                 :   kVex = 0x00400000u,</span>
+<span id="L297"><span class="lineNum">     297</span>                 :   //! Instruction can be encoded by EVEX (AVX512).</span>
+<span id="L298"><span class="lineNum">     298</span>                 :   kEvex = 0x00800000u,</span>
+<span id="L299"><span class="lineNum">     299</span>                 :   //! EVEX encoding is preferred over VEX encoding (AVX515_VNNI vs AVX_VNNI).</span>
+<span id="L300"><span class="lineNum">     300</span>                 :   kPreferEvex = 0x01000000u,</span>
+<span id="L301"><span class="lineNum">     301</span>                 :   //! EVEX and VEX signatures are compatible.</span>
+<span id="L302"><span class="lineNum">     302</span>                 :   kEvexCompat = 0x02000000u,</span>
+<span id="L303"><span class="lineNum">     303</span>                 :   //! EVEX instruction requires K register in the first operand (compare instructions).</span>
+<span id="L304"><span class="lineNum">     304</span>                 :   kEvexKReg = 0x04000000u,</span>
+<span id="L305"><span class="lineNum">     305</span>                 :   //! EVEX instruction requires two operands and K register as a selector (gather instructions).</span>
+<span id="L306"><span class="lineNum">     306</span>                 :   kEvexTwoOp = 0x08000000u,</span>
+<span id="L307"><span class="lineNum">     307</span>                 :   //! VEX instruction that can be transformed to a compatible EVEX instruction.</span>
+<span id="L308"><span class="lineNum">     308</span>                 :   kEvexTransformable = 0x10000000u,</span>
+<span id="L309"><span class="lineNum">     309</span>                 : </span>
+<span id="L310"><span class="lineNum">     310</span>                 :   // Other Flags</span>
+<span id="L311"><span class="lineNum">     311</span>                 :   // -----------</span>
+<span id="L312"><span class="lineNum">     312</span>                 : </span>
+<span id="L313"><span class="lineNum">     313</span>                 :   //! Instruction uses consecutive registers.</span>
+<span id="L314"><span class="lineNum">     314</span>                 :   //!</span>
+<span id="L315"><span class="lineNum">     315</span>                 :   //! Used by V4FMADDPS, V4FMADDSS, V4FNMADDPS, V4FNMADDSS, VP4DPWSSD, VP4DPWSSDS, VP2INTERSECTD, and VP2INTERSECTQ</span>
+<span id="L316"><span class="lineNum">     316</span>                 :   //! instructions</span>
+<span id="L317"><span class="lineNum">     317</span>                 :   kConsecutiveRegs = 0x20000000u</span>
+<span id="L318"><span class="lineNum">     318</span>                 : };</span>
+<span id="L319"><span class="lineNum">     319</span> <a href="#L453" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">      155864 : ASMJIT_DEFINE_ENUM_FLAGS(InstFlags)</span></span>
+<span id="L320"><span class="lineNum">     320</span>                 : </span>
+<span id="L321"><span class="lineNum">     321</span>                 : //! AVX-512 flags.</span>
+<span id="L322"><span class="lineNum">     322</span>                 : enum class Avx512Flags : uint32_t {</span>
+<span id="L323"><span class="lineNum">     323</span>                 :   //! No AVX-512 flags.</span>
+<span id="L324"><span class="lineNum">     324</span>                 :   kNone = 0,</span>
+<span id="L325"><span class="lineNum">     325</span>                 : </span>
+<span id="L326"><span class="lineNum">     326</span>                 :   //! Internally used in tables, has no meaning.</span>
+<span id="L327"><span class="lineNum">     327</span>                 :   k_ = 0x00000000u,</span>
+<span id="L328"><span class="lineNum">     328</span>                 :   //! Supports masking {k1..k7}.</span>
+<span id="L329"><span class="lineNum">     329</span>                 :   kK = 0x00000001u,</span>
+<span id="L330"><span class="lineNum">     330</span>                 :   //! Supports zeroing {z}, must be used together with `kAvx512k`.</span>
+<span id="L331"><span class="lineNum">     331</span>                 :   kZ = 0x00000002u,</span>
+<span id="L332"><span class="lineNum">     332</span>                 :   //! Supports 'embedded-rounding' {er} with implicit {sae},</span>
+<span id="L333"><span class="lineNum">     333</span>                 :   kER = 0x00000004u,</span>
+<span id="L334"><span class="lineNum">     334</span>                 :   //! Supports 'suppress-all-exceptions' {sae}.</span>
+<span id="L335"><span class="lineNum">     335</span>                 :   kSAE = 0x00000008u,</span>
+<span id="L336"><span class="lineNum">     336</span>                 :   //! Supports 16-bit broadcast 'b16'.</span>
+<span id="L337"><span class="lineNum">     337</span>                 :   kB16 = 0x00000010u,</span>
+<span id="L338"><span class="lineNum">     338</span>                 :   //! Supports 32-bit broadcast 'b32'.</span>
+<span id="L339"><span class="lineNum">     339</span>                 :   kB32 = 0x00000020u,</span>
+<span id="L340"><span class="lineNum">     340</span>                 :   //! Supports 64-bit broadcast 'b64'.</span>
+<span id="L341"><span class="lineNum">     341</span>                 :   kB64 = 0x00000040u,</span>
+<span id="L342"><span class="lineNum">     342</span>                 :   //! Operates on a vector of consecutive registers (AVX512_4FMAPS and AVX512_4VNNIW).</span>
+<span id="L343"><span class="lineNum">     343</span>                 :   kT4X = 0x00000080u,</span>
+<span id="L344"><span class="lineNum">     344</span>                 : </span>
+<span id="L345"><span class="lineNum">     345</span>                 :   //! Implicit zeroing if {k} masking is used. Using {z} is not valid in this case as it's implicit.</span>
+<span id="L346"><span class="lineNum">     346</span>                 :   kImplicitZ = 0x00000100,</span>
+<span id="L347"><span class="lineNum">     347</span>                 : };</span>
+<span id="L348"><span class="lineNum">     348</span>                 : ASMJIT_DEFINE_ENUM_FLAGS(Avx512Flags)</span>
+<span id="L349"><span class="lineNum">     349</span>                 : </span>
+<span id="L350"><span class="lineNum">     350</span>                 : //! Instruction common information.</span>
+<span id="L351"><span class="lineNum">     351</span>                 : //!</span>
+<span id="L352"><span class="lineNum">     352</span>                 : //! Aggregated information shared across one or more instruction.</span>
+<span id="L353"><span class="lineNum">     353</span>                 : struct CommonInfo {</span>
+<span id="L354"><span class="lineNum">     354</span>                 :   //! Instruction flags.</span>
+<span id="L355"><span class="lineNum">     355</span>                 :   uint32_t _flags;</span>
+<span id="L356"><span class="lineNum">     356</span>                 :   //! Reserved for future use.</span>
+<span id="L357"><span class="lineNum">     357</span>                 :   uint32_t _avx512Flags : 11;</span>
+<span id="L358"><span class="lineNum">     358</span>                 :   //! First `InstSignature` entry in the database.</span>
+<span id="L359"><span class="lineNum">     359</span>                 :   uint32_t _iSignatureIndex : 11;</span>
+<span id="L360"><span class="lineNum">     360</span>                 :   //! Number of relevant `ISignature` entries.</span>
+<span id="L361"><span class="lineNum">     361</span>                 :   uint32_t _iSignatureCount : 5;</span>
+<span id="L362"><span class="lineNum">     362</span>                 :   //! Instruction control flow category, see \ref InstControlFlow.</span>
+<span id="L363"><span class="lineNum">     363</span>                 :   uint32_t _controlFlow : 3;</span>
+<span id="L364"><span class="lineNum">     364</span>                 :   //! Specifies what happens if all source operands share the same register.</span>
+<span id="L365"><span class="lineNum">     365</span>                 :   uint32_t _sameRegHint : 2;</span>
+<span id="L366"><span class="lineNum">     366</span>                 : </span>
+<span id="L367"><span class="lineNum">     367</span>                 :   //! \name Accessors</span>
+<span id="L368"><span class="lineNum">     368</span>                 :   //! \{</span>
+<span id="L369"><span class="lineNum">     369</span>                 : </span>
+<span id="L370"><span class="lineNum">     370</span>                 :   //! Returns instruction flags.</span>
+<span id="L371"><span class="lineNum">     371</span> <span class="tlaGNC">         155864 :   inline InstFlags flags() const noexcept { return (InstFlags)_flags; }</span></span>
+<span id="L372"><span class="lineNum">     372</span>                 :   //! Tests whether the instruction has a `flag`.</span>
+<span id="L373"><span class="lineNum">     373</span> <span class="tlaGNC">         832659 :   inline bool hasFlag(InstFlags flag) const noexcept { return Support::test(_flags, flag); }</span></span>
+<span id="L374"><span class="lineNum">     374</span>                 : </span>
+<span id="L375"><span class="lineNum">     375</span>                 :   //! Returns instruction AVX-512 flags.</span>
+<span id="L376"><span class="lineNum">     376</span>                 :   inline Avx512Flags avx512Flags() const noexcept { return (Avx512Flags)_avx512Flags; }</span>
+<span id="L377"><span class="lineNum">     377</span>                 :   //! Tests whether the instruction has an AVX-512 `flag`.</span>
+<span id="L378"><span class="lineNum">     378</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :   inline bool hasAvx512Flag(Avx512Flags flag) const noexcept { return Support::test(_avx512Flags, flag); }</span></span>
+<span id="L379"><span class="lineNum">     379</span>                 : </span>
+<span id="L380"><span class="lineNum">     380</span>                 :   //! Tests whether the instruction is FPU instruction.</span>
+<span id="L381"><span class="lineNum">     381</span>                 :   inline bool isFpu() const noexcept { return hasFlag(InstFlags::kFpu); }</span>
+<span id="L382"><span class="lineNum">     382</span>                 :   //! Tests whether the instruction is MMX/3DNOW instruction that accesses MMX registers (includes EMMS and FEMMS).</span>
+<span id="L383"><span class="lineNum">     383</span>                 :   inline bool isMmx() const noexcept { return hasFlag(InstFlags::kMmx); }</span>
+<span id="L384"><span class="lineNum">     384</span>                 :   //! Tests whether the instruction is SSE|AVX|AVX512 instruction that accesses XMM|YMM|ZMM registers.</span>
+<span id="L385"><span class="lineNum">     385</span>                 :   inline bool isVec() const noexcept { return hasFlag(InstFlags::kVec); }</span>
+<span id="L386"><span class="lineNum">     386</span>                 :   //! Tests whether the instruction is SSE+ (SSE4.2, AES, SHA included) instruction that accesses XMM registers.</span>
+<span id="L387"><span class="lineNum">     387</span>                 :   inline bool isSse() const noexcept { return (flags() &amp; (InstFlags::kVec | InstFlags::kVex | InstFlags::kEvex)) == InstFlags::kVec; }</span>
+<span id="L388"><span class="lineNum">     388</span>                 :   //! Tests whether the instruction is AVX+ (FMA included) instruction that accesses XMM|YMM|ZMM registers.</span>
+<span id="L389"><span class="lineNum">     389</span>                 :   inline bool isAvx() const noexcept { return isVec() &amp;&amp; isVexOrEvex(); }</span>
+<span id="L390"><span class="lineNum">     390</span>                 : </span>
+<span id="L391"><span class="lineNum">     391</span>                 :   //! Tests whether the instruction can be prefixed with LOCK prefix.</span>
+<span id="L392"><span class="lineNum">     392</span>                 :   inline bool hasLockPrefix() const noexcept { return hasFlag(InstFlags::kLock); }</span>
+<span id="L393"><span class="lineNum">     393</span>                 :   //! Tests whether the instruction can be prefixed with REP (REPE|REPZ) prefix.</span>
+<span id="L394"><span class="lineNum">     394</span>                 :   inline bool hasRepPrefix() const noexcept { return hasFlag(InstFlags::kRep); }</span>
+<span id="L395"><span class="lineNum">     395</span>                 :   //! Tests whether the instruction can be prefixed with XACQUIRE prefix.</span>
+<span id="L396"><span class="lineNum">     396</span>                 :   inline bool hasXAcquirePrefix() const noexcept { return hasFlag(InstFlags::kXAcquire); }</span>
+<span id="L397"><span class="lineNum">     397</span>                 :   //! Tests whether the instruction can be prefixed with XRELEASE prefix.</span>
+<span id="L398"><span class="lineNum">     398</span>                 :   inline bool hasXReleasePrefix() const noexcept { return hasFlag(InstFlags::kXRelease); }</span>
+<span id="L399"><span class="lineNum">     399</span>                 : </span>
+<span id="L400"><span class="lineNum">     400</span>                 :   //! Tests whether the rep prefix is supported by the instruction, but ignored (has no effect).</span>
+<span id="L401"><span class="lineNum">     401</span>                 :   inline bool isRepIgnored() const noexcept { return hasFlag(InstFlags::kRepIgnored); }</span>
+<span id="L402"><span class="lineNum">     402</span>                 :   //! Tests whether the instruction uses MIB.</span>
+<span id="L403"><span class="lineNum">     403</span>                 :   inline bool isMibOp() const noexcept { return hasFlag(InstFlags::kMib); }</span>
+<span id="L404"><span class="lineNum">     404</span>                 :   //! Tests whether the instruction uses VSIB.</span>
+<span id="L405"><span class="lineNum">     405</span>                 :   inline bool isVsibOp() const noexcept { return hasFlag(InstFlags::kVsib); }</span>
+<span id="L406"><span class="lineNum">     406</span>                 :   //! Tests whether the instruction uses TSIB (AMX, instruction requires MOD+SIB).</span>
+<span id="L407"><span class="lineNum">     407</span>                 :   inline bool isTsibOp() const noexcept { return hasFlag(InstFlags::kTsib); }</span>
+<span id="L408"><span class="lineNum">     408</span>                 :   //! Tests whether the instruction uses VEX (can be set together with EVEX if both are encodable).</span>
+<span id="L409"><span class="lineNum">     409</span>                 :   inline bool isVex() const noexcept { return hasFlag(InstFlags::kVex); }</span>
+<span id="L410"><span class="lineNum">     410</span>                 :   //! Tests whether the instruction uses EVEX (can be set together with VEX if both are encodable).</span>
+<span id="L411"><span class="lineNum">     411</span>                 :   inline bool isEvex() const noexcept { return hasFlag(InstFlags::kEvex); }</span>
+<span id="L412"><span class="lineNum">     412</span>                 :   //! Tests whether the instruction uses EVEX (can be set together with VEX if both are encodable).</span>
+<span id="L413"><span class="lineNum">     413</span>                 :   inline bool isVexOrEvex() const noexcept { return hasFlag(InstFlags::kVex | InstFlags::kEvex); }</span>
+<span id="L414"><span class="lineNum">     414</span>                 : </span>
+<span id="L415"><span class="lineNum">     415</span>                 :   //! Tests whether the instruction should prefer EVEX prefix instead of VEX prefix.</span>
+<span id="L416"><span class="lineNum">     416</span>                 :   inline bool preferEvex() const noexcept { return hasFlag(InstFlags::kPreferEvex); }</span>
+<span id="L417"><span class="lineNum">     417</span>                 : </span>
+<span id="L418"><span class="lineNum">     418</span>                 :   inline bool isEvexCompatible() const noexcept { return hasFlag(InstFlags::kEvexCompat); }</span>
+<span id="L419"><span class="lineNum">     419</span>                 :   inline bool isEvexKRegOnly() const noexcept { return hasFlag(InstFlags::kEvexKReg); }</span>
+<span id="L420"><span class="lineNum">     420</span>                 :   inline bool isEvexTwoOpOnly() const noexcept { return hasFlag(InstFlags::kEvexTwoOp); }</span>
+<span id="L421"><span class="lineNum">     421</span>                 :   inline bool isEvexTransformable() const noexcept { return hasFlag(InstFlags::kEvexTransformable); }</span>
+<span id="L422"><span class="lineNum">     422</span>                 : </span>
+<span id="L423"><span class="lineNum">     423</span>                 :   //! Tests whether the instruction supports AVX512 masking {k}.</span>
+<span id="L424"><span class="lineNum">     424</span>                 :   inline bool hasAvx512K() const noexcept { return hasAvx512Flag(Avx512Flags::kK); }</span>
+<span id="L425"><span class="lineNum">     425</span>                 :   //! Tests whether the instruction supports AVX512 zeroing {k}{z}.</span>
+<span id="L426"><span class="lineNum">     426</span>                 :   inline bool hasAvx512Z() const noexcept { return hasAvx512Flag(Avx512Flags::kZ); }</span>
+<span id="L427"><span class="lineNum">     427</span>                 :   //! Tests whether the instruction supports AVX512 embedded-rounding {er}.</span>
+<span id="L428"><span class="lineNum">     428</span>                 :   inline bool hasAvx512ER() const noexcept { return hasAvx512Flag(Avx512Flags::kER); }</span>
+<span id="L429"><span class="lineNum">     429</span>                 :   //! Tests whether the instruction supports AVX512 suppress-all-exceptions {sae}.</span>
+<span id="L430"><span class="lineNum">     430</span>                 :   inline bool hasAvx512SAE() const noexcept { return hasAvx512Flag(Avx512Flags::kSAE); }</span>
+<span id="L431"><span class="lineNum">     431</span>                 :   //! Tests whether the instruction supports AVX512 broadcast (either 32-bit or 64-bit).</span>
+<span id="L432"><span class="lineNum">     432</span>                 :   inline bool hasAvx512B() const noexcept { return hasAvx512Flag(Avx512Flags::kB16 | Avx512Flags::kB32 | Avx512Flags::kB64); }</span>
+<span id="L433"><span class="lineNum">     433</span>                 :   //! Tests whether the instruction supports AVX512 broadcast (16-bit).</span>
+<span id="L434"><span class="lineNum">     434</span>                 :   inline bool hasAvx512B16() const noexcept { return hasAvx512Flag(Avx512Flags::kB16); }</span>
+<span id="L435"><span class="lineNum">     435</span>                 :   //! Tests whether the instruction supports AVX512 broadcast (32-bit).</span>
+<span id="L436"><span class="lineNum">     436</span>                 :   inline bool hasAvx512B32() const noexcept { return hasAvx512Flag(Avx512Flags::kB32); }</span>
+<span id="L437"><span class="lineNum">     437</span>                 :   //! Tests whether the instruction supports AVX512 broadcast (64-bit).</span>
+<span id="L438"><span class="lineNum">     438</span>                 :   inline bool hasAvx512B64() const noexcept { return hasAvx512Flag(Avx512Flags::kB64); }</span>
+<span id="L439"><span class="lineNum">     439</span>                 : </span>
+<span id="L440"><span class="lineNum">     440</span>                 :   // Returns the size of the broadcast - either 2, 4, or 8, or 0 if broadcast is not supported.</span>
+<span id="L441"><span class="lineNum">     441</span>                 :   inline uint32_t broadcastSize() const noexcept {</span>
+<span id="L442"><span class="lineNum">     442</span>                 :     constexpr uint32_t kShift = Support::ConstCTZ&lt;uint32_t(Avx512Flags::kB16)&gt;::value;</span>
+<span id="L443"><span class="lineNum">     443</span> <span class="tlaUNC">              0 :     return (uint32_t(_avx512Flags) &amp; uint32_t(Avx512Flags::kB16 | Avx512Flags::kB32 | Avx512Flags::kB64)) &gt;&gt; (kShift - 1);</span></span>
+<span id="L444"><span class="lineNum">     444</span>                 :   }</span>
+<span id="L445"><span class="lineNum">     445</span>                 : </span>
+<span id="L446"><span class="lineNum">     446</span>                 :   inline uint32_t signatureIndex() const noexcept { return _iSignatureIndex; }</span>
+<span id="L447"><span class="lineNum">     447</span>                 :   inline uint32_t signatureCount() const noexcept { return _iSignatureCount; }</span>
+<span id="L448"><span class="lineNum">     448</span>                 : </span>
+<span id="L449"><span class="lineNum">     449</span>                 :   inline const InstSignature* signatureData() const noexcept { return _instSignatureTable + _iSignatureIndex; }</span>
+<span id="L450"><span class="lineNum">     450</span>                 :   inline const InstSignature* signatureEnd() const noexcept { return _instSignatureTable + _iSignatureIndex + _iSignatureCount; }</span>
+<span id="L451"><span class="lineNum">     451</span>                 : </span>
+<span id="L452"><span class="lineNum">     452</span>                 :   //! Returns a control flow category of the instruction.</span>
+<span id="L453"><span class="lineNum">     453</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">      381287 :   inline InstControlFlow controlFlow() const noexcept { return (InstControlFlow)_controlFlow; }</span></span>
+<span id="L454"><span class="lineNum">     454</span>                 : </span>
+<span id="L455"><span class="lineNum">     455</span>                 :   //! Returns a hint that can be used when both inputs are the same register.</span>
+<span id="L456"><span class="lineNum">     456</span> <span class="tlaGNC">          33216 :   inline InstSameRegHint sameRegHint() const noexcept { return (InstSameRegHint)_sameRegHint; }</span></span>
+<span id="L457"><span class="lineNum">     457</span>                 : </span>
+<span id="L458"><span class="lineNum">     458</span>                 :   //! \}</span>
+<span id="L459"><span class="lineNum">     459</span>                 : };</span>
+<span id="L460"><span class="lineNum">     460</span>                 : </span>
+<span id="L461"><span class="lineNum">     461</span>                 : ASMJIT_VARAPI const CommonInfo _commonInfoTable[];</span>
+<span id="L462"><span class="lineNum">     462</span>                 : </span>
+<span id="L463"><span class="lineNum">     463</span>                 : //! Instruction information.</span>
+<span id="L464"><span class="lineNum">     464</span>                 : struct InstInfo {</span>
+<span id="L465"><span class="lineNum">     465</span>                 :   //! Index to \ref _nameData.</span>
+<span id="L466"><span class="lineNum">     466</span>                 :   uint32_t _nameDataIndex : 14;</span>
+<span id="L467"><span class="lineNum">     467</span>                 :   //! Index to \ref _commonInfoTable.</span>
+<span id="L468"><span class="lineNum">     468</span>                 :   uint32_t _commonInfoIndex : 10;</span>
+<span id="L469"><span class="lineNum">     469</span>                 :   //! Index to \ref _additionalInfoTable.</span>
+<span id="L470"><span class="lineNum">     470</span>                 :   uint32_t _additionalInfoIndex : 8;</span>
+<span id="L471"><span class="lineNum">     471</span>                 : </span>
+<span id="L472"><span class="lineNum">     472</span>                 :   //! Instruction encoding (internal encoding identifier used by \ref Assembler).</span>
+<span id="L473"><span class="lineNum">     473</span>                 :   uint8_t _encoding;</span>
+<span id="L474"><span class="lineNum">     474</span>                 :   //! Main opcode value (0..255).</span>
+<span id="L475"><span class="lineNum">     475</span>                 :   uint8_t _mainOpcodeValue;</span>
+<span id="L476"><span class="lineNum">     476</span>                 :   //! Index to \ref _mainOpcodeTable` that is combined with \ref _mainOpcodeValue to form the final opcode.</span>
+<span id="L477"><span class="lineNum">     477</span>                 :   uint8_t _mainOpcodeIndex;</span>
+<span id="L478"><span class="lineNum">     478</span>                 :   //! Index to \ref _altOpcodeTable that contains a full alternative opcode.</span>
+<span id="L479"><span class="lineNum">     479</span>                 :   uint8_t _altOpcodeIndex;</span>
+<span id="L480"><span class="lineNum">     480</span>                 : </span>
+<span id="L481"><span class="lineNum">     481</span>                 :   //! \name Accessors</span>
+<span id="L482"><span class="lineNum">     482</span>                 :   //! \{</span>
+<span id="L483"><span class="lineNum">     483</span>                 : </span>
+<span id="L484"><span class="lineNum">     484</span>                 :   //! Returns common information, see \ref CommonInfo.</span>
+<span id="L485"><span class="lineNum">     485</span> <span class="tlaGNC">        1309727 :   inline const CommonInfo&amp; commonInfo() const noexcept { return _commonInfoTable[_commonInfoIndex]; }</span></span>
+<span id="L486"><span class="lineNum">     486</span>                 : </span>
+<span id="L487"><span class="lineNum">     487</span>                 :   //! Returns instruction flags, see \ref Flags.</span>
+<span id="L488"><span class="lineNum">     488</span>                 :   inline InstFlags flags() const noexcept { return commonInfo().flags(); }</span>
+<span id="L489"><span class="lineNum">     489</span>                 :   //! Tests whether the instruction has flag `flag`, see \ref Flags.</span>
+<span id="L490"><span class="lineNum">     490</span>                 :   inline bool hasFlag(InstFlags flag) const noexcept { return commonInfo().hasFlag(flag); }</span>
+<span id="L491"><span class="lineNum">     491</span>                 : </span>
+<span id="L492"><span class="lineNum">     492</span>                 :   //! Returns instruction AVX-512 flags, see \ref Avx512Flags.</span>
+<span id="L493"><span class="lineNum">     493</span>                 :   inline Avx512Flags avx512Flags() const noexcept { return commonInfo().avx512Flags(); }</span>
+<span id="L494"><span class="lineNum">     494</span>                 :   //! Tests whether the instruction has an AVX-512 `flag`, see \ref Avx512Flags.</span>
+<span id="L495"><span class="lineNum">     495</span>                 :   inline bool hasAvx512Flag(Avx512Flags flag) const noexcept { return commonInfo().hasAvx512Flag(flag); }</span>
+<span id="L496"><span class="lineNum">     496</span>                 : </span>
+<span id="L497"><span class="lineNum">     497</span>                 :   //! Tests whether the instruction is FPU instruction.</span>
+<span id="L498"><span class="lineNum">     498</span>                 :   inline bool isFpu() const noexcept { return commonInfo().isFpu(); }</span>
+<span id="L499"><span class="lineNum">     499</span>                 :   //! Tests whether the instruction is MMX/3DNOW instruction that accesses MMX registers (includes EMMS and FEMMS).</span>
+<span id="L500"><span class="lineNum">     500</span>                 :   inline bool isMmx() const noexcept { return commonInfo().isMmx(); }</span>
+<span id="L501"><span class="lineNum">     501</span>                 :   //! Tests whether the instruction is SSE|AVX|AVX512 instruction that accesses XMM|YMM|ZMM registers.</span>
+<span id="L502"><span class="lineNum">     502</span>                 :   inline bool isVec() const noexcept { return commonInfo().isVec(); }</span>
+<span id="L503"><span class="lineNum">     503</span>                 :   //! Tests whether the instruction is SSE+ (SSE4.2, AES, SHA included) instruction that accesses XMM registers.</span>
+<span id="L504"><span class="lineNum">     504</span>                 :   inline bool isSse() const noexcept { return commonInfo().isSse(); }</span>
+<span id="L505"><span class="lineNum">     505</span>                 :   //! Tests whether the instruction is AVX+ (FMA included) instruction that accesses XMM|YMM|ZMM registers.</span>
+<span id="L506"><span class="lineNum">     506</span>                 :   inline bool isAvx() const noexcept { return commonInfo().isAvx(); }</span>
+<span id="L507"><span class="lineNum">     507</span>                 : </span>
+<span id="L508"><span class="lineNum">     508</span>                 :   //! Tests whether the instruction can be prefixed with LOCK prefix.</span>
+<span id="L509"><span class="lineNum">     509</span>                 :   inline bool hasLockPrefix() const noexcept { return commonInfo().hasLockPrefix(); }</span>
+<span id="L510"><span class="lineNum">     510</span>                 :   //! Tests whether the instruction can be prefixed with REP (REPE|REPZ) prefix.</span>
+<span id="L511"><span class="lineNum">     511</span>                 :   inline bool hasRepPrefix() const noexcept { return commonInfo().hasRepPrefix(); }</span>
+<span id="L512"><span class="lineNum">     512</span>                 :   //! Tests whether the instruction can be prefixed with XACQUIRE prefix.</span>
+<span id="L513"><span class="lineNum">     513</span>                 :   inline bool hasXAcquirePrefix() const noexcept { return commonInfo().hasXAcquirePrefix(); }</span>
+<span id="L514"><span class="lineNum">     514</span>                 :   //! Tests whether the instruction can be prefixed with XRELEASE prefix.</span>
+<span id="L515"><span class="lineNum">     515</span>                 :   inline bool hasXReleasePrefix() const noexcept { return commonInfo().hasXReleasePrefix(); }</span>
+<span id="L516"><span class="lineNum">     516</span>                 : </span>
+<span id="L517"><span class="lineNum">     517</span>                 :   //! Tests whether the rep prefix is supported by the instruction, but ignored (has no effect).</span>
+<span id="L518"><span class="lineNum">     518</span>                 :   inline bool isRepIgnored() const noexcept { return commonInfo().isRepIgnored(); }</span>
+<span id="L519"><span class="lineNum">     519</span>                 :   //! Tests whether the instruction uses MIB.</span>
+<span id="L520"><span class="lineNum">     520</span>                 :   inline bool isMibOp() const noexcept { return hasFlag(InstFlags::kMib); }</span>
+<span id="L521"><span class="lineNum">     521</span>                 :   //! Tests whether the instruction uses VSIB.</span>
+<span id="L522"><span class="lineNum">     522</span>                 :   inline bool isVsibOp() const noexcept { return hasFlag(InstFlags::kVsib); }</span>
+<span id="L523"><span class="lineNum">     523</span>                 :   //! Tests whether the instruction uses VEX (can be set together with EVEX if both are encodable).</span>
+<span id="L524"><span class="lineNum">     524</span>                 :   inline bool isVex() const noexcept { return hasFlag(InstFlags::kVex); }</span>
+<span id="L525"><span class="lineNum">     525</span>                 :   //! Tests whether the instruction uses EVEX (can be set together with VEX if both are encodable).</span>
+<span id="L526"><span class="lineNum">     526</span>                 :   inline bool isEvex() const noexcept { return hasFlag(InstFlags::kEvex); }</span>
+<span id="L527"><span class="lineNum">     527</span>                 :   //! Tests whether the instruction uses EVEX (can be set together with VEX if both are encodable).</span>
+<span id="L528"><span class="lineNum">     528</span>                 :   inline bool isVexOrEvex() const noexcept { return hasFlag(InstFlags::kVex | InstFlags::kEvex); }</span>
+<span id="L529"><span class="lineNum">     529</span>                 : </span>
+<span id="L530"><span class="lineNum">     530</span>                 :   inline bool isEvexCompatible() const noexcept { return hasFlag(InstFlags::kEvexCompat); }</span>
+<span id="L531"><span class="lineNum">     531</span>                 :   inline bool isEvexKRegOnly() const noexcept { return hasFlag(InstFlags::kEvexKReg); }</span>
+<span id="L532"><span class="lineNum">     532</span>                 :   inline bool isEvexTwoOpOnly() const noexcept { return hasFlag(InstFlags::kEvexTwoOp); }</span>
+<span id="L533"><span class="lineNum">     533</span>                 :   inline bool isEvexTransformable() const noexcept { return hasFlag(InstFlags::kEvexTransformable); }</span>
+<span id="L534"><span class="lineNum">     534</span>                 : </span>
+<span id="L535"><span class="lineNum">     535</span>                 :   //! Tests whether the instruction supports AVX512 masking {k}.</span>
+<span id="L536"><span class="lineNum">     536</span>                 :   inline bool hasAvx512K() const noexcept { return hasAvx512Flag(Avx512Flags::kK); }</span>
+<span id="L537"><span class="lineNum">     537</span>                 :   //! Tests whether the instruction supports AVX512 zeroing {k}{z}.</span>
+<span id="L538"><span class="lineNum">     538</span>                 :   inline bool hasAvx512Z() const noexcept { return hasAvx512Flag(Avx512Flags::kZ); }</span>
+<span id="L539"><span class="lineNum">     539</span>                 :   //! Tests whether the instruction supports AVX512 embedded-rounding {er}.</span>
+<span id="L540"><span class="lineNum">     540</span>                 :   inline bool hasAvx512ER() const noexcept { return hasAvx512Flag(Avx512Flags::kER); }</span>
+<span id="L541"><span class="lineNum">     541</span>                 :   //! Tests whether the instruction supports AVX512 suppress-all-exceptions {sae}.</span>
+<span id="L542"><span class="lineNum">     542</span>                 :   inline bool hasAvx512SAE() const noexcept { return hasAvx512Flag(Avx512Flags::kSAE); }</span>
+<span id="L543"><span class="lineNum">     543</span>                 :   //! Tests whether the instruction supports AVX512 broadcast (either 32-bit or 64-bit).</span>
+<span id="L544"><span class="lineNum">     544</span>                 :   inline bool hasAvx512B() const noexcept { return hasAvx512Flag(Avx512Flags::kB16 | Avx512Flags::kB32 | Avx512Flags::kB64); }</span>
+<span id="L545"><span class="lineNum">     545</span>                 :   //! Tests whether the instruction supports AVX512 broadcast (16-bit).</span>
+<span id="L546"><span class="lineNum">     546</span>                 :   inline bool hasAvx512B16() const noexcept { return hasAvx512Flag(Avx512Flags::kB16); }</span>
+<span id="L547"><span class="lineNum">     547</span>                 :   //! Tests whether the instruction supports AVX512 broadcast (32-bit).</span>
+<span id="L548"><span class="lineNum">     548</span>                 :   inline bool hasAvx512B32() const noexcept { return hasAvx512Flag(Avx512Flags::kB32); }</span>
+<span id="L549"><span class="lineNum">     549</span>                 :   //! Tests whether the instruction supports AVX512 broadcast (64-bit).</span>
+<span id="L550"><span class="lineNum">     550</span>                 :   inline bool hasAvx512B64() const noexcept { return hasAvx512Flag(Avx512Flags::kB64); }</span>
+<span id="L551"><span class="lineNum">     551</span>                 : </span>
+<span id="L552"><span class="lineNum">     552</span>                 :   //! Returns a control flow category of the instruction.</span>
+<span id="L553"><span class="lineNum">     553</span>                 :   inline InstControlFlow controlFlow() const noexcept { return commonInfo().controlFlow(); }</span>
+<span id="L554"><span class="lineNum">     554</span>                 :   //! Returns a hint that can be used when both inputs are the same register.</span>
+<span id="L555"><span class="lineNum">     555</span>                 :   inline InstSameRegHint sameRegHint() const noexcept { return commonInfo().sameRegHint(); }</span>
+<span id="L556"><span class="lineNum">     556</span>                 : </span>
+<span id="L557"><span class="lineNum">     557</span>                 :   inline uint32_t signatureIndex() const noexcept { return commonInfo().signatureIndex(); }</span>
+<span id="L558"><span class="lineNum">     558</span>                 :   inline uint32_t signatureCount() const noexcept { return commonInfo().signatureCount(); }</span>
+<span id="L559"><span class="lineNum">     559</span>                 : </span>
+<span id="L560"><span class="lineNum">     560</span>                 :   inline const InstSignature* signatureData() const noexcept { return commonInfo().signatureData(); }</span>
+<span id="L561"><span class="lineNum">     561</span>                 :   inline const InstSignature* signatureEnd() const noexcept { return commonInfo().signatureEnd(); }</span>
+<span id="L562"><span class="lineNum">     562</span>                 : </span>
+<span id="L563"><span class="lineNum">     563</span>                 :   //! \}</span>
+<span id="L564"><span class="lineNum">     564</span>                 : };</span>
+<span id="L565"><span class="lineNum">     565</span>                 : </span>
+<span id="L566"><span class="lineNum">     566</span>                 : ASMJIT_VARAPI const InstInfo _instInfoTable[];</span>
+<span id="L567"><span class="lineNum">     567</span>                 : </span>
+<span id="L568"><span class="lineNum">     568</span>                 : static inline const InstInfo&amp; infoById(InstId instId) noexcept {</span>
+<span id="L569"><span class="lineNum">     569</span>                 :   ASMJIT_ASSERT(Inst::isDefinedId(instId));</span>
+<span id="L570"><span class="lineNum">     570</span>                 :   return _instInfoTable[instId];</span>
+<span id="L571"><span class="lineNum">     571</span>                 : }</span>
+<span id="L572"><span class="lineNum">     572</span>                 : </span>
+<span id="L573"><span class="lineNum">     573</span>                 : //! \cond INTERNAL</span>
+<span id="L574"><span class="lineNum">     574</span>                 : static_assert(sizeof(OpSignature) == 8, &quot;InstDB::OpSignature must be 8 bytes long&quot;);</span>
+<span id="L575"><span class="lineNum">     575</span>                 : //! \endcond</span>
+<span id="L576"><span class="lineNum">     576</span>                 : </span>
+<span id="L577"><span class="lineNum">     577</span>                 : } // {InstDB}</span>
+<span id="L578"><span class="lineNum">     578</span>                 : </span>
+<span id="L579"><span class="lineNum">     579</span>                 : //! \}</span>
+<span id="L580"><span class="lineNum">     580</span>                 : </span>
+<span id="L581"><span class="lineNum">     581</span>                 : ASMJIT_END_SUB_NAMESPACE</span>
+<span id="L582"><span class="lineNum">     582</span>                 : </span>
+<span id="L583"><span class="lineNum">     583</span>                 : #endif // __PLUMED_asmjit_x86instdb_h</span>
+<span id="L584"><span class="lineNum">     584</span>                 : </span>
+<span id="L585"><span class="lineNum">     585</span>                 : #endif // __PLUMED_HAS_ASMJIT</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

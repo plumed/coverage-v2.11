@@ -1,0 +1,348 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage (other modules) - asmjit/formatter.h</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory asmjit">asmjit</a> - formatter.h<span style="font-size: 80%;"> (source / <a href="formatter.h.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage (other modules)</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryLo">33.3&nbsp;%</td>
+            <td class="headerCovTableEntry">9</td>
+            <td class="headerCovTableEntry"><a href="#L112" title="goto first Hit line">3</a></td>
+            <td class="headerCovTableEntry"><a href="#L62" title="goto first Missed line">6</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:48</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryLo">50.0&nbsp;%</td>
+            <td class="headerCovTableEntry">2</td>
+            <td class="headerCovTableEntry">1</td>
+            <td class="headerCovTableEntry">1</td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 : Copyright (c) 2008-2017, Petr Kobalicek</span>
+<span id="L3"><span class="lineNum">       3</span>                 : </span>
+<span id="L4"><span class="lineNum">       4</span>                 : This software is provided 'as-is', without any express or implied</span>
+<span id="L5"><span class="lineNum">       5</span>                 : warranty. In no event will the authors be held liable for any damages</span>
+<span id="L6"><span class="lineNum">       6</span>                 : arising from the use of this software.</span>
+<span id="L7"><span class="lineNum">       7</span>                 : </span>
+<span id="L8"><span class="lineNum">       8</span>                 : Permission is granted to anyone to use this software for any purpose,</span>
+<span id="L9"><span class="lineNum">       9</span>                 : including commercial applications, and to alter it and redistribute it</span>
+<span id="L10"><span class="lineNum">      10</span>                 : freely, subject to the following restrictions:</span>
+<span id="L11"><span class="lineNum">      11</span>                 : </span>
+<span id="L12"><span class="lineNum">      12</span>                 : 1. The origin of this software must not be misrepresented; you must not</span>
+<span id="L13"><span class="lineNum">      13</span>                 :    claim that you wrote the original software. If you use this software</span>
+<span id="L14"><span class="lineNum">      14</span>                 :    in a product, an acknowledgment in the product documentation would be</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    appreciated but is not required.</span>
+<span id="L16"><span class="lineNum">      16</span>                 : 2. Altered source versions must be plainly marked as such, and must not be</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    misrepresented as being the original software.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : 3. This notice may not be removed or altered from any source distribution.</span>
+<span id="L19"><span class="lineNum">      19</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L20"><span class="lineNum">      20</span>                 : #ifdef __PLUMED_HAS_ASMJIT</span>
+<span id="L21"><span class="lineNum">      21</span>                 : // This file is part of AsmJit project &lt;https://asmjit.com&gt;</span>
+<span id="L22"><span class="lineNum">      22</span>                 : //</span>
+<span id="L23"><span class="lineNum">      23</span>                 : // See asmjit.h or LICENSE.md for license and copyright information</span>
+<span id="L24"><span class="lineNum">      24</span>                 : // SPDX-License-Identifier: Zlib</span>
+<span id="L25"><span class="lineNum">      25</span>                 : </span>
+<span id="L26"><span class="lineNum">      26</span>                 : #ifndef __PLUMED_asmjit_formatter_h</span>
+<span id="L27"><span class="lineNum">      27</span>                 : #define __PLUMED_asmjit_formatter_h</span>
+<span id="L28"><span class="lineNum">      28</span>                 : </span>
+<span id="L29"><span class="lineNum">      29</span>                 : #include &quot;globals.h&quot;</span>
+<span id="L30"><span class="lineNum">      30</span>                 : #include &quot;inst.h&quot;</span>
+<span id="L31"><span class="lineNum">      31</span>                 : #include &quot;moved_string.h&quot;</span>
+<span id="L32"><span class="lineNum">      32</span>                 : #include &quot;support.h&quot;</span>
+<span id="L33"><span class="lineNum">      33</span>                 : </span>
+<span id="L34"><span class="lineNum">      34</span>                 : ASMJIT_BEGIN_NAMESPACE</span>
+<span id="L35"><span class="lineNum">      35</span>                 : </span>
+<span id="L36"><span class="lineNum">      36</span>                 : //! \addtogroup asmjit_logging</span>
+<span id="L37"><span class="lineNum">      37</span>                 : //! \{</span>
+<span id="L38"><span class="lineNum">      38</span>                 : </span>
+<span id="L39"><span class="lineNum">      39</span>                 : class BaseBuilder;</span>
+<span id="L40"><span class="lineNum">      40</span>                 : class BaseEmitter;</span>
+<span id="L41"><span class="lineNum">      41</span>                 : class BaseNode;</span>
+<span id="L42"><span class="lineNum">      42</span>                 : struct Operand_;</span>
+<span id="L43"><span class="lineNum">      43</span>                 : </span>
+<span id="L44"><span class="lineNum">      44</span>                 : //! Format flags used by \ref Logger and \ref FormatOptions.</span>
+<span id="L45"><span class="lineNum">      45</span>                 : enum class FormatFlags : uint32_t {</span>
+<span id="L46"><span class="lineNum">      46</span>                 :   //! No formatting flags.</span>
+<span id="L47"><span class="lineNum">      47</span>                 :   kNone = 0u,</span>
+<span id="L48"><span class="lineNum">      48</span>                 : </span>
+<span id="L49"><span class="lineNum">      49</span>                 :   //! Show also binary form of each logged instruction (Assembler).</span>
+<span id="L50"><span class="lineNum">      50</span>                 :   kMachineCode = 0x00000001u,</span>
+<span id="L51"><span class="lineNum">      51</span>                 :   //! Show a text explanation of some immediate values.</span>
+<span id="L52"><span class="lineNum">      52</span>                 :   kExplainImms = 0x00000002u,</span>
+<span id="L53"><span class="lineNum">      53</span>                 :   //! Use hexadecimal notation of immediate values.</span>
+<span id="L54"><span class="lineNum">      54</span>                 :   kHexImms = 0x00000004u,</span>
+<span id="L55"><span class="lineNum">      55</span>                 :   //! Use hexadecimal notation of addresses and offsets in addresses.</span>
+<span id="L56"><span class="lineNum">      56</span>                 :   kHexOffsets = 0x00000008u,</span>
+<span id="L57"><span class="lineNum">      57</span>                 :   //! Show casts between virtual register types (Compiler output).</span>
+<span id="L58"><span class="lineNum">      58</span>                 :   kRegCasts = 0x00000010u,</span>
+<span id="L59"><span class="lineNum">      59</span>                 :   //! Show positions associated with nodes (Compiler output).</span>
+<span id="L60"><span class="lineNum">      60</span>                 :   kPositions = 0x00000020u</span>
+<span id="L61"><span class="lineNum">      61</span>                 : };</span>
+<span id="L62"><span class="lineNum">      62</span> <a href="#L124" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 : ASMJIT_DEFINE_ENUM_FLAGS(FormatFlags)</span></span>
+<span id="L63"><span class="lineNum">      63</span>                 : </span>
+<span id="L64"><span class="lineNum">      64</span>                 : //! Format indentation group, used by \ref FormatOptions.</span>
+<span id="L65"><span class="lineNum">      65</span>                 : enum class FormatIndentationGroup : uint32_t {</span>
+<span id="L66"><span class="lineNum">      66</span>                 :   //! Indentation used for instructions and directives.</span>
+<span id="L67"><span class="lineNum">      67</span>                 :   kCode = 0u,</span>
+<span id="L68"><span class="lineNum">      68</span>                 :   //! Indentation used for labels and function nodes.</span>
+<span id="L69"><span class="lineNum">      69</span>                 :   kLabel = 1u,</span>
+<span id="L70"><span class="lineNum">      70</span>                 :   //! Indentation used for comments (not inline comments).</span>
+<span id="L71"><span class="lineNum">      71</span>                 :   kComment = 2u,</span>
+<span id="L72"><span class="lineNum">      72</span>                 : </span>
+<span id="L73"><span class="lineNum">      73</span>                 :   //! \cond INTERNAL</span>
+<span id="L74"><span class="lineNum">      74</span>                 :   //! Reserved for future use.</span>
+<span id="L75"><span class="lineNum">      75</span>                 :   kReserved = 3u,</span>
+<span id="L76"><span class="lineNum">      76</span>                 :   //! \endcond</span>
+<span id="L77"><span class="lineNum">      77</span>                 : </span>
+<span id="L78"><span class="lineNum">      78</span>                 :   //! Maximum value of `FormatIndentationGroup`.</span>
+<span id="L79"><span class="lineNum">      79</span>                 :   kMaxValue = kReserved</span>
+<span id="L80"><span class="lineNum">      80</span>                 : };</span>
+<span id="L81"><span class="lineNum">      81</span>                 : </span>
+<span id="L82"><span class="lineNum">      82</span>                 : //! Format padding group, used by \ref FormatOptions.</span>
+<span id="L83"><span class="lineNum">      83</span>                 : enum class FormatPaddingGroup : uint32_t {</span>
+<span id="L84"><span class="lineNum">      84</span>                 :   //! Describes padding of a regular line, which can represent instruction, data, or assembler directives.</span>
+<span id="L85"><span class="lineNum">      85</span>                 :   kRegularLine = 0,</span>
+<span id="L86"><span class="lineNum">      86</span>                 :   //! Describes padding of machine code dump that is visible next to the instruction, if enabled.</span>
+<span id="L87"><span class="lineNum">      87</span>                 :   kMachineCode = 1,</span>
+<span id="L88"><span class="lineNum">      88</span>                 : </span>
+<span id="L89"><span class="lineNum">      89</span>                 :   //! Maximum value of `FormatPaddingGroup`.</span>
+<span id="L90"><span class="lineNum">      90</span>                 :   kMaxValue = kMachineCode</span>
+<span id="L91"><span class="lineNum">      91</span>                 : };</span>
+<span id="L92"><span class="lineNum">      92</span>                 : </span>
+<span id="L93"><span class="lineNum">      93</span>                 : //! Formatting options used by \ref Logger and \ref Formatter.</span>
+<span id="L94"><span class="lineNum">      94</span> <span class="tlaUNC">              0 : class FormatOptions {</span></span>
+<span id="L95"><span class="lineNum">      95</span>                 : public:</span>
+<span id="L96"><span class="lineNum">      96</span>                 :   //! \name Members</span>
+<span id="L97"><span class="lineNum">      97</span>                 :   //! \{</span>
+<span id="L98"><span class="lineNum">      98</span>                 : </span>
+<span id="L99"><span class="lineNum">      99</span>                 :   //! Format flags.</span>
+<span id="L100"><span class="lineNum">     100</span>                 :   FormatFlags _flags = FormatFlags::kNone;</span>
+<span id="L101"><span class="lineNum">     101</span>                 :   //! Indentations for each indentation group.</span>
+<span id="L102"><span class="lineNum">     102</span>                 :   Support::Array&lt;uint8_t, uint32_t(FormatIndentationGroup::kMaxValue) + 1&gt; _indentation {};</span>
+<span id="L103"><span class="lineNum">     103</span>                 :   //! Paddings for each padding group.</span>
+<span id="L104"><span class="lineNum">     104</span>                 :   Support::Array&lt;uint16_t, uint32_t(FormatPaddingGroup::kMaxValue) + 1&gt; _padding {};</span>
+<span id="L105"><span class="lineNum">     105</span>                 : </span>
+<span id="L106"><span class="lineNum">     106</span>                 :   //! \}</span>
+<span id="L107"><span class="lineNum">     107</span>                 : </span>
+<span id="L108"><span class="lineNum">     108</span>                 :   //! \name Reset</span>
+<span id="L109"><span class="lineNum">     109</span>                 :   //! \{</span>
+<span id="L110"><span class="lineNum">     110</span>                 : </span>
+<span id="L111"><span class="lineNum">     111</span>                 :   //! Resets FormatOptions to its default initialized state.</span>
+<span id="L112"><span class="lineNum">     112</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">       77232 :   inline void reset() noexcept {</span></span>
+<span id="L113"><span class="lineNum">     113</span> <span class="tlaGNC">          77232 :     _flags = FormatFlags::kNone;</span></span>
+<span id="L114"><span class="lineNum">     114</span>                 :     _indentation.fill(uint8_t(0));</span>
+<span id="L115"><span class="lineNum">     115</span>                 :     _padding.fill(uint16_t(0));</span>
+<span id="L116"><span class="lineNum">     116</span> <span class="tlaGNC">          77232 :   }</span></span>
+<span id="L117"><span class="lineNum">     117</span>                 : </span>
+<span id="L118"><span class="lineNum">     118</span>                 :   //! \}</span>
+<span id="L119"><span class="lineNum">     119</span>                 : </span>
+<span id="L120"><span class="lineNum">     120</span>                 :   //! \name Accessors</span>
+<span id="L121"><span class="lineNum">     121</span>                 :   //! \{</span>
+<span id="L122"><span class="lineNum">     122</span>                 : </span>
+<span id="L123"><span class="lineNum">     123</span>                 :   //! Returns format flags.</span>
+<span id="L124"><span class="lineNum">     124</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :   inline FormatFlags flags() const noexcept { return _flags; }</span></span>
+<span id="L125"><span class="lineNum">     125</span>                 :   //! Tests whether the given `flag` is set in format flags.</span>
+<span id="L126"><span class="lineNum">     126</span> <span class="tlaUNC">              0 :   inline bool hasFlag(FormatFlags flag) const noexcept { return Support::test(_flags, flag); }</span></span>
+<span id="L127"><span class="lineNum">     127</span>                 : </span>
+<span id="L128"><span class="lineNum">     128</span>                 :   //! Resets all format flags to `flags`.</span>
+<span id="L129"><span class="lineNum">     129</span>                 :   inline void setFlags(FormatFlags flags) noexcept { _flags = flags; }</span>
+<span id="L130"><span class="lineNum">     130</span>                 :   //! Adds `flags` to format flags.</span>
+<span id="L131"><span class="lineNum">     131</span>                 :   inline void addFlags(FormatFlags flags) noexcept { _flags |= flags; }</span>
+<span id="L132"><span class="lineNum">     132</span>                 :   //! Removes `flags` from format flags.</span>
+<span id="L133"><span class="lineNum">     133</span>                 :   inline void clearFlags(FormatFlags flags) noexcept { _flags &amp;= ~flags; }</span>
+<span id="L134"><span class="lineNum">     134</span>                 : </span>
+<span id="L135"><span class="lineNum">     135</span>                 :   //! Returns indentation for the given indentation `group`.</span>
+<span id="L136"><span class="lineNum">     136</span> <span class="tlaUNC">              0 :   inline uint8_t indentation(FormatIndentationGroup group) const noexcept { return _indentation[group]; }</span></span>
+<span id="L137"><span class="lineNum">     137</span>                 :   //! Sets indentation for the given indentation `group`.</span>
+<span id="L138"><span class="lineNum">     138</span>                 :   inline void setIndentation(FormatIndentationGroup group, uint32_t n) noexcept { _indentation[group] = uint8_t(n); }</span>
+<span id="L139"><span class="lineNum">     139</span>                 :   //! Resets indentation for the given indentation `group` to zero.</span>
+<span id="L140"><span class="lineNum">     140</span>                 :   inline void resetIndentation(FormatIndentationGroup group) noexcept { _indentation[group] = uint8_t(0); }</span>
+<span id="L141"><span class="lineNum">     141</span>                 : </span>
+<span id="L142"><span class="lineNum">     142</span>                 :   //! Returns pading for the given padding `group`.</span>
+<span id="L143"><span class="lineNum">     143</span> <span class="tlaUNC">              0 :   inline size_t padding(FormatPaddingGroup group) const noexcept { return _padding[group]; }</span></span>
+<span id="L144"><span class="lineNum">     144</span>                 :   //! Sets pading for the given padding `group`.</span>
+<span id="L145"><span class="lineNum">     145</span>                 :   inline void setPadding(FormatPaddingGroup group, size_t n) noexcept { _padding[group] = uint16_t(n); }</span>
+<span id="L146"><span class="lineNum">     146</span>                 :   //! Resets pading for the given padding `group` to zero, which means that a default padding will be used</span>
+<span id="L147"><span class="lineNum">     147</span>                 :   //! based on the target architecture properties.</span>
+<span id="L148"><span class="lineNum">     148</span>                 :   inline void resetPadding(FormatPaddingGroup group) noexcept { _padding[group] = uint16_t(0); }</span>
+<span id="L149"><span class="lineNum">     149</span>                 : </span>
+<span id="L150"><span class="lineNum">     150</span>                 :   //! \}</span>
+<span id="L151"><span class="lineNum">     151</span>                 : };</span>
+<span id="L152"><span class="lineNum">     152</span>                 : </span>
+<span id="L153"><span class="lineNum">     153</span>                 : //! Provides formatting functionality to format operands, instructions, and nodes.</span>
+<span id="L154"><span class="lineNum">     154</span>                 : namespace Formatter {</span>
+<span id="L155"><span class="lineNum">     155</span>                 : </span>
+<span id="L156"><span class="lineNum">     156</span>                 : #ifndef ASMJIT_NO_LOGGING</span>
+<span id="L157"><span class="lineNum">     157</span>                 : </span>
+<span id="L158"><span class="lineNum">     158</span>                 : //! Appends a formatted `typeId` to the output string `sb`.</span>
+<span id="L159"><span class="lineNum">     159</span>                 : ASMJIT_API Error formatTypeId(</span>
+<span id="L160"><span class="lineNum">     160</span>                 :   String&amp; sb,</span>
+<span id="L161"><span class="lineNum">     161</span>                 :   TypeId typeId) noexcept;</span>
+<span id="L162"><span class="lineNum">     162</span>                 : </span>
+<span id="L163"><span class="lineNum">     163</span>                 : //! Appends a formatted `featureId` to the output string `sb`.</span>
+<span id="L164"><span class="lineNum">     164</span>                 : //!</span>
+<span id="L165"><span class="lineNum">     165</span>                 : //! See \ref CpuFeatures.</span>
+<span id="L166"><span class="lineNum">     166</span>                 : ASMJIT_API Error formatFeature(</span>
+<span id="L167"><span class="lineNum">     167</span>                 :   String&amp; sb,</span>
+<span id="L168"><span class="lineNum">     168</span>                 :   Arch arch,</span>
+<span id="L169"><span class="lineNum">     169</span>                 :   uint32_t featureId) noexcept;</span>
+<span id="L170"><span class="lineNum">     170</span>                 : </span>
+<span id="L171"><span class="lineNum">     171</span>                 : //! Appends a formatted register to the output string `sb`.</span>
+<span id="L172"><span class="lineNum">     172</span>                 : //!</span>
+<span id="L173"><span class="lineNum">     173</span>                 : //! \note Emitter is optional, but it's required to format virtual registers, which won't be formatted properly</span>
+<span id="L174"><span class="lineNum">     174</span>                 : //! if the `emitter` is not provided.</span>
+<span id="L175"><span class="lineNum">     175</span>                 : ASMJIT_API Error formatRegister(</span>
+<span id="L176"><span class="lineNum">     176</span>                 :   String&amp; sb,</span>
+<span id="L177"><span class="lineNum">     177</span>                 :   FormatFlags formatFlags,</span>
+<span id="L178"><span class="lineNum">     178</span>                 :   const BaseEmitter* emitter,</span>
+<span id="L179"><span class="lineNum">     179</span>                 :   Arch arch,</span>
+<span id="L180"><span class="lineNum">     180</span>                 :   RegType regType,</span>
+<span id="L181"><span class="lineNum">     181</span>                 :   uint32_t regId) noexcept;</span>
+<span id="L182"><span class="lineNum">     182</span>                 : </span>
+<span id="L183"><span class="lineNum">     183</span>                 : //! Appends a formatted label to the output string `sb`.</span>
+<span id="L184"><span class="lineNum">     184</span>                 : //!</span>
+<span id="L185"><span class="lineNum">     185</span>                 : //! \note Emitter is optional, but it's required to format named labels properly, otherwise the formatted as</span>
+<span id="L186"><span class="lineNum">     186</span>                 : //! it is an anonymous label.</span>
+<span id="L187"><span class="lineNum">     187</span>                 : ASMJIT_API Error formatLabel(</span>
+<span id="L188"><span class="lineNum">     188</span>                 :   String&amp; sb,</span>
+<span id="L189"><span class="lineNum">     189</span>                 :   FormatFlags formatFlags,</span>
+<span id="L190"><span class="lineNum">     190</span>                 :   const BaseEmitter* emitter,</span>
+<span id="L191"><span class="lineNum">     191</span>                 :   uint32_t labelId) noexcept;</span>
+<span id="L192"><span class="lineNum">     192</span>                 : </span>
+<span id="L193"><span class="lineNum">     193</span>                 : //! Appends a formatted operand to the output string `sb`.</span>
+<span id="L194"><span class="lineNum">     194</span>                 : //!</span>
+<span id="L195"><span class="lineNum">     195</span>                 : //! \note Emitter is optional, but it's required to format named labels and virtual registers. See</span>
+<span id="L196"><span class="lineNum">     196</span>                 : //! \ref formatRegister() and \ref formatLabel() for more details.</span>
+<span id="L197"><span class="lineNum">     197</span>                 : ASMJIT_API Error formatOperand(</span>
+<span id="L198"><span class="lineNum">     198</span>                 :   String&amp; sb,</span>
+<span id="L199"><span class="lineNum">     199</span>                 :   FormatFlags formatFlags,</span>
+<span id="L200"><span class="lineNum">     200</span>                 :   const BaseEmitter* emitter,</span>
+<span id="L201"><span class="lineNum">     201</span>                 :   Arch arch,</span>
+<span id="L202"><span class="lineNum">     202</span>                 :   const Operand_&amp; op) noexcept;</span>
+<span id="L203"><span class="lineNum">     203</span>                 : </span>
+<span id="L204"><span class="lineNum">     204</span>                 : //! Appends a formatted data-type to the output string `sb`.</span>
+<span id="L205"><span class="lineNum">     205</span>                 : ASMJIT_API Error formatDataType(</span>
+<span id="L206"><span class="lineNum">     206</span>                 :   String&amp; sb,</span>
+<span id="L207"><span class="lineNum">     207</span>                 :   FormatFlags formatFlags,</span>
+<span id="L208"><span class="lineNum">     208</span>                 :   Arch arch,</span>
+<span id="L209"><span class="lineNum">     209</span>                 :   TypeId typeId) noexcept;</span>
+<span id="L210"><span class="lineNum">     210</span>                 : </span>
+<span id="L211"><span class="lineNum">     211</span>                 : //! Appends a formatted data to the output string `sb`.</span>
+<span id="L212"><span class="lineNum">     212</span>                 : ASMJIT_API Error formatData(</span>
+<span id="L213"><span class="lineNum">     213</span>                 :   String&amp; sb,</span>
+<span id="L214"><span class="lineNum">     214</span>                 :   FormatFlags formatFlags,</span>
+<span id="L215"><span class="lineNum">     215</span>                 :   Arch arch,</span>
+<span id="L216"><span class="lineNum">     216</span>                 :   TypeId typeId, const void* data, size_t itemCount, size_t repeatCount = 1) noexcept;</span>
+<span id="L217"><span class="lineNum">     217</span>                 : </span>
+<span id="L218"><span class="lineNum">     218</span>                 : //! Appends a formatted instruction to the output string `sb`.</span>
+<span id="L219"><span class="lineNum">     219</span>                 : //!</span>
+<span id="L220"><span class="lineNum">     220</span>                 : //! \note Emitter is optional, but it's required to format named labels and virtual registers. See</span>
+<span id="L221"><span class="lineNum">     221</span>                 : //! \ref formatRegister() and \ref formatLabel() for more details.</span>
+<span id="L222"><span class="lineNum">     222</span>                 : ASMJIT_API Error formatInstruction(</span>
+<span id="L223"><span class="lineNum">     223</span>                 :   String&amp; sb,</span>
+<span id="L224"><span class="lineNum">     224</span>                 :   FormatFlags formatFlags,</span>
+<span id="L225"><span class="lineNum">     225</span>                 :   const BaseEmitter* emitter,</span>
+<span id="L226"><span class="lineNum">     226</span>                 :   Arch arch,</span>
+<span id="L227"><span class="lineNum">     227</span>                 :   const BaseInst&amp; inst, const Operand_* operands, size_t opCount) noexcept;</span>
+<span id="L228"><span class="lineNum">     228</span>                 : </span>
+<span id="L229"><span class="lineNum">     229</span>                 : #ifndef ASMJIT_NO_BUILDER</span>
+<span id="L230"><span class="lineNum">     230</span>                 : //! Appends a formatted node to the output string `sb`.</span>
+<span id="L231"><span class="lineNum">     231</span>                 : //!</span>
+<span id="L232"><span class="lineNum">     232</span>                 : //! The `node` must belong to the provided `builder`.</span>
+<span id="L233"><span class="lineNum">     233</span>                 : ASMJIT_API Error formatNode(</span>
+<span id="L234"><span class="lineNum">     234</span>                 :   String&amp; sb,</span>
+<span id="L235"><span class="lineNum">     235</span>                 :   const FormatOptions&amp; formatOptions,</span>
+<span id="L236"><span class="lineNum">     236</span>                 :   const BaseBuilder* builder,</span>
+<span id="L237"><span class="lineNum">     237</span>                 :   const BaseNode* node) noexcept;</span>
+<span id="L238"><span class="lineNum">     238</span>                 : </span>
+<span id="L239"><span class="lineNum">     239</span>                 : //! Appends formatted nodes to the output string `sb`.</span>
+<span id="L240"><span class="lineNum">     240</span>                 : //!</span>
+<span id="L241"><span class="lineNum">     241</span>                 : //! All nodes that are part of the given `builder` will be appended.</span>
+<span id="L242"><span class="lineNum">     242</span>                 : ASMJIT_API Error formatNodeList(</span>
+<span id="L243"><span class="lineNum">     243</span>                 :   String&amp; sb,</span>
+<span id="L244"><span class="lineNum">     244</span>                 :   const FormatOptions&amp; formatOptions,</span>
+<span id="L245"><span class="lineNum">     245</span>                 :   const BaseBuilder* builder) noexcept;</span>
+<span id="L246"><span class="lineNum">     246</span>                 : </span>
+<span id="L247"><span class="lineNum">     247</span>                 : //! Appends formatted nodes to the output string `sb`.</span>
+<span id="L248"><span class="lineNum">     248</span>                 : //!</span>
+<span id="L249"><span class="lineNum">     249</span>                 : //! This function works the same as \ref formatNode(), but appends more nodes to the output string,</span>
+<span id="L250"><span class="lineNum">     250</span>                 : //! separating each node with a newline '\n' character.</span>
+<span id="L251"><span class="lineNum">     251</span>                 : ASMJIT_API Error formatNodeList(</span>
+<span id="L252"><span class="lineNum">     252</span>                 :   String&amp; sb,</span>
+<span id="L253"><span class="lineNum">     253</span>                 :   const FormatOptions&amp; formatOptions,</span>
+<span id="L254"><span class="lineNum">     254</span>                 :   const BaseBuilder* builder,</span>
+<span id="L255"><span class="lineNum">     255</span>                 :   const BaseNode* begin,</span>
+<span id="L256"><span class="lineNum">     256</span>                 :   const BaseNode* end) noexcept;</span>
+<span id="L257"><span class="lineNum">     257</span>                 : #endif</span>
+<span id="L258"><span class="lineNum">     258</span>                 : </span>
+<span id="L259"><span class="lineNum">     259</span>                 : #endif</span>
+<span id="L260"><span class="lineNum">     260</span>                 : </span>
+<span id="L261"><span class="lineNum">     261</span>                 : } // {Formatter}</span>
+<span id="L262"><span class="lineNum">     262</span>                 : </span>
+<span id="L263"><span class="lineNum">     263</span>                 : //! \}</span>
+<span id="L264"><span class="lineNum">     264</span>                 : </span>
+<span id="L265"><span class="lineNum">     265</span>                 : ASMJIT_END_NAMESPACE</span>
+<span id="L266"><span class="lineNum">     266</span>                 : </span>
+<span id="L267"><span class="lineNum">     267</span>                 : #endif // __PLUMED_asmjit_formatter_h</span>
+<span id="L268"><span class="lineNum">     268</span>                 : </span>
+<span id="L269"><span class="lineNum">     269</span>                 : #endif // __PLUMED_HAS_ASMJIT</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

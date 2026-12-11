@@ -1,0 +1,134 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - bias/ReweightBase.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory bias">bias</a> - ReweightBase.cpp<span style="font-size: 80%;"> (source / <a href="ReweightBase.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">95.0&nbsp;%</td>
+            <td class="headerCovTableEntry">20</td>
+            <td class="headerCovTableEntry"><a href="#L27" title="goto first Hit line">19</a></td>
+            <td class="headerCovTableEntry"><a href="#L42" title="goto first Missed line">1</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">3</td>
+            <td class="headerCovTableEntry">3</td>
+            <td class="headerCovTableEntry"></td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2016-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #include &quot;ReweightBase.h&quot;</span>
+<span id="L23"><span class="lineNum">      23</span>                 : </span>
+<span id="L24"><span class="lineNum">      24</span>                 : namespace PLMD {</span>
+<span id="L25"><span class="lineNum">      25</span>                 : namespace bias {</span>
+<span id="L26"><span class="lineNum">      26</span>                 : </span>
+<span id="L27"><span class="lineNum">      27</span> <a href="#L45" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          73 : void ReweightBase::registerKeywords(Keywords&amp; keys) {</span></span>
+<span id="L28"><span class="lineNum">      28</span> <span class="tlaGNC">             73 :   Action::registerKeywords( keys );</span></span>
+<span id="L29"><span class="lineNum">      29</span> <span class="tlaGNC">             73 :   ActionWithValue::registerKeywords( keys );</span></span>
+<span id="L30"><span class="lineNum">      30</span> <span class="tlaGNC">             73 :   ActionWithArguments::registerKeywords( keys );</span></span>
+<span id="L31"><span class="lineNum">      31</span> <span class="tlaGNC">            146 :   keys.setComponentsIntroduction(&quot;This action calculates the logarithm of a weight for reweighting&quot;);</span></span>
+<span id="L32"><span class="lineNum">      32</span> <span class="tlaGNC">             73 :   keys.add(&quot;optional&quot;,&quot;TEMP&quot;,&quot;the system temperature.  This is not required if your MD code passes this quantity to PLUMED&quot;);</span></span>
+<span id="L33"><span class="lineNum">      33</span> <span class="tlaGNC">             73 :   keys.remove(&quot;NUMERICAL_DERIVATIVES&quot;);</span></span>
+<span id="L34"><span class="lineNum">      34</span> <span class="tlaGNC">             73 : }</span></span>
+<span id="L35"><span class="lineNum">      35</span>                 : </span>
+<span id="L36"><span class="lineNum">      36</span> <span class="tlaGNC">             10 : ReweightBase::ReweightBase(const ActionOptions&amp;ao):</span></span>
+<span id="L37"><span class="lineNum">      37</span>                 :   Action(ao),</span>
+<span id="L38"><span class="lineNum">      38</span>                 :   ActionWithValue(ao),</span>
+<span id="L39"><span class="lineNum">      39</span> <span class="tlaGNC">             10 :   ActionWithArguments(ao) {</span></span>
+<span id="L40"><span class="lineNum">      40</span> <span class="tlaGNC">             10 :   simtemp=getkBT();</span></span>
+<span id="L41"><span class="lineNum">      41</span> <span class="tlaGNC">             10 :   if(simtemp==0) {</span></span>
+<span id="L42"><span class="lineNum">      42</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     error(&quot;The MD engine does not pass the temperature to plumed so you have to specify it using TEMP&quot;);</span></span>
+<span id="L43"><span class="lineNum">      43</span>                 :   }</span>
+<span id="L44"><span class="lineNum">      44</span>                 :   // Create something to hold the weight</span>
+<span id="L45"><span class="lineNum">      45</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          10 :   addValue();</span></span>
+<span id="L46"><span class="lineNum">      46</span> <span class="tlaGNC">             10 :   setNotPeriodic();</span></span>
+<span id="L47"><span class="lineNum">      47</span> <span class="tlaGNC">             10 : }</span></span>
+<span id="L48"><span class="lineNum">      48</span>                 : </span>
+<span id="L49"><span class="lineNum">      49</span> <span class="tlaGNC">           2122 : void ReweightBase::calculate() {</span></span>
+<span id="L50"><span class="lineNum">      50</span> <span class="tlaGNC">           2122 :   double weight = getLogWeight();</span></span>
+<span id="L51"><span class="lineNum">      51</span> <span class="tlaGNC">           2122 :   setValue( weight );</span></span>
+<span id="L52"><span class="lineNum">      52</span> <span class="tlaGNC">           2122 : }</span></span>
+<span id="L53"><span class="lineNum">      53</span>                 : </span>
+<span id="L54"><span class="lineNum">      54</span>                 : }</span>
+<span id="L55"><span class="lineNum">      55</span>                 : }</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

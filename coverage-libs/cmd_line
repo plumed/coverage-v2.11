@@ -1,0 +1,1 @@
+genhtml --rc ignore_errors=inconsistent --demangle-cpp --rc genhtml_show_navigation=1 --rc genhtml_show_function_proportion=1 -o coverage-libs -t 'plumed test coverage (other modules)' coverage-libs.info

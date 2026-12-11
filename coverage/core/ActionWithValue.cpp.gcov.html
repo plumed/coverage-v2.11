@@ -1,0 +1,545 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - core/ActionWithValue.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory core">core</a> - ActionWithValue.cpp<span style="font-size: 80%;"> (source / <a href="ActionWithValue.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">93.7&nbsp;%</td>
+            <td class="headerCovTableEntry">222</td>
+            <td class="headerCovTableEntry"><a href="#L31" title="goto first Hit line">208</a></td>
+            <td class="headerCovTableEntry"><a href="#L41" title="goto first Missed line">14</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">96.7&nbsp;%</td>
+            <td class="headerCovTableEntry">30</td>
+            <td class="headerCovTableEntry">29</td>
+            <td class="headerCovTableEntry">1</td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2011-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #include &quot;ActionWithValue.h&quot;</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #include &quot;ActionWithArguments.h&quot;</span>
+<span id="L24"><span class="lineNum">      24</span>                 : #include &quot;ActionAtomistic.h&quot;</span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &quot;tools/Exception.h&quot;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : #include &quot;tools/OpenMP.h&quot;</span>
+<span id="L27"><span class="lineNum">      27</span>                 : #include &quot;tools/Communicator.h&quot;</span>
+<span id="L28"><span class="lineNum">      28</span>                 : </span>
+<span id="L29"><span class="lineNum">      29</span>                 : namespace PLMD {</span>
+<span id="L30"><span class="lineNum">      30</span>                 : </span>
+<span id="L31"><span class="lineNum">      31</span> <a href="#L46" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">       89545 : void ActionWithValue::registerKeywords(Keywords&amp; keys) {</span></span>
+<span id="L32"><span class="lineNum">      32</span> <span class="tlaGNC">         179090 :   keys.setComponentsIntroduction(&quot;By default the value of the calculated quantity can be referenced elsewhere in the &quot;</span></span>
+<span id="L33"><span class="lineNum">      33</span>                 :                                  &quot;input file by using the label of the action.  Alternatively this Action can be used &quot;</span>
+<span id="L34"><span class="lineNum">      34</span>                 :                                  &quot;to calculate the following quantities by employing the keywords listed &quot;</span>
+<span id="L35"><span class="lineNum">      35</span>                 :                                  &quot;below.  These quantities can be referenced elsewhere in the input by using this Action's &quot;</span>
+<span id="L36"><span class="lineNum">      36</span>                 :                                  &quot;label followed by a dot and the name of the quantity required from the list below.&quot;);</span>
+<span id="L37"><span class="lineNum">      37</span> <span class="tlaGNC">          89545 :   keys.addFlag(&quot;NUMERICAL_DERIVATIVES&quot;, false, &quot;calculate the derivatives for these quantities numerically&quot;);</span></span>
+<span id="L38"><span class="lineNum">      38</span> <span class="tlaGNC">          89545 :   keys.add(&quot;hidden&quot;,&quot;HAS_VALUES&quot;,&quot;this is used in json output to determine those actions that have values&quot;);</span></span>
+<span id="L39"><span class="lineNum">      39</span> <span class="tlaGNC">          89545 : }</span></span>
+<span id="L40"><span class="lineNum">      40</span>                 : </span>
+<span id="L41"><span class="lineNum">      41</span> <a href="#L136" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 : void ActionWithValue::noAnalyticalDerivatives(Keywords&amp; keys) {</span></span>
+<span id="L42"><span class="lineNum">      42</span> <span class="tlaUNC">              0 :   keys.remove(&quot;NUMERICAL_DERIVATIVES&quot;);</span></span>
+<span id="L43"><span class="lineNum">      43</span> <span class="tlaUNC">              0 :   keys.addFlag(&quot;NUMERICAL_DERIVATIVES&quot;,false,&quot;analytical derivatives are not implemented for this keyword so numerical derivatives are always used&quot;);</span></span>
+<span id="L44"><span class="lineNum">      44</span> <span class="tlaUNC">              0 : }</span></span>
+<span id="L45"><span class="lineNum">      45</span>                 : </span>
+<span id="L46"><span class="lineNum">      46</span> <a href="#L139" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">        2932 : void ActionWithValue::useCustomisableComponents(Keywords&amp; keys) {</span></span>
+<span id="L47"><span class="lineNum">      47</span> <span class="tlaGNC">           5864 :   if( !keys.outputComponentExists(&quot;.#!custom&quot;) ) {</span></span>
+<span id="L48"><span class="lineNum">      48</span> <span class="tlaGNC">           4504 :     keys.addOutputComponent(&quot;.#!custom&quot;,&quot;default&quot;,&quot;scalar&quot;,&quot;the names of the output components for this action depend on the actions input file see the example inputs below for details&quot;);</span></span>
+<span id="L49"><span class="lineNum">      49</span>                 :   }</span>
+<span id="L50"><span class="lineNum">      50</span> <span class="tlaGNC">           2932 :   keys.setComponentsIntroduction(&quot;The names of the components in this action can be customized by the user in the &quot;</span></span>
+<span id="L51"><span class="lineNum">      51</span>                 :                                  &quot;actions input file.  However, in addition to the components that can be customized the &quot;</span>
+<span id="L52"><span class="lineNum">      52</span>                 :                                  &quot;following quantities will always be output&quot;);</span>
+<span id="L53"><span class="lineNum">      53</span> <span class="tlaGNC">           2932 : }</span></span>
+<span id="L54"><span class="lineNum">      54</span>                 : </span>
+<span id="L55"><span class="lineNum">      55</span> <span class="tlaGNC">          73937 : ActionWithValue::ActionWithValue(const ActionOptions&amp;ao):</span></span>
+<span id="L56"><span class="lineNum">      56</span>                 :   Action(ao),</span>
+<span id="L57"><span class="lineNum">      57</span> <span class="tlaGNC">          73937 :   firststep(true),</span></span>
+<span id="L58"><span class="lineNum">      58</span> <span class="tlaGNC">          73937 :   noderiv(true),</span></span>
+<span id="L59"><span class="lineNum">      59</span> <span class="tlaGNC">          73937 :   numericalDerivatives(false) {</span></span>
+<span id="L60"><span class="lineNum">      60</span> <span class="tlaGNC">          73937 :   const Keywords&amp; keys=getKeywords();</span></span>
+<span id="L61"><span class="lineNum">      61</span> <span class="tlaGNC">          73937 :   if( keys.exists(&quot;NUMERICAL_DERIVATIVES&quot;) ) {</span></span>
+<span id="L62"><span class="lineNum">      62</span> <span class="tlaGNC">          38962 :     parseFlag(&quot;NUMERICAL_DERIVATIVES&quot;,numericalDerivatives);</span></span>
+<span id="L63"><span class="lineNum">      63</span>                 :   }</span>
+<span id="L64"><span class="lineNum">      64</span> <span class="tlaGNC">          73937 :   if(!keys.exists(&quot;NO_ACTION_LOG&quot;) &amp;&amp; numericalDerivatives) {</span></span>
+<span id="L65"><span class="lineNum">      65</span> <span class="tlaGNC">             53 :     log.printf(&quot;  using numerical derivatives\n&quot;);</span></span>
+<span id="L66"><span class="lineNum">      66</span>                 :   }</span>
+<span id="L67"><span class="lineNum">      67</span> <span class="tlaGNC">          73937 : }</span></span>
+<span id="L68"><span class="lineNum">      68</span>                 : </span>
+<span id="L69"><span class="lineNum">      69</span> <span class="tlaGNC">          73937 : ActionWithValue::~ActionWithValue() {</span></span>
+<span id="L70"><span class="lineNum">      70</span>                 : // empty destructor to delete unique_ptr</span>
+<span id="L71"><span class="lineNum">      71</span> <span class="tlaGNC">          73937 : }</span></span>
+<span id="L72"><span class="lineNum">      72</span>                 : </span>
+<span id="L73"><span class="lineNum">      73</span> <span class="tlaGNC">        3673436 : void ActionWithValue::clearInputForces( const bool&amp; force ) {</span></span>
+<span id="L74"><span class="lineNum">      74</span> <span class="tlaGNC">        8954329 :   for(unsigned i=0; i&lt;values.size(); i++) {</span></span>
+<span id="L75"><span class="lineNum">      75</span>                 :     values[i]-&gt;clearInputForce();</span>
+<span id="L76"><span class="lineNum">      76</span>                 :   }</span>
+<span id="L77"><span class="lineNum">      77</span> <span class="tlaGNC">        3673436 : }</span></span>
+<span id="L78"><span class="lineNum">      78</span>                 : </span>
+<span id="L79"><span class="lineNum">      79</span> <span class="tlaGNC">        1671169 : void ActionWithValue::clearDerivatives( const bool&amp; force ) {</span></span>
+<span id="L80"><span class="lineNum">      80</span>                 :   // This is called for every active action at every step: threads only when there is</span>
+<span id="L81"><span class="lineNum">      81</span>                 :   // enough to clear (see OpenMP.h)</span>
+<span id="L82"><span class="lineNum">      82</span>                 : #ifdef _OPENMP</span>
+<span id="L83"><span class="lineNum">      83</span>                 :   std::size_t tot=0;</span>
+<span id="L84"><span class="lineNum">      84</span> <span class="tlaGNC">        5229934 :   for(const auto &amp; v : values) {</span></span>
+<span id="L85"><span class="lineNum">      85</span> <span class="tlaGNC">        3558765 :     tot+=v-&gt;data.size();</span></span>
+<span id="L86"><span class="lineNum">      86</span>                 :   }</span>
+<span id="L87"><span class="lineNum">      87</span> <span class="tlaGNC">        1671169 :   const unsigned nt=OpenMP::getGoodNumThreads&lt;double&gt;(nullptr,tot);</span></span>
+<span id="L88"><span class="lineNum">      88</span> <span class="tlaGNC">        1671169 :   if( nt&gt;1 &amp;&amp; values.size()&gt;=nt ) {</span></span>
+<span id="L89"><span class="lineNum">      89</span> <span class="tlaGNC">           3307 :     #pragma omp parallel for num_threads(nt)</span></span>
+<span id="L90"><span class="lineNum">      90</span>                 :     for(unsigned i=0; i&lt;values.size(); i++) {</span>
+<span id="L91"><span class="lineNum">      91</span>                 :       values[i]-&gt;clearDerivatives();</span>
+<span id="L92"><span class="lineNum">      92</span>                 :     }</span>
+<span id="L93"><span class="lineNum">      93</span> <span class="tlaGNC">           3307 :     return;</span></span>
+<span id="L94"><span class="lineNum">      94</span>                 :   }</span>
+<span id="L95"><span class="lineNum">      95</span> <span class="tlaGNC">        1667862 :   if( nt&gt;1 ) {</span></span>
+<span id="L96"><span class="lineNum">      96</span>                 :     // a few values with many derivatives (e.g. a colvar of many atoms): the threads share each value</span>
+<span id="L97"><span class="lineNum">      97</span> <span class="tlaGNC">          16154 :     for(const auto &amp; v : values) {</span></span>
+<span id="L98"><span class="lineNum">      98</span> <span class="tlaGNC">           8077 :       v-&gt;clearDerivatives(false,OpenMP::getGoodNumThreads(v-&gt;data));</span></span>
+<span id="L99"><span class="lineNum">      99</span>                 :     }</span>
+<span id="L100"><span class="lineNum">     100</span>                 :     return;</span>
+<span id="L101"><span class="lineNum">     101</span>                 :   }</span>
+<span id="L102"><span class="lineNum">     102</span>                 : #endif //_OPENMP</span>
+<span id="L103"><span class="lineNum">     103</span> <span class="tlaGNC">        5171192 :   for(unsigned i=0; i&lt;values.size(); i++) {</span></span>
+<span id="L104"><span class="lineNum">     104</span> <span class="tlaGNC">        3511407 :     values[i]-&gt;clearDerivatives();</span></span>
+<span id="L105"><span class="lineNum">     105</span>                 :   }</span>
+<span id="L106"><span class="lineNum">     106</span>                 : }</span>
+<span id="L107"><span class="lineNum">     107</span>                 : </span>
+<span id="L108"><span class="lineNum">     108</span>                 : // -- These are the routine for copying the value pointers to other classes -- //</span>
+<span id="L109"><span class="lineNum">     109</span>                 : </span>
+<span id="L110"><span class="lineNum">     110</span> <span class="tlaGNC">         776008 : bool ActionWithValue::exists( const std::string&amp; valname ) const {</span></span>
+<span id="L111"><span class="lineNum">     111</span> <span class="tlaGNC">       46432716 :   for(unsigned i=0; i&lt;values.size(); ++i) {</span></span>
+<span id="L112"><span class="lineNum">     112</span> <span class="tlaGNC">       45711266 :     if (values[i]-&gt;name==valname) {</span></span>
+<span id="L113"><span class="lineNum">     113</span>                 :       return true;</span>
+<span id="L114"><span class="lineNum">     114</span>                 :     }</span>
+<span id="L115"><span class="lineNum">     115</span>                 :   }</span>
+<span id="L116"><span class="lineNum">     116</span>                 :   return false;</span>
+<span id="L117"><span class="lineNum">     117</span>                 : }</span>
+<span id="L118"><span class="lineNum">     118</span>                 : </span>
+<span id="L119"><span class="lineNum">     119</span> <span class="tlaGNC">             33 : void ActionWithValue::getMatrixColumnTitles( std::vector&lt;std::string&gt;&amp; argnames ) const {</span></span>
+<span id="L120"><span class="lineNum">     120</span> <span class="tlaGNC">             33 :   plumed_assert( getNumberOfComponents()==1 &amp;&amp; getConstPntrToComponent(0)-&gt;getRank()==2 );</span></span>
+<span id="L121"><span class="lineNum">     121</span> <span class="tlaGNC">             33 :   unsigned nargs = getConstPntrToComponent(0)-&gt;getShape()[1];</span></span>
+<span id="L122"><span class="lineNum">     122</span> <span class="tlaGNC">             33 :   std::string aname = getConstPntrToComponent(0)-&gt;getName();</span></span>
+<span id="L123"><span class="lineNum">     123</span> <span class="tlaGNC">            311 :   for(unsigned j=0; j&lt;nargs; ++j) {</span></span>
+<span id="L124"><span class="lineNum">     124</span>                 :     std::string nn;</span>
+<span id="L125"><span class="lineNum">     125</span> <span class="tlaGNC">            278 :     Tools::convert( j+1, nn );</span></span>
+<span id="L126"><span class="lineNum">     126</span> <span class="tlaGNC">            556 :     argnames.push_back( aname + &quot;.&quot; + nn );</span></span>
+<span id="L127"><span class="lineNum">     127</span>                 :   }</span>
+<span id="L128"><span class="lineNum">     128</span> <span class="tlaGNC">             33 : }</span></span>
+<span id="L129"><span class="lineNum">     129</span>                 : </span>
+<span id="L130"><span class="lineNum">     130</span> <span class="tlaGNC">         148345 : Value* ActionWithValue::copyOutput( const std::string&amp; valname ) const {</span></span>
+<span id="L131"><span class="lineNum">     131</span> <span class="tlaGNC">       11705388 :   for(unsigned i=0; i&lt;values.size(); ++i) {</span></span>
+<span id="L132"><span class="lineNum">     132</span> <span class="tlaGNC">       11705388 :     if (values[i]-&gt;name==valname) {</span></span>
+<span id="L133"><span class="lineNum">     133</span> <span class="tlaGNC">         148345 :       return values[i].get();</span></span>
+<span id="L134"><span class="lineNum">     134</span>                 :     }</span>
+<span id="L135"><span class="lineNum">     135</span>                 :   }</span>
+<span id="L136"><span class="lineNum">     136</span> <a href="#L148" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :   plumed_merror(&quot;there is no pointer with name &quot; + valname);</span></span>
+<span id="L137"><span class="lineNum">     137</span>                 : }</span>
+<span id="L138"><span class="lineNum">     138</span>                 : </span>
+<span id="L139"><span class="lineNum">     139</span> <a href="#L150" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">     3093789 : Value* ActionWithValue::copyOutput( const unsigned&amp; n ) const {</span></span>
+<span id="L140"><span class="lineNum">     140</span> <span class="tlaGNC">        3093789 :   plumed_massert(n&lt;values.size(),&quot;you have requested a pointer that is out of bounds&quot;);</span></span>
+<span id="L141"><span class="lineNum">     141</span> <span class="tlaGNC">        3093789 :   return values[n].get();</span></span>
+<span id="L142"><span class="lineNum">     142</span>                 : }</span>
+<span id="L143"><span class="lineNum">     143</span>                 : </span>
+<span id="L144"><span class="lineNum">     144</span>                 : // -- HERE WE HAVE THE STUFF FOR THE DEFAULT VALUE -- //</span>
+<span id="L145"><span class="lineNum">     145</span>                 : </span>
+<span id="L146"><span class="lineNum">     146</span> <span class="tlaGNC">          41342 : void ActionWithValue::addValue( const std::vector&lt;std::size_t&gt;&amp; shape ) {</span></span>
+<span id="L147"><span class="lineNum">     147</span> <span class="tlaGNC">          82684 :   if( !keywords.outputComponentExists(&quot;.#!value&quot;) ) {</span></span>
+<span id="L148"><span class="lineNum">     148</span> <a href="#L184" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     warning(&quot;documentation for the value calculated by this action has not been included&quot;);</span></span>
+<span id="L149"><span class="lineNum">     149</span>                 :   } else {</span>
+<span id="L150"><span class="lineNum">     150</span> <a href="#L187" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">       82684 :     plumed_massert( keywords.componentHasCorrectType(&quot;.#!value&quot;,shape.size(),false), &quot;documentation for type of value of &quot; + getName() + &quot; is missing or incorrect&quot;);</span></span>
+<span id="L151"><span class="lineNum">     151</span>                 :   }</span>
+<span id="L152"><span class="lineNum">     152</span> <span class="tlaGNC">          41342 :   plumed_massert(values.empty(),&quot;You have already added the default value for this action&quot;);</span></span>
+<span id="L153"><span class="lineNum">     153</span> <span class="tlaGNC">          41342 :   values.emplace_back(Tools::make_unique&lt;Value&gt;(this,getLabel(), false, shape ) );</span></span>
+<span id="L154"><span class="lineNum">     154</span> <span class="tlaGNC">          41342 : }</span></span>
+<span id="L155"><span class="lineNum">     155</span>                 : </span>
+<span id="L156"><span class="lineNum">     156</span> <span class="tlaGNC">          10215 : void ActionWithValue::addValueWithDerivatives( const std::vector&lt;std::size_t&gt;&amp; shape ) {</span></span>
+<span id="L157"><span class="lineNum">     157</span> <span class="tlaGNC">          20430 :   if( !keywords.outputComponentExists(&quot;.#!value&quot;) ) {</span></span>
+<span id="L158"><span class="lineNum">     158</span> <span class="tlaGNC">             24 :     warning(&quot;documentation for the value calculated by this action has not been included&quot;);</span></span>
+<span id="L159"><span class="lineNum">     159</span>                 :   } else {</span>
+<span id="L160"><span class="lineNum">     160</span> <span class="tlaGNC">          20406 :     plumed_massert( keywords.componentHasCorrectType(&quot;.#!value&quot;,shape.size(),true), &quot;documentation for type of value of &quot; + getName() + &quot; is missing or incorrect&quot;);</span></span>
+<span id="L161"><span class="lineNum">     161</span>                 :   }</span>
+<span id="L162"><span class="lineNum">     162</span> <span class="tlaGNC">          10215 :   plumed_massert(values.empty(),&quot;You have already added the default value for this action&quot;);</span></span>
+<span id="L163"><span class="lineNum">     163</span> <span class="tlaGNC">          10215 :   values.emplace_back(Tools::make_unique&lt;Value&gt;(this,getLabel(), true, shape ) );</span></span>
+<span id="L164"><span class="lineNum">     164</span> <span class="tlaGNC">          10215 : }</span></span>
+<span id="L165"><span class="lineNum">     165</span>                 : </span>
+<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">          44505 : void ActionWithValue::setNotPeriodic() {</span></span>
+<span id="L167"><span class="lineNum">     167</span> <span class="tlaGNC">          44505 :   plumed_massert(values.size()==1,&quot;The number of components is not equal to one&quot;);</span></span>
+<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">          44505 :   plumed_massert(values[0]-&gt;name==getLabel(), &quot;The value you are trying to set is not the default&quot;);</span></span>
+<span id="L169"><span class="lineNum">     169</span> <span class="tlaGNC">          44505 :   values[0]-&gt;min=0;</span></span>
+<span id="L170"><span class="lineNum">     170</span> <span class="tlaGNC">          44505 :   values[0]-&gt;max=0;</span></span>
+<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">          44505 :   values[0]-&gt;setupPeriodicity();</span></span>
+<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">          44505 : }</span></span>
+<span id="L173"><span class="lineNum">     173</span>                 : </span>
+<span id="L174"><span class="lineNum">     174</span> <span class="tlaGNC">           1366 : void ActionWithValue::setPeriodic( const std::string&amp; min, const std::string&amp; max ) {</span></span>
+<span id="L175"><span class="lineNum">     175</span> <span class="tlaGNC">           1366 :   plumed_massert(values.size()==1,&quot;The number of components is not equal to one&quot;);</span></span>
+<span id="L176"><span class="lineNum">     176</span> <span class="tlaGNC">           1366 :   plumed_massert(values[0]-&gt;name==getLabel(), &quot;The value you are trying to set is not the default&quot;);</span></span>
+<span id="L177"><span class="lineNum">     177</span> <span class="tlaGNC">           1366 :   values[0]-&gt;setDomain( min, max );</span></span>
+<span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">           1366 : }</span></span>
+<span id="L179"><span class="lineNum">     179</span>                 : </span>
+<span id="L180"><span class="lineNum">     180</span>                 : // -- HERE WE HAVE THE STUFF FOR NAMED VALUES / COMPONENTS -- //</span>
+<span id="L181"><span class="lineNum">     181</span>                 : </span>
+<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">          58908 : void ActionWithValue::addComponent( const std::string&amp; valname, const std::vector&lt;std::size_t&gt;&amp; shape ) {</span></span>
+<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">          58908 :   if( !keywords.outputComponentExists(valname) ) {</span></span>
+<span id="L184"><span class="lineNum">     184</span> <a href="#L202" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     plumed_merror(&quot;a description of component &quot; + valname + &quot; has not been added to the manual. Components should be registered like keywords in &quot;</span></span>
+<span id="L185"><span class="lineNum">     185</span>                 :                   &quot;registerKeywords as described in the developer docs.&quot;);</span>
+<span id="L186"><span class="lineNum">     186</span>                 :   }</span>
+<span id="L187"><span class="lineNum">     187</span> <a href="#L205" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">       58908 :   plumed_massert( keywords.componentHasCorrectType(valname,shape.size(),false), &quot;documentation for type of component &quot; + valname + &quot; of &quot; + getName() + &quot; is missing or incorrect&quot;);</span></span>
+<span id="L188"><span class="lineNum">     188</span>                 :   std::string thename;</span>
+<span id="L189"><span class="lineNum">     189</span> <span class="tlaGNC">          58908 :   thename=getLabel() + &quot;.&quot; + valname;</span></span>
+<span id="L190"><span class="lineNum">     190</span> <span class="tlaGNC">       19081861 :   for(unsigned i=0; i&lt;values.size(); ++i) {</span></span>
+<span id="L191"><span class="lineNum">     191</span> <span class="tlaGNC">       19022953 :     plumed_massert(values[i]-&gt;name!=getLabel(),&quot;Cannot mix single values with components&quot;);</span></span>
+<span id="L192"><span class="lineNum">     192</span> <span class="tlaGNC">       19022953 :     plumed_massert(values[i]-&gt;name!=thename,&quot;there is already a value with this name: &quot;+thename);</span></span>
+<span id="L193"><span class="lineNum">     193</span> <span class="tlaGNC">       19022953 :     plumed_massert(values[i]-&gt;name!=thename&amp;&amp;valname!=&quot;bias&quot;,&quot;Since PLUMED 2.3 the component 'bias' is automatically added to all biases by the general constructor!\n&quot;</span></span>
+<span id="L194"><span class="lineNum">     194</span>                 :                    &quot;Remove the line addComponent(\&quot;bias\&quot;) from your bias.&quot;);</span>
+<span id="L195"><span class="lineNum">     195</span>                 :   }</span>
+<span id="L196"><span class="lineNum">     196</span> <span class="tlaGNC">          58908 :   values.emplace_back(Tools::make_unique&lt;Value&gt;(this,thename, false, shape ) );</span></span>
+<span id="L197"><span class="lineNum">     197</span> <span class="tlaGNC">          58908 :   log.printf(&quot;  added component to this action: %s \n&quot;, thename.c_str() );</span></span>
+<span id="L198"><span class="lineNum">     198</span> <span class="tlaGNC">          58908 : }</span></span>
+<span id="L199"><span class="lineNum">     199</span>                 : </span>
+<span id="L200"><span class="lineNum">     200</span> <span class="tlaGNC">          50888 : void ActionWithValue::addComponentWithDerivatives( const std::string&amp; valname, const std::vector&lt;std::size_t&gt;&amp; shape ) {</span></span>
+<span id="L201"><span class="lineNum">     201</span> <span class="tlaGNC">          50888 :   if( !keywords.outputComponentExists(valname) ) {</span></span>
+<span id="L202"><span class="lineNum">     202</span> <a href="#L220" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     plumed_merror(&quot;a description of component &quot; + valname + &quot; has not been added to the manual. Components should be registered like keywords in &quot;</span></span>
+<span id="L203"><span class="lineNum">     203</span>                 :                   &quot;registerKeywords as described in the developer doc.&quot;);</span>
+<span id="L204"><span class="lineNum">     204</span>                 :   }</span>
+<span id="L205"><span class="lineNum">     205</span> <a href="#L222" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">       50888 :   plumed_massert( keywords.componentHasCorrectType(valname,shape.size(),true), &quot;documentation for type of component &quot; + valname + &quot; of &quot; + getName() + &quot; is missing or incorrect&quot;);</span></span>
+<span id="L206"><span class="lineNum">     206</span>                 :   std::string thename;</span>
+<span id="L207"><span class="lineNum">     207</span> <span class="tlaGNC">          50888 :   thename=getLabel() + &quot;.&quot; + valname;</span></span>
+<span id="L208"><span class="lineNum">     208</span> <span class="tlaGNC">        2685764 :   for(unsigned i=0; i&lt;values.size(); ++i) {</span></span>
+<span id="L209"><span class="lineNum">     209</span> <span class="tlaGNC">        2634876 :     plumed_massert(values[i]-&gt;name!=getLabel(),&quot;Cannot mix single values with components&quot;);</span></span>
+<span id="L210"><span class="lineNum">     210</span> <span class="tlaGNC">        2634876 :     plumed_massert(values[i]-&gt;name!=thename,&quot;there is already a value with this name: &quot;+thename);</span></span>
+<span id="L211"><span class="lineNum">     211</span> <span class="tlaGNC">        2634876 :     plumed_massert(values[i]-&gt;name!=thename&amp;&amp;valname!=&quot;bias&quot;,&quot;Since PLUMED 2.3 the component 'bias' is automatically added to all biases by the general constructor!\n&quot;</span></span>
+<span id="L212"><span class="lineNum">     212</span>                 :                    &quot;Remove the line addComponentWithDerivatives(\&quot;bias\&quot;) from your bias.&quot;);</span>
+<span id="L213"><span class="lineNum">     213</span>                 :   }</span>
+<span id="L214"><span class="lineNum">     214</span> <span class="tlaGNC">          50888 :   values.emplace_back(Tools::make_unique&lt;Value&gt;(this,thename, true, shape ) );</span></span>
+<span id="L215"><span class="lineNum">     215</span> <span class="tlaGNC">          50888 :   log.printf(&quot;  added component to this action: %s \n&quot;, thename.c_str() );</span></span>
+<span id="L216"><span class="lineNum">     216</span> <span class="tlaGNC">          50888 : }</span></span>
+<span id="L217"><span class="lineNum">     217</span>                 : </span>
+<span id="L218"><span class="lineNum">     218</span> <span class="tlaGNC">             36 : std::string ActionWithValue::getOutputComponentDescription( const std::string&amp; cname, const Keywords&amp; keys ) const {</span></span>
+<span id="L219"><span class="lineNum">     219</span> <span class="tlaGNC">             72 :   if( keys.outputComponentExists(&quot;.#!custom&quot;) ) {</span></span>
+<span id="L220"><span class="lineNum">     220</span> <a href="#L225" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     return &quot;a quantity calculated by the action &quot; + getName() + &quot; with label &quot; + getLabel();</span></span>
+<span id="L221"><span class="lineNum">     221</span>                 :   }</span>
+<span id="L222"><span class="lineNum">     222</span> <a href="#L227" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          36 :   std::size_t und=cname.find_last_of(&quot;_&quot;);</span></span>
+<span id="L223"><span class="lineNum">     223</span> <span class="tlaGNC">             36 :   std::size_t hyph=cname.find_first_of(&quot;-&quot;);</span></span>
+<span id="L224"><span class="lineNum">     224</span> <span class="tlaGNC">             36 :   if( und!=std::string::npos ) {</span></span>
+<span id="L225"><span class="lineNum">     225</span> <a href="#L243" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     return keys.getOutputComponentDescription(cname.substr(und)) + &quot; This particular component measures this quantity for the input CV named &quot; + cname.substr(0,und);</span></span>
+<span id="L226"><span class="lineNum">     226</span>                 :   }</span>
+<span id="L227"><span class="lineNum">     227</span> <a href="#L246" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          36 :   if( hyph!=std::string::npos ) {</span></span>
+<span id="L228"><span class="lineNum">     228</span> <span class="tlaGNC">             39 :     return keys.getOutputComponentDescription(cname.substr(0,hyph)) + &quot;  This is the &quot; + cname.substr(hyph+1) + &quot;th of these quantities&quot;;</span></span>
+<span id="L229"><span class="lineNum">     229</span>                 :   }</span>
+<span id="L230"><span class="lineNum">     230</span> <span class="tlaGNC">             23 :   plumed_massert( keys.outputComponentExists(cname), &quot;component &quot; + cname + &quot; does not exist in &quot; + keys.getDisplayName() + &quot; if the component names are customizable then you should override this function&quot; );</span></span>
+<span id="L231"><span class="lineNum">     231</span> <span class="tlaGNC">             23 :   return keys.getOutputComponentDescription( cname );</span></span>
+<span id="L232"><span class="lineNum">     232</span>                 : }</span>
+<span id="L233"><span class="lineNum">     233</span>                 : </span>
+<span id="L234"><span class="lineNum">     234</span> <span class="tlaGNC">         719857 : int ActionWithValue::getComponent( const std::string&amp; valname ) const {</span></span>
+<span id="L235"><span class="lineNum">     235</span> <span class="tlaGNC">         719857 :   plumed_massert( !exists( getLabel() ), &quot;You should not be calling this routine if you are using a value&quot;);</span></span>
+<span id="L236"><span class="lineNum">     236</span>                 :   std::string thename;</span>
+<span id="L237"><span class="lineNum">     237</span> <span class="tlaGNC">         719857 :   thename=getLabel() + &quot;.&quot; + valname;</span></span>
+<span id="L238"><span class="lineNum">     238</span> <span class="tlaGNC">       44125173 :   for(unsigned i=0; i&lt;values.size(); ++i) {</span></span>
+<span id="L239"><span class="lineNum">     239</span> <span class="tlaGNC">       44125173 :     if (values[i]-&gt;name==thename) {</span></span>
+<span id="L240"><span class="lineNum">     240</span> <span class="tlaGNC">         719857 :       return i;</span></span>
+<span id="L241"><span class="lineNum">     241</span>                 :     }</span>
+<span id="L242"><span class="lineNum">     242</span>                 :   }</span>
+<span id="L243"><span class="lineNum">     243</span> <a href="#L260" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :   plumed_merror(&quot;there is no component with name &quot; + valname);</span></span>
+<span id="L244"><span class="lineNum">     244</span>                 : }</span>
+<span id="L245"><span class="lineNum">     245</span>                 : </span>
+<span id="L246"><span class="lineNum">     246</span> <a href="#L262" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           2 : std::string ActionWithValue::getComponentsList( ) const {</span></span>
+<span id="L247"><span class="lineNum">     247</span>                 :   std::string complist;</span>
+<span id="L248"><span class="lineNum">     248</span> <span class="tlaGNC">              6 :   for(unsigned i=0; i&lt;values.size(); ++i) {</span></span>
+<span id="L249"><span class="lineNum">     249</span> <span class="tlaGNC">              8 :     complist+=values[i]-&gt;name+&quot; &quot;;</span></span>
+<span id="L250"><span class="lineNum">     250</span>                 :   }</span>
+<span id="L251"><span class="lineNum">     251</span> <span class="tlaGNC">              2 :   return complist;</span></span>
+<span id="L252"><span class="lineNum">     252</span>                 : }</span>
+<span id="L253"><span class="lineNum">     253</span>                 : </span>
+<span id="L254"><span class="lineNum">     254</span> <span class="tlaGNC">          24576 : std::vector&lt;std::string&gt; ActionWithValue::getComponentsVector( ) const {</span></span>
+<span id="L255"><span class="lineNum">     255</span> <span class="tlaGNC">          24576 :   std::vector&lt;std::string&gt; complist;</span></span>
+<span id="L256"><span class="lineNum">     256</span> <span class="tlaGNC">         353446 :   for(unsigned i=0; i&lt;values.size(); ++i) {</span></span>
+<span id="L257"><span class="lineNum">     257</span> <span class="tlaGNC">         328870 :     complist.push_back(values[i]-&gt;name);</span></span>
+<span id="L258"><span class="lineNum">     258</span>                 :   }</span>
+<span id="L259"><span class="lineNum">     259</span> <span class="tlaGNC">          24576 :   return complist;</span></span>
+<span id="L260"><span class="lineNum">     260</span> <a href="#L286" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 : }</span></span>
+<span id="L261"><span class="lineNum">     261</span>                 : </span>
+<span id="L262"><span class="lineNum">     262</span> <a href="#L288" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">      104602 : void ActionWithValue::componentIsNotPeriodic( const std::string&amp; valname ) {</span></span>
+<span id="L263"><span class="lineNum">     263</span> <span class="tlaGNC">         104602 :   int kk=getComponent(valname);</span></span>
+<span id="L264"><span class="lineNum">     264</span> <span class="tlaGNC">         104602 :   values[kk]-&gt;min=0;</span></span>
+<span id="L265"><span class="lineNum">     265</span> <span class="tlaGNC">         104602 :   values[kk]-&gt;max=0;</span></span>
+<span id="L266"><span class="lineNum">     266</span> <span class="tlaGNC">         104602 :   values[kk]-&gt;setupPeriodicity();</span></span>
+<span id="L267"><span class="lineNum">     267</span> <span class="tlaGNC">         104602 : }</span></span>
+<span id="L268"><span class="lineNum">     268</span>                 : </span>
+<span id="L269"><span class="lineNum">     269</span> <span class="tlaGNC">            177 : void ActionWithValue::componentIsPeriodic( const std::string&amp; valname, const std::string&amp; min, const std::string&amp; max ) {</span></span>
+<span id="L270"><span class="lineNum">     270</span> <span class="tlaGNC">            177 :   int kk=getComponent(valname);</span></span>
+<span id="L271"><span class="lineNum">     271</span> <span class="tlaGNC">            177 :   values[kk]-&gt;setDomain(min,max);</span></span>
+<span id="L272"><span class="lineNum">     272</span> <span class="tlaGNC">            177 : }</span></span>
+<span id="L273"><span class="lineNum">     273</span>                 : </span>
+<span id="L274"><span class="lineNum">     274</span> <span class="tlaGNC">        1726668 : void ActionWithValue::setGradientsIfNeeded() {</span></span>
+<span id="L275"><span class="lineNum">     275</span> <span class="tlaGNC">        3453336 :   if(isOptionOn(&quot;GRADIENTS&quot;)) {</span></span>
+<span id="L276"><span class="lineNum">     276</span> <span class="tlaGNC">           2335 :     ActionAtomistic* aa=castToActionAtomistic();</span></span>
+<span id="L277"><span class="lineNum">     277</span> <span class="tlaGNC">           2335 :     if(aa) {</span></span>
+<span id="L278"><span class="lineNum">     278</span> <span class="tlaGNC">           2718 :       for(unsigned i=0; i&lt;values.size(); i++) {</span></span>
+<span id="L279"><span class="lineNum">     279</span> <span class="tlaGNC">           1395 :         unsigned start=0;</span></span>
+<span id="L280"><span class="lineNum">     280</span>                 :         values[i]-&gt;gradients.clear();</span>
+<span id="L281"><span class="lineNum">     281</span> <span class="tlaGNC">           1395 :         values[i]-&gt;setGradients( aa, start );</span></span>
+<span id="L282"><span class="lineNum">     282</span>                 :       }</span>
+<span id="L283"><span class="lineNum">     283</span>                 :     } else {</span>
+<span id="L284"><span class="lineNum">     284</span> <span class="tlaGNC">           1012 :       ActionWithArguments* aarg = castToActionWithArguments();</span></span>
+<span id="L285"><span class="lineNum">     285</span> <span class="tlaGNC">           1012 :       if( !aarg ) {</span></span>
+<span id="L286"><span class="lineNum">     286</span> <a href="#L414" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :         plumed_merror( &quot;failing in &quot; + getLabel() );</span></span>
+<span id="L287"><span class="lineNum">     287</span>                 :       }</span>
+<span id="L288"><span class="lineNum">     288</span> <a href="#L416" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">        2684 :       for(unsigned i=0; i&lt;values.size(); i++) {</span></span>
+<span id="L289"><span class="lineNum">     289</span> <span class="tlaGNC">           1672 :         unsigned start=0;</span></span>
+<span id="L290"><span class="lineNum">     290</span>                 :         values[i]-&gt;gradients.clear();</span>
+<span id="L291"><span class="lineNum">     291</span> <span class="tlaGNC">           1672 :         aarg-&gt;setGradients( values[i].get(), start );</span></span>
+<span id="L292"><span class="lineNum">     292</span>                 :       }</span>
+<span id="L293"><span class="lineNum">     293</span>                 :     }</span>
+<span id="L294"><span class="lineNum">     294</span>                 :   }</span>
+<span id="L295"><span class="lineNum">     295</span> <span class="tlaGNC">        1726668 : }</span></span>
+<span id="L296"><span class="lineNum">     296</span>                 : </span>
+<span id="L297"><span class="lineNum">     297</span> <span class="tlaGNC">        1832383 : void ActionWithValue::turnOnDerivatives() {</span></span>
+<span id="L298"><span class="lineNum">     298</span>                 :   // Turn on the derivatives</span>
+<span id="L299"><span class="lineNum">     299</span> <span class="tlaGNC">        1832383 :   noderiv=false;</span></span>
+<span id="L300"><span class="lineNum">     300</span>                 :   // Resize the derivatives</span>
+<span id="L301"><span class="lineNum">     301</span> <span class="tlaGNC">        6644447 :   for(unsigned i=0; i&lt;values.size(); ++i) {</span></span>
+<span id="L302"><span class="lineNum">     302</span> <span class="tlaGNC">        4812064 :     values[i]-&gt;resizeDerivatives( getNumberOfDerivatives() );</span></span>
+<span id="L303"><span class="lineNum">     303</span>                 :   }</span>
+<span id="L304"><span class="lineNum">     304</span>                 :   // And turn on the derivatives in all actions on which we are dependent</span>
+<span id="L305"><span class="lineNum">     305</span> <span class="tlaGNC">        3649525 :   for(unsigned i=0; i&lt;getDependencies().size(); ++i) {</span></span>
+<span id="L306"><span class="lineNum">     306</span> <span class="tlaGNC">        1817142 :     ActionWithValue* vv=getDependencies()[i]-&gt;castToActionWithValue();</span></span>
+<span id="L307"><span class="lineNum">     307</span> <span class="tlaGNC">        1817142 :     if(vv) {</span></span>
+<span id="L308"><span class="lineNum">     308</span> <span class="tlaGNC">        1817142 :       vv-&gt;turnOnDerivatives();</span></span>
+<span id="L309"><span class="lineNum">     309</span>                 :     }</span>
+<span id="L310"><span class="lineNum">     310</span>                 :   }</span>
+<span id="L311"><span class="lineNum">     311</span> <span class="tlaGNC">        1832383 : }</span></span>
+<span id="L312"><span class="lineNum">     312</span>                 : </span>
+<span id="L313"><span class="lineNum">     313</span> <span class="tlaGNC">         615078 : Value* ActionWithValue::getPntrToComponent( const std::string&amp; valname ) {</span></span>
+<span id="L314"><span class="lineNum">     314</span> <span class="tlaGNC">         615078 :   int kk=getComponent(valname);</span></span>
+<span id="L315"><span class="lineNum">     315</span> <span class="tlaGNC">         615078 :   return values[kk].get();</span></span>
+<span id="L316"><span class="lineNum">     316</span>                 : }</span>
+<span id="L317"><span class="lineNum">     317</span>                 : </span>
+<span id="L318"><span class="lineNum">     318</span> <span class="tlaGNC">        2479666 : const Value* ActionWithValue::getConstPntrToComponent(unsigned n) const {</span></span>
+<span id="L319"><span class="lineNum">     319</span>                 :   plumed_dbg_massert(n&lt;values.size(),&quot;you have requested a pointer that is out of bounds&quot;);</span>
+<span id="L320"><span class="lineNum">     320</span> <span class="tlaGNC">        2479666 :   return values[n].get();</span></span>
+<span id="L321"><span class="lineNum">     321</span>                 : }</span>
+<span id="L322"><span class="lineNum">     322</span>                 : </span>
+<span id="L323"><span class="lineNum">     323</span> <span class="tlaGNC">        9372797 : Value* ActionWithValue::getPntrToComponent( unsigned n ) {</span></span>
+<span id="L324"><span class="lineNum">     324</span>                 :   plumed_dbg_massert(n&lt;values.size(),&quot;you have requested a pointer that is out of bounds&quot;);</span>
+<span id="L325"><span class="lineNum">     325</span> <span class="tlaGNC">        9372797 :   return values[n].get();</span></span>
+<span id="L326"><span class="lineNum">     326</span>                 : }</span>
+<span id="L327"><span class="lineNum">     327</span>                 : </span>
+<span id="L328"><span class="lineNum">     328</span> <span class="tlaGNC">        6663253 : bool ActionWithValue::calculateOnUpdate() {</span></span>
+<span id="L329"><span class="lineNum">     329</span> <span class="tlaGNC">        6663253 :   if( firststep ) {</span></span>
+<span id="L330"><span class="lineNum">     330</span> <span class="tlaGNC">          60864 :     ActionWithArguments* aa=dynamic_cast&lt;ActionWithArguments*&gt;(this);</span></span>
+<span id="L331"><span class="lineNum">     331</span> <span class="tlaGNC">          60864 :     if(aa) {</span></span>
+<span id="L332"><span class="lineNum">     332</span> <span class="tlaGNC">          15039 :       const std::vector&lt;Value*&gt; &amp; args(aa-&gt;getArguments());</span></span>
+<span id="L333"><span class="lineNum">     333</span> <span class="tlaGNC">          52520 :       for(const auto &amp; p : args ) {</span></span>
+<span id="L334"><span class="lineNum">     334</span> <span class="tlaGNC">          38113 :         if( p-&gt;calculateOnUpdate() ) {</span></span>
+<span id="L335"><span class="lineNum">     335</span> <span class="tlaGNC">           1315 :           for(unsigned i=0; i&lt;values.size(); ++i) {</span></span>
+<span id="L336"><span class="lineNum">     336</span> <span class="tlaGNC">           1366 :             values[i]-&gt;setValType(&quot;calcFromAverage&quot;);</span></span>
+<span id="L337"><span class="lineNum">     337</span>                 :           }</span>
+<span id="L338"><span class="lineNum">     338</span>                 :           break;</span>
+<span id="L339"><span class="lineNum">     339</span>                 :         }</span>
+<span id="L340"><span class="lineNum">     340</span>                 :       }</span>
+<span id="L341"><span class="lineNum">     341</span>                 :     }</span>
+<span id="L342"><span class="lineNum">     342</span> <span class="tlaGNC">          60864 :     firststep=false;</span></span>
+<span id="L343"><span class="lineNum">     343</span>                 :   }</span>
+<span id="L344"><span class="lineNum">     344</span> <span class="tlaGNC">       16400437 :   for(unsigned i=0; i&lt;values.size(); ++i) {</span></span>
+<span id="L345"><span class="lineNum">     345</span> <span class="tlaGNC">        9751142 :     if( values[i]-&gt;calculateOnUpdate() ) {</span></span>
+<span id="L346"><span class="lineNum">     346</span>                 :       return true;</span>
+<span id="L347"><span class="lineNum">     347</span>                 :     }</span>
+<span id="L348"><span class="lineNum">     348</span>                 :   }</span>
+<span id="L349"><span class="lineNum">     349</span>                 :   return false;</span>
+<span id="L350"><span class="lineNum">     350</span>                 : }</span>
+<span id="L351"><span class="lineNum">     351</span>                 : </span>
+<span id="L352"><span class="lineNum">     352</span> <span class="tlaGNC">         644980 : bool ActionWithValue::checkForForces() {</span></span>
+<span id="L353"><span class="lineNum">     353</span> <span class="tlaGNC">         644980 :   const unsigned    ncp=getNumberOfComponents();</span></span>
+<span id="L354"><span class="lineNum">     354</span> <span class="tlaGNC">         644980 :   unsigned    nder=getNumberOfDerivatives();</span></span>
+<span id="L355"><span class="lineNum">     355</span> <span class="tlaGNC">         644980 :   if( ncp==0 || nder==0 ) {</span></span>
+<span id="L356"><span class="lineNum">     356</span>                 :     return false;</span>
+<span id="L357"><span class="lineNum">     357</span>                 :   }</span>
+<span id="L358"><span class="lineNum">     358</span>                 : </span>
+<span id="L359"><span class="lineNum">     359</span>                 :   unsigned nvalsWithForce=0;</span>
+<span id="L360"><span class="lineNum">     360</span> <span class="tlaGNC">         643824 :   valsToForce.resize(ncp);</span></span>
+<span id="L361"><span class="lineNum">     361</span> <span class="tlaGNC">        1480189 :   for(unsigned i=0; i&lt;ncp; ++i) {</span></span>
+<span id="L362"><span class="lineNum">     362</span> <span class="tlaGNC">         836365 :     if( values[i]-&gt;hasForce &amp;&amp; !values[i]-&gt;isConstant() ) {</span></span>
+<span id="L363"><span class="lineNum">     363</span> <span class="tlaGNC">         542980 :       valsToForce[nvalsWithForce]=i;</span></span>
+<span id="L364"><span class="lineNum">     364</span> <span class="tlaGNC">         542980 :       nvalsWithForce++;</span></span>
+<span id="L365"><span class="lineNum">     365</span>                 :     }</span>
+<span id="L366"><span class="lineNum">     366</span>                 :   }</span>
+<span id="L367"><span class="lineNum">     367</span> <span class="tlaGNC">         643824 :   if( nvalsWithForce==0 ) {</span></span>
+<span id="L368"><span class="lineNum">     368</span>                 :     return false;</span>
+<span id="L369"><span class="lineNum">     369</span>                 :   }</span>
+<span id="L370"><span class="lineNum">     370</span>                 : </span>
+<span id="L371"><span class="lineNum">     371</span> <span class="tlaGNC">         535329 :   if( forcesForApply.size()!=nder ) {</span></span>
+<span id="L372"><span class="lineNum">     372</span> <span class="tlaGNC">           6383 :     forcesForApply.resize( nder );</span></span>
+<span id="L373"><span class="lineNum">     373</span>                 :   }</span>
+<span id="L374"><span class="lineNum">     374</span>                 : </span>
+<span id="L375"><span class="lineNum">     375</span>                 :   // many values are split over the ranks (asked only if there are more than 4 values,</span>
+<span id="L376"><span class="lineNum">     376</span>                 :   // Get_size is not free in some builds)</span>
+<span id="L377"><span class="lineNum">     377</span> <span class="tlaGNC">         535329 :   const bool splitOverRanks=ncp&gt;4 &amp;&amp; ncp&gt;static_cast&lt;unsigned&gt;(4*comm.Get_size());</span></span>
+<span id="L378"><span class="lineNum">     378</span>                 :   unsigned stride=1;</span>
+<span id="L379"><span class="lineNum">     379</span>                 :   unsigned rank=0;</span>
+<span id="L380"><span class="lineNum">     380</span>                 :   if(splitOverRanks) {</span>
+<span id="L381"><span class="lineNum">     381</span> <span class="tlaGNC">            144 :     stride=comm.Get_size();</span></span>
+<span id="L382"><span class="lineNum">     382</span> <span class="tlaGNC">            144 :     rank=comm.Get_rank();</span></span>
+<span id="L383"><span class="lineNum">     383</span>                 :   }</span>
+<span id="L384"><span class="lineNum">     384</span>                 : </span>
+<span id="L385"><span class="lineNum">     385</span> <span class="tlaGNC">         535329 :   unsigned nt=OpenMP::getNumThreads();</span></span>
+<span id="L386"><span class="lineNum">     386</span> <span class="tlaGNC">         535329 :   if(nt&gt;ncp/(4*stride)) {</span></span>
+<span id="L387"><span class="lineNum">     387</span>                 :     nt=1;</span>
+<span id="L388"><span class="lineNum">     388</span>                 :   }</span>
+<span id="L389"><span class="lineNum">     389</span>                 : </span>
+<span id="L390"><span class="lineNum">     390</span>                 :   // A few values with many derivatives (e.g. a colvar of many atoms): the threads share the derivatives.</span>
+<span id="L391"><span class="lineNum">     391</span>                 :   // Each element is computed as in the serial loop below, so the result does not change.</span>
+<span id="L392"><span class="lineNum">     392</span>                 :   constexpr unsigned chunk=4096;</span>
+<span id="L393"><span class="lineNum">     393</span> <span class="tlaGNC">         535329 :   const unsigned nchunks=(nder+chunk-1)/chunk;</span></span>
+<span id="L394"><span class="lineNum">     394</span>                 :   // all the threads or one, see OpenMP.h</span>
+<span id="L395"><span class="lineNum">     395</span> <span class="tlaGNC">         535329 :   const unsigned ntder=nt==1 ? OpenMP::getGoodNumThreads(forcesForApply) : 1;</span></span>
+<span id="L396"><span class="lineNum">     396</span> <span class="tlaGNC">         535302 :   if( ntder&gt;1 ) {</span></span>
+<span id="L397"><span class="lineNum">     397</span>                 :     double* const dest=forcesForApply.data();</span>
+<span id="L398"><span class="lineNum">     398</span> <span class="tlaGNC">            421 :     #pragma omp parallel for num_threads(ntder)</span></span>
+<span id="L399"><span class="lineNum">     399</span>                 :     for(unsigned c=0; c&lt;nchunks; ++c) {</span>
+<span id="L400"><span class="lineNum">     400</span>                 :       const unsigned j0=c*chunk;</span>
+<span id="L401"><span class="lineNum">     401</span>                 :       const unsigned j1=std::min(nder,j0+chunk);</span>
+<span id="L402"><span class="lineNum">     402</span>                 :       for(unsigned j=j0; j&lt;j1; ++j) {</span>
+<span id="L403"><span class="lineNum">     403</span>                 :         dest[j]=0.0;</span>
+<span id="L404"><span class="lineNum">     404</span>                 :       }</span>
+<span id="L405"><span class="lineNum">     405</span>                 :       for(unsigned i=rank; i&lt;nvalsWithForce; i+=stride) {</span>
+<span id="L406"><span class="lineNum">     406</span>                 :         const double ff=values[valsToForce[i]]-&gt;inputForce[0];</span>
+<span id="L407"><span class="lineNum">     407</span>                 :         const double* thisderiv=values[valsToForce[i]]-&gt;data.data()+1;</span>
+<span id="L408"><span class="lineNum">     408</span>                 :         for(unsigned j=j0; j&lt;j1; ++j) {</span>
+<span id="L409"><span class="lineNum">     409</span>                 :           dest[j]+=ff*thisderiv[j];</span>
+<span id="L410"><span class="lineNum">     410</span>                 :         }</span>
+<span id="L411"><span class="lineNum">     411</span>                 :       }</span>
+<span id="L412"><span class="lineNum">     412</span>                 :     }</span>
+<span id="L413"><span class="lineNum">     413</span> <span class="tlaGNC">            421 :     if(splitOverRanks) {</span></span>
+<span id="L414"><span class="lineNum">     414</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       comm.Sum(&amp;forcesForApply[0],nder);</span></span>
+<span id="L415"><span class="lineNum">     415</span>                 :     }</span>
+<span id="L416"><span class="lineNum">     416</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         421 :     return true;</span></span>
+<span id="L417"><span class="lineNum">     417</span>                 :   }</span>
+<span id="L418"><span class="lineNum">     418</span>                 : </span>
+<span id="L419"><span class="lineNum">     419</span>                 :   // Make sure forces to apply is empty of forces</span>
+<span id="L420"><span class="lineNum">     420</span>                 :   std::fill(forcesForApply.begin(),forcesForApply.end(),0);</span>
+<span id="L421"><span class="lineNum">     421</span>                 : </span>
+<span id="L422"><span class="lineNum">     422</span>                 :   // Note: plain loops are used here on purpose instead of BLAS daxpy.</span>
+<span id="L423"><span class="lineNum">     423</span>                 :   // An external multithreaded BLAS (e.g. OpenBLAS, MKL) would spawn its own</span>
+<span id="L424"><span class="lineNum">     424</span>                 :   // threads for long vectors (nder&gt;~10000), ignoring the number of threads</span>
+<span id="L425"><span class="lineNum">     425</span>                 :   // set by the MD engine and oversubscribing the cores (see issue #1121).</span>
+<span id="L426"><span class="lineNum">     426</span> <span class="tlaGNC">         534908 :   if( nt==1 ) {</span></span>
+<span id="L427"><span class="lineNum">     427</span>                 :     // serial path: opening an OpenMP region would cost more than the loop for small actions</span>
+<span id="L428"><span class="lineNum">     428</span>                 :     double* const dest=forcesForApply.data();</span>
+<span id="L429"><span class="lineNum">     429</span> <span class="tlaGNC">        1073445 :     for(unsigned i=rank; i&lt;nvalsWithForce; i+=stride) {</span></span>
+<span id="L430"><span class="lineNum">     430</span>                 :       // a plain loop is vectorized by the compiler and is as fast as an external</span>
+<span id="L431"><span class="lineNum">     431</span>                 :       // blas daxpy, without the risk of calling a threaded blas within an OpenMP region</span>
+<span id="L432"><span class="lineNum">     432</span> <span class="tlaGNC">         538564 :       const double ff=values[valsToForce[i]]-&gt;inputForce[0];</span></span>
+<span id="L433"><span class="lineNum">     433</span>                 :       const double* thisderiv=values[valsToForce[i]]-&gt;data.data()+1;</span>
+<span id="L434"><span class="lineNum">     434</span> <span class="tlaGNC">       20117686 :       for(unsigned j=0; j&lt;nder; ++j) {</span></span>
+<span id="L435"><span class="lineNum">     435</span> <span class="tlaGNC">       19579122 :         dest[j]+=ff*thisderiv[j];</span></span>
+<span id="L436"><span class="lineNum">     436</span>                 :       }</span>
+<span id="L437"><span class="lineNum">     437</span>                 :     }</span>
+<span id="L438"><span class="lineNum">     438</span>                 :   } else {</span>
+<span id="L439"><span class="lineNum">     439</span> <span class="tlaGNC">             27 :     #pragma omp parallel num_threads(nt)</span></span>
+<span id="L440"><span class="lineNum">     440</span>                 :     {</span>
+<span id="L441"><span class="lineNum">     441</span>                 :       std::vector&lt;double&gt; omp_f(nder,0);</span>
+<span id="L442"><span class="lineNum">     442</span>                 :       double* const dest=omp_f.data();</span>
+<span id="L443"><span class="lineNum">     443</span>                 :       #pragma omp for</span>
+<span id="L444"><span class="lineNum">     444</span>                 :       for(unsigned i=rank; i&lt;nvalsWithForce; i+=stride) {</span>
+<span id="L445"><span class="lineNum">     445</span>                 :         const double ff=values[valsToForce[i]]-&gt;inputForce[0];</span>
+<span id="L446"><span class="lineNum">     446</span>                 :         const double* thisderiv=values[valsToForce[i]]-&gt;data.data()+1;</span>
+<span id="L447"><span class="lineNum">     447</span>                 :         for(unsigned j=0; j&lt;nder; ++j) {</span>
+<span id="L448"><span class="lineNum">     448</span>                 :           dest[j]+=ff*thisderiv[j];</span>
+<span id="L449"><span class="lineNum">     449</span>                 :         }</span>
+<span id="L450"><span class="lineNum">     450</span>                 :       }</span>
+<span id="L451"><span class="lineNum">     451</span>                 :       #pragma omp critical</span>
+<span id="L452"><span class="lineNum">     452</span>                 :       {</span>
+<span id="L453"><span class="lineNum">     453</span>                 :         for(unsigned j=0; j&lt;nder; ++j) {</span>
+<span id="L454"><span class="lineNum">     454</span>                 :           forcesForApply[j]+=omp_f[j];</span>
+<span id="L455"><span class="lineNum">     455</span>                 :         }</span>
+<span id="L456"><span class="lineNum">     456</span>                 :       }</span>
+<span id="L457"><span class="lineNum">     457</span>                 :     }</span>
+<span id="L458"><span class="lineNum">     458</span>                 :   }</span>
+<span id="L459"><span class="lineNum">     459</span>                 : </span>
+<span id="L460"><span class="lineNum">     460</span> <span class="tlaGNC">         534908 :   if(splitOverRanks) {</span></span>
+<span id="L461"><span class="lineNum">     461</span> <span class="tlaGNC">            144 :     comm.Sum(&amp;forcesForApply[0],nder);</span></span>
+<span id="L462"><span class="lineNum">     462</span>                 :   }</span>
+<span id="L463"><span class="lineNum">     463</span>                 :   return true;</span>
+<span id="L464"><span class="lineNum">     464</span>                 : }</span>
+<span id="L465"><span class="lineNum">     465</span>                 : </span>
+<span id="L466"><span class="lineNum">     466</span>                 : }</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

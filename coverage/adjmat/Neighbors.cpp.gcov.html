@@ -1,0 +1,485 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - adjmat/Neighbors.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory adjmat">adjmat</a> - Neighbors.cpp<span style="font-size: 80%;"> (source / <a href="Neighbors.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">92.6&nbsp;%</td>
+            <td class="headerCovTableEntry">148</td>
+            <td class="headerCovTableEntry"><a href="#L111" title="goto first Hit line">137</a></td>
+            <td class="headerCovTableEntry"><a href="#L132" title="goto first Missed line">11</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryMed">80.0&nbsp;%</td>
+            <td class="headerCovTableEntry">40</td>
+            <td class="headerCovTableEntry">32</td>
+            <td class="headerCovTableEntry">8</td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2013-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #include &quot;core/ActionWithVector.h&quot;</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #include &quot;core/ParallelTaskManager.h&quot;</span>
+<span id="L24"><span class="lineNum">      24</span>                 : #include &quot;core/ActionShortcut.h&quot;</span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &quot;core/ActionRegister.h&quot;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : </span>
+<span id="L27"><span class="lineNum">      27</span>                 : #include &lt;string&gt;</span>
+<span id="L28"><span class="lineNum">      28</span>                 : </span>
+<span id="L29"><span class="lineNum">      29</span>                 : //+PLUMEDOC MCOLVAR NEIGHBORS</span>
+<span id="L30"><span class="lineNum">      30</span>                 : /*</span>
+<span id="L31"><span class="lineNum">      31</span>                 : Build a matrix with ones in for the N nearest neighbours of an atom</span>
+<span id="L32"><span class="lineNum">      32</span>                 : </span>
+<span id="L33"><span class="lineNum">      33</span>                 : In each row of the output matrix the elements that correspond to the NLOWEST lowest (or the NHIGHEST highest) elements of the same row of the input</span>
+<span id="L34"><span class="lineNum">      34</span>                 : matrix are equal to one, and all the other elements are zero. The elements that are not stored (e.g. those beyond the D_MAX of a [CONTACT_MATRIX](CONTACT_MATRIX.md))</span>
+<span id="L35"><span class="lineNum">      35</span>                 : are never selected. The input matrix should not have negative elements: it is typically a matrix of distances or of contact weights, and if you want to use a matrix</span>
+<span id="L36"><span class="lineNum">      36</span>                 : with negative elements you should shift its values with [CUSTOM](CUSTOM.md) first. Each row must contain at least as many elements larger than zero as the number of</span>
+<span id="L37"><span class="lineNum">      37</span>                 : neighbors requested, otherwise the calculation stops with an error.</span>
+<span id="L38"><span class="lineNum">      38</span>                 : </span>
+<span id="L39"><span class="lineNum">      39</span>                 : The following input illustrates how to use this action in tandem with [DISTANCE_MATRIX](DISTANCE_MATRIX.md) to find the six</span>
+<span id="L40"><span class="lineNum">      40</span>                 : nearest atoms to each of the first 100 atoms in the input file:</span>
+<span id="L41"><span class="lineNum">      41</span>                 : </span>
+<span id="L42"><span class="lineNum">      42</span>                 : ```plumed</span>
+<span id="L43"><span class="lineNum">      43</span>                 : d1: DISTANCE_MATRIX GROUP=1-100</span>
+<span id="L44"><span class="lineNum">      44</span>                 : n: NEIGHBORS ARG=d1 NLOWEST=6</span>
+<span id="L45"><span class="lineNum">      45</span>                 : ```</span>
+<span id="L46"><span class="lineNum">      46</span>                 : </span>
+<span id="L47"><span class="lineNum">      47</span>                 : Alternatively, if you would like to use a [CONTACT_MATRIX](CONTACT_MATRIX.md) to do something similar you would do the following:</span>
+<span id="L48"><span class="lineNum">      48</span>                 : </span>
+<span id="L49"><span class="lineNum">      49</span>                 : ```plumed</span>
+<span id="L50"><span class="lineNum">      50</span>                 : c1: CONTACT_MATRIX GROUP=1-100 SWITCH={RATIONAL R_0=0.5}</span>
+<span id="L51"><span class="lineNum">      51</span>                 : n: NEIGHBORS ARG=c1 NHIGHEST=6</span>
+<span id="L52"><span class="lineNum">      52</span>                 : ```</span>
+<span id="L53"><span class="lineNum">      53</span>                 : </span>
+<span id="L54"><span class="lineNum">      54</span>                 : This command is useful for implementing alternatives to the symmatry functions that are defined by the shortcuts</span>
+<span id="L55"><span class="lineNum">      55</span>                 : in the module symfunc.  For example, suppose that you want to calculate a variant on the [TETRAHEDRAL](TETRAHEDRAL.md) symmetry function.</span>
+<span id="L56"><span class="lineNum">      56</span>                 : In this variant on the CV the coordination sphere around each central atom is not defined using a switching function.  Instead</span>
+<span id="L57"><span class="lineNum">      57</span>                 : this coordination sphere contains only the four nearest atoms.  You can implement this CV by using the following input:</span>
+<span id="L58"><span class="lineNum">      58</span>                 : </span>
+<span id="L59"><span class="lineNum">      59</span>                 : ```plumed</span>
+<span id="L60"><span class="lineNum">      60</span>                 : d1: DISTANCE_MATRIX GROUP=1-100 COMPONENTS</span>
+<span id="L61"><span class="lineNum">      61</span>                 : n: NEIGHBORS ARG=d1.w NLOWEST=4</span>
+<span id="L62"><span class="lineNum">      62</span>                 : f: CUSTOM ARG=n,d1.x,d1.y,d1.z,d1.w VAR=w,x,y,z,r PERIODIC=NO FUNC=w*(((x+y+z)/r)^3+((x-y-z)/r)^3+((-x+y-z)/r)^3+((-x-y+z)/r)^3)</span>
+<span id="L63"><span class="lineNum">      63</span>                 : ones: ONES SIZE=100</span>
+<span id="L64"><span class="lineNum">      64</span>                 : ucv: MATRIX_VECTOR_PRODUCT ARG=f,ones</span>
+<span id="L65"><span class="lineNum">      65</span>                 : cv: CUSTOM ARG=ucv PERIODIC=NO FUNC=x/4</span>
+<span id="L66"><span class="lineNum">      66</span>                 : ```</span>
+<span id="L67"><span class="lineNum">      67</span>                 : </span>
+<span id="L68"><span class="lineNum">      68</span>                 : You can even use these ideas with the functionality that is in the [volumes module](module_volumes.md) as shown below:</span>
+<span id="L69"><span class="lineNum">      69</span>                 : </span>
+<span id="L70"><span class="lineNum">      70</span>                 : ```plumed</span>
+<span id="L71"><span class="lineNum">      71</span>                 : # The atoms that are of interest</span>
+<span id="L72"><span class="lineNum">      72</span>                 : ow: GROUP ATOMS=1-16500</span>
+<span id="L73"><span class="lineNum">      73</span>                 : # Fixed virtual atom which serves as the probe volume's center (pos. in nm)</span>
+<span id="L74"><span class="lineNum">      74</span>                 : center: FIXEDATOM AT=2.5,2.5,2.5</span>
+<span id="L75"><span class="lineNum">      75</span>                 : # Vector in which element i is one if atom i is in sphere of interest and zero otherwise</span>
+<span id="L76"><span class="lineNum">      76</span>                 : sphere: INSPHERE ATOMS=ow CENTER=center RADIUS={GAUSSIAN D_0=0.5 R_0=0.01 D_MAX=0.52}</span>
+<span id="L77"><span class="lineNum">      77</span>                 : # The distance matrix</span>
+<span id="L78"><span class="lineNum">      78</span>                 : dmap: DISTANCE_MATRIX COMPONENTS GROUP=ow LINKCELL_CUTOFF=1.0 MASK=sphere</span>
+<span id="L79"><span class="lineNum">      79</span>                 : # Find the four nearest neighbors</span>
+<span id="L80"><span class="lineNum">      80</span>                 : acv_neigh: NEIGHBORS ARG=dmap.w NLOWEST=4 MASK=sphere</span>
+<span id="L81"><span class="lineNum">      81</span>                 : # Compute a function for the atoms that are in the first coordination sphere</span>
+<span id="L82"><span class="lineNum">      82</span>                 : acv_g8: GSYMFUNC_THREEBODY ...</span>
+<span id="L83"><span class="lineNum">      83</span>                 :   WEIGHT=acv_neigh ARG=dmap.x,dmap.y,dmap.z</span>
+<span id="L84"><span class="lineNum">      84</span>                 :   FUNCTION1={FUNC=(cos(ajik)+1/3)^2 LABEL=g8}</span>
+<span id="L85"><span class="lineNum">      85</span>                 :   MASK=sphere</span>
+<span id="L86"><span class="lineNum">      86</span>                 : ...</span>
+<span id="L87"><span class="lineNum">      87</span>                 : # Now compute the value of the function above for those atoms that are in the</span>
+<span id="L88"><span class="lineNum">      88</span>                 : # sphere of interest</span>
+<span id="L89"><span class="lineNum">      89</span>                 : acv: CUSTOM ARG=acv_g8.g8,sphere FUNC=y*(1-(3*x/8)) PERIODIC=NO</span>
+<span id="L90"><span class="lineNum">      90</span>                 : # And now compute the final average</span>
+<span id="L91"><span class="lineNum">      91</span>                 : acv_sum: SUM ARG=acv PERIODIC=NO</span>
+<span id="L92"><span class="lineNum">      92</span>                 : acv_norm: SUM ARG=sphere PERIODIC=NO</span>
+<span id="L93"><span class="lineNum">      93</span>                 : mean: CUSTOM ARG=acv_sum,acv_norm FUNC=x/y PERIODIC=NO</span>
+<span id="L94"><span class="lineNum">      94</span>                 : PRINT ARG=mean FILE=colvar</span>
+<span id="L95"><span class="lineNum">      95</span>                 : ```</span>
+<span id="L96"><span class="lineNum">      96</span>                 : </span>
+<span id="L97"><span class="lineNum">      97</span>                 : */</span>
+<span id="L98"><span class="lineNum">      98</span>                 : //+ENDPLUMEDOC</span>
+<span id="L99"><span class="lineNum">      99</span>                 : </span>
+<span id="L100"><span class="lineNum">     100</span>                 : namespace PLMD {</span>
+<span id="L101"><span class="lineNum">     101</span>                 : namespace adjmat {</span>
+<span id="L102"><span class="lineNum">     102</span>                 : </span>
+<span id="L103"><span class="lineNum">     103</span>                 : class NeighborsShortcut : public ActionShortcut {</span>
+<span id="L104"><span class="lineNum">     104</span>                 : public:</span>
+<span id="L105"><span class="lineNum">     105</span>                 :   static void registerKeywords( Keywords&amp; keys );</span>
+<span id="L106"><span class="lineNum">     106</span>                 :   explicit NeighborsShortcut(const ActionOptions&amp;);</span>
+<span id="L107"><span class="lineNum">     107</span>                 : };</span>
+<span id="L108"><span class="lineNum">     108</span>                 : </span>
+<span id="L109"><span class="lineNum">     109</span>                 : PLUMED_REGISTER_ACTION(NeighborsShortcut,&quot;NEIGHBORS&quot;)</span>
+<span id="L110"><span class="lineNum">     110</span>                 : </span>
+<span id="L111"><span class="lineNum">     111</span> <a href="#L134" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          53 : void NeighborsShortcut::registerKeywords( Keywords&amp; keys ) {</span></span>
+<span id="L112"><span class="lineNum">     112</span> <span class="tlaGNC">             53 :   ActionShortcut::registerKeywords( keys );</span></span>
+<span id="L113"><span class="lineNum">     113</span> <span class="tlaGNC">            106 :   keys.addInputKeyword(&quot;optional&quot;,&quot;MASK&quot;,&quot;vector&quot;,&quot;a vector that is used to used to determine which rows of the neighbors matrix to compute&quot;);</span></span>
+<span id="L114"><span class="lineNum">     114</span> <span class="tlaGNC">            106 :   keys.addInputKeyword(&quot;compulsory&quot;,&quot;ARG&quot;,&quot;matrix&quot;,&quot;the label of an adjacency/distance matrix that will be used to find the nearest neighbors&quot;);</span></span>
+<span id="L115"><span class="lineNum">     115</span> <span class="tlaGNC">             53 :   keys.add(&quot;compulsory&quot;,&quot;NLOWEST&quot;,&quot;0&quot;,&quot;in each row of the output matrix set the elements that correspond to the n lowest elements in each row of the input matrix equal to one&quot;);</span></span>
+<span id="L116"><span class="lineNum">     116</span> <span class="tlaGNC">             53 :   keys.add(&quot;compulsory&quot;,&quot;NHIGHEST&quot;,&quot;0&quot;,&quot;in each row of the output matrix set the elements that correspond to the n highest elements in each row of the input matrix equal to one&quot;);</span></span>
+<span id="L117"><span class="lineNum">     117</span> <span class="tlaGNC">            106 :   keys.setValueDescription(&quot;matrix&quot;,&quot;a matrix in which the ij element is one if the ij-element of the input matrix is one of the NLOWEST/NHIGHEST elements on that row of the input matrix and zero otherwise&quot;);</span></span>
+<span id="L118"><span class="lineNum">     118</span> <span class="tlaGNC">             53 :   keys.addActionNameSuffix(&quot;_1LOW&quot;);</span></span>
+<span id="L119"><span class="lineNum">     119</span> <span class="tlaGNC">             53 :   keys.addActionNameSuffix(&quot;_NLOW&quot;);</span></span>
+<span id="L120"><span class="lineNum">     120</span> <span class="tlaGNC">             53 :   keys.addActionNameSuffix(&quot;_1HIGH&quot;);</span></span>
+<span id="L121"><span class="lineNum">     121</span> <span class="tlaGNC">             53 :   keys.addActionNameSuffix(&quot;_NHIGH&quot;);</span></span>
+<span id="L122"><span class="lineNum">     122</span> <span class="tlaGNC">             53 : }</span></span>
+<span id="L123"><span class="lineNum">     123</span>                 : </span>
+<span id="L124"><span class="lineNum">     124</span> <span class="tlaGNC">             19 : NeighborsShortcut::NeighborsShortcut(const ActionOptions&amp; ao):</span></span>
+<span id="L125"><span class="lineNum">     125</span>                 :   Action(ao),</span>
+<span id="L126"><span class="lineNum">     126</span> <span class="tlaGNC">             19 :   ActionShortcut(ao) {</span></span>
+<span id="L127"><span class="lineNum">     127</span>                 :   unsigned nlow;</span>
+<span id="L128"><span class="lineNum">     128</span> <span class="tlaGNC">             19 :   parse(&quot;NLOWEST&quot;,nlow);</span></span>
+<span id="L129"><span class="lineNum">     129</span>                 :   unsigned nhigh;</span>
+<span id="L130"><span class="lineNum">     130</span> <span class="tlaGNC">             19 :   parse(&quot;NHIGHEST&quot;,nhigh);</span></span>
+<span id="L131"><span class="lineNum">     131</span> <span class="tlaGNC">             19 :   if( nlow==0 &amp;&amp; nhigh==0 ) {</span></span>
+<span id="L132"><span class="lineNum">     132</span> <a href="#L135" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     error(&quot;missing NLOWEST or NHIGHEST keyword one of these two keywords must be set in input&quot;);</span></span>
+<span id="L133"><span class="lineNum">     133</span>                 :   }</span>
+<span id="L134"><span class="lineNum">     134</span> <a href="#L137" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          19 :   if( nlow&gt;0 &amp;&amp; nhigh&gt;0 ) {</span></span>
+<span id="L135"><span class="lineNum">     135</span> <a href="#L154" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     error(&quot;should only be one of NLOWEST or NHIGHEST set in input&quot;);</span></span>
+<span id="L136"><span class="lineNum">     136</span>                 :   }</span>
+<span id="L137"><span class="lineNum">     137</span> <a href="#L156" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          19 :   if( nlow==1 ) {</span></span>
+<span id="L138"><span class="lineNum">     138</span> <span class="tlaGNC">             12 :     log.printf(&quot;  output matrix will have non-zero values for elements that correspond to the %d lowest elements in each row of the input matrix\n&quot;,nlow);</span></span>
+<span id="L139"><span class="lineNum">     139</span> <span class="tlaGNC">             24 :     readInputLine( getShortcutLabel() + &quot;: NEIGHBORS_1LOW N=1 &quot; + convertInputLineToString() );</span></span>
+<span id="L140"><span class="lineNum">     140</span> <span class="tlaGNC">              7 :   } else if( nlow&gt;1 ) {</span></span>
+<span id="L141"><span class="lineNum">     141</span>                 :     std::string str_n;</span>
+<span id="L142"><span class="lineNum">     142</span> <span class="tlaGNC">              4 :     Tools::convert( nlow, str_n );</span></span>
+<span id="L143"><span class="lineNum">     143</span> <span class="tlaGNC">              4 :     log.printf(&quot;  output matrix will have non-zero values for elements that correspond to the %d lowest elements in each row of the input matrix\n&quot;,nlow);</span></span>
+<span id="L144"><span class="lineNum">     144</span> <span class="tlaGNC">             12 :     readInputLine( getShortcutLabel() + &quot;: NEIGHBORS_NLOW N=&quot; + str_n + &quot; &quot; + convertInputLineToString() );</span></span>
+<span id="L145"><span class="lineNum">     145</span> <span class="tlaGNC">              3 :   } else if( nhigh==1 ) {</span></span>
+<span id="L146"><span class="lineNum">     146</span> <span class="tlaGNC">              1 :     log.printf(&quot;  output matrix will have non-zero values for elements that correspond to the %d highest elements in each row of the input matrix\n&quot;,nhigh);</span></span>
+<span id="L147"><span class="lineNum">     147</span> <span class="tlaGNC">              2 :     readInputLine( getShortcutLabel() + &quot;: NEIGHBORS_1HIGH N=1 &quot; + convertInputLineToString() );</span></span>
+<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC">              2 :   } else if( nhigh&gt;1 ) {</span></span>
+<span id="L149"><span class="lineNum">     149</span>                 :     std::string str_n;</span>
+<span id="L150"><span class="lineNum">     150</span> <span class="tlaGNC">              2 :     Tools::convert( nhigh, str_n );</span></span>
+<span id="L151"><span class="lineNum">     151</span> <span class="tlaGNC">              2 :     log.printf(&quot;  output matrix will have non-zero values for elements that correspond to the %d highest elements in each row of the input matrix\n&quot;,nhigh);</span></span>
+<span id="L152"><span class="lineNum">     152</span> <span class="tlaGNC">              6 :     readInputLine( getShortcutLabel() + &quot;: NEIGHBORS_NHIGH N=&quot; + str_n + &quot; &quot; + convertInputLineToString() );</span></span>
+<span id="L153"><span class="lineNum">     153</span>                 :   } else {</span>
+<span id="L154"><span class="lineNum">     154</span> <a href="#L195" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     error(&quot;do not know what I am supposed to do&quot;);</span></span>
+<span id="L155"><span class="lineNum">     155</span>                 :   }</span>
+<span id="L156"><span class="lineNum">     156</span> <a href="#L197" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          19 : }</span></span>
+<span id="L157"><span class="lineNum">     157</span>                 : </span>
+<span id="L158"><span class="lineNum">     158</span>                 : class NeighborCalcInput {</span>
+<span id="L159"><span class="lineNum">     159</span>                 : public:</span>
+<span id="L160"><span class="lineNum">     160</span>                 :   unsigned number;</span>
+<span id="L161"><span class="lineNum">     161</span>                 :   unsigned nind;</span>
+<span id="L162"><span class="lineNum">     162</span>                 :   unsigned ncols;</span>
+<span id="L163"><span class="lineNum">     163</span>                 :   unsigned nbonds;</span>
+<span id="L164"><span class="lineNum">     164</span>                 :   View&lt;const double&gt; matrow;</span>
+<span id="L165"><span class="lineNum">     165</span>                 :   View&lt;const std::size_t&gt; bookrow;</span>
+<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">           5043 :   NeighborCalcInput( unsigned task_index,</span></span>
+<span id="L167"><span class="lineNum">     167</span>                 :                      unsigned n,</span>
+<span id="L168"><span class="lineNum">     168</span>                 :                      const ArgumentBookeepingHolder&amp; arg,</span>
+<span id="L169"><span class="lineNum">     169</span> <span class="tlaGNC">           5043 :                      double* d ):</span></span>
+<span id="L170"><span class="lineNum">     170</span> <span class="tlaGNC">           5043 :     number(n),</span></span>
+<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">           5043 :     nind(0),</span></span>
+<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">           5043 :     ncols(arg.ncols),</span></span>
+<span id="L173"><span class="lineNum">     173</span> <span class="tlaGNC">           5043 :     nbonds(arg.bookeeping[task_index*(1+ncols)]),</span></span>
+<span id="L174"><span class="lineNum">     174</span> <span class="tlaGNC">           5043 :     matrow( d + task_index*ncols, nbonds ),</span></span>
+<span id="L175"><span class="lineNum">     175</span> <span class="tlaGNC">           5043 :     bookrow( arg.bookeeping.data() + task_index*(1+ncols)+1, nbonds ) {</span></span>
+<span id="L176"><span class="lineNum">     176</span> <span class="tlaGNC">        1018832 :     for(unsigned i=0; i&lt;nbonds; ++i) {</span></span>
+<span id="L177"><span class="lineNum">     177</span> <span class="tlaGNC">        1013789 :       if( matrow[i]&lt;epsilon ) {</span></span>
+<span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">            666 :         continue ;</span></span>
+<span id="L179"><span class="lineNum">     179</span>                 :       }</span>
+<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">        1013123 :       nind++;</span></span>
+<span id="L181"><span class="lineNum">     181</span>                 :     }</span>
+<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">           5043 :     if( number&gt;nind ) {</span></span>
+<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">             25 :       plumed_merror(&quot;row &quot; + std::to_string(task_index+1) + &quot; of the input matrix has &quot; + std::to_string(nind)</span></span>
+<span id="L184"><span class="lineNum">     184</span>                 :                     + &quot; elements larger than zero, but &quot; + std::to_string(number) + &quot; neighbors were requested. &quot;</span>
+<span id="L185"><span class="lineNum">     185</span>                 :                     &quot;The input matrix of NEIGHBORS should not have negative elements (e.g. it should contain distances or the weights of a contact matrix)&quot;);</span>
+<span id="L186"><span class="lineNum">     186</span>                 :     }</span>
+<span id="L187"><span class="lineNum">     187</span> <span class="tlaGNC">           5038 :   }</span></span>
+<span id="L188"><span class="lineNum">     188</span>                 :   void getSortedData( std::vector&lt;std::pair&lt;double,unsigned&gt; &gt;&amp; rows ) const ;</span>
+<span id="L189"><span class="lineNum">     189</span>                 : };</span>
+<span id="L190"><span class="lineNum">     190</span>                 : </span>
+<span id="L191"><span class="lineNum">     191</span> <span class="tlaGNC">           2562 : void NeighborCalcInput::getSortedData( std::vector&lt;std::pair&lt;double,unsigned&gt; &gt;&amp; rows ) const {</span></span>
+<span id="L192"><span class="lineNum">     192</span>                 :   unsigned n=0;</span>
+<span id="L193"><span class="lineNum">     193</span> <span class="tlaGNC">         758432 :   for(unsigned i=0; i&lt;nbonds; ++i) {</span></span>
+<span id="L194"><span class="lineNum">     194</span> <span class="tlaGNC">         755870 :     if( matrow[i]&lt;epsilon ) {</span></span>
+<span id="L195"><span class="lineNum">     195</span> <a href="#L323" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       continue ;</span></span>
+<span id="L196"><span class="lineNum">     196</span>                 :     }</span>
+<span id="L197"><span class="lineNum">     197</span> <a href="#L325" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">      755870 :     rows[n].first=matrow[i];</span></span>
+<span id="L198"><span class="lineNum">     198</span> <span class="tlaGNC">         755870 :     rows[n].second=bookrow[i];</span></span>
+<span id="L199"><span class="lineNum">     199</span> <span class="tlaGNC">         755870 :     n++;</span></span>
+<span id="L200"><span class="lineNum">     200</span>                 :   }</span>
+<span id="L201"><span class="lineNum">     201</span> <span class="tlaGNC">           2562 :   std::sort( rows.begin(), rows.end() );</span></span>
+<span id="L202"><span class="lineNum">     202</span> <span class="tlaGNC">           2562 : }</span></span>
+<span id="L203"><span class="lineNum">     203</span>                 : </span>
+<span id="L204"><span class="lineNum">     204</span>                 : class OneLowInput {</span>
+<span id="L205"><span class="lineNum">     205</span>                 : public:</span>
+<span id="L206"><span class="lineNum">     206</span>                 :   unsigned number;</span>
+<span id="L207"><span class="lineNum">     207</span>                 :   static void calculate( const NeighborCalcInput&amp; input, View&lt;double&gt;&amp; output );</span>
+<span id="L208"><span class="lineNum">     208</span>                 : };</span>
+<span id="L209"><span class="lineNum">     209</span>                 : </span>
+<span id="L210"><span class="lineNum">     210</span> <span class="tlaGNC">           2451 : void OneLowInput::calculate( const NeighborCalcInput&amp; input, View&lt;double&gt;&amp; output ) {</span></span>
+<span id="L211"><span class="lineNum">     211</span>                 :   // all the stored elements are considered, including those that are zero</span>
+<span id="L212"><span class="lineNum">     212</span>                 :   // (e.g. the dissimilarity between a landmark and itself in VORONOI)</span>
+<span id="L213"><span class="lineNum">     213</span> <span class="tlaGNC">           2451 :   unsigned nv = input.bookrow[0];</span></span>
+<span id="L214"><span class="lineNum">     214</span> <span class="tlaGNC">           2451 :   double min = input.matrow[0];</span></span>
+<span id="L215"><span class="lineNum">     215</span> <span class="tlaGNC">         257169 :   for(unsigned i=1; i&lt;input.nbonds; ++i) {</span></span>
+<span id="L216"><span class="lineNum">     216</span> <span class="tlaGNC">         254718 :     if( input.matrow[i]&lt;min ) {</span></span>
+<span id="L217"><span class="lineNum">     217</span>                 :       min = input.matrow[i];</span>
+<span id="L218"><span class="lineNum">     218</span> <span class="tlaGNC">           6390 :       nv = input.bookrow[i];</span></span>
+<span id="L219"><span class="lineNum">     219</span>                 :     }</span>
+<span id="L220"><span class="lineNum">     220</span>                 :   }</span>
+<span id="L221"><span class="lineNum">     221</span> <span class="tlaGNC">           2451 :   output[0] = nv;</span></span>
+<span id="L222"><span class="lineNum">     222</span> <span class="tlaGNC">           2451 : }</span></span>
+<span id="L223"><span class="lineNum">     223</span>                 : </span>
+<span id="L224"><span class="lineNum">     224</span>                 : class NLowInput {</span>
+<span id="L225"><span class="lineNum">     225</span>                 : public:</span>
+<span id="L226"><span class="lineNum">     226</span>                 :   unsigned number;</span>
+<span id="L227"><span class="lineNum">     227</span>                 :   static void calculate( const NeighborCalcInput&amp; input, View&lt;double&gt;&amp; output );</span>
+<span id="L228"><span class="lineNum">     228</span>                 : };</span>
+<span id="L229"><span class="lineNum">     229</span>                 : </span>
+<span id="L230"><span class="lineNum">     230</span> <span class="tlaGNC">           2537 : void NLowInput::calculate( const NeighborCalcInput&amp; input, View&lt;double&gt;&amp; output ) {</span></span>
+<span id="L231"><span class="lineNum">     231</span> <span class="tlaGNC">           2537 :   std::vector&lt;std::pair&lt;double,unsigned&gt; &gt; rows( input.nind );</span></span>
+<span id="L232"><span class="lineNum">     232</span> <span class="tlaGNC">           2537 :   input.getSortedData( rows );</span></span>
+<span id="L233"><span class="lineNum">     233</span>                 : </span>
+<span id="L234"><span class="lineNum">     234</span> <span class="tlaGNC">          16660 :   for(unsigned i=0; i&lt;input.number; ++i) {</span></span>
+<span id="L235"><span class="lineNum">     235</span> <span class="tlaGNC">          14123 :     output[i] = rows[i].second;</span></span>
+<span id="L236"><span class="lineNum">     236</span>                 :   }</span>
+<span id="L237"><span class="lineNum">     237</span> <span class="tlaGNC">           2537 : }</span></span>
+<span id="L238"><span class="lineNum">     238</span>                 : </span>
+<span id="L239"><span class="lineNum">     239</span>                 : class OneHighInput {</span>
+<span id="L240"><span class="lineNum">     240</span>                 : public:</span>
+<span id="L241"><span class="lineNum">     241</span>                 :   unsigned number;</span>
+<span id="L242"><span class="lineNum">     242</span>                 :   static void calculate( const NeighborCalcInput&amp; input, View&lt;double&gt;&amp; output );</span>
+<span id="L243"><span class="lineNum">     243</span>                 : };</span>
+<span id="L244"><span class="lineNum">     244</span>                 : </span>
+<span id="L245"><span class="lineNum">     245</span> <span class="tlaGNC">             25 : void OneHighInput::calculate( const NeighborCalcInput&amp; input, View&lt;double&gt;&amp; output ) {</span></span>
+<span id="L246"><span class="lineNum">     246</span> <span class="tlaGNC">             25 :   unsigned nv = input.bookrow[0];</span></span>
+<span id="L247"><span class="lineNum">     247</span> <span class="tlaGNC">             25 :   double max = input.matrow[0];</span></span>
+<span id="L248"><span class="lineNum">     248</span> <span class="tlaGNC">            625 :   for(unsigned i=1; i&lt;input.nbonds; ++i) {</span></span>
+<span id="L249"><span class="lineNum">     249</span> <span class="tlaGNC">            600 :     if( input.matrow[i]&gt;max ) {</span></span>
+<span id="L250"><span class="lineNum">     250</span>                 :       max = input.matrow[i];</span>
+<span id="L251"><span class="lineNum">     251</span> <span class="tlaGNC">             62 :       nv = input.bookrow[i];</span></span>
+<span id="L252"><span class="lineNum">     252</span>                 :     }</span>
+<span id="L253"><span class="lineNum">     253</span>                 :   }</span>
+<span id="L254"><span class="lineNum">     254</span> <span class="tlaGNC">             25 :   output[0] = nv;</span></span>
+<span id="L255"><span class="lineNum">     255</span> <span class="tlaGNC">             25 : }</span></span>
+<span id="L256"><span class="lineNum">     256</span>                 : </span>
+<span id="L257"><span class="lineNum">     257</span>                 : class NHighInput {</span>
+<span id="L258"><span class="lineNum">     258</span>                 : public:</span>
+<span id="L259"><span class="lineNum">     259</span>                 :   unsigned number;</span>
+<span id="L260"><span class="lineNum">     260</span>                 :   static void calculate( const NeighborCalcInput&amp; input, View&lt;double&gt;&amp; output );</span>
+<span id="L261"><span class="lineNum">     261</span>                 : };</span>
+<span id="L262"><span class="lineNum">     262</span>                 : </span>
+<span id="L263"><span class="lineNum">     263</span> <span class="tlaGNC">             25 : void NHighInput::calculate( const NeighborCalcInput&amp; input, View&lt;double&gt;&amp; output ) {</span></span>
+<span id="L264"><span class="lineNum">     264</span> <span class="tlaGNC">             25 :   std::vector&lt;std::pair&lt;double,unsigned&gt; &gt; rows( input.nind );</span></span>
+<span id="L265"><span class="lineNum">     265</span> <span class="tlaGNC">             25 :   input.getSortedData( rows );</span></span>
+<span id="L266"><span class="lineNum">     266</span>                 : </span>
+<span id="L267"><span class="lineNum">     267</span> <span class="tlaGNC">            100 :   for(unsigned i=0; i&lt;input.number; ++i) {</span></span>
+<span id="L268"><span class="lineNum">     268</span> <span class="tlaGNC">             75 :     output[i] = rows[input.nind-1-i].second;</span></span>
+<span id="L269"><span class="lineNum">     269</span>                 :   }</span>
+<span id="L270"><span class="lineNum">     270</span> <span class="tlaGNC">             25 : }</span></span>
+<span id="L271"><span class="lineNum">     271</span>                 : </span>
+<span id="L272"><span class="lineNum">     272</span>                 : template &lt;class T&gt;</span>
+<span id="L273"><span class="lineNum">     273</span>                 : class Neighbors : public ActionWithVector {</span>
+<span id="L274"><span class="lineNum">     274</span>                 : public:</span>
+<span id="L275"><span class="lineNum">     275</span>                 :   using input_type = T;</span>
+<span id="L276"><span class="lineNum">     276</span>                 :   using PTM = ParallelTaskManager&lt;Neighbors&lt;T&gt;&gt;;</span>
+<span id="L277"><span class="lineNum">     277</span>                 :   typedef typename PTM::ParallelActionsInput ParallelActionsInput;</span>
+<span id="L278"><span class="lineNum">     278</span>                 :   typedef typename PTM::ParallelActionsOutput ParallelActionsOutput;</span>
+<span id="L279"><span class="lineNum">     279</span>                 : private:</span>
+<span id="L280"><span class="lineNum">     280</span>                 : /// The parallel task manager</span>
+<span id="L281"><span class="lineNum">     281</span>                 :   PTM taskmanager;</span>
+<span id="L282"><span class="lineNum">     282</span>                 : public:</span>
+<span id="L283"><span class="lineNum">     283</span>                 :   static void registerKeywords( Keywords&amp; keys );</span>
+<span id="L284"><span class="lineNum">     284</span>                 :   explicit Neighbors(const ActionOptions&amp;);</span>
+<span id="L285"><span class="lineNum">     285</span>                 :   unsigned getNumberOfDerivatives() override;</span>
+<span id="L286"><span class="lineNum">     286</span>                 :   void turnOnDerivatives() override ;</span>
+<span id="L287"><span class="lineNum">     287</span>                 :   void transferStashToValues( const std::vector&lt;unsigned&gt;&amp; partialTaskList, const std::vector&lt;double&gt;&amp; stash ) override ;</span>
+<span id="L288"><span class="lineNum">     288</span>                 :   void prepare() override ;</span>
+<span id="L289"><span class="lineNum">     289</span>                 :   void calculate() override ;</span>
+<span id="L290"><span class="lineNum">     290</span>                 :   static void performTask( std::size_t task_index,</span>
+<span id="L291"><span class="lineNum">     291</span>                 :                            const T&amp; actiondata,</span>
+<span id="L292"><span class="lineNum">     292</span>                 :                            ParallelActionsInput&amp; input,</span>
+<span id="L293"><span class="lineNum">     293</span>                 :                            ParallelActionsOutput&amp; output );</span>
+<span id="L294"><span class="lineNum">     294</span>                 : };</span>
+<span id="L295"><span class="lineNum">     295</span>                 : </span>
+<span id="L296"><span class="lineNum">     296</span>                 : typedef Neighbors&lt;OneLowInput&gt; olinp;</span>
+<span id="L297"><span class="lineNum">     297</span>                 : PLUMED_REGISTER_ACTION(olinp,&quot;NEIGHBORS_1LOW&quot;)</span>
+<span id="L298"><span class="lineNum">     298</span>                 : typedef Neighbors&lt;NLowInput&gt; nlinp;</span>
+<span id="L299"><span class="lineNum">     299</span>                 : PLUMED_REGISTER_ACTION(nlinp,&quot;NEIGHBORS_NLOW&quot;)</span>
+<span id="L300"><span class="lineNum">     300</span>                 : typedef Neighbors&lt;OneHighInput&gt; ohinp;</span>
+<span id="L301"><span class="lineNum">     301</span>                 : PLUMED_REGISTER_ACTION(ohinp,&quot;NEIGHBORS_1HIGH&quot;)</span>
+<span id="L302"><span class="lineNum">     302</span>                 : typedef Neighbors&lt;NHighInput&gt; nhinp;</span>
+<span id="L303"><span class="lineNum">     303</span>                 : PLUMED_REGISTER_ACTION(nhinp,&quot;NEIGHBORS_NHIGH&quot;)</span>
+<span id="L304"><span class="lineNum">     304</span>                 : </span>
+<span id="L305"><span class="lineNum">     305</span>                 : template &lt;class T&gt;</span>
+<span id="L306"><span class="lineNum">     306</span> <span class="tlaGNC">            122 : void Neighbors&lt;T&gt;::registerKeywords( Keywords&amp; keys ) {</span></span>
+<span id="L307"><span class="lineNum">     307</span> <span class="tlaGNC">            122 :   ActionWithVector::registerKeywords( keys );</span></span>
+<span id="L308"><span class="lineNum">     308</span> <span class="tlaGNC">            122 :   keys.setDisplayName(&quot;NEIGHBORS&quot;);</span></span>
+<span id="L309"><span class="lineNum">     309</span> <span class="tlaGNC">            244 :   keys.addInputKeyword(&quot;optional&quot;,&quot;MASK&quot;,&quot;vector&quot;,&quot;a vector that is used to used to determine which rows of the neighbors matrix to compute&quot;);</span></span>
+<span id="L310"><span class="lineNum">     310</span> <span class="tlaGNC">            244 :   keys.addInputKeyword(&quot;compulsory&quot;,&quot;ARG&quot;,&quot;matrix&quot;,&quot;the label of an adjacency/distance matrix that will be used to find the nearest neighbors&quot;);</span></span>
+<span id="L311"><span class="lineNum">     311</span> <span class="tlaGNC">            122 :   keys.add(&quot;compulsory&quot;,&quot;N&quot;,&quot;the number of non-zero elements in each row of the output matrix&quot;);</span></span>
+<span id="L312"><span class="lineNum">     312</span> <span class="tlaGNC">            244 :   keys.setValueDescription(&quot;matrix&quot;,&quot;a matrix in which the ij element is one if the ij-element of the input matrix is one of the NLOWEST/NHIGHEST elements on that row of the input matrix and zero otherwise&quot;);</span></span>
+<span id="L313"><span class="lineNum">     313</span> <span class="tlaGNC">            122 :   PTM::registerKeywords( keys );</span></span>
+<span id="L314"><span class="lineNum">     314</span> <span class="tlaGNC">            122 : }</span></span>
+<span id="L315"><span class="lineNum">     315</span>                 : </span>
+<span id="L316"><span class="lineNum">     316</span>                 : template &lt;class T&gt;</span>
+<span id="L317"><span class="lineNum">     317</span> <span class="tlaGNC">             19 : Neighbors&lt;T&gt;::Neighbors(const ActionOptions&amp;ao):</span></span>
+<span id="L318"><span class="lineNum">     318</span>                 :   Action(ao),</span>
+<span id="L319"><span class="lineNum">     319</span>                 :   ActionWithVector(ao),</span>
+<span id="L320"><span class="lineNum">     320</span> <span class="tlaGNC">             19 :   taskmanager(this) {</span></span>
+<span id="L321"><span class="lineNum">     321</span>                 :   unsigned nargs = getNumberOfArguments();</span>
+<span id="L322"><span class="lineNum">     322</span> <span class="tlaGNC">             19 :   if( getNumberOfMasks()&gt;0 ) {</span></span>
+<span id="L323"><span class="lineNum">     323</span> <a href="#L326" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     nargs = nargs - getNumberOfMasks();</span></span>
+<span id="L324"><span class="lineNum">     324</span>                 :   }</span>
+<span id="L325"><span class="lineNum">     325</span> <a href="#L328" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          19 :   if( nargs!=1 ) {</span></span>
+<span id="L326"><span class="lineNum">     326</span> <a href="#L329" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     error(&quot;found wrong number of arguments in input&quot;);</span></span>
+<span id="L327"><span class="lineNum">     327</span>                 :   }</span>
+<span id="L328"><span class="lineNum">     328</span> <a href="#L333" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          19 :   if( getPntrToArgument(0)-&gt;getRank()!=2 ) {</span></span>
+<span id="L329"><span class="lineNum">     329</span> <a href="#L346" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     error(&quot;input argument should be a matrix&quot;);</span></span>
+<span id="L330"><span class="lineNum">     330</span>                 :   }</span>
+<span id="L331"><span class="lineNum">     331</span>                 : </span>
+<span id="L332"><span class="lineNum">     332</span>                 :   T myinp;</span>
+<span id="L333"><span class="lineNum">     333</span> <a href="#L356" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          38 :   parse(&quot;N&quot;,myinp.number);</span></span>
+<span id="L334"><span class="lineNum">     334</span>                 :   // And get the shape</span>
+<span id="L335"><span class="lineNum">     335</span> <span class="tlaGNC">             19 :   std::vector&lt;std::size_t&gt; shape( getPntrToArgument(0)-&gt;getShape() );</span></span>
+<span id="L336"><span class="lineNum">     336</span> <span class="tlaGNC">             19 :   addValue( shape );</span></span>
+<span id="L337"><span class="lineNum">     337</span> <span class="tlaGNC">             19 :   setNotPeriodic();</span></span>
+<span id="L338"><span class="lineNum">     338</span> <span class="tlaGNC">             19 :   getPntrToComponent(0)-&gt;reshapeMatrixStore( myinp.number );</span></span>
+<span id="L339"><span class="lineNum">     339</span> <span class="tlaGNC">             19 :   getPntrToComponent(0)-&gt;setDerivativeIsZeroWhenValueIsZero();</span></span>
+<span id="L340"><span class="lineNum">     340</span>                 :   // Setup the parallel task manager</span>
+<span id="L341"><span class="lineNum">     341</span> <span class="tlaGNC">             19 :   taskmanager.setupParallelTaskManager( 0, 0 );</span></span>
+<span id="L342"><span class="lineNum">     342</span> <span class="tlaGNC">             19 :   taskmanager.setActionInput( myinp );</span></span>
+<span id="L343"><span class="lineNum">     343</span> <span class="tlaGNC">             19 : }</span></span>
+<span id="L344"><span class="lineNum">     344</span>                 : </span>
+<span id="L345"><span class="lineNum">     345</span>                 : template &lt;class T&gt;</span>
+<span id="L346"><span class="lineNum">     346</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 : void Neighbors&lt;T&gt;::turnOnDerivatives() {</span></span>
+<span id="L347"><span class="lineNum">     347</span> <span class="tlaUNC">              0 :   error(&quot;If the symmetry function can be calculated from distances only then the derivatives of a function that is computed with NEIGHBORS will be continuous. If you calculate angles between vectors or use the vectors directly then the symmetry function computed using NEIGHBORS is not continuous. Out of an abundance of caution we thus forbid forces for this action.  If you are interested on applying forces with this action email gareth.tribello@gmail.com&quot;);</span></span>
+<span id="L348"><span class="lineNum">     348</span>                 : }</span>
+<span id="L349"><span class="lineNum">     349</span>                 : </span>
+<span id="L350"><span class="lineNum">     350</span>                 : template &lt;class T&gt;</span>
+<span id="L351"><span class="lineNum">     351</span> <span class="tlaUNC">              0 : unsigned Neighbors&lt;T&gt;::getNumberOfDerivatives() {</span></span>
+<span id="L352"><span class="lineNum">     352</span> <span class="tlaUNC">              0 :   return 0;</span></span>
+<span id="L353"><span class="lineNum">     353</span>                 : }</span>
+<span id="L354"><span class="lineNum">     354</span>                 : </span>
+<span id="L355"><span class="lineNum">     355</span>                 : template &lt;class T&gt;</span>
+<span id="L356"><span class="lineNum">     356</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          58 : void Neighbors&lt;T&gt;::prepare() {</span></span>
+<span id="L357"><span class="lineNum">     357</span> <span class="tlaGNC">             58 :   ActionWithVector::prepare();</span></span>
+<span id="L358"><span class="lineNum">     358</span> <span class="tlaGNC">             58 :   Value* myval = getPntrToComponent(0);</span></span>
+<span id="L359"><span class="lineNum">     359</span> <span class="tlaGNC">             58 :   if( myval-&gt;getShape()[0]==getPntrToArgument(0)-&gt;getShape()[0]</span></span>
+<span id="L360"><span class="lineNum">     360</span> <span class="tlaGNC">             58 :       &amp;&amp; myval-&gt;getShape()[1]==getPntrToArgument(0)-&gt;getShape()[1] ) {</span></span>
+<span id="L361"><span class="lineNum">     361</span> <span class="tlaGNC">             46 :     return;</span></span>
+<span id="L362"><span class="lineNum">     362</span>                 :   }</span>
+<span id="L363"><span class="lineNum">     363</span> <span class="tlaGNC">             12 :   std::vector&lt;std::size_t&gt; shape( getPntrToArgument(0)-&gt;getShape() );</span></span>
+<span id="L364"><span class="lineNum">     364</span> <span class="tlaGNC">             12 :   myval-&gt;setShape(shape);</span></span>
+<span id="L365"><span class="lineNum">     365</span> <span class="tlaGNC">             12 :   myval-&gt;reshapeMatrixStore( taskmanager.getActionInput().number );</span></span>
+<span id="L366"><span class="lineNum">     366</span> <span class="tlaGNC">             12 : }</span></span>
+<span id="L367"><span class="lineNum">     367</span>                 : </span>
+<span id="L368"><span class="lineNum">     368</span>                 : template &lt;class T&gt;</span>
+<span id="L369"><span class="lineNum">     369</span> <span class="tlaGNC">             45 : void Neighbors&lt;T&gt;::calculate() {</span></span>
+<span id="L370"><span class="lineNum">     370</span> <span class="tlaGNC">             45 :   taskmanager.runAllTasks();</span></span>
+<span id="L371"><span class="lineNum">     371</span> <span class="tlaGNC">             44 : }</span></span>
+<span id="L372"><span class="lineNum">     372</span>                 : </span>
+<span id="L373"><span class="lineNum">     373</span>                 : template &lt;class T&gt;</span>
+<span id="L374"><span class="lineNum">     374</span> <span class="tlaGNC">           5043 : void Neighbors&lt;T&gt;::performTask( std::size_t task_index,</span></span>
+<span id="L375"><span class="lineNum">     375</span>                 :                                 const T&amp; actiondata,</span>
+<span id="L376"><span class="lineNum">     376</span>                 :                                 ParallelActionsInput&amp; input,</span>
+<span id="L377"><span class="lineNum">     377</span>                 :                                 ParallelActionsOutput&amp; output ) {</span>
+<span id="L378"><span class="lineNum">     378</span> <span class="tlaGNC">           5038 :   T::calculate( NeighborCalcInput( task_index,</span></span>
+<span id="L379"><span class="lineNum">     379</span> <span class="tlaGNC">           5043 :                                    actiondata.number,</span></span>
+<span id="L380"><span class="lineNum">     380</span> <span class="tlaGNC">          10081 :                                    ArgumentBookeepingHolder::create( 0, input ),</span></span>
+<span id="L381"><span class="lineNum">     381</span>                 :                                    input.inputdata ),</span>
+<span id="L382"><span class="lineNum">     382</span> <span class="tlaGNC">           5043 :                 output.values );</span></span>
+<span id="L383"><span class="lineNum">     383</span> <span class="tlaGNC">           5038 : }</span></span>
+<span id="L384"><span class="lineNum">     384</span>                 : </span>
+<span id="L385"><span class="lineNum">     385</span>                 : template &lt;class T&gt;</span>
+<span id="L386"><span class="lineNum">     386</span> <span class="tlaGNC">             44 : void Neighbors&lt;T&gt;::transferStashToValues( const std::vector&lt;unsigned&gt;&amp; partialTaskList, const std::vector&lt;double&gt;&amp; stash ) {</span></span>
+<span id="L387"><span class="lineNum">     387</span> <span class="tlaGNC">             44 :   Value* myval = getPntrToComponent(0);</span></span>
+<span id="L388"><span class="lineNum">     388</span>                 :   // All values are set equal to one</span>
+<span id="L389"><span class="lineNum">     389</span> <span class="tlaGNC">          16718 :   for(unsigned i=0; i&lt;myval-&gt;getNumberOfStoredValues(); ++i) {</span></span>
+<span id="L390"><span class="lineNum">     390</span> <span class="tlaGNC">          16674 :     myval-&gt;set( i, 1 );</span></span>
+<span id="L391"><span class="lineNum">     391</span>                 :   }</span>
+<span id="L392"><span class="lineNum">     392</span>                 : </span>
+<span id="L393"><span class="lineNum">     393</span>                 :   // And we set the bookeeping data from the data in the stash</span>
+<span id="L394"><span class="lineNum">     394</span>                 :   unsigned k=0;</span>
+<span id="L395"><span class="lineNum">     395</span> <span class="tlaGNC">             44 :   std::vector&lt;std::size_t&gt; rowindices( taskmanager.getActionInput().number );</span></span>
+<span id="L396"><span class="lineNum">     396</span> <span class="tlaGNC">           5082 :   for(unsigned i=0; i&lt;myval-&gt;getShape()[0]; ++i) {</span></span>
+<span id="L397"><span class="lineNum">     397</span> <span class="tlaGNC">          21712 :     for(unsigned j=0; j&lt;rowindices.size(); ++j) {</span></span>
+<span id="L398"><span class="lineNum">     398</span> <span class="tlaGNC">          16674 :       rowindices[j] = static_cast&lt;std::size_t&gt;( stash[k] );</span></span>
+<span id="L399"><span class="lineNum">     399</span> <span class="tlaGNC">          16674 :       ++k;</span></span>
+<span id="L400"><span class="lineNum">     400</span>                 :     }</span>
+<span id="L401"><span class="lineNum">     401</span> <span class="tlaGNC">           5038 :     myval-&gt;setRowIndices( i, rowindices );</span></span>
+<span id="L402"><span class="lineNum">     402</span>                 :   }</span>
+<span id="L403"><span class="lineNum">     403</span> <span class="tlaGNC">             44 : }</span></span>
+<span id="L404"><span class="lineNum">     404</span>                 : </span>
+<span id="L405"><span class="lineNum">     405</span>                 : }</span>
+<span id="L406"><span class="lineNum">     406</span>                 : }</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

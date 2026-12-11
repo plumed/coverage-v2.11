@@ -1,0 +1,305 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - symfunc/SMAC.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory symfunc">symfunc</a> - SMAC.cpp<span style="font-size: 80%;"> (source / <a href="SMAC.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">98.6&nbsp;%</td>
+            <td class="headerCovTableEntry">74</td>
+            <td class="headerCovTableEntry"><a href="#L122" title="goto first Hit line">73</a></td>
+            <td class="headerCovTableEntry"><a href="#L195" title="goto first Missed line">1</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">2</td>
+            <td class="headerCovTableEntry">2</td>
+            <td class="headerCovTableEntry"></td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2011-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #include &quot;core/ActionShortcut.h&quot;</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #include &quot;core/ActionRegister.h&quot;</span>
+<span id="L24"><span class="lineNum">      24</span>                 : #include &quot;core/ActionWithValue.h&quot;</span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &quot;core/PlumedMain.h&quot;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : #include &quot;core/ActionSet.h&quot;</span>
+<span id="L27"><span class="lineNum">      27</span>                 : #include &quot;multicolvar/MultiColvarShortcuts.h&quot;</span>
+<span id="L28"><span class="lineNum">      28</span>                 : </span>
+<span id="L29"><span class="lineNum">      29</span>                 : //+PLUMEDOC MCOLVAR SMAC</span>
+<span id="L30"><span class="lineNum">      30</span>                 : /*</span>
+<span id="L31"><span class="lineNum">      31</span>                 : Calculate the SMAC order parameter for a set of molecules</span>
+<span id="L32"><span class="lineNum">      32</span>                 : </span>
+<span id="L33"><span class="lineNum">      33</span>                 : This shortcut action provides a quantity that can be thought of as a [symmetry function](https://www.plumed-tutorials.org/lessons/23/001/data/SymmetryFunction.html) for molecules.</span>
+<span id="L34"><span class="lineNum">      34</span>                 : You can thus use it to detect whether the molecules in a sample are ordered in the way that they would expect to be ordered in the crystal. If you are using this CV you normally use</span>
+<span id="L35"><span class="lineNum">      35</span>                 : the [COM](COM.md) command to define centers of mass for your molecules and the [DISTANCE](DISTANCE.md) or [PLANE](PLANE.md) command to define each molecules orientation.  You can thus calculate</span>
+<span id="L36"><span class="lineNum">      36</span>                 : the relative orientation molecules $i$ and $j$ by calculating the torsional angle, $\theta_{ij}$, between the two molecular orientations around the vector $r_{ij}$ connecting the centers of</span>
+<span id="L37"><span class="lineNum">      37</span>                 : mass of the two molecules. The value of the molecular order parameter for molecule $i$ is thus calculated as:</span>
+<span id="L38"><span class="lineNum">      38</span>                 : </span>
+<span id="L39"><span class="lineNum">      39</span>                 : $$</span>
+<span id="L40"><span class="lineNum">      40</span>                 : s_i = frac{1-\gamma(c_i)}{c_i} \sum_j \sigma(|r_{ij}|) \sum_k K\left( \frac{\theta_{ij} - \phi_k}{b} \right) \qquad \textrm{where} \qquad c_i = \sum_j \sigma(|r_{ij}|)</span>
+<span id="L41"><span class="lineNum">      41</span>                 : $$</span>
+<span id="L42"><span class="lineNum">      42</span>                 : </span>
+<span id="L43"><span class="lineNum">      43</span>                 : In this expression $\sigma$ is a switching function that acts on the distance between the centers of mass of molecules $i$ and $j$. $c_i$ is thus the number of molecules that are within</span>
+<span id="L44"><span class="lineNum">      44</span>                 : a certain cutoff of molecule $i$ and $\gamma$ is another switching function that acts upon this quantity. This switching function ensures that the symmetry function is zero for atoms that are</span>
+<span id="L45"><span class="lineNum">      45</span>                 : regions where the density of molecules are low.  $K$ is then a kernel function with bandwidth $b$ that is centered at $\phi_k$.  The function above is thus only large if molecule $i$ is surrounded</span>
+<span id="L46"><span class="lineNum">      46</span>                 : by molecules whose relative orientations are as the user has requested by specifying $\phi_k$ parameters.</span>
+<span id="L47"><span class="lineNum">      47</span>                 : </span>
+<span id="L48"><span class="lineNum">      48</span>                 : The following example illustrates how the SMAC order parameter in PLUMED is used:</span>
+<span id="L49"><span class="lineNum">      49</span>                 : </span>
+<span id="L50"><span class="lineNum">      50</span>                 : ```plumed</span>
+<span id="L51"><span class="lineNum">      51</span>                 : m3: DISTANCES ...</span>
+<span id="L52"><span class="lineNum">      52</span>                 :    ATOMS1=9,10 LOCATION1=9</span>
+<span id="L53"><span class="lineNum">      53</span>                 :    ATOMS2=89,90 LOCATION2=89</span>
+<span id="L54"><span class="lineNum">      54</span>                 :    ATOMS3=473,474 LOCATION3=473</span>
+<span id="L55"><span class="lineNum">      55</span>                 :    ATOMS4=1161,1162 LOCATION4=1161</span>
+<span id="L56"><span class="lineNum">      56</span>                 :    ATOMS5=1521,1522 LOCATION5=1521</span>
+<span id="L57"><span class="lineNum">      57</span>                 :    ATOMS6=1593,1594 LOCATION6=1593</span>
+<span id="L58"><span class="lineNum">      58</span>                 :    ATOMS7=1601,1602 LOCATION7=1601</span>
+<span id="L59"><span class="lineNum">      59</span>                 :    ATOMS8=2201,2202 LOCATION8=2201</span>
+<span id="L60"><span class="lineNum">      60</span>                 :    COMPONENTS</span>
+<span id="L61"><span class="lineNum">      61</span>                 : ...</span>
+<span id="L62"><span class="lineNum">      62</span>                 : </span>
+<span id="L63"><span class="lineNum">      63</span>                 : s2: SMAC SPECIES=m3 KERNEL1={GAUSSIAN CENTER=0 SIGMA=0.480} KERNEL2={GAUSSIAN CENTER=pi SIGMA=0.480} SWITCH={RATIONAL R_0=0.6} MORE_THAN={RATIONAL R_0=0.7} SWITCH_COORD={EXP R_0=4}</span>
+<span id="L64"><span class="lineNum">      64</span>                 : </span>
+<span id="L65"><span class="lineNum">      65</span>                 : PRINT ARG=s2_morethan FILE=colvar</span>
+<span id="L66"><span class="lineNum">      66</span>                 : ```</span>
+<span id="L67"><span class="lineNum">      67</span>                 : </span>
+<span id="L68"><span class="lineNum">      68</span>                 : Here the orientations of the molecules are specified by calculating the vectors connecting pairs of atoms in the molecules.  The LOCATION keywords in the distance command are used to specify the</span>
+<span id="L69"><span class="lineNum">      69</span>                 : positions of the molecules from which the $r_{ij}$ vectors in the above expression are calculated.  The sum over $k$ in the above expression has two terms corresponding to the two Gaussian kernels</span>
+<span id="L70"><span class="lineNum">      70</span>                 : that have been specified using KERNEL keywords.  The SWITCH keyword has been used to specify the parameters of the switching function $\sigma$, while the SWITCH_COORD keyword has been used to specify</span>
+<span id="L71"><span class="lineNum">      71</span>                 : the parameters of the switching function $\gamma$.</span>
+<span id="L72"><span class="lineNum">      72</span>                 : </span>
+<span id="L73"><span class="lineNum">      73</span>                 : A vector of 8 values for $s_i$ is calculated.  The elements of this vector are transformed by a switching function that is one if the $s_i$ value is larger than 0.7.  The eight elements of the resulting vector</span>
+<span id="L74"><span class="lineNum">      74</span>                 : of transformed $s_i$ are then added together to determine the final quantity that is output to the colvar file.</span>
+<span id="L75"><span class="lineNum">      75</span>                 : </span>
+<span id="L76"><span class="lineNum">      76</span>                 : Incidentally, the authors who designed the SMAC symmetry function have forgotten what the letters in this acronym stand for.</span>
+<span id="L77"><span class="lineNum">      77</span>                 : </span>
+<span id="L78"><span class="lineNum">      78</span>                 : ## Working with two types of molecule</span>
+<span id="L79"><span class="lineNum">      79</span>                 : </span>
+<span id="L80"><span class="lineNum">      80</span>                 : You can use two different sets of vectors in the input to this action as shown below:</span>
+<span id="L81"><span class="lineNum">      81</span>                 : </span>
+<span id="L82"><span class="lineNum">      82</span>                 : ```plumed</span>
+<span id="L83"><span class="lineNum">      83</span>                 : m3: DISTANCES ...</span>
+<span id="L84"><span class="lineNum">      84</span>                 :    ATOMS1=9,10 LOCATION1=9</span>
+<span id="L85"><span class="lineNum">      85</span>                 :    ATOMS2=89,90 LOCATION2=89</span>
+<span id="L86"><span class="lineNum">      86</span>                 :    ATOMS3=473,474 LOCATION3=473</span>
+<span id="L87"><span class="lineNum">      87</span>                 :    ATOMS4=1161,1162 LOCATION4=1161</span>
+<span id="L88"><span class="lineNum">      88</span>                 :    COMPONENTS</span>
+<span id="L89"><span class="lineNum">      89</span>                 : ...</span>
+<span id="L90"><span class="lineNum">      90</span>                 : </span>
+<span id="L91"><span class="lineNum">      91</span>                 : m4: DISTANCES ...</span>
+<span id="L92"><span class="lineNum">      92</span>                 :    ATOMS1=1521,1522 LOCATION1=1521</span>
+<span id="L93"><span class="lineNum">      93</span>                 :    ATOMS2=1593,1594 LOCATION2=1593</span>
+<span id="L94"><span class="lineNum">      94</span>                 :    ATOMS3=1601,1602 LOCATION3=1601</span>
+<span id="L95"><span class="lineNum">      95</span>                 :    ATOMS4=2201,2202 LOCATION4=2201</span>
+<span id="L96"><span class="lineNum">      96</span>                 :    COMPONENTS</span>
+<span id="L97"><span class="lineNum">      97</span>                 : ...</span>
+<span id="L98"><span class="lineNum">      98</span>                 : </span>
+<span id="L99"><span class="lineNum">      99</span>                 : s2: SMAC SPECIESA=m3 SPECIESB=m4 KERNEL1={GAUSSIAN CENTER=0 SIGMA=0.480} KERNEL2={GAUSSIAN CENTER=pi SIGMA=0.480} SWITCH={RATIONAL R_0=0.6} MORE_THAN={RATIONAL R_0=0.7} SWITCH_COORD={EXP R_0=4}</span>
+<span id="L100"><span class="lineNum">     100</span>                 : </span>
+<span id="L101"><span class="lineNum">     101</span>                 : PRINT ARG=s2_morethan FILE=colvar</span>
+<span id="L102"><span class="lineNum">     102</span>                 : ```</span>
+<span id="L103"><span class="lineNum">     103</span>                 : </span>
+<span id="L104"><span class="lineNum">     104</span>                 : In this input the $s_i$ values defined using the equation above is evaluated for the four vectors that are specified in the DISTANCE action with label m3.  In evaluating the sum in that expression</span>
+<span id="L105"><span class="lineNum">     105</span>                 : we run over the four vectors that are specified in the action with label `m4` above.</span>
+<span id="L106"><span class="lineNum">     106</span>                 : </span>
+<span id="L107"><span class="lineNum">     107</span>                 : </span>
+<span id="L108"><span class="lineNum">     108</span>                 : */</span>
+<span id="L109"><span class="lineNum">     109</span>                 : //+ENDPLUMEDOC</span>
+<span id="L110"><span class="lineNum">     110</span>                 : </span>
+<span id="L111"><span class="lineNum">     111</span>                 : namespace PLMD {</span>
+<span id="L112"><span class="lineNum">     112</span>                 : namespace symfunc {</span>
+<span id="L113"><span class="lineNum">     113</span>                 : </span>
+<span id="L114"><span class="lineNum">     114</span>                 : class SMAC : public ActionShortcut {</span>
+<span id="L115"><span class="lineNum">     115</span>                 : public:</span>
+<span id="L116"><span class="lineNum">     116</span>                 :   static void registerKeywords(Keywords&amp; keys);</span>
+<span id="L117"><span class="lineNum">     117</span>                 :   explicit SMAC(const ActionOptions&amp;);</span>
+<span id="L118"><span class="lineNum">     118</span>                 : };</span>
+<span id="L119"><span class="lineNum">     119</span>                 : </span>
+<span id="L120"><span class="lineNum">     120</span>                 : PLUMED_REGISTER_ACTION(SMAC,&quot;SMAC&quot;)</span>
+<span id="L121"><span class="lineNum">     121</span>                 : </span>
+<span id="L122"><span class="lineNum">     122</span> <a href="#L197" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          41 : void SMAC::registerKeywords(Keywords&amp; keys) {</span></span>
+<span id="L123"><span class="lineNum">     123</span> <span class="tlaGNC">             41 :   ActionShortcut::registerKeywords( keys );</span></span>
+<span id="L124"><span class="lineNum">     124</span> <span class="tlaGNC">             41 :   keys.add(&quot;optional&quot;,&quot;SPECIES&quot;,&quot;the label of the DISTANCES or PLANES action that computes the orientations of the molecules for which you would like to compute SMAC.  The coordination sphere contains the same list of molecules if you use this keyword.&quot;);</span></span>
+<span id="L125"><span class="lineNum">     125</span> <span class="tlaGNC">             41 :   keys.add(&quot;optional&quot;,&quot;SPECIESA&quot;,&quot;the label of the DISTANCES or PLANES action that computes the orientations of the molecules for which you would like to compute SMAC.  This keyword must be used with SPECIESB.&quot;);</span></span>
+<span id="L126"><span class="lineNum">     126</span> <span class="tlaGNC">             41 :   keys.add(&quot;optional&quot;,&quot;SPECIESB&quot;,&quot;the label of the DISTANCES or PLANES action that computes the orientations of the molecules that should be considered as part of the coordination sphere.  This keyword must be used with SPECIESA.&quot;);</span></span>
+<span id="L127"><span class="lineNum">     127</span> <span class="tlaGNC">             41 :   keys.add(&quot;optional&quot;,&quot;SWITCH&quot;,&quot;This keyword is used if you want to employ an alternative to the continuous switching function defined above. &quot;</span></span>
+<span id="L128"><span class="lineNum">     128</span>                 :            &quot;The following provides information on the switching functions that are available. &quot;</span>
+<span id="L129"><span class="lineNum">     129</span>                 :            &quot;When this keyword is present you no longer need the NN, MM, D_0 and R_0 keywords.&quot;);</span>
+<span id="L130"><span class="lineNum">     130</span> <span class="tlaGNC">             82 :   keys.linkActionInDocs(&quot;SWITCH&quot;,&quot;LESS_THAN&quot;);</span></span>
+<span id="L131"><span class="lineNum">     131</span> <span class="tlaGNC">             41 :   keys.add(&quot;numbered&quot;,&quot;KERNEL&quot;,&quot;The kernels used in the function of the angle&quot;);</span></span>
+<span id="L132"><span class="lineNum">     132</span> <span class="tlaGNC">             41 :   keys.add(&quot;optional&quot;,&quot;SWITCH_COORD&quot;,&quot;This keyword is used to define the coordination switching function.&quot;);</span></span>
+<span id="L133"><span class="lineNum">     133</span> <span class="tlaGNC">             82 :   keys.linkActionInDocs(&quot;SWITCH_COORD&quot;,&quot;LESS_THAN&quot;);</span></span>
+<span id="L134"><span class="lineNum">     134</span> <span class="tlaGNC">             82 :   keys.reset_style(&quot;KERNEL&quot;,&quot;optional&quot;);</span></span>
+<span id="L135"><span class="lineNum">     135</span> <span class="tlaGNC">             82 :   keys.setValueDescription(&quot;vector&quot;,&quot;the value of the smac parameter for each of the input molecules&quot;);</span></span>
+<span id="L136"><span class="lineNum">     136</span> <span class="tlaGNC">             41 :   multicolvar::MultiColvarShortcuts::shortcutKeywords( keys );</span></span>
+<span id="L137"><span class="lineNum">     137</span> <span class="tlaGNC">             41 :   keys.needsAction(&quot;VSTACK&quot;);</span></span>
+<span id="L138"><span class="lineNum">     138</span> <span class="tlaGNC">             41 :   keys.needsAction(&quot;TRANSPOSE&quot;);</span></span>
+<span id="L139"><span class="lineNum">     139</span> <span class="tlaGNC">             41 :   keys.needsAction(&quot;CONTACT_MATRIX&quot;);</span></span>
+<span id="L140"><span class="lineNum">     140</span> <span class="tlaGNC">             41 :   keys.needsAction(&quot;TORSIONS_MATRIX&quot;);</span></span>
+<span id="L141"><span class="lineNum">     141</span> <span class="tlaGNC">             41 :   keys.needsAction(&quot;COMBINE&quot;);</span></span>
+<span id="L142"><span class="lineNum">     142</span> <span class="tlaGNC">             41 :   keys.needsAction(&quot;CUSTOM&quot;);</span></span>
+<span id="L143"><span class="lineNum">     143</span> <span class="tlaGNC">             41 :   keys.needsAction(&quot;ONES&quot;);</span></span>
+<span id="L144"><span class="lineNum">     144</span> <span class="tlaGNC">             41 :   keys.needsAction(&quot;MATRIX_VECTOR_PRODUCT&quot;);</span></span>
+<span id="L145"><span class="lineNum">     145</span> <span class="tlaGNC">             41 :   keys.needsAction(&quot;MORE_THAN&quot;);</span></span>
+<span id="L146"><span class="lineNum">     146</span> <span class="tlaGNC">             41 :   keys.addDOI(&quot;10.1016/j.ces.2014.08.032&quot;);</span></span>
+<span id="L147"><span class="lineNum">     147</span> <span class="tlaGNC">             41 :   keys.addDOI(&quot;10.1021/acs.jctc.6b01073&quot;);</span></span>
+<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC">             41 : }</span></span>
+<span id="L149"><span class="lineNum">     149</span>                 : </span>
+<span id="L150"><span class="lineNum">     150</span> <span class="tlaGNC">              8 : SMAC::SMAC(const ActionOptions&amp; ao):</span></span>
+<span id="L151"><span class="lineNum">     151</span>                 :   Action(ao),</span>
+<span id="L152"><span class="lineNum">     152</span> <span class="tlaGNC">              8 :   ActionShortcut(ao) {</span></span>
+<span id="L153"><span class="lineNum">     153</span>                 :   // Create the matrices</span>
+<span id="L154"><span class="lineNum">     154</span>                 :   std::string sw_input;</span>
+<span id="L155"><span class="lineNum">     155</span> <span class="tlaGNC">             16 :   parse(&quot;SWITCH&quot;,sw_input);</span></span>
+<span id="L156"><span class="lineNum">     156</span>                 :   std::string sp_lab, sp_laba;</span>
+<span id="L157"><span class="lineNum">     157</span> <span class="tlaGNC">              8 :   parse(&quot;SPECIES&quot;,sp_lab);</span></span>
+<span id="L158"><span class="lineNum">     158</span> <span class="tlaGNC">             16 :   parse(&quot;SPECIESA&quot;,sp_laba);</span></span>
+<span id="L159"><span class="lineNum">     159</span> <span class="tlaGNC">              8 :   if( sp_lab.length()&gt;0 ) {</span></span>
+<span id="L160"><span class="lineNum">     160</span> <span class="tlaGNC">             28 :     readInputLine( getShortcutLabel() + &quot;_vecs: VSTACK ARG=&quot; + sp_lab + &quot;.x,&quot; + sp_lab + &quot;.y,&quot; + sp_lab + &quot;.z&quot; );</span></span>
+<span id="L161"><span class="lineNum">     161</span> <span class="tlaGNC">             14 :     readInputLine( getShortcutLabel() + &quot;_vecsT: TRANSPOSE ARG=&quot; + getShortcutLabel() + &quot;_vecs&quot; );</span></span>
+<span id="L162"><span class="lineNum">     162</span> <span class="tlaGNC">             21 :     readInputLine( getShortcutLabel() + &quot;_cmap: CONTACT_MATRIX GROUP=&quot; + sp_lab + &quot; SWITCH={&quot; + sw_input + &quot;}&quot;);</span></span>
+<span id="L163"><span class="lineNum">     163</span> <span class="tlaGNC">             49 :     readInputLine( getShortcutLabel() + &quot;_tpmat: TORSIONS_MATRIX ARG=&quot; + getShortcutLabel() + &quot;_vecs,&quot; + getShortcutLabel() + &quot;_vecsT POSITIONS1=&quot; + sp_lab + &quot; POSITIONS2=&quot; + sp_lab + &quot; MASK=&quot; + getShortcutLabel() + &quot;_cmap&quot;);</span></span>
+<span id="L164"><span class="lineNum">     164</span> <span class="tlaGNC">              1 :   } else if( sp_laba.length()&gt;0 ) {</span></span>
+<span id="L165"><span class="lineNum">     165</span>                 :     std::string sp_labb;</span>
+<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">              1 :     parse(&quot;SPECIESB&quot;,sp_labb);</span></span>
+<span id="L167"><span class="lineNum">     167</span> <span class="tlaGNC">              4 :     readInputLine( getShortcutLabel() + &quot;_vecsa: VSTACK ARG=&quot; + sp_laba + &quot;.x,&quot; + sp_laba + &quot;.y,&quot; + sp_laba + &quot;.z&quot; );</span></span>
+<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">              4 :     readInputLine( getShortcutLabel() + &quot;_vecsb: VSTACK ARG=&quot; + sp_labb + &quot;.x,&quot; + sp_labb + &quot;.y,&quot; + sp_labb + &quot;.z&quot; );</span></span>
+<span id="L169"><span class="lineNum">     169</span> <span class="tlaGNC">              2 :     readInputLine( getShortcutLabel() + &quot;_vecsbT: TRANSPOSE ARG=&quot; + getShortcutLabel() + &quot;_vecsb&quot; );</span></span>
+<span id="L170"><span class="lineNum">     170</span> <span class="tlaGNC">              4 :     readInputLine( getShortcutLabel() + &quot;_cmap: CONTACT_MATRIX GROUPA=&quot; + sp_laba + &quot; GROUPB=&quot; + sp_labb + &quot; SWITCH={&quot; + sw_input + &quot;}&quot;);</span></span>
+<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">              7 :     readInputLine( getShortcutLabel() + &quot;_tpmat: TORSIONS_MATRIX ARG=&quot; + getShortcutLabel() + &quot;_vecsa,&quot; + getShortcutLabel() + &quot;_vecsbT POSITIONS1=&quot; + sp_laba + &quot; POSITIONS2=&quot; + sp_labb + &quot; MASK=&quot; + getShortcutLabel() + &quot;_cmap&quot;);</span></span>
+<span id="L172"><span class="lineNum">     172</span>                 :   }</span>
+<span id="L173"><span class="lineNum">     173</span>                 :   // Now need the Gaussians</span>
+<span id="L174"><span class="lineNum">     174</span> <span class="tlaGNC">              8 :   std::string kmap_input= getShortcutLabel() + &quot;_ksum: COMBINE MASK=&quot; + getShortcutLabel() + &quot;_cmap PERIODIC=NO&quot;;</span></span>
+<span id="L175"><span class="lineNum">     175</span> <span class="tlaGNC">              8 :   for(unsigned i=1;; ++i) {</span></span>
+<span id="L176"><span class="lineNum">     176</span>                 :     std::string kstr_inpt, istr;</span>
+<span id="L177"><span class="lineNum">     177</span> <span class="tlaGNC">             24 :     Tools::convert( i, istr );</span></span>
+<span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">             48 :     if( !parseNumbered(&quot;KERNEL&quot;,i,kstr_inpt ) ) {</span></span>
+<span id="L179"><span class="lineNum">     179</span>                 :       break;</span>
+<span id="L180"><span class="lineNum">     180</span>                 :     }</span>
+<span id="L181"><span class="lineNum">     181</span> <span class="tlaGNC">             16 :     std::vector&lt;std::string&gt; words = Tools::getWords(kstr_inpt);</span></span>
+<span id="L182"><span class="lineNum">     182</span>                 :     std::string center, var;</span>
+<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">             16 :     Tools::parse(words,&quot;CENTER&quot;,center);</span></span>
+<span id="L184"><span class="lineNum">     184</span> <span class="tlaGNC">             16 :     Tools::parse(words,&quot;SIGMA&quot;,var);</span></span>
+<span id="L185"><span class="lineNum">     185</span>                 :     double nsig;</span>
+<span id="L186"><span class="lineNum">     186</span> <span class="tlaGNC">             16 :     Tools::convert( var, nsig );</span></span>
+<span id="L187"><span class="lineNum">     187</span>                 :     std::string coeff;</span>
+<span id="L188"><span class="lineNum">     188</span> <span class="tlaGNC">             16 :     Tools::convert( 1/(nsig*nsig), coeff );</span></span>
+<span id="L189"><span class="lineNum">     189</span> <span class="tlaGNC">            112 :     readInputLine( getShortcutLabel() + &quot;_kf&quot; + istr + &quot;_r2: COMBINE MASK=&quot; + getShortcutLabel() + &quot;_cmap PERIODIC=NO ARG=&quot; + getShortcutLabel() + &quot;_tpmat COEFFICIENTS=&quot; + coeff + &quot; PARAMETERS=&quot; + center + &quot; POWERS=2&quot;);</span></span>
+<span id="L190"><span class="lineNum">     190</span> <span class="tlaGNC">             16 :     if( words[0]==&quot;GAUSSIAN&quot; ) {</span></span>
+<span id="L191"><span class="lineNum">     191</span> <span class="tlaGNC">             84 :       readInputLine( getShortcutLabel() + &quot;_kf&quot; + istr + &quot;: CUSTOM MASK=&quot; + getShortcutLabel() + &quot;_cmap PERIODIC=NO FUNC=exp(-x/2) ARG=&quot; +  getShortcutLabel() + &quot;_kf&quot; + istr + &quot;_r2&quot; );</span></span>
+<span id="L192"><span class="lineNum">     192</span> <span class="tlaGNC">              2 :     } else if( words[0]==&quot;TRIANGULAR&quot; ) {</span></span>
+<span id="L193"><span class="lineNum">     193</span> <span class="tlaGNC">             12 :       readInputLine( getShortcutLabel() + &quot;_kf&quot; + istr + &quot;: CUSTOM MASK=&quot; + getShortcutLabel() + &quot;_cmap PERIODIC=NO FUNC=step(1-sqrt(x))*(1-sqrt(x)) ARG=&quot; + getShortcutLabel() + &quot;_kf&quot; + istr + &quot;_r2&quot; );</span></span>
+<span id="L194"><span class="lineNum">     194</span>                 :     } else {</span>
+<span id="L195"><span class="lineNum">     195</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       readInputLine( getShortcutLabel() + &quot;_kf&quot; + istr + &quot;: CUSTOM PERIODIC=NO MASK=&quot; + getShortcutLabel() + &quot;_cmap FUNC=&quot; + words[0] + &quot; ARG=&quot; + getShortcutLabel() + &quot;_kf&quot; + istr + &quot;_r2&quot; );</span></span>
+<span id="L196"><span class="lineNum">     196</span>                 :     }</span>
+<span id="L197"><span class="lineNum">     197</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          16 :     if( i==1 ) {</span></span>
+<span id="L198"><span class="lineNum">     198</span> <span class="tlaGNC">             24 :       kmap_input += &quot; ARG=&quot; + getShortcutLabel() + &quot;_kf&quot; + istr;</span></span>
+<span id="L199"><span class="lineNum">     199</span>                 :     } else {</span>
+<span id="L200"><span class="lineNum">     200</span> <span class="tlaGNC">             24 :       kmap_input += &quot;,&quot; + getShortcutLabel() + &quot;_kf&quot; + istr;</span></span>
+<span id="L201"><span class="lineNum">     201</span>                 :     }</span>
+<span id="L202"><span class="lineNum">     202</span> <span class="tlaGNC">             32 :   }</span></span>
+<span id="L203"><span class="lineNum">     203</span> <span class="tlaGNC">              8 :   readInputLine( kmap_input );</span></span>
+<span id="L204"><span class="lineNum">     204</span>                 :   // Now create the product matrix</span>
+<span id="L205"><span class="lineNum">     205</span> <span class="tlaGNC">             24 :   readInputLine( getShortcutLabel() + &quot;_prod: CUSTOM ARG=&quot; + getShortcutLabel() + &quot;_cmap,&quot; + getShortcutLabel() + &quot;_ksum FUNC=x*y PERIODIC=NO&quot;);</span></span>
+<span id="L206"><span class="lineNum">     206</span>                 :   // Now the sum of coordination numbers times the switching functions</span>
+<span id="L207"><span class="lineNum">     207</span> <span class="tlaGNC">              8 :   ActionWithValue* av = plumed.getActionSet().selectWithLabel&lt;ActionWithValue*&gt;( getShortcutLabel() + &quot;_cmap&quot;);</span></span>
+<span id="L208"><span class="lineNum">     208</span> <span class="tlaGNC">              8 :   plumed_assert( av &amp;&amp; av-&gt;getNumberOfComponents()&gt;0 &amp;&amp; (av-&gt;copyOutput(0))-&gt;getRank()==2 );</span></span>
+<span id="L209"><span class="lineNum">     209</span>                 :   std::string size;</span>
+<span id="L210"><span class="lineNum">     210</span> <span class="tlaGNC">              8 :   Tools::convert( (av-&gt;copyOutput(0))-&gt;getShape()[1], size );</span></span>
+<span id="L211"><span class="lineNum">     211</span> <span class="tlaGNC">              8 :   readInputLine( getShortcutLabel() + &quot;_ones: ONES SIZE=&quot; + size );</span></span>
+<span id="L212"><span class="lineNum">     212</span> <span class="tlaGNC">             24 :   readInputLine( getShortcutLabel() + &quot;: MATRIX_VECTOR_PRODUCT ARG=&quot; + getShortcutLabel() + &quot;_prod,&quot; + getShortcutLabel() + &quot;_ones&quot;);</span></span>
+<span id="L213"><span class="lineNum">     213</span>                 :   // And just the sum of the coordination numbers</span>
+<span id="L214"><span class="lineNum">     214</span> <span class="tlaGNC">             32 :   readInputLine( getShortcutLabel() + &quot;_denom: MATRIX_VECTOR_PRODUCT ARG=&quot; + getShortcutLabel() + &quot;_cmap,&quot; + getShortcutLabel() + &quot;_ones&quot;);</span></span>
+<span id="L215"><span class="lineNum">     215</span>                 :   // And the transformed switching functions</span>
+<span id="L216"><span class="lineNum">     216</span>                 :   std::string swcoord_str;</span>
+<span id="L217"><span class="lineNum">     217</span> <span class="tlaGNC">              8 :   parse(&quot;SWITCH_COORD&quot;,swcoord_str);</span></span>
+<span id="L218"><span class="lineNum">     218</span> <span class="tlaGNC">             24 :   readInputLine( getShortcutLabel() + &quot;_mtdenom: MORE_THAN ARG=&quot; + getShortcutLabel() + &quot;_denom SWITCH={&quot; + swcoord_str +&quot;}&quot;);</span></span>
+<span id="L219"><span class="lineNum">     219</span>                 : // And matheval to get the final quantity</span>
+<span id="L220"><span class="lineNum">     220</span> <span class="tlaGNC">             32 :   readInputLine( getShortcutLabel() + &quot;_smac: CUSTOM ARG=&quot; + getShortcutLabel() + &quot;,&quot; + getShortcutLabel() + &quot;_mtdenom,&quot; + getShortcutLabel() + &quot;_denom FUNC=(x*y)/z PERIODIC=NO&quot;);</span></span>
+<span id="L221"><span class="lineNum">     221</span>                 :   // And this expands everything</span>
+<span id="L222"><span class="lineNum">     222</span> <span class="tlaGNC">             16 :   multicolvar::MultiColvarShortcuts::expandFunctions( getShortcutLabel(), getShortcutLabel() + &quot;_smac&quot;, &quot;&quot;, this );</span></span>
+<span id="L223"><span class="lineNum">     223</span> <span class="tlaGNC">              8 : }</span></span>
+<span id="L224"><span class="lineNum">     224</span>                 : </span>
+<span id="L225"><span class="lineNum">     225</span>                 : }</span>
+<span id="L226"><span class="lineNum">     226</span>                 : }</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

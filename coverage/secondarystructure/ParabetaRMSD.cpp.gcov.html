@@ -1,0 +1,422 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - secondarystructure/ParabetaRMSD.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory secondarystructure">secondarystructure</a> - ParabetaRMSD.cpp<span style="font-size: 80%;"> (source / <a href="ParabetaRMSD.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">99.3&nbsp;%</td>
+            <td class="headerCovTableEntry">140</td>
+            <td class="headerCovTableEntry"><a href="#L149" title="goto first Hit line">139</a></td>
+            <td class="headerCovTableEntry"><a href="#L320" title="goto first Missed line">1</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">2</td>
+            <td class="headerCovTableEntry">2</td>
+            <td class="headerCovTableEntry"></td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2012-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #include &quot;SecondaryStructureBase.h&quot;</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #include &quot;core/ActionShortcut.h&quot;</span>
+<span id="L24"><span class="lineNum">      24</span>                 : #include &quot;core/ActionRegister.h&quot;</span>
+<span id="L25"><span class="lineNum">      25</span>                 : </span>
+<span id="L26"><span class="lineNum">      26</span>                 : namespace PLMD {</span>
+<span id="L27"><span class="lineNum">      27</span>                 : namespace secondarystructure {</span>
+<span id="L28"><span class="lineNum">      28</span>                 : </span>
+<span id="L29"><span class="lineNum">      29</span>                 : //+PLUMEDOC COLVAR PARABETARMSD</span>
+<span id="L30"><span class="lineNum">      30</span>                 : /*</span>
+<span id="L31"><span class="lineNum">      31</span>                 : Probe the parallel beta sheet content of your protein structure.</span>
+<span id="L32"><span class="lineNum">      32</span>                 : </span>
+<span id="L33"><span class="lineNum">      33</span>                 : Two protein segments containing three contiguous residues can form a parallel beta sheet.</span>
+<span id="L34"><span class="lineNum">      34</span>                 : Although if the two segments are part of the same protein chain they must be separated by</span>
+<span id="L35"><span class="lineNum">      35</span>                 : a minimum of three residues to make room for the turn. This colvar thus generates the set of</span>
+<span id="L36"><span class="lineNum">      36</span>                 : all possible six residue sections (residues $i$, $i+1$, $i+2$ and $j$, $j+1$, $j+2$) that could conceivably form a parallel beta sheet</span>
+<span id="L37"><span class="lineNum">      37</span>                 : and calculates the [DRMSD](DRMSD.md) or [RMSD](RMSD.md) distance between the configuration in which the residues find themselves</span>
+<span id="L38"><span class="lineNum">      38</span>                 : and an idealized parallel beta sheet structure. These distances can be calculated by either</span>
+<span id="L39"><span class="lineNum">      39</span>                 : aligning the instantaneous structure with the reference structure and measuring each</span>
+<span id="L40"><span class="lineNum">      40</span>                 : atomic displacement or by calculating differences between the set of inter-atomic</span>
+<span id="L41"><span class="lineNum">      41</span>                 : distances in the reference and instantaneous structures. The backbone atoms N, CA, CB, C and O</span>
+<span id="L42"><span class="lineNum">      42</span>                 : of each residue are used (for glycine the HA2 atom is used in place of CB), so each section contains 30 atoms.</span>
+<span id="L43"><span class="lineNum">      43</span>                 : </span>
+<span id="L44"><span class="lineNum">      44</span>                 : Two reference structures are used for the parallel beta sheet, and for each segment the distance is the lowest of the</span>
+<span id="L45"><span class="lineNum">      45</span>                 : two distances (the vector `label_low` in the expanded input). The vectors of the distances from the two references are the</span>
+<span id="L46"><span class="lineNum">      46</span>                 : components `struct-1` and `struct-2` of the action labelled `label_both` in the expanded input.</span>
+<span id="L47"><span class="lineNum">      47</span>                 : </span>
+<span id="L48"><span class="lineNum">      48</span>                 : This colvar is based on the paper cited below.  The authors of</span>
+<span id="L49"><span class="lineNum">      49</span>                 : this paper use the set of distances from the parallel beta sheet configurations to measure</span>
+<span id="L50"><span class="lineNum">      50</span>                 : the number of segments whose configuration resembles a parallel beta sheet. This is done by calculating</span>
+<span id="L51"><span class="lineNum">      51</span>                 : the following sum of functions of the rmsd distances:</span>
+<span id="L52"><span class="lineNum">      52</span>                 : </span>
+<span id="L53"><span class="lineNum">      53</span>                 : $$</span>
+<span id="L54"><span class="lineNum">      54</span>                 : s = \sum_i \frac{ 1 - \left(\frac{r_i-d_0}{r_0}\right)^n } { 1 - \left(\frac{r_i-d_0}{r_0}\right)^m }</span>
+<span id="L55"><span class="lineNum">      55</span>                 : $$</span>
+<span id="L56"><span class="lineNum">      56</span>                 : </span>
+<span id="L57"><span class="lineNum">      57</span>                 : where the sum runs over all possible segments of parallel beta sheet.  By default the</span>
+<span id="L58"><span class="lineNum">      58</span>                 : NN, MM, D_0 and R_0 parameters are set equal to those used in the paper cited below, which are</span>
+<span id="L59"><span class="lineNum">      59</span>                 : $n=8$, $m=12$, $d_0=0$ and $r_0=0.08$ nm. The value of R_0 is given in the length units of [UNITS](UNITS.md);</span>
+<span id="L60"><span class="lineNum">      60</span>                 : the default is converted, so it is always 0.08 nm. As in the other actions that take R_0, NN, MM and D_0, the function above, $f(r)$,</span>
+<span id="L61"><span class="lineNum">      61</span>                 : is stretched so that it goes to zero at $d_{max}=d_0+r_0\,10^{5/(m-n)}$, where $f(d_{max})=10^{-5}$ (1.42 nm with the default</span>
+<span id="L62"><span class="lineNum">      62</span>                 : parameters): each segment contributes $\left(f(r_i)-f(d_{max})\right)/\left(1-f(d_{max})\right)$ if $r_i&lt;d_{max}$ and zero otherwise.</span>
+<span id="L63"><span class="lineNum">      63</span>                 : The value of $d_{max}$ is the D_MAX of the switching function in the expanded input. The segments with a distance from the</span>
+<span id="L64"><span class="lineNum">      64</span>                 : reference larger than $d_{max}$, whose strands are far apart, are then not computed (see below).</span>
+<span id="L65"><span class="lineNum">      65</span>                 : To use the function without stretching, use LESS_THAN={RATIONAL R_0=0.08 NN=8 MM=12}.</span>
+<span id="L66"><span class="lineNum">      66</span>                 : </span>
+<span id="L67"><span class="lineNum">      67</span>                 : If you would like to use a different switching function you can use the LESS_THAN keyword, as in the second example below,</span>
+<span id="L68"><span class="lineNum">      68</span>                 : where D_MAX is given as for the default function, so that the pairs of strands that are too far apart can be skipped also with this function.</span>
+<span id="L69"><span class="lineNum">      69</span>                 : In this case the label of the action is the vector of the distances between each segment and the ideal parallel beta sheet, and</span>
+<span id="L70"><span class="lineNum">      70</span>                 : the number of segments that are similar to a parallel beta sheet is the `lessthan` component.</span>
+<span id="L71"><span class="lineNum">      71</span>                 : </span>
+<span id="L72"><span class="lineNum">      72</span>                 : The following input calculates the number of six residue segments of</span>
+<span id="L73"><span class="lineNum">      73</span>                 : protein that are in a parallel beta sheet configuration.</span>
+<span id="L74"><span class="lineNum">      74</span>                 : </span>
+<span id="L75"><span class="lineNum">      75</span>                 : ```plumed</span>
+<span id="L76"><span class="lineNum">      76</span>                 : #SETTINGS MOLFILE=regtest/basic/rt32/helix.pdb</span>
+<span id="L77"><span class="lineNum">      77</span>                 : MOLINFO STRUCTURE=regtest/basic/rt32/helix.pdb</span>
+<span id="L78"><span class="lineNum">      78</span>                 : pb: PARABETARMSD RESIDUES=all R_0=0.1</span>
+<span id="L79"><span class="lineNum">      79</span>                 : PRINT ARG=pb FILE=colvar</span>
+<span id="L80"><span class="lineNum">      80</span>                 : ```</span>
+<span id="L81"><span class="lineNum">      81</span>                 : </span>
+<span id="L82"><span class="lineNum">      82</span>                 : Here the same is done using [RMSD](RMSD.md) instead of [DRMSD](DRMSD.md), and with the LESS_THAN keyword. The cost of the two methods is similar.</span>
+<span id="L83"><span class="lineNum">      83</span>                 : </span>
+<span id="L84"><span class="lineNum">      84</span>                 : ```plumed</span>
+<span id="L85"><span class="lineNum">      85</span>                 : #SETTINGS MOLFILE=regtest/basic/rt32/helix.pdb</span>
+<span id="L86"><span class="lineNum">      86</span>                 : MOLINFO STRUCTURE=regtest/basic/rt32/helix.pdb</span>
+<span id="L87"><span class="lineNum">      87</span>                 : hh: PARABETARMSD RESIDUES=all TYPE=OPTIMAL LESS_THAN={RATIONAL R_0=0.1 NN=8 MM=12 D_MAX=1.78}</span>
+<span id="L88"><span class="lineNum">      88</span>                 : PRINT ARG=hh.lessthan FILE=colvar</span>
+<span id="L89"><span class="lineNum">      89</span>                 : ```</span>
+<span id="L90"><span class="lineNum">      90</span>                 : </span>
+<span id="L91"><span class="lineNum">      91</span>                 : ## Strands cutoff</span>
+<span id="L92"><span class="lineNum">      92</span>                 : </span>
+<span id="L93"><span class="lineNum">      93</span>                 : The segments that have the two strands of the beta sheet further apart than `STRANDS_CUTOFF` are not computed, and they contribute</span>
+<span id="L94"><span class="lineNum">      94</span>                 : zero to the number of segments that are similar to a beta sheet. The distance between the two strands is the distance between the</span>
+<span id="L95"><span class="lineNum">      95</span>                 : CA atoms of their central residues. The default cutoff is 1 nm (the cutoff is in the length units of [UNITS](UNITS.md), the default</span>
+<span id="L96"><span class="lineNum">      96</span>                 : is converted). This makes the calculation much faster, as the number of pairs of strands grows with the square of the number of residues.</span>
+<span id="L97"><span class="lineNum">      97</span>                 : Use `STRANDS_CUTOFF=0` to compute all the pairs: the number of segments then also includes the small contributions of the many segments</span>
+<span id="L98"><span class="lineNum">      98</span>                 : whose strands are far apart (with 18 peptides of 8 residues about 1 more segment). If you use LESS_THAN together with STRANDS_CUTOFF,</span>
+<span id="L99"><span class="lineNum">      99</span>                 : notice that the distances of the skipped segments are zero in the vector that is the value of the action, so this vector</span>
+<span id="L100"><span class="lineNum">     100</span>                 : should not be used to find the segment that is closest to a beta sheet.</span>
+<span id="L101"><span class="lineNum">     101</span>                 : </span>
+<span id="L102"><span class="lineNum">     102</span>                 : ## How the number of segments is computed</span>
+<span id="L103"><span class="lineNum">     103</span>                 : </span>
+<span id="L104"><span class="lineNum">     104</span>                 : Without `USEGPU`, the number of segments that are similar to a sheet (the value of the action, or its `lessthan` component when</span>
+<span id="L105"><span class="lineNum">     105</span>                 : LESS_THAN is used) is computed by a single action, PARABETARMSD_SCALAR, which loops over the pairs of strands, skips those that are further</span>
+<span id="L106"><span class="lineNum">     106</span>                 : apart than `STRANDS_CUTOFF` and adds the derivatives of each segment directly to the atoms. When the switching function goes to zero at</span>
+<span id="L107"><span class="lineNum">     107</span>                 : a finite distance (as the default one, or with D_MAX in LESS_THAN), it also skips the pairs of strands that are so far apart that the</span>
+<span id="L108"><span class="lineNum">     108</span>                 : distance of the segment from the reference is certainly larger than that distance (this does not change the result, and makes</span>
+<span id="L109"><span class="lineNum">     109</span>                 : STRANDS_CUTOFF=0 cheaper). The vectors that appear in the expanded input</span>
+<span id="L110"><span class="lineNum">     110</span>                 : (the distances of the strands, the distances from the reference structure and their switching functions) are only computed when they are</span>
+<span id="L111"><span class="lineNum">     111</span>                 : used elsewhere in the input, e.g. when the vector that is the value of the action with LESS_THAN is printed. The result is the same.</span>
+<span id="L112"><span class="lineNum">     112</span>                 : With `USEGPU` and TYPE=DRMSD the same calculation is done on the GPU by PARABETARMSD_SCALAR_ACC, from the gpu_openacc module: one GPU thread per pair of strands within `STRANDS_CUTOFF`. With `USEGPU` and the other types the number of segments is the sum of the vector of the switching functions.</span>
+<span id="L113"><span class="lineNum">     113</span>                 : </span>
+<span id="L114"><span class="lineNum">     114</span>                 : ## Chains and residues</span>
+<span id="L115"><span class="lineNum">     115</span>                 : </span>
+<span id="L116"><span class="lineNum">     116</span>                 : The STYLE keyword selects whether the two strands of a segment are taken from the same chain (STYLE=intra), from different</span>
+<span id="L117"><span class="lineNum">     117</span>                 : chains (STYLE=inter) or both (STYLE=all, the default). With STYLE=intra and STYLE=all each chain must contain at least 8 residues,</span>
+<span id="L118"><span class="lineNum">     118</span>                 : otherwise PLUMED stops with an error; for systems made of short peptides (for example in studies of aggregation) use STYLE=inter.</span>
+<span id="L119"><span class="lineNum">     119</span>                 : </span>
+<span id="L120"><span class="lineNum">     120</span>                 : ## Periodic boundary conditions</span>
+<span id="L121"><span class="lineNum">     121</span>                 : </span>
+<span id="L122"><span class="lineNum">     122</span>                 : Unless the NOPBC flag is used, each six residue section is made whole before computing its distance from the reference.</span>
+<span id="L123"><span class="lineNum">     123</span>                 : The two strands of three residues are made whole separately: the atoms N, CA, CB, C and O of each strand are taken in this order,</span>
+<span id="L124"><span class="lineNum">     124</span>                 : and each atom is moved to the periodic image that is closest to the previous one, as is done by [WHOLEMOLECULES](WHOLEMOLECULES.md).</span>
+<span id="L125"><span class="lineNum">     125</span>                 : The second strand is then moved to the periodic image where the CA atom of its central residue is closest to the CA atom of the</span>
+<span id="L126"><span class="lineNum">     126</span>                 : central residue of the first strand (this is the ALIGN_STRANDS flag of [SECONDARY_STRUCTURE_RMSD](SECONDARY_STRUCTURE_RMSD.md)).</span>
+<span id="L127"><span class="lineNum">     127</span>                 : This is done in the same way for [DRMSD](DRMSD.md) and [RMSD](RMSD.md), so there is no need to use [WHOLEMOLECULES](WHOLEMOLECULES.md)</span>
+<span id="L128"><span class="lineNum">     128</span>                 : before this action. The distance used with STRANDS_CUTOFF is also computed with the periodic boundary conditions.</span>
+<span id="L129"><span class="lineNum">     129</span>                 : You can turn off this treatment by using the NOPBC flag as shown below:</span>
+<span id="L130"><span class="lineNum">     130</span>                 : </span>
+<span id="L131"><span class="lineNum">     131</span>                 : ```plumed</span>
+<span id="L132"><span class="lineNum">     132</span>                 : #SETTINGS MOLFILE=regtest/basic/rt32/helix.pdb</span>
+<span id="L133"><span class="lineNum">     133</span>                 : MOLINFO STRUCTURE=regtest/basic/rt32/helix.pdb</span>
+<span id="L134"><span class="lineNum">     134</span>                 : pb: PARABETARMSD RESIDUES=all R_0=0.1 NOPBC</span>
+<span id="L135"><span class="lineNum">     135</span>                 : PRINT ARG=pb FILE=colvar</span>
+<span id="L136"><span class="lineNum">     136</span>                 : ```</span>
+<span id="L137"><span class="lineNum">     137</span>                 : </span>
+<span id="L138"><span class="lineNum">     138</span>                 : */</span>
+<span id="L139"><span class="lineNum">     139</span>                 : //+ENDPLUMEDOC</span>
+<span id="L140"><span class="lineNum">     140</span>                 : </span>
+<span id="L141"><span class="lineNum">     141</span>                 : class ParabetaRMSD : public ActionShortcut {</span>
+<span id="L142"><span class="lineNum">     142</span>                 : public:</span>
+<span id="L143"><span class="lineNum">     143</span>                 :   static void registerKeywords( Keywords&amp; keys );</span>
+<span id="L144"><span class="lineNum">     144</span>                 :   explicit ParabetaRMSD(const ActionOptions&amp;);</span>
+<span id="L145"><span class="lineNum">     145</span>                 : };</span>
+<span id="L146"><span class="lineNum">     146</span>                 : </span>
+<span id="L147"><span class="lineNum">     147</span>                 : PLUMED_REGISTER_ACTION(ParabetaRMSD,&quot;PARABETARMSD&quot;)</span>
+<span id="L148"><span class="lineNum">     148</span>                 : </span>
+<span id="L149"><span class="lineNum">     149</span> <a href="#L324" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         153 : void ParabetaRMSD::registerKeywords( Keywords&amp; keys ) {</span></span>
+<span id="L150"><span class="lineNum">     150</span> <span class="tlaGNC">            153 :   SecondaryStructureInput::registerKeywords( keys );</span></span>
+<span id="L151"><span class="lineNum">     151</span> <span class="tlaGNC">            153 :   keys.remove(&quot;ATOMS&quot;);</span></span>
+<span id="L152"><span class="lineNum">     152</span> <span class="tlaGNC">            153 :   keys.remove(&quot;SEGMENT&quot;);</span></span>
+<span id="L153"><span class="lineNum">     153</span> <span class="tlaGNC">            153 :   keys.remove(&quot;STRUCTURE&quot;);</span></span>
+<span id="L154"><span class="lineNum">     154</span> <span class="tlaGNC">            153 :   keys.remove(&quot;MASK&quot;);</span></span>
+<span id="L155"><span class="lineNum">     155</span> <span class="tlaGNC">            153 :   keys.remove(&quot;ALIGN_STRANDS&quot;);</span></span>
+<span id="L156"><span class="lineNum">     156</span> <span class="tlaGNC">            306 :   keys.setValueDescription(&quot;scalar/vector&quot;,&quot;if LESS_THAN is present the vector of the distances between each segment of six residues and the ideal parallel beta sheet. If LESS_THAN is not present the number of segments where the structure is similar to a parallel beta sheet&quot;);</span></span>
+<span id="L157"><span class="lineNum">     157</span> <span class="tlaGNC">            153 :   keys.add(&quot;compulsory&quot;,&quot;STYLE&quot;,&quot;all&quot;,&quot;Parallel beta sheets can either form in a single chain or from a pair of chains. If STYLE=all all &quot;</span></span>
+<span id="L158"><span class="lineNum">     158</span>                 :            &quot;chain configuration with the appropriate geometry are counted.  If STYLE=inter &quot;</span>
+<span id="L159"><span class="lineNum">     159</span>                 :            &quot;only sheet-like configurations involving two chains are counted, while if STYLE=intra &quot;</span>
+<span id="L160"><span class="lineNum">     160</span>                 :            &quot;only sheet-like configurations involving a single chain are counted&quot;);</span>
+<span id="L161"><span class="lineNum">     161</span> <span class="tlaGNC">            153 :   keys.add(&quot;optional&quot;,&quot;STRANDS_CUTOFF&quot;,&quot;If in a segment of protein the two strands are further apart than this distance (between the CA atoms of their central residues) &quot;</span></span>
+<span id="L162"><span class="lineNum">     162</span>                 :            &quot;the calculation of the distance from the reference is skipped, as the structure is very far from being beta-sheet like, and the segment does not &quot;</span>
+<span id="L163"><span class="lineNum">     163</span>                 :            &quot;contribute to the number of segments that are similar to a beta sheet. The default is 1 nm (the value is in the length units of UNITS, &quot;</span>
+<span id="L164"><span class="lineNum">     164</span>                 :            &quot;the default is converted). Use STRANDS_CUTOFF=0 to compute all the pairs of strands&quot;);</span>
+<span id="L165"><span class="lineNum">     165</span> <span class="tlaGNC">            153 :   keys.needsAction(&quot;LOWEST&quot;);</span></span>
+<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">            153 :   keys.addActionNameSuffix(&quot;_SCALAR&quot;);</span></span>
+<span id="L167"><span class="lineNum">     167</span> <span class="tlaGNC">            153 :   keys.addActionNameSuffix(&quot;_SCALAR_ACC&quot;);</span></span>
+<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">            153 :   keys.needsAction(&quot;DISTANCE&quot;);</span></span>
+<span id="L169"><span class="lineNum">     169</span> <span class="tlaGNC">            153 :   keys.needsAction(&quot;CUSTOM&quot;);</span></span>
+<span id="L170"><span class="lineNum">     170</span> <span class="tlaGNC">            153 : }</span></span>
+<span id="L171"><span class="lineNum">     171</span>                 : </span>
+<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">             31 : ParabetaRMSD::ParabetaRMSD(const ActionOptions&amp;ao):</span></span>
+<span id="L173"><span class="lineNum">     173</span>                 :   Action(ao),</span>
+<span id="L174"><span class="lineNum">     174</span> <span class="tlaGNC">             31 :   ActionShortcut(ao) {</span></span>
+<span id="L175"><span class="lineNum">     175</span>                 :   // Read in the input and create a string that describes how to compute the less than</span>
+<span id="L176"><span class="lineNum">     176</span>                 :   std::string ltmap;</span>
+<span id="L177"><span class="lineNum">     177</span> <span class="tlaGNC">             31 :   bool uselessthan=SecondaryStructureInput::readShortcutWords( ltmap, this );</span></span>
+<span id="L178"><span class="lineNum">     178</span>                 :   // read in the backbone atoms</span>
+<span id="L179"><span class="lineNum">     179</span> <span class="tlaGNC">             31 :   std::vector&lt;unsigned&gt; chains;</span></span>
+<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">             31 :   std::vector&lt;std::string&gt; all_atoms;</span></span>
+<span id="L181"><span class="lineNum">     181</span> <span class="tlaGNC">             62 :   SecondaryStructureInput::readBackboneAtoms( this, plumed, &quot;protein&quot;, chains, all_atoms );</span></span>
+<span id="L182"><span class="lineNum">     182</span>                 : </span>
+<span id="L183"><span class="lineNum">     183</span>                 :   std::string style;</span>
+<span id="L184"><span class="lineNum">     184</span> <span class="tlaGNC">             31 :   parse(&quot;STYLE&quot;,style);</span></span>
+<span id="L185"><span class="lineNum">     185</span>                 :   // All the conceivable pairs of strands in the backbone of the chains</span>
+<span id="L186"><span class="lineNum">     186</span> <span class="tlaGNC">             31 :   std::vector&lt;std::pair&lt;unsigned,unsigned&gt; &gt; pairs;</span></span>
+<span id="L187"><span class="lineNum">     187</span> <span class="tlaGNC">             31 :   SecondaryStructureInput::getSheetPairs( this, chains, true, style, pairs );</span></span>
+<span id="L188"><span class="lineNum">     188</span>                 : </span>
+<span id="L189"><span class="lineNum">     189</span>                 :   // 1 nm by default, in the length units of UNITS; zero or negative to use all the pairs of strands</span>
+<span id="L190"><span class="lineNum">     190</span> <span class="tlaGNC">             31 :   double strands_cutoff=1.0/plumed.getUnits().getLength();</span></span>
+<span id="L191"><span class="lineNum">     191</span> <span class="tlaGNC">             62 :   parse(&quot;STRANDS_CUTOFF&quot;,strands_cutoff);</span></span>
+<span id="L192"><span class="lineNum">     192</span>                 :   std::string scutoff_action;</span>
+<span id="L193"><span class="lineNum">     193</span> <span class="tlaGNC">             31 :   if( strands_cutoff&gt;0 ) {</span></span>
+<span id="L194"><span class="lineNum">     194</span> <span class="tlaGNC">             60 :     scutoff_action=getShortcutLabel() + &quot;_cut_dists: DISTANCE &quot;;</span></span>
+<span id="L195"><span class="lineNum">     195</span>                 :   }</span>
+<span id="L196"><span class="lineNum">     196</span>                 :   std::string seglist;</span>
+<span id="L197"><span class="lineNum">     197</span> <span class="tlaGNC">             31 :   std::vector&lt;unsigned&gt; nlist(30);</span></span>
+<span id="L198"><span class="lineNum">     198</span> <span class="tlaGNC">         126995 :   for(unsigned k=0; k&lt;pairs.size(); ++k) {</span></span>
+<span id="L199"><span class="lineNum">     199</span> <span class="tlaGNC">        2031424 :     for(unsigned kk=0; kk&lt;15; ++kk) {</span></span>
+<span id="L200"><span class="lineNum">     200</span> <span class="tlaGNC">        1904460 :       nlist[kk]=pairs[k].first+kk;</span></span>
+<span id="L201"><span class="lineNum">     201</span> <span class="tlaGNC">        1904460 :       nlist[kk+15]=pairs[k].second+kk;</span></span>
+<span id="L202"><span class="lineNum">     202</span>                 :     }</span>
+<span id="L203"><span class="lineNum">     203</span> <span class="tlaGNC">         126964 :     SecondaryStructureInput::addSegment( seglist, k+1, nlist );</span></span>
+<span id="L204"><span class="lineNum">     204</span> <span class="tlaGNC">         126964 :     if( strands_cutoff&gt;0 ) {</span></span>
+<span id="L205"><span class="lineNum">     205</span>                 :       // the central CA atoms of the two strands</span>
+<span id="L206"><span class="lineNum">     206</span> <span class="tlaGNC">         485824 :       scutoff_action += &quot; ATOMS&quot; + std::to_string(k+1) + &quot;=&quot; + all_atoms[nlist[6]] + &quot;,&quot; + all_atoms[nlist[21]];</span></span>
+<span id="L207"><span class="lineNum">     207</span>                 :     }</span>
+<span id="L208"><span class="lineNum">     208</span>                 :   }</span>
+<span id="L209"><span class="lineNum">     209</span>                 : </span>
+<span id="L210"><span class="lineNum">     210</span>                 :   // Build the reference structure ( in angstroms )</span>
+<span id="L211"><span class="lineNum">     211</span> <span class="tlaGNC">             31 :   std::vector&lt;Vector&gt; reference(30);</span></span>
+<span id="L212"><span class="lineNum">     212</span> <span class="tlaGNC">             31 :   reference[0]=Vector( 1.244, -4.620, -2.127); // N    i</span></span>
+<span id="L213"><span class="lineNum">     213</span> <span class="tlaGNC">             31 :   reference[1]=Vector(-0.016, -4.500, -1.395); // CA</span></span>
+<span id="L214"><span class="lineNum">     214</span> <span class="tlaGNC">             31 :   reference[2]=Vector( 0.105, -5.089,  0.024); // CB</span></span>
+<span id="L215"><span class="lineNum">     215</span> <span class="tlaGNC">             31 :   reference[3]=Vector(-0.287, -3.000, -1.301); // C</span></span>
+<span id="L216"><span class="lineNum">     216</span> <span class="tlaGNC">             31 :   reference[4]=Vector( 0.550, -2.245, -0.822); // O</span></span>
+<span id="L217"><span class="lineNum">     217</span> <span class="tlaGNC">             31 :   reference[5]=Vector(-1.445, -2.551, -1.779); // N    i+1</span></span>
+<span id="L218"><span class="lineNum">     218</span> <span class="tlaGNC">             31 :   reference[6]=Vector(-1.752, -1.130, -1.677); // CA</span></span>
+<span id="L219"><span class="lineNum">     219</span> <span class="tlaGNC">             31 :   reference[7]=Vector(-2.113, -0.550, -3.059); // CB</span></span>
+<span id="L220"><span class="lineNum">     220</span> <span class="tlaGNC">             31 :   reference[8]=Vector(-2.906, -0.961, -0.689); // C</span></span>
+<span id="L221"><span class="lineNum">     221</span> <span class="tlaGNC">             31 :   reference[9]=Vector(-3.867, -1.738, -0.695); // O</span></span>
+<span id="L222"><span class="lineNum">     222</span> <span class="tlaGNC">             31 :   reference[10]=Vector(-2.774,  0.034,  0.190); // N    i+2</span></span>
+<span id="L223"><span class="lineNum">     223</span> <span class="tlaGNC">             31 :   reference[11]=Vector(-3.788,  0.331,  1.201); // CA</span></span>
+<span id="L224"><span class="lineNum">     224</span> <span class="tlaGNC">             31 :   reference[12]=Vector(-3.188,  0.300,  2.624); // CB</span></span>
+<span id="L225"><span class="lineNum">     225</span> <span class="tlaGNC">             31 :   reference[13]=Vector(-4.294,  1.743,  0.937); // C</span></span>
+<span id="L226"><span class="lineNum">     226</span> <span class="tlaGNC">             31 :   reference[14]=Vector(-3.503,  2.671,  0.821); // O</span></span>
+<span id="L227"><span class="lineNum">     227</span> <span class="tlaGNC">             31 :   reference[15]=Vector( 4.746, -2.363,  0.188); // N    j</span></span>
+<span id="L228"><span class="lineNum">     228</span> <span class="tlaGNC">             31 :   reference[16]=Vector( 3.427, -1.839,  0.545); // CA</span></span>
+<span id="L229"><span class="lineNum">     229</span> <span class="tlaGNC">             31 :   reference[17]=Vector( 3.135, -1.958,  2.074); // CB</span></span>
+<span id="L230"><span class="lineNum">     230</span> <span class="tlaGNC">             31 :   reference[18]=Vector( 3.346, -0.365,  0.181); // C</span></span>
+<span id="L231"><span class="lineNum">     231</span> <span class="tlaGNC">             31 :   reference[19]=Vector( 4.237,  0.412,  0.521); // O</span></span>
+<span id="L232"><span class="lineNum">     232</span> <span class="tlaGNC">             31 :   reference[20]=Vector( 2.261,  0.013, -0.487); // N    j+1</span></span>
+<span id="L233"><span class="lineNum">     233</span> <span class="tlaGNC">             31 :   reference[21]=Vector( 2.024,  1.401, -0.875); // CA</span></span>
+<span id="L234"><span class="lineNum">     234</span> <span class="tlaGNC">             31 :   reference[22]=Vector( 1.489,  1.514, -2.313); // CB</span></span>
+<span id="L235"><span class="lineNum">     235</span> <span class="tlaGNC">             31 :   reference[23]=Vector( 0.914,  1.902,  0.044); // C</span></span>
+<span id="L236"><span class="lineNum">     236</span> <span class="tlaGNC">             31 :   reference[24]=Vector(-0.173,  1.330,  0.052); // O</span></span>
+<span id="L237"><span class="lineNum">     237</span> <span class="tlaGNC">             31 :   reference[25]=Vector( 1.202,  2.940,  0.828); // N    j+2</span></span>
+<span id="L238"><span class="lineNum">     238</span> <span class="tlaGNC">             31 :   reference[26]=Vector( 0.190,  3.507,  1.718); // CA</span></span>
+<span id="L239"><span class="lineNum">     239</span> <span class="tlaGNC">             31 :   reference[27]=Vector( 0.772,  3.801,  3.104); // CB</span></span>
+<span id="L240"><span class="lineNum">     240</span> <span class="tlaGNC">             31 :   reference[28]=Vector(-0.229,  4.791,  1.038); // C</span></span>
+<span id="L241"><span class="lineNum">     241</span> <span class="tlaGNC">             31 :   reference[29]=Vector( 0.523,  5.771,  0.996); // O</span></span>
+<span id="L242"><span class="lineNum">     242</span>                 :   std::string structure;</span>
+<span id="L243"><span class="lineNum">     243</span> <span class="tlaGNC">             31 :   SecondaryStructureInput::addStructure( structure, 1, reference );</span></span>
+<span id="L244"><span class="lineNum">     244</span>                 : </span>
+<span id="L245"><span class="lineNum">     245</span> <span class="tlaGNC">             31 :   reference[0]=Vector(-1.439, -5.122, -1.144); // N    i</span></span>
+<span id="L246"><span class="lineNum">     246</span> <span class="tlaGNC">             31 :   reference[1]=Vector(-0.816, -3.803, -1.013); // CA</span></span>
+<span id="L247"><span class="lineNum">     247</span> <span class="tlaGNC">             31 :   reference[2]=Vector( 0.099, -3.509, -2.206); // CB</span></span>
+<span id="L248"><span class="lineNum">     248</span> <span class="tlaGNC">             31 :   reference[3]=Vector(-1.928, -2.770, -0.952); // C</span></span>
+<span id="L249"><span class="lineNum">     249</span> <span class="tlaGNC">             31 :   reference[4]=Vector(-2.991, -2.970, -1.551); // O</span></span>
+<span id="L250"><span class="lineNum">     250</span> <span class="tlaGNC">             31 :   reference[5]=Vector(-1.698, -1.687, -0.215); // N    i+1</span></span>
+<span id="L251"><span class="lineNum">     251</span> <span class="tlaGNC">             31 :   reference[6]=Vector(-2.681, -0.613, -0.143); // CA</span></span>
+<span id="L252"><span class="lineNum">     252</span> <span class="tlaGNC">             31 :   reference[7]=Vector(-3.323, -0.477,  1.267); // CB</span></span>
+<span id="L253"><span class="lineNum">     253</span> <span class="tlaGNC">             31 :   reference[8]=Vector(-1.984,  0.681, -0.574); // C</span></span>
+<span id="L254"><span class="lineNum">     254</span> <span class="tlaGNC">             31 :   reference[9]=Vector(-0.807,  0.921, -0.273); // O</span></span>
+<span id="L255"><span class="lineNum">     255</span> <span class="tlaGNC">             31 :   reference[10]=Vector(-2.716,  1.492, -1.329); // N    i+2</span></span>
+<span id="L256"><span class="lineNum">     256</span> <span class="tlaGNC">             31 :   reference[11]=Vector(-2.196,  2.731, -1.883); // CA</span></span>
+<span id="L257"><span class="lineNum">     257</span> <span class="tlaGNC">             31 :   reference[12]=Vector(-2.263,  2.692, -3.418); // CB</span></span>
+<span id="L258"><span class="lineNum">     258</span> <span class="tlaGNC">             31 :   reference[13]=Vector(-2.989,  3.949, -1.433); // C</span></span>
+<span id="L259"><span class="lineNum">     259</span> <span class="tlaGNC">             31 :   reference[14]=Vector(-4.214,  3.989, -1.583); // O</span></span>
+<span id="L260"><span class="lineNum">     260</span> <span class="tlaGNC">             31 :   reference[15]=Vector( 2.464, -4.352,  2.149); // N    j</span></span>
+<span id="L261"><span class="lineNum">     261</span> <span class="tlaGNC">             31 :   reference[16]=Vector( 3.078, -3.170,  1.541); // CA</span></span>
+<span id="L262"><span class="lineNum">     262</span> <span class="tlaGNC">             31 :   reference[17]=Vector( 3.398, -3.415,  0.060); // CB</span></span>
+<span id="L263"><span class="lineNum">     263</span> <span class="tlaGNC">             31 :   reference[18]=Vector( 2.080, -2.021,  1.639); // C</span></span>
+<span id="L264"><span class="lineNum">     264</span> <span class="tlaGNC">             31 :   reference[19]=Vector( 0.938, -2.178,  1.225); // O</span></span>
+<span id="L265"><span class="lineNum">     265</span> <span class="tlaGNC">             31 :   reference[20]=Vector( 2.525, -0.886,  2.183); // N    j+1</span></span>
+<span id="L266"><span class="lineNum">     266</span> <span class="tlaGNC">             31 :   reference[21]=Vector( 1.692,  0.303,  2.346); // CA</span></span>
+<span id="L267"><span class="lineNum">     267</span> <span class="tlaGNC">             31 :   reference[22]=Vector( 1.541,  0.665,  3.842); // CB</span></span>
+<span id="L268"><span class="lineNum">     268</span> <span class="tlaGNC">             31 :   reference[23]=Vector( 2.420,  1.410,  1.608); // C</span></span>
+<span id="L269"><span class="lineNum">     269</span> <span class="tlaGNC">             31 :   reference[24]=Vector( 3.567,  1.733,  1.937); // O</span></span>
+<span id="L270"><span class="lineNum">     270</span> <span class="tlaGNC">             31 :   reference[25]=Vector( 1.758,  1.976,  0.600); // N    j+2</span></span>
+<span id="L271"><span class="lineNum">     271</span> <span class="tlaGNC">             31 :   reference[26]=Vector( 2.373,  2.987, -0.238); // CA</span></span>
+<span id="L272"><span class="lineNum">     272</span> <span class="tlaGNC">             31 :   reference[27]=Vector( 2.367,  2.527, -1.720); // CB</span></span>
+<span id="L273"><span class="lineNum">     273</span> <span class="tlaGNC">             31 :   reference[28]=Vector( 1.684,  4.331, -0.148); // C</span></span>
+<span id="L274"><span class="lineNum">     274</span> <span class="tlaGNC">             31 :   reference[29]=Vector( 0.486,  4.430, -0.415); // O</span></span>
+<span id="L275"><span class="lineNum">     275</span> <span class="tlaGNC">             31 :   SecondaryStructureInput::addStructure( structure, 2, reference );</span></span>
+<span id="L276"><span class="lineNum">     276</span>                 : </span>
+<span id="L277"><span class="lineNum">     277</span>                 :   std::string type;</span>
+<span id="L278"><span class="lineNum">     278</span> <span class="tlaGNC">             31 :   bool nopbc=false, usegpu=false;</span></span>
+<span id="L279"><span class="lineNum">     279</span> <span class="tlaGNC">             31 :   std::string distanceAction = SecondaryStructureInput::readDistanceAction( this, type, nopbc, usegpu );</span></span>
+<span id="L280"><span class="lineNum">     280</span> <span class="tlaGNC">             31 :   std::string lab = getShortcutLabel() + &quot;_low&quot;;</span></span>
+<span id="L281"><span class="lineNum">     281</span> <span class="tlaGNC">             31 :   if( uselessthan ) {</span></span>
+<span id="L282"><span class="lineNum">     282</span> <span class="tlaGNC">             23 :     lab = getShortcutLabel();</span></span>
+<span id="L283"><span class="lineNum">     283</span>                 :   }</span>
+<span id="L284"><span class="lineNum">     284</span> <span class="tlaGNC">             31 :   std::string atoms=&quot;ATOMS=&quot; + all_atoms[0];</span></span>
+<span id="L285"><span class="lineNum">     285</span> <span class="tlaGNC">          17165 :   for(unsigned i=1; i&lt;all_atoms.size(); ++i) {</span></span>
+<span id="L286"><span class="lineNum">     286</span> <span class="tlaGNC">          34268 :     atoms += &quot;,&quot; + all_atoms[i];</span></span>
+<span id="L287"><span class="lineNum">     287</span>                 :   }</span>
+<span id="L288"><span class="lineNum">     288</span> <span class="tlaGNC">             93 :   std::string inputLine = getShortcutLabel() + &quot;_both: &quot; + distanceAction + &quot; ALIGN_STRANDS&quot; + seglist + structure + &quot; &quot; + atoms;</span></span>
+<span id="L289"><span class="lineNum">     289</span>                 : </span>
+<span id="L290"><span class="lineNum">     290</span> <span class="tlaGNC">             31 :   if( strands_cutoff&gt;0 ) {</span></span>
+<span id="L291"><span class="lineNum">     291</span>                 :     // The distance used for the cutoff has to treat the periodic boundary conditions as the rest of the calculation</span>
+<span id="L292"><span class="lineNum">     292</span> <span class="tlaGNC">             90 :     readInputLine( scutoff_action + (nopbc ? &quot; NOPBC&quot; : &quot;&quot;) );</span></span>
+<span id="L293"><span class="lineNum">     293</span>                 :     std::string str_cut;</span>
+<span id="L294"><span class="lineNum">     294</span> <span class="tlaGNC">             30 :     Tools::convert( strands_cutoff, str_cut );</span></span>
+<span id="L295"><span class="lineNum">     295</span> <span class="tlaGNC">             60 :     readInputLine( getShortcutLabel() + &quot;_cut: CUSTOM ARG=&quot; + getShortcutLabel()</span></span>
+<span id="L296"><span class="lineNum">     296</span> <span class="tlaGNC">             30 :                    + &quot;_cut_dists FUNC=step(&quot; + str_cut + &quot;-x) PERIODIC=NO&quot;);</span></span>
+<span id="L297"><span class="lineNum">     297</span> <span class="tlaGNC">             30 :     inputLine+=&quot; MASK=&quot; + getShortcutLabel() + &quot;_cut&quot;;</span></span>
+<span id="L298"><span class="lineNum">     298</span> <span class="tlaGNC">             30 :     readInputLine(inputLine);</span></span>
+<span id="L299"><span class="lineNum">     299</span>                 :     // Create the lowest line</span>
+<span id="L300"><span class="lineNum">     300</span> <span class="tlaGNC">             60 :     readInputLine( lab + &quot;: LOWEST ARG=&quot; + getShortcutLabel() + &quot;_both.struct-1,&quot;</span></span>
+<span id="L301"><span class="lineNum">     301</span> <span class="tlaGNC">             90 :                    + getShortcutLabel() + &quot;_both.struct-2 MASK=&quot; + getShortcutLabel() + &quot;_cut&quot;);</span></span>
+<span id="L302"><span class="lineNum">     302</span>                 :     // Create the less than object</span>
+<span id="L303"><span class="lineNum">     303</span> <span class="tlaGNC">             60 :     readInputLine( getShortcutLabel() + &quot;_ltu: LESS_THAN ARG=&quot; + lab</span></span>
+<span id="L304"><span class="lineNum">     304</span> <span class="tlaGNC">             90 :                    + &quot; SWITCH={&quot; + ltmap  +&quot;} MASK=&quot; + getShortcutLabel() + &quot;_cut&quot;);</span></span>
+<span id="L305"><span class="lineNum">     305</span>                 :     // Multiply by the strands cutoff</span>
+<span id="L306"><span class="lineNum">     306</span> <span class="tlaGNC">             60 :     readInputLine( getShortcutLabel()</span></span>
+<span id="L307"><span class="lineNum">     307</span> <span class="tlaGNC">             60 :                    + &quot;_lt: CUSTOM ARG=&quot; + getShortcutLabel() + &quot;_ltu,&quot;</span></span>
+<span id="L308"><span class="lineNum">     308</span> <span class="tlaGNC">             90 :                    + getShortcutLabel() + &quot;_cut&quot;</span></span>
+<span id="L309"><span class="lineNum">     309</span>                 :                    &quot; FUNC=x*y PERIODIC=NO&quot;);</span>
+<span id="L310"><span class="lineNum">     310</span>                 :   } else {</span>
+<span id="L311"><span class="lineNum">     311</span> <span class="tlaGNC">              1 :     readInputLine(inputLine);</span></span>
+<span id="L312"><span class="lineNum">     312</span>                 :     // Create the lowest line</span>
+<span id="L313"><span class="lineNum">     313</span> <span class="tlaGNC">              2 :     readInputLine( lab + &quot;: LOWEST ARG=&quot; + getShortcutLabel() + &quot;_both.struct-1,&quot;</span></span>
+<span id="L314"><span class="lineNum">     314</span> <span class="tlaGNC">              2 :                    + getShortcutLabel() + &quot;_both.struct-2&quot; );</span></span>
+<span id="L315"><span class="lineNum">     315</span>                 :     // Create the less than object</span>
+<span id="L316"><span class="lineNum">     316</span> <span class="tlaGNC">              4 :     readInputLine( getShortcutLabel() + &quot;_lt: LESS_THAN ARG=&quot; + lab + &quot; SWITCH={&quot; + ltmap  +&quot;}&quot;);</span></span>
+<span id="L317"><span class="lineNum">     317</span>                 :   }</span>
+<span id="L318"><span class="lineNum">     318</span> <span class="tlaGNC">             31 :   if( usegpu &amp;&amp; type!=&quot;DRMSD&quot; ) {</span></span>
+<span id="L319"><span class="lineNum">     319</span>                 :     // there is no GPU version of the single action with the RMSD</span>
+<span id="L320"><span class="lineNum">     320</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     SecondaryStructureInput::addSum( this, uselessthan );</span></span>
+<span id="L321"><span class="lineNum">     321</span>                 :   } else {</span>
+<span id="L322"><span class="lineNum">     322</span>                 :     // The number of segments that are similar to a sheet is computed by a single action: without the vectors above,</span>
+<span id="L323"><span class="lineNum">     323</span>                 :     // which are only computed if they are used elsewhere in the input. With USEGPU this is its GPU version</span>
+<span id="L324"><span class="lineNum">     324</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          31 :     std::string chainsizes=std::to_string(chains[0]);</span></span>
+<span id="L325"><span class="lineNum">     325</span> <span class="tlaGNC">            425 :     for(unsigned i=1; i&lt;chains.size(); ++i) {</span></span>
+<span id="L326"><span class="lineNum">     326</span> <span class="tlaGNC">            788 :       chainsizes += &quot;,&quot; + std::to_string(chains[i]);</span></span>
+<span id="L327"><span class="lineNum">     327</span>                 :     }</span>
+<span id="L328"><span class="lineNum">     328</span> <span class="tlaGNC">            101 :     std::string sumline = getShortcutLabel() + (uselessthan ? &quot;_lessthan&quot; : &quot;&quot;) + &quot;: PARABETARMSD_SCALAR&quot; + (usegpu ? &quot;_ACC &quot; : &quot; &quot;) + atoms</span></span>
+<span id="L329"><span class="lineNum">     329</span> <span class="tlaGNC">            155 :                           + &quot; CHAIN_SIZES=&quot; + chainsizes + &quot; STYLE=&quot; + style + &quot; TYPE=&quot; + type + &quot; SWITCH={&quot; + ltmap + &quot;}&quot; + structure;</span></span>
+<span id="L330"><span class="lineNum">     330</span> <span class="tlaGNC">             31 :     if( strands_cutoff&gt;0 ) {</span></span>
+<span id="L331"><span class="lineNum">     331</span>                 :       std::string str_cut;</span>
+<span id="L332"><span class="lineNum">     332</span> <span class="tlaGNC">             30 :       Tools::convert( strands_cutoff, str_cut );</span></span>
+<span id="L333"><span class="lineNum">     333</span> <span class="tlaGNC">             30 :       sumline += &quot; STRANDS_CUTOFF=&quot; + str_cut;</span></span>
+<span id="L334"><span class="lineNum">     334</span>                 :     }</span>
+<span id="L335"><span class="lineNum">     335</span> <span class="tlaGNC">             31 :     if( nopbc ) {</span></span>
+<span id="L336"><span class="lineNum">     336</span>                 :       sumline += &quot; NOPBC&quot;;</span>
+<span id="L337"><span class="lineNum">     337</span>                 :     }</span>
+<span id="L338"><span class="lineNum">     338</span> <span class="tlaGNC">             31 :     readInputLine( sumline );</span></span>
+<span id="L339"><span class="lineNum">     339</span>                 :   }</span>
+<span id="L340"><span class="lineNum">     340</span> <span class="tlaGNC">            154 : }</span></span>
+<span id="L341"><span class="lineNum">     341</span>                 : </span>
+<span id="L342"><span class="lineNum">     342</span>                 : }</span>
+<span id="L343"><span class="lineNum">     343</span>                 : }</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

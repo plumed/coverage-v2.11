@@ -1,0 +1,339 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - opes/ECVmultiThermal.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory opes">opes</a> - ECVmultiThermal.cpp<span style="font-size: 80%;"> (source / <a href="ECVmultiThermal.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">95.7&nbsp;%</td>
+            <td class="headerCovTableEntry">116</td>
+            <td class="headerCovTableEntry"><a href="#L103" title="goto first Hit line">111</a></td>
+            <td class="headerCovTableEntry"><a href="#L160" title="goto first Missed line">5</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">9</td>
+            <td class="headerCovTableEntry">9</td>
+            <td class="headerCovTableEntry"></td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2020-2021 of Michele Invernizzi.</span>
+<span id="L3"><span class="lineNum">       3</span>                 : </span>
+<span id="L4"><span class="lineNum">       4</span>                 :    This file is part of the OPES plumed module.</span>
+<span id="L5"><span class="lineNum">       5</span>                 : </span>
+<span id="L6"><span class="lineNum">       6</span>                 :    The OPES plumed module is free software: you can redistribute it and/or modify</span>
+<span id="L7"><span class="lineNum">       7</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L8"><span class="lineNum">       8</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L9"><span class="lineNum">       9</span>                 :    (at your option) any later version.</span>
+<span id="L10"><span class="lineNum">      10</span>                 : </span>
+<span id="L11"><span class="lineNum">      11</span>                 :    The OPES plumed module is distributed in the hope that it will be useful,</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L13"><span class="lineNum">      13</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L14"><span class="lineNum">      14</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L15"><span class="lineNum">      15</span>                 : </span>
+<span id="L16"><span class="lineNum">      16</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L19"><span class="lineNum">      19</span>                 : #include &quot;ExpansionCVs.h&quot;</span>
+<span id="L20"><span class="lineNum">      20</span>                 : #include &quot;core/ActionRegister.h&quot;</span>
+<span id="L21"><span class="lineNum">      21</span>                 : </span>
+<span id="L22"><span class="lineNum">      22</span>                 : namespace PLMD {</span>
+<span id="L23"><span class="lineNum">      23</span>                 : namespace opes {</span>
+<span id="L24"><span class="lineNum">      24</span>                 : </span>
+<span id="L25"><span class="lineNum">      25</span>                 : //+PLUMEDOC OPES_EXPANSION_CV ECV_MULTITHERMAL</span>
+<span id="L26"><span class="lineNum">      26</span>                 : /*</span>
+<span id="L27"><span class="lineNum">      27</span>                 : Expand a simulation to sample multiple temperatures simultaneously.</span>
+<span id="L28"><span class="lineNum">      28</span>                 : </span>
+<span id="L29"><span class="lineNum">      29</span>                 : The internal energy $U$ of the system should be used as ARG.</span>
+<span id="L30"><span class="lineNum">      30</span>                 : </span>
+<span id="L31"><span class="lineNum">      31</span>                 : $$</span>
+<span id="L32"><span class="lineNum">      32</span>                 :   \Delta u_{\beta'}=(\beta'-\beta) U\, ,</span>
+<span id="L33"><span class="lineNum">      33</span>                 : $$</span>
+<span id="L34"><span class="lineNum">      34</span>                 : </span>
+<span id="L35"><span class="lineNum">      35</span>                 : where $\beta'$ are the temperatures to be sampled and $\beta$ is the temperature at which the simulation is conducted.</span>
+<span id="L36"><span class="lineNum">      36</span>                 : In case of fixed volume, the internal energy is simply the potential energy given by the [ENERGY](ENERGY.md) colvar $U=E$, and you will run a multicanonical simulation.</span>
+<span id="L37"><span class="lineNum">      37</span>                 : If instead the simulation is at fixed pressure $p$, the contribution of the volume must be added $U=E+pV$ (see example below).</span>
+<span id="L38"><span class="lineNum">      38</span>                 : </span>
+<span id="L39"><span class="lineNum">      39</span>                 : By default the needed steps in temperatures are automatically guessed from few initial unbiased MD steps, as described in the paper cited below.</span>
+<span id="L40"><span class="lineNum">      40</span>                 : Otherwise you can manually set this number with TEMP_STEPS.</span>
+<span id="L41"><span class="lineNum">      41</span>                 : In both cases the steps will be geometrically spaced in temperature.</span>
+<span id="L42"><span class="lineNum">      42</span>                 : Use instead the keyword NO_GEOM_SPACING for a linear spacing in the inverse temperature (beta), that typically increases the focus on lower temperatures.</span>
+<span id="L43"><span class="lineNum">      43</span>                 : Finally, you can use instead the keyword TEMP_SET_ALL and explicitly provide each temperature.</span>
+<span id="L44"><span class="lineNum">      44</span>                 : </span>
+<span id="L45"><span class="lineNum">      45</span>                 : You can reweight the resulting simulation at any temperature in the chosen range, using e.g. [REWEIGHT_TEMP_PRESS](REWEIGHT_TEMP_PRESS.md).</span>
+<span id="L46"><span class="lineNum">      46</span>                 : A similar target distribution can be sampled using [TD_MULTICANONICAL](TD_MULTICANONICAL.md).</span>
+<span id="L47"><span class="lineNum">      47</span>                 : </span>
+<span id="L48"><span class="lineNum">      48</span>                 : ## Examples</span>
+<span id="L49"><span class="lineNum">      49</span>                 : </span>
+<span id="L50"><span class="lineNum">      50</span>                 : Fixed volume, multicanonical simulation:</span>
+<span id="L51"><span class="lineNum">      51</span>                 : </span>
+<span id="L52"><span class="lineNum">      52</span>                 : ```plumed</span>
+<span id="L53"><span class="lineNum">      53</span>                 : ene: ENERGY</span>
+<span id="L54"><span class="lineNum">      54</span>                 : ecv: ECV_MULTITHERMAL ARG=ene TEMP=300 TEMP_MIN=300 TEMP_MAX=800</span>
+<span id="L55"><span class="lineNum">      55</span>                 : opes: OPES_EXPANDED ARG=ecv.ene PACE=500</span>
+<span id="L56"><span class="lineNum">      56</span>                 : ```</span>
+<span id="L57"><span class="lineNum">      57</span>                 : </span>
+<span id="L58"><span class="lineNum">      58</span>                 : which, if your MD code passes the temperature to PLUMED, is equivalent to:</span>
+<span id="L59"><span class="lineNum">      59</span>                 : </span>
+<span id="L60"><span class="lineNum">      60</span>                 : ```plumed</span>
+<span id="L61"><span class="lineNum">      61</span>                 : ene: ENERGY</span>
+<span id="L62"><span class="lineNum">      62</span>                 : ecv: ECV_MULTITHERMAL ARG=ene TEMP_MAX=800</span>
+<span id="L63"><span class="lineNum">      63</span>                 : opes: OPES_EXPANDED ARG=ecv.ene PACE=500</span>
+<span id="L64"><span class="lineNum">      64</span>                 : ```</span>
+<span id="L65"><span class="lineNum">      65</span>                 : </span>
+<span id="L66"><span class="lineNum">      66</span>                 : If instead the pressure is fixed and the volume changes, you should calculate the internal energy first, $U=E+pV$</span>
+<span id="L67"><span class="lineNum">      67</span>                 : </span>
+<span id="L68"><span class="lineNum">      68</span>                 : ```plumed</span>
+<span id="L69"><span class="lineNum">      69</span>                 : ene: ENERGY</span>
+<span id="L70"><span class="lineNum">      70</span>                 : vol: VOLUME</span>
+<span id="L71"><span class="lineNum">      71</span>                 : intEne: CUSTOM PERIODIC=NO ARG=ene,vol FUNC=x+0.06022140857*y</span>
+<span id="L72"><span class="lineNum">      72</span>                 : ecv: ECV_MULTITHERMAL ARG=intEne TEMP_MAX=800</span>
+<span id="L73"><span class="lineNum">      73</span>                 : opes: OPES_EXPANDED ARG=ecv.intEne PACE=500</span>
+<span id="L74"><span class="lineNum">      74</span>                 : ```</span>
+<span id="L75"><span class="lineNum">      75</span>                 : </span>
+<span id="L76"><span class="lineNum">      76</span>                 : Notice that $p=0.06022140857$ corresponds to 1 bar when using the default PLUMED units.</span>
+<span id="L77"><span class="lineNum">      77</span>                 : </span>
+<span id="L78"><span class="lineNum">      78</span>                 : */</span>
+<span id="L79"><span class="lineNum">      79</span>                 : //+ENDPLUMEDOC</span>
+<span id="L80"><span class="lineNum">      80</span>                 : </span>
+<span id="L81"><span class="lineNum">      81</span>                 : class ECVmultiThermal :</span>
+<span id="L82"><span class="lineNum">      82</span>                 :   public ExpansionCVs {</span>
+<span id="L83"><span class="lineNum">      83</span>                 : private:</span>
+<span id="L84"><span class="lineNum">      84</span>                 :   bool todoAutomatic_;</span>
+<span id="L85"><span class="lineNum">      85</span>                 :   bool geom_spacing_;</span>
+<span id="L86"><span class="lineNum">      86</span>                 :   std::vector&lt;double&gt; ECVs_;</span>
+<span id="L87"><span class="lineNum">      87</span>                 :   std::vector&lt;double&gt; derECVs_; //(beta_k-beta0) or (temp0/temp_k-1)/kbt</span>
+<span id="L88"><span class="lineNum">      88</span>                 :   void initECVs();</span>
+<span id="L89"><span class="lineNum">      89</span>                 : </span>
+<span id="L90"><span class="lineNum">      90</span>                 : public:</span>
+<span id="L91"><span class="lineNum">      91</span>                 :   explicit ECVmultiThermal(const ActionOptions&amp;);</span>
+<span id="L92"><span class="lineNum">      92</span>                 :   static void registerKeywords(Keywords&amp; keys);</span>
+<span id="L93"><span class="lineNum">      93</span>                 :   void calculateECVs(const double *) override;</span>
+<span id="L94"><span class="lineNum">      94</span>                 :   const double * getPntrToECVs(unsigned) override;</span>
+<span id="L95"><span class="lineNum">      95</span>                 :   const double * getPntrToDerECVs(unsigned) override;</span>
+<span id="L96"><span class="lineNum">      96</span>                 :   std::vector&lt;std::string&gt; getLambdas() const override;</span>
+<span id="L97"><span class="lineNum">      97</span>                 :   void initECVs_observ(const std::vector&lt;double&gt;&amp;,const unsigned,const unsigned) override;</span>
+<span id="L98"><span class="lineNum">      98</span>                 :   void initECVs_restart(const std::vector&lt;std::string&gt;&amp;) override;</span>
+<span id="L99"><span class="lineNum">      99</span>                 : };</span>
+<span id="L100"><span class="lineNum">     100</span>                 : </span>
+<span id="L101"><span class="lineNum">     101</span>                 : PLUMED_REGISTER_ACTION(ECVmultiThermal,&quot;ECV_MULTITHERMAL&quot;)</span>
+<span id="L102"><span class="lineNum">     102</span>                 : </span>
+<span id="L103"><span class="lineNum">     103</span> <a href="#L163" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          40 : void ECVmultiThermal::registerKeywords(Keywords&amp; keys) {</span></span>
+<span id="L104"><span class="lineNum">     104</span> <span class="tlaGNC">             40 :   ExpansionCVs::registerKeywords(keys);</span></span>
+<span id="L105"><span class="lineNum">     105</span> <span class="tlaGNC">             80 :   keys.addInputKeyword(&quot;compulsory&quot;,&quot;ARG&quot;,&quot;scalar&quot;,&quot;the label of the internal energy of the system. If volume is fixed it is calculated by the ENERGY colvar&quot;);</span></span>
+<span id="L106"><span class="lineNum">     106</span> <span class="tlaGNC">             40 :   keys.add(&quot;optional&quot;,&quot;TEMP_MIN&quot;,&quot;the minimum of the temperature range&quot;);</span></span>
+<span id="L107"><span class="lineNum">     107</span> <span class="tlaGNC">             40 :   keys.add(&quot;optional&quot;,&quot;TEMP_MAX&quot;,&quot;the maximum of the temperature range&quot;);</span></span>
+<span id="L108"><span class="lineNum">     108</span> <span class="tlaGNC">             40 :   keys.add(&quot;optional&quot;,&quot;TEMP_STEPS&quot;,&quot;the number of steps in temperature&quot;);</span></span>
+<span id="L109"><span class="lineNum">     109</span> <span class="tlaGNC">             40 :   keys.add(&quot;optional&quot;,&quot;TEMP_SET_ALL&quot;,&quot;manually set all the temperatures&quot;);</span></span>
+<span id="L110"><span class="lineNum">     110</span> <span class="tlaGNC">             40 :   keys.addFlag(&quot;NO_GEOM_SPACING&quot;,false,&quot;do not use geometrical spacing in temperature, but instead linear spacing in inverse temperature&quot;);</span></span>
+<span id="L111"><span class="lineNum">     111</span> <span class="tlaGNC">             40 :   keys.addDOI(&quot;10.1103/PhysRevX.10.041034&quot;);</span></span>
+<span id="L112"><span class="lineNum">     112</span> <span class="tlaGNC">             40 : }</span></span>
+<span id="L113"><span class="lineNum">     113</span>                 : </span>
+<span id="L114"><span class="lineNum">     114</span> <span class="tlaGNC">             19 : ECVmultiThermal::ECVmultiThermal(const ActionOptions&amp;ao)</span></span>
+<span id="L115"><span class="lineNum">     115</span>                 :   : Action(ao)</span>
+<span id="L116"><span class="lineNum">     116</span>                 :   , ExpansionCVs(ao)</span>
+<span id="L117"><span class="lineNum">     117</span> <span class="tlaGNC">             19 :   , todoAutomatic_(false) {</span></span>
+<span id="L118"><span class="lineNum">     118</span> <span class="tlaGNC">             18 :   plumed_massert(getNumberOfArguments()==1,&quot;only the internal energy should be given as ARG&quot;);</span></span>
+<span id="L119"><span class="lineNum">     119</span>                 : </span>
+<span id="L120"><span class="lineNum">     120</span>                 : //set temp0</span>
+<span id="L121"><span class="lineNum">     121</span> <span class="tlaGNC">             18 :   const double temp0=kbt_/getKBoltzmann();</span></span>
+<span id="L122"><span class="lineNum">     122</span>                 : </span>
+<span id="L123"><span class="lineNum">     123</span>                 : //parse temp range</span>
+<span id="L124"><span class="lineNum">     124</span> <span class="tlaGNC">             18 :   double temp_min=-1;</span></span>
+<span id="L125"><span class="lineNum">     125</span> <span class="tlaGNC">             18 :   double temp_max=-1;</span></span>
+<span id="L126"><span class="lineNum">     126</span> <span class="tlaGNC">             18 :   parse(&quot;TEMP_MIN&quot;,temp_min);</span></span>
+<span id="L127"><span class="lineNum">     127</span> <span class="tlaGNC">             18 :   parse(&quot;TEMP_MAX&quot;,temp_max);</span></span>
+<span id="L128"><span class="lineNum">     128</span> <span class="tlaGNC">             18 :   unsigned temp_steps=0;</span></span>
+<span id="L129"><span class="lineNum">     129</span> <span class="tlaGNC">             18 :   parse(&quot;TEMP_STEPS&quot;,temp_steps);</span></span>
+<span id="L130"><span class="lineNum">     130</span> <span class="tlaGNC">             18 :   std::vector&lt;double&gt; temps;</span></span>
+<span id="L131"><span class="lineNum">     131</span> <span class="tlaGNC">             18 :   parseVector(&quot;TEMP_SET_ALL&quot;,temps);</span></span>
+<span id="L132"><span class="lineNum">     132</span> <span class="tlaGNC">             18 :   parseFlag(&quot;NO_GEOM_SPACING&quot;,geom_spacing_);</span></span>
+<span id="L133"><span class="lineNum">     133</span> <span class="tlaGNC">             18 :   geom_spacing_=!geom_spacing_;</span></span>
+<span id="L134"><span class="lineNum">     134</span>                 : </span>
+<span id="L135"><span class="lineNum">     135</span> <span class="tlaGNC">             18 :   checkRead();</span></span>
+<span id="L136"><span class="lineNum">     136</span>                 : </span>
+<span id="L137"><span class="lineNum">     137</span>                 : //set the intermediate temperatures</span>
+<span id="L138"><span class="lineNum">     138</span> <span class="tlaGNC">             18 :   if(temps.size()&gt;0) {</span></span>
+<span id="L139"><span class="lineNum">     139</span> <span class="tlaGNC">              3 :     plumed_massert(temp_steps==0,&quot;cannot set both TEMP_STEPS and TEMP_SET_ALL&quot;);</span></span>
+<span id="L140"><span class="lineNum">     140</span> <span class="tlaGNC">              3 :     plumed_massert(temp_min==-1 &amp;&amp; temp_max==-1,&quot;cannot set both TEMP_SET_ALL and TEMP_MIN/MAX&quot;);</span></span>
+<span id="L141"><span class="lineNum">     141</span> <span class="tlaGNC">              3 :     plumed_massert(temps.size()&gt;=2,&quot;set at least 2 temperatures&quot;);</span></span>
+<span id="L142"><span class="lineNum">     142</span> <span class="tlaGNC">              4 :     plumed_massert(temps[0]&gt;0,&quot;temperatures must be greater than zero&quot;);</span></span>
+<span id="L143"><span class="lineNum">     143</span> <span class="tlaGNC">              2 :     temp_min=temps[0];</span></span>
+<span id="L144"><span class="lineNum">     144</span> <span class="tlaGNC">              2 :     temp_max=temps[temps.size()-1];</span></span>
+<span id="L145"><span class="lineNum">     145</span> <span class="tlaGNC">              2 :     derECVs_.resize(temps.size());</span></span>
+<span id="L146"><span class="lineNum">     146</span> <span class="tlaGNC">             10 :     for(unsigned k=0; k&lt;derECVs_.size(); k++) {</span></span>
+<span id="L147"><span class="lineNum">     147</span> <span class="tlaGNC">              8 :       derECVs_[k]=(temp0/temps[k]-1.)/kbt_;</span></span>
+<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC">              8 :       if(k&lt;derECVs_.size()-1) {</span></span>
+<span id="L149"><span class="lineNum">     149</span> <span class="tlaGNC">              6 :         plumed_massert(temps[k]&lt;=temps[k+1],&quot;TEMP_SET_ALL must be properly ordered&quot;);</span></span>
+<span id="L150"><span class="lineNum">     150</span>                 :       }</span>
+<span id="L151"><span class="lineNum">     151</span>                 :     }</span>
+<span id="L152"><span class="lineNum">     152</span>                 :   } else {</span>
+<span id="L153"><span class="lineNum">     153</span>                 :     //get TEMP_MIN and TEMP_MAX</span>
+<span id="L154"><span class="lineNum">     154</span> <span class="tlaGNC">             15 :     plumed_massert(temp_min!=-1 || temp_max!=-1,&quot;TEMP_MIN, TEMP_MAX or both, should be set&quot;);</span></span>
+<span id="L155"><span class="lineNum">     155</span> <span class="tlaGNC">             15 :     if(temp_min==-1) {</span></span>
+<span id="L156"><span class="lineNum">     156</span> <span class="tlaGNC">              4 :       temp_min=temp0;</span></span>
+<span id="L157"><span class="lineNum">     157</span> <span class="tlaGNC">              4 :       log.printf(&quot;  no TEMP_MIN provided, using TEMP_MIN=TEMP\n&quot;);</span></span>
+<span id="L158"><span class="lineNum">     158</span>                 :     }</span>
+<span id="L159"><span class="lineNum">     159</span> <span class="tlaGNC">             15 :     if(temp_max==-1) {</span></span>
+<span id="L160"><span class="lineNum">     160</span> <a href="#L169" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       temp_max=temp0;</span></span>
+<span id="L161"><span class="lineNum">     161</span> <span class="tlaUNC">              0 :       log.printf(&quot;  no TEMP_MAX provided, using TEMP_MAX=TEMP\n&quot;);</span></span>
+<span id="L162"><span class="lineNum">     162</span>                 :     }</span>
+<span id="L163"><span class="lineNum">     163</span> <a href="#L171" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          17 :     plumed_massert(temp_min&gt;0,&quot;TEMP_MIN must be greater than zero&quot;);</span></span>
+<span id="L164"><span class="lineNum">     164</span> <span class="tlaGNC">             13 :     plumed_massert(temp_max&gt;=temp_min,&quot;TEMP_MAX should be bigger than TEMP_MIN&quot;);</span></span>
+<span id="L165"><span class="lineNum">     165</span> <span class="tlaGNC">             13 :     derECVs_.resize(2);</span></span>
+<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">             13 :     derECVs_[0]=(temp0/temp_min-1.)/kbt_;</span></span>
+<span id="L167"><span class="lineNum">     167</span> <span class="tlaGNC">             13 :     derECVs_[1]=(temp0/temp_max-1.)/kbt_;</span></span>
+<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">             13 :     if(temp_min==temp_max &amp;&amp; temp_steps==0) {</span></span>
+<span id="L169"><span class="lineNum">     169</span> <a href="#L179" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       temp_steps=1;</span></span>
+<span id="L170"><span class="lineNum">     170</span>                 :     }</span>
+<span id="L171"><span class="lineNum">     171</span> <a href="#L183" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          13 :     if(temp_steps&gt;0) {</span></span>
+<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">             27 :       derECVs_=getSteps(derECVs_[0],derECVs_[1],temp_steps,&quot;TEMP&quot;,geom_spacing_,1./kbt_);</span></span>
+<span id="L173"><span class="lineNum">     173</span>                 :     } else {</span>
+<span id="L174"><span class="lineNum">     174</span> <span class="tlaGNC">              4 :       todoAutomatic_=true;</span></span>
+<span id="L175"><span class="lineNum">     175</span>                 :     }</span>
+<span id="L176"><span class="lineNum">     176</span>                 :   }</span>
+<span id="L177"><span class="lineNum">     177</span>                 :   const double tol=1e-3; //if temp is taken from MD engine it might be numerically slightly different</span>
+<span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">             15 :   if(temp0&lt;(1-tol)*temp_min || temp0&gt;(1+tol)*temp_max) {</span></span>
+<span id="L179"><span class="lineNum">     179</span> <a href="#L218" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     log.printf(&quot; +++ WARNING +++ running at TEMP=%g which is outside the chosen temperature range\n&quot;,temp0);</span></span>
+<span id="L180"><span class="lineNum">     180</span>                 :   }</span>
+<span id="L181"><span class="lineNum">     181</span>                 : </span>
+<span id="L182"><span class="lineNum">     182</span>                 : //print some info</span>
+<span id="L183"><span class="lineNum">     183</span> <a href="#L220" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          15 :   log.printf(&quot;  targeting a temperature range from TEMP_MIN=%g to TEMP_MAX=%g\n&quot;,temp_min,temp_max);</span></span>
+<span id="L184"><span class="lineNum">     184</span> <span class="tlaGNC">             15 :   if(!geom_spacing_) {</span></span>
+<span id="L185"><span class="lineNum">     185</span> <span class="tlaGNC">              1 :     log.printf(&quot; -- NO_GEOM_SPACING: inverse temperatures will be linearly spaced\n&quot;);</span></span>
+<span id="L186"><span class="lineNum">     186</span>                 :   }</span>
+<span id="L187"><span class="lineNum">     187</span> <span class="tlaGNC">             31 : }</span></span>
+<span id="L188"><span class="lineNum">     188</span>                 : </span>
+<span id="L189"><span class="lineNum">     189</span> <span class="tlaGNC">            798 : void ECVmultiThermal::calculateECVs(const double * ene) {</span></span>
+<span id="L190"><span class="lineNum">     190</span> <span class="tlaGNC">           4678 :   for(unsigned k=0; k&lt;derECVs_.size(); k++) {</span></span>
+<span id="L191"><span class="lineNum">     191</span> <span class="tlaGNC">           3880 :     ECVs_[k]=derECVs_[k]*ene[0];</span></span>
+<span id="L192"><span class="lineNum">     192</span>                 :   }</span>
+<span id="L193"><span class="lineNum">     193</span>                 : // derivatives never change: derECVs_k=(beta_k-beta0)</span>
+<span id="L194"><span class="lineNum">     194</span> <span class="tlaGNC">            798 : }</span></span>
+<span id="L195"><span class="lineNum">     195</span>                 : </span>
+<span id="L196"><span class="lineNum">     196</span> <span class="tlaGNC">             13 : const double * ECVmultiThermal::getPntrToECVs(unsigned j) {</span></span>
+<span id="L197"><span class="lineNum">     197</span> <span class="tlaGNC">             13 :   plumed_massert(isReady_,&quot;cannot access ECVs before initialization&quot;);</span></span>
+<span id="L198"><span class="lineNum">     198</span> <span class="tlaGNC">             13 :   plumed_massert(j==0,getName()+&quot; has only one CV, the ENERGY&quot;);</span></span>
+<span id="L199"><span class="lineNum">     199</span> <span class="tlaGNC">             13 :   return &amp;ECVs_[0];</span></span>
+<span id="L200"><span class="lineNum">     200</span>                 : }</span>
+<span id="L201"><span class="lineNum">     201</span>                 : </span>
+<span id="L202"><span class="lineNum">     202</span> <span class="tlaGNC">             13 : const double * ECVmultiThermal::getPntrToDerECVs(unsigned j) {</span></span>
+<span id="L203"><span class="lineNum">     203</span> <span class="tlaGNC">             13 :   plumed_massert(isReady_,&quot;cannot access ECVs before initialization&quot;);</span></span>
+<span id="L204"><span class="lineNum">     204</span> <span class="tlaGNC">             13 :   plumed_massert(j==0,getName()+&quot; has only one CV, the ENERGY&quot;);</span></span>
+<span id="L205"><span class="lineNum">     205</span> <span class="tlaGNC">             13 :   return &amp;derECVs_[0];</span></span>
+<span id="L206"><span class="lineNum">     206</span>                 : }</span>
+<span id="L207"><span class="lineNum">     207</span>                 : </span>
+<span id="L208"><span class="lineNum">     208</span> <span class="tlaGNC">             13 : std::vector&lt;std::string&gt; ECVmultiThermal::getLambdas() const {</span></span>
+<span id="L209"><span class="lineNum">     209</span> <span class="tlaGNC">             13 :   plumed_massert(!todoAutomatic_,&quot;cannot access lambdas before initializing them&quot;);</span></span>
+<span id="L210"><span class="lineNum">     210</span> <span class="tlaGNC">             13 :   const double temp0=kbt_/getKBoltzmann();</span></span>
+<span id="L211"><span class="lineNum">     211</span> <span class="tlaGNC">             13 :   std::vector&lt;std::string&gt; lambdas(derECVs_.size());</span></span>
+<span id="L212"><span class="lineNum">     212</span> <span class="tlaGNC">             80 :   for(unsigned k=0; k&lt;derECVs_.size(); k++) {</span></span>
+<span id="L213"><span class="lineNum">     213</span> <span class="tlaGNC">             67 :     std::ostringstream subs;</span></span>
+<span id="L214"><span class="lineNum">     214</span> <span class="tlaGNC">             67 :     subs&lt;&lt;temp0/(derECVs_[k]*kbt_+1); //temp_k</span></span>
+<span id="L215"><span class="lineNum">     215</span> <span class="tlaGNC">             67 :     lambdas[k]=subs.str();</span></span>
+<span id="L216"><span class="lineNum">     216</span> <span class="tlaGNC">             67 :   }</span></span>
+<span id="L217"><span class="lineNum">     217</span> <span class="tlaGNC">             13 :   return lambdas;</span></span>
+<span id="L218"><span class="lineNum">     218</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 : }</span></span>
+<span id="L219"><span class="lineNum">     219</span>                 : </span>
+<span id="L220"><span class="lineNum">     220</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          13 : void ECVmultiThermal::initECVs() {</span></span>
+<span id="L221"><span class="lineNum">     221</span> <span class="tlaGNC">             13 :   plumed_massert(!isReady_,&quot;initialization should not be called twice&quot;);</span></span>
+<span id="L222"><span class="lineNum">     222</span> <span class="tlaGNC">             13 :   plumed_massert(!todoAutomatic_,&quot;this should not happen&quot;);</span></span>
+<span id="L223"><span class="lineNum">     223</span> <span class="tlaGNC">             13 :   totNumECVs_=derECVs_.size();</span></span>
+<span id="L224"><span class="lineNum">     224</span> <span class="tlaGNC">             13 :   ECVs_.resize(derECVs_.size());</span></span>
+<span id="L225"><span class="lineNum">     225</span> <span class="tlaGNC">             13 :   isReady_=true;</span></span>
+<span id="L226"><span class="lineNum">     226</span> <span class="tlaGNC">             13 :   log.printf(&quot;  *%4lu temperatures for %s\n&quot;,derECVs_.size(),getName().c_str());</span></span>
+<span id="L227"><span class="lineNum">     227</span> <span class="tlaGNC">             13 : }</span></span>
+<span id="L228"><span class="lineNum">     228</span>                 : </span>
+<span id="L229"><span class="lineNum">     229</span> <span class="tlaGNC">             10 : void ECVmultiThermal::initECVs_observ(const std::vector&lt;double&gt;&amp; all_obs_cvs,const unsigned ncv,const unsigned index_j) {</span></span>
+<span id="L230"><span class="lineNum">     230</span> <span class="tlaGNC">             10 :   if(todoAutomatic_) { //estimate the steps in beta from observations</span></span>
+<span id="L231"><span class="lineNum">     231</span> <span class="tlaGNC">              1 :     plumed_massert(all_obs_cvs.size()%ncv==0 &amp;&amp; index_j&lt;ncv,&quot;initECVs_observ parameters are inconsistent&quot;);</span></span>
+<span id="L232"><span class="lineNum">     232</span> <span class="tlaGNC">              1 :     std::vector&lt;double&gt; obs_ene(all_obs_cvs.size()/ncv); //copy only useful observation (would be better not to copy...)</span></span>
+<span id="L233"><span class="lineNum">     233</span> <span class="tlaGNC">             11 :     for(unsigned t=0; t&lt;obs_ene.size(); t++) {</span></span>
+<span id="L234"><span class="lineNum">     234</span> <span class="tlaGNC">             10 :       obs_ene[t]=all_obs_cvs[t*ncv+index_j];</span></span>
+<span id="L235"><span class="lineNum">     235</span>                 :     }</span>
+<span id="L236"><span class="lineNum">     236</span> <span class="tlaGNC">              1 :     const unsigned temp_steps=estimateNumSteps(derECVs_[0],derECVs_[1],obs_ene,&quot;TEMP&quot;);</span></span>
+<span id="L237"><span class="lineNum">     237</span> <span class="tlaGNC">              1 :     log.printf(&quot;    (spacing is in beta, not in temperature)\n&quot;);</span></span>
+<span id="L238"><span class="lineNum">     238</span> <span class="tlaGNC">              1 :     derECVs_=getSteps(derECVs_[0],derECVs_[1],temp_steps,&quot;TEMP&quot;,geom_spacing_,1./kbt_);</span></span>
+<span id="L239"><span class="lineNum">     239</span> <span class="tlaGNC">              1 :     todoAutomatic_=false;</span></span>
+<span id="L240"><span class="lineNum">     240</span> <span class="tlaGNC">              1 :   }</span></span>
+<span id="L241"><span class="lineNum">     241</span> <span class="tlaGNC">             10 :   initECVs();</span></span>
+<span id="L242"><span class="lineNum">     242</span> <span class="tlaGNC">             10 :   calculateECVs(&amp;all_obs_cvs[index_j]);</span></span>
+<span id="L243"><span class="lineNum">     243</span> <span class="tlaGNC">             10 : }</span></span>
+<span id="L244"><span class="lineNum">     244</span>                 : </span>
+<span id="L245"><span class="lineNum">     245</span> <span class="tlaGNC">              3 : void ECVmultiThermal::initECVs_restart(const std::vector&lt;std::string&gt;&amp; lambdas) {</span></span>
+<span id="L246"><span class="lineNum">     246</span> <span class="tlaGNC">              3 :   std::size_t pos=lambdas[0].find(&quot;_&quot;);</span></span>
+<span id="L247"><span class="lineNum">     247</span> <span class="tlaGNC">              3 :   plumed_massert(pos==std::string::npos,&quot;this should not happen, only one CV is used in &quot;+getName());</span></span>
+<span id="L248"><span class="lineNum">     248</span> <span class="tlaGNC">              3 :   if(todoAutomatic_) {</span></span>
+<span id="L249"><span class="lineNum">     249</span> <span class="tlaGNC">              1 :     derECVs_=getSteps(derECVs_[0],derECVs_[1],lambdas.size(),&quot;TEMP&quot;,geom_spacing_,1./kbt_);</span></span>
+<span id="L250"><span class="lineNum">     250</span> <span class="tlaGNC">              1 :     todoAutomatic_=false;</span></span>
+<span id="L251"><span class="lineNum">     251</span>                 :   }</span>
+<span id="L252"><span class="lineNum">     252</span> <span class="tlaGNC">              3 :   std::vector&lt;std::string&gt; myLambdas=getLambdas();</span></span>
+<span id="L253"><span class="lineNum">     253</span> <span class="tlaGNC">              3 :   plumed_massert(myLambdas.size()==lambdas.size(),&quot;RESTART - mismatch in number of &quot;+getName());</span></span>
+<span id="L254"><span class="lineNum">     254</span> <span class="tlaGNC">              3 :   plumed_massert(std::equal(myLambdas.begin(),myLambdas.end(),lambdas.begin()),&quot;RESTART - mismatch in lambda values of &quot;+getName());</span></span>
+<span id="L255"><span class="lineNum">     255</span>                 : </span>
+<span id="L256"><span class="lineNum">     256</span> <span class="tlaGNC">              3 :   initECVs();</span></span>
+<span id="L257"><span class="lineNum">     257</span> <span class="tlaGNC">              3 : }</span></span>
+<span id="L258"><span class="lineNum">     258</span>                 : </span>
+<span id="L259"><span class="lineNum">     259</span>                 : }</span>
+<span id="L260"><span class="lineNum">     260</span>                 : }</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

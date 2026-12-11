@@ -1,0 +1,275 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - adjmat/HbondMatrix.h</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory adjmat">adjmat</a> - HbondMatrix.h<span style="font-size: 80%;"> (source / <a href="HbondMatrix.h.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">92.2&nbsp;%</td>
+            <td class="headerCovTableEntry">77</td>
+            <td class="headerCovTableEntry"><a href="#L70" title="goto first Hit line">71</a></td>
+            <td class="headerCovTableEntry"><a href="#L97" title="goto first Missed line">6</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">3</td>
+            <td class="headerCovTableEntry">3</td>
+            <td class="headerCovTableEntry"></td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2015-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #ifndef __PLUMED_adjmat_HbondMatrix_h</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #define __PLUMED_adjmat_HbondMatrix_h</span>
+<span id="L24"><span class="lineNum">      24</span>                 : </span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &quot;AdjacencyMatrixBase.h&quot;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : #include &quot;tools/SwitchingFunction.h&quot;</span>
+<span id="L27"><span class="lineNum">      27</span>                 : #include &quot;tools/Angle.h&quot;</span>
+<span id="L28"><span class="lineNum">      28</span>                 : </span>
+<span id="L29"><span class="lineNum">      29</span>                 : #include &lt;string&gt;</span>
+<span id="L30"><span class="lineNum">      30</span>                 : #include &lt;cmath&gt;</span>
+<span id="L31"><span class="lineNum">      31</span>                 : #include &lt;algorithm&gt;</span>
+<span id="L32"><span class="lineNum">      32</span>                 : #include &lt;limits&gt;</span>
+<span id="L33"><span class="lineNum">      33</span>                 : </span>
+<span id="L34"><span class="lineNum">      34</span>                 : namespace PLMD {</span>
+<span id="L35"><span class="lineNum">      35</span>                 : namespace adjmat {</span>
+<span id="L36"><span class="lineNum">      36</span>                 : class HbondMatrix {</span>
+<span id="L37"><span class="lineNum">      37</span>                 : public:</span>
+<span id="L38"><span class="lineNum">      38</span>                 : #ifdef _OPENACC</span>
+<span id="L39"><span class="lineNum">      39</span>                 :   SwitchingFunctionAccelerable distanceOOSwitch;</span>
+<span id="L40"><span class="lineNum">      40</span>                 :   SwitchingFunctionAccelerable distanceOHSwitch;</span>
+<span id="L41"><span class="lineNum">      41</span>                 :   SwitchingFunctionAccelerable angleSwitch;</span>
+<span id="L42"><span class="lineNum">      42</span>                 : #else</span>
+<span id="L43"><span class="lineNum">      43</span>                 :   SwitchingFunction distanceOOSwitch;</span>
+<span id="L44"><span class="lineNum">      44</span>                 :   SwitchingFunction distanceOHSwitch;</span>
+<span id="L45"><span class="lineNum">      45</span>                 :   SwitchingFunction angleSwitch;</span>
+<span id="L46"><span class="lineNum">      46</span>                 : #endif</span>
+<span id="L47"><span class="lineNum">      47</span>                 :   static void registerKeywords( Keywords&amp; keys );</span>
+<span id="L48"><span class="lineNum">      48</span>                 :   template &lt;typename myPTM&gt;</span>
+<span id="L49"><span class="lineNum">      49</span>                 :   void parseInput( AdjacencyMatrixBase&lt;HbondMatrix,myPTM&gt;* action );</span>
+<span id="L50"><span class="lineNum">      50</span>                 :   static void calculateWeight( const HbondMatrix&amp; data,</span>
+<span id="L51"><span class="lineNum">      51</span>                 :                                const AdjacencyMatrixInput&amp; input,</span>
+<span id="L52"><span class="lineNum">      52</span>                 :                                MatrixOutput output );</span>
+<span id="L53"><span class="lineNum">      53</span>                 : #ifdef _OPENACC</span>
+<span id="L54"><span class="lineNum">      54</span>                 :   void toACCDevice() const {</span>
+<span id="L55"><span class="lineNum">      55</span>                 : #pragma acc enter data copyin(this[0:1])</span>
+<span id="L56"><span class="lineNum">      56</span>                 :     distanceOOSwitch.toACCDevice();</span>
+<span id="L57"><span class="lineNum">      57</span>                 :     distanceOHSwitch.toACCDevice();</span>
+<span id="L58"><span class="lineNum">      58</span>                 :     angleSwitch.toACCDevice();</span>
+<span id="L59"><span class="lineNum">      59</span>                 :   }</span>
+<span id="L60"><span class="lineNum">      60</span>                 :   void removeFromACCDevice() const {</span>
+<span id="L61"><span class="lineNum">      61</span>                 :     angleSwitch.removeFromACCDevice();</span>
+<span id="L62"><span class="lineNum">      62</span>                 :     distanceOHSwitch.removeFromACCDevice();</span>
+<span id="L63"><span class="lineNum">      63</span>                 :     distanceOOSwitch.removeFromACCDevice();</span>
+<span id="L64"><span class="lineNum">      64</span>                 : #pragma acc exit data delete(this[0:1])</span>
+<span id="L65"><span class="lineNum">      65</span>                 :   }</span>
+<span id="L66"><span class="lineNum">      66</span>                 : #endif //_OPENACC</span>
+<span id="L67"><span class="lineNum">      67</span>                 : };</span>
+<span id="L68"><span class="lineNum">      68</span>                 : </span>
+<span id="L69"><span class="lineNum">      69</span>                 : </span>
+<span id="L70"><span class="lineNum">      70</span> <a href="#L99" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          52 : inline void HbondMatrix::registerKeywords( Keywords&amp; keys ) {</span></span>
+<span id="L71"><span class="lineNum">      71</span>                 :   // the CPU and GPU versions (HBOND_MATRIX_CPU, HBOND_MATRIX_ACC) are documented with the shortcut HBOND_MATRIX</span>
+<span id="L72"><span class="lineNum">      72</span> <span class="tlaGNC">             52 :   keys.setDisplayName(&quot;HBOND_MATRIX&quot;);</span></span>
+<span id="L73"><span class="lineNum">      73</span> <span class="tlaGNC">            104 :   keys.reset_style(&quot;GROUP&quot;,&quot;deprecated&quot;);</span></span>
+<span id="L74"><span class="lineNum">      74</span> <span class="tlaGNC">             52 :   keys.remove(&quot;ATOMS&quot;);</span></span>
+<span id="L75"><span class="lineNum">      75</span> <span class="tlaGNC">             52 :   keys.remove(&quot;GROUPA&quot;);</span></span>
+<span id="L76"><span class="lineNum">      76</span> <span class="tlaGNC">            104 :   keys.remove(&quot;GROUPB&quot;);</span></span>
+<span id="L77"><span class="lineNum">      77</span> <span class="tlaGNC">             52 :   keys.add(&quot;atoms-2&quot;,&quot;DONORS&quot;,&quot;The list of atoms which can donate a hydrogen bond&quot;);</span></span>
+<span id="L78"><span class="lineNum">      78</span> <span class="tlaGNC">             52 :   keys.add(&quot;atoms-2&quot;,&quot;ACCEPTORS&quot;,&quot;The list of atoms which can accept a hydrogen bond&quot;);</span></span>
+<span id="L79"><span class="lineNum">      79</span> <span class="tlaGNC">             52 :   keys.add(&quot;atoms&quot;,&quot;HYDROGENS&quot;,&quot;The list of atoms that can form the bridge between the two interesting parts &quot;</span></span>
+<span id="L80"><span class="lineNum">      80</span>                 :            &quot;of the structure.&quot;);</span>
+<span id="L81"><span class="lineNum">      81</span> <span class="tlaGNC">             52 :   keys.add(&quot;numbered&quot;,&quot;SWITCH&quot;,&quot;The switchingfunction that specifies how close a pair of atoms must be together for there to be a hydrogen bond between them&quot;);</span></span>
+<span id="L82"><span class="lineNum">      82</span> <span class="tlaGNC">            104 :   keys.linkActionInDocs(&quot;SWITCH&quot;,&quot;LESS_THAN&quot;);</span></span>
+<span id="L83"><span class="lineNum">      83</span> <span class="tlaGNC">             52 :   keys.add(&quot;numbered&quot;,&quot;HSWITCH&quot;,&quot;The switchingfunction that specifies how close the hydrogen must be to the donor atom of the hydrogen bond for it to be &quot;</span></span>
+<span id="L84"><span class="lineNum">      84</span>                 :            &quot;considered a hydrogen bond&quot;);</span>
+<span id="L85"><span class="lineNum">      85</span> <span class="tlaGNC">            104 :   keys.linkActionInDocs(&quot;HSWITCH&quot;,&quot;LESS_THAN&quot;);</span></span>
+<span id="L86"><span class="lineNum">      86</span> <span class="tlaGNC">             52 :   keys.add(&quot;numbered&quot;,&quot;ASWITCH&quot;,&quot;A switchingfunction that is used to specify what the angle between the vector connecting the donor atom to the acceptor atom and &quot;</span></span>
+<span id="L87"><span class="lineNum">      87</span>                 :            &quot;the vector connecting the donor atom to the hydrogen must be in order for it considered to be a hydrogen bond&quot;);</span>
+<span id="L88"><span class="lineNum">      88</span> <span class="tlaGNC">            104 :   keys.linkActionInDocs(&quot;ASWITCH&quot;,&quot;LESS_THAN&quot;);</span></span>
+<span id="L89"><span class="lineNum">      89</span> <span class="tlaGNC">             52 : }</span></span>
+<span id="L90"><span class="lineNum">      90</span>                 : </span>
+<span id="L91"><span class="lineNum">      91</span>                 : template &lt;typename myPTM&gt;</span>
+<span id="L92"><span class="lineNum">      92</span> <span class="tlaGNC">              3 : void HbondMatrix::parseInput( AdjacencyMatrixBase&lt;HbondMatrix,myPTM&gt;* action ) {</span></span>
+<span id="L93"><span class="lineNum">      93</span>                 :   std::string errors;</span>
+<span id="L94"><span class="lineNum">      94</span>                 :   std::string OOinput;</span>
+<span id="L95"><span class="lineNum">      95</span> <span class="tlaGNC">              6 :   action-&gt;parse(&quot;SWITCH&quot;,OOinput);</span></span>
+<span id="L96"><span class="lineNum">      96</span> <span class="tlaGNC">              3 :   if( OOinput.length()==0 ) {</span></span>
+<span id="L97"><span class="lineNum">      97</span> <a href="#L101" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     action-&gt;error(&quot;could not find SWITCH keyword&quot;);</span></span>
+<span id="L98"><span class="lineNum">      98</span>                 :   }</span>
+<span id="L99"><span class="lineNum">      99</span> <a href="#L105" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           3 :   distanceOOSwitch.set(OOinput,errors);</span></span>
+<span id="L100"><span class="lineNum">     100</span> <span class="tlaGNC">              3 :   if( errors.length()!=0 ) {</span></span>
+<span id="L101"><span class="lineNum">     101</span> <a href="#L107" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     action-&gt;error(&quot;problem reading SWITCH keyword : &quot; + errors );</span></span>
+<span id="L102"><span class="lineNum">     102</span>                 :   }</span>
+<span id="L103"><span class="lineNum">     103</span>                 : </span>
+<span id="L104"><span class="lineNum">     104</span>                 :   std::string OHinput;</span>
+<span id="L105"><span class="lineNum">     105</span> <a href="#L109" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           6 :   action-&gt;parse(&quot;HSWITCH&quot;,OHinput);</span></span>
+<span id="L106"><span class="lineNum">     106</span> <span class="tlaGNC">              3 :   if( OHinput.length()==0 ) {</span></span>
+<span id="L107"><span class="lineNum">     107</span> <a href="#L111" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     action-&gt;error(&quot;could not find HSWITCH keyword&quot;);</span></span>
+<span id="L108"><span class="lineNum">     108</span>                 :   }</span>
+<span id="L109"><span class="lineNum">     109</span> <a href="#L115" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           3 :   distanceOHSwitch.set(OHinput,errors);</span></span>
+<span id="L110"><span class="lineNum">     110</span> <span class="tlaGNC">              3 :   if( errors.length()!=0 ) {</span></span>
+<span id="L111"><span class="lineNum">     111</span> <a href="#L117" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     action-&gt;error(&quot;problem reading HSWITCH keyword : &quot; + errors );</span></span>
+<span id="L112"><span class="lineNum">     112</span>                 :   }</span>
+<span id="L113"><span class="lineNum">     113</span>                 : </span>
+<span id="L114"><span class="lineNum">     114</span>                 :   std::string anginput;</span>
+<span id="L115"><span class="lineNum">     115</span> <a href="#L119" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           6 :   action-&gt;parse(&quot;ASWITCH&quot;,anginput);</span></span>
+<span id="L116"><span class="lineNum">     116</span> <span class="tlaGNC">              3 :   if( anginput.length()==0 ) {</span></span>
+<span id="L117"><span class="lineNum">     117</span> <a href="#L121" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     action-&gt;error(&quot;could not find SWITCH keyword&quot;);</span></span>
+<span id="L118"><span class="lineNum">     118</span>                 :   }</span>
+<span id="L119"><span class="lineNum">     119</span> <a href="#L128" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           3 :   angleSwitch.set(anginput,errors);</span></span>
+<span id="L120"><span class="lineNum">     120</span> <span class="tlaGNC">              3 :   if( errors.length()!=0 ) {</span></span>
+<span id="L121"><span class="lineNum">     121</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     action-&gt;error(&quot;problem reading SWITCH keyword : &quot; + errors );</span></span>
+<span id="L122"><span class="lineNum">     122</span>                 :   }</span>
+<span id="L123"><span class="lineNum">     123</span>                 : </span>
+<span id="L124"><span class="lineNum">     124</span>                 :   // Setup link cells. The weight is zero beyond the cutoff of SWITCH, and the</span>
+<span id="L125"><span class="lineNum">     125</span>                 :   // contribution of a hydrogen is zero beyond the cutoff of HSWITCH (the hydrogens</span>
+<span id="L126"><span class="lineNum">     126</span>                 :   // are measured from the donor): only the hydrogens within both cutoffs of the</span>
+<span id="L127"><span class="lineNum">     127</span>                 :   // donor are used</span>
+<span id="L128"><span class="lineNum">     128</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           3 :   action-&gt;setLinkCellCutoff( false, distanceOOSwitch.get_dmax(),</span></span>
+<span id="L129"><span class="lineNum">     129</span> <span class="tlaGNC">              6 :                              std::min( distanceOOSwitch.get_dmax(), distanceOHSwitch.get_dmax() ),</span></span>
+<span id="L130"><span class="lineNum">     130</span>                 :                              true, true );</span>
+<span id="L131"><span class="lineNum">     131</span> <span class="tlaGNC">              3 : }</span></span>
+<span id="L132"><span class="lineNum">     132</span>                 : </span>
+<span id="L133"><span class="lineNum">     133</span> <span class="tlaGNC">          17472 : inline void HbondMatrix::calculateWeight( const HbondMatrix&amp; data,</span></span>
+<span id="L134"><span class="lineNum">     134</span>                 :     const AdjacencyMatrixInput&amp; input,</span>
+<span id="L135"><span class="lineNum">     135</span>                 :     MatrixOutput output ) {</span>
+<span id="L136"><span class="lineNum">     136</span> <span class="tlaGNC">          17472 :   Vector ood = input.pos;</span></span>
+<span id="L137"><span class="lineNum">     137</span>                 :   double ood_l = ood.modulo2(); // acceptor - donor</span>
+<span id="L138"><span class="lineNum">     138</span> <span class="tlaGNC">          17472 :   if( ood_l&lt;epsilon) {</span></span>
+<span id="L139"><span class="lineNum">     139</span> <span class="tlaGNC">           2112 :     return;</span></span>
+<span id="L140"><span class="lineNum">     140</span>                 :   }</span>
+<span id="L141"><span class="lineNum">     141</span>                 :   double ood_df;</span>
+<span id="L142"><span class="lineNum">     142</span> <span class="tlaGNC">          15360 :   double ood_sw=data.distanceOOSwitch.calculateSqr( ood_l, ood_df );</span></span>
+<span id="L143"><span class="lineNum">     143</span>                 : </span>
+<span id="L144"><span class="lineNum">     144</span> <span class="tlaGNC">         577748 :   for(unsigned i=0; i&lt;input.natoms; ++i) {</span></span>
+<span id="L145"><span class="lineNum">     145</span>                 :     Vector ohd(input.extra_positions[i][0],</span>
+<span id="L146"><span class="lineNum">     146</span>                 :                input.extra_positions[i][1],</span>
+<span id="L147"><span class="lineNum">     147</span> <span class="tlaGNC">         562388 :                input.extra_positions[i][2]);</span></span>
+<span id="L148"><span class="lineNum">     148</span>                 :     double ohd_l=ohd.modulo2();</span>
+<span id="L149"><span class="lineNum">     149</span>                 :     double ohd_df;</span>
+<span id="L150"><span class="lineNum">     150</span> <span class="tlaGNC">         562388 :     double ohd_sw=data.distanceOHSwitch.calculateSqr( ohd_l, ohd_df );</span></span>
+<span id="L151"><span class="lineNum">     151</span>                 : </span>
+<span id="L152"><span class="lineNum">     152</span>                 :     Angle a;</span>
+<span id="L153"><span class="lineNum">     153</span> <span class="tlaGNC">         562388 :     Vector ood_adf;</span></span>
+<span id="L154"><span class="lineNum">     154</span> <span class="tlaGNC">         562388 :     Vector ohd_adf;</span></span>
+<span id="L155"><span class="lineNum">     155</span> <span class="tlaGNC">         562388 :     double angle=a.compute( ood, ohd, ood_adf, ohd_adf );</span></span>
+<span id="L156"><span class="lineNum">     156</span>                 :     double angle_df;</span>
+<span id="L157"><span class="lineNum">     157</span> <span class="tlaGNC">         562388 :     double angle_sw=data.angleSwitch.calculate( angle, angle_df );</span></span>
+<span id="L158"><span class="lineNum">     158</span> <span class="tlaGNC">         562388 :     output.val[0] += ood_sw*ohd_sw*angle_sw;</span></span>
+<span id="L159"><span class="lineNum">     159</span>                 : </span>
+<span id="L160"><span class="lineNum">     160</span> <span class="tlaGNC">         562388 :     if( !input.noderiv ) {</span></span>
+<span id="L161"><span class="lineNum">     161</span> <span class="tlaGNC">          23146 :       Vector d1 = angle_sw*ohd_sw*(-ood_df)*ood</span></span>
+<span id="L162"><span class="lineNum">     162</span> <span class="tlaGNC">          23146 :                   + angle_sw*ood_sw*(-ohd_df)*ohd</span></span>
+<span id="L163"><span class="lineNum">     163</span> <span class="tlaGNC">          23146 :                   + ood_sw*ohd_sw*angle_df*angle*(-ood_adf-ohd_adf);</span></span>
+<span id="L164"><span class="lineNum">     164</span> <span class="tlaGNC">          23146 :       output.deriv[0] += d1[0];</span></span>
+<span id="L165"><span class="lineNum">     165</span> <span class="tlaGNC">          23146 :       output.deriv[1] += d1[1];</span></span>
+<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">          23146 :       output.deriv[2] += d1[2];</span></span>
+<span id="L167"><span class="lineNum">     167</span>                 :       Vector d2 = angle_sw*ohd_sw*(+ood_df)*ood</span>
+<span id="L168"><span class="lineNum">     168</span>                 :                   + ood_sw*ohd_sw*angle_df*angle*ood_adf;</span>
+<span id="L169"><span class="lineNum">     169</span> <span class="tlaGNC">          23146 :       output.deriv[3] += d2[0];</span></span>
+<span id="L170"><span class="lineNum">     170</span> <span class="tlaGNC">          23146 :       output.deriv[4] += d2[1];</span></span>
+<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">          23146 :       output.deriv[5] += d2[2];</span></span>
+<span id="L172"><span class="lineNum">     172</span>                 :       Vector d3 = angle_sw*ood_sw*(+ohd_df)*ohd</span>
+<span id="L173"><span class="lineNum">     173</span>                 :                   + ood_sw*ohd_sw*angle_df*angle*ohd_adf;</span>
+<span id="L174"><span class="lineNum">     174</span> <span class="tlaGNC">          23146 :       output.deriv[6+i*3+0] = d3[0];</span></span>
+<span id="L175"><span class="lineNum">     175</span> <span class="tlaGNC">          23146 :       output.deriv[6+i*3+1] = d3[1];</span></span>
+<span id="L176"><span class="lineNum">     176</span> <span class="tlaGNC">          23146 :       output.deriv[6+i*3+2] = d3[2];</span></span>
+<span id="L177"><span class="lineNum">     177</span> <span class="tlaGNC">          23146 :       Tensor vir = angle_sw*ohd_sw*(-ood_df)*Tensor(ood,ood)</span></span>
+<span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">          23146 :                    + angle_sw*ood_sw*(-ohd_df)*Tensor(ohd,ohd)</span></span>
+<span id="L179"><span class="lineNum">     179</span> <span class="tlaGNC">          23146 :                    - ood_sw*ohd_sw*angle_df*angle*(Tensor(ood,ood_adf)</span></span>
+<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">          23146 :                        + Tensor(ohd,ohd_adf));</span></span>
+<span id="L181"><span class="lineNum">     181</span> <span class="tlaGNC">          23146 :       output.deriv[6 + 3*input.natoms + 0] += vir[0][0];</span></span>
+<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">          23146 :       output.deriv[6 + 3*input.natoms + 1] += vir[0][1];</span></span>
+<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">          23146 :       output.deriv[6 + 3*input.natoms + 2] += vir[0][2];</span></span>
+<span id="L184"><span class="lineNum">     184</span> <span class="tlaGNC">          23146 :       output.deriv[6 + 3*input.natoms + 3] += vir[1][0];</span></span>
+<span id="L185"><span class="lineNum">     185</span> <span class="tlaGNC">          23146 :       output.deriv[6 + 3*input.natoms + 4] += vir[1][1];</span></span>
+<span id="L186"><span class="lineNum">     186</span> <span class="tlaGNC">          23146 :       output.deriv[6 + 3*input.natoms + 5] += vir[1][2];</span></span>
+<span id="L187"><span class="lineNum">     187</span> <span class="tlaGNC">          23146 :       output.deriv[6 + 3*input.natoms + 6] += vir[2][0];</span></span>
+<span id="L188"><span class="lineNum">     188</span> <span class="tlaGNC">          23146 :       output.deriv[6 + 3*input.natoms + 7] += vir[2][1];</span></span>
+<span id="L189"><span class="lineNum">     189</span> <span class="tlaGNC">          23146 :       output.deriv[6 + 3*input.natoms + 8] += vir[2][2];</span></span>
+<span id="L190"><span class="lineNum">     190</span>                 :     }</span>
+<span id="L191"><span class="lineNum">     191</span>                 :   }</span>
+<span id="L192"><span class="lineNum">     192</span>                 : }</span>
+<span id="L193"><span class="lineNum">     193</span>                 : </span>
+<span id="L194"><span class="lineNum">     194</span>                 : }</span>
+<span id="L195"><span class="lineNum">     195</span>                 : }</span>
+<span id="L196"><span class="lineNum">     196</span>                 : #endif</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

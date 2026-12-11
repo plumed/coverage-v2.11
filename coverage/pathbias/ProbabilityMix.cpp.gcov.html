@@ -1,0 +1,205 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - pathbias/ProbabilityMix.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory pathbias">pathbias</a> - ProbabilityMix.cpp<span style="font-size: 80%;"> (source / <a href="ProbabilityMix.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryMed">85.7&nbsp;%</td>
+            <td class="headerCovTableEntry">42</td>
+            <td class="headerCovTableEntry"><a href="#L71" title="goto first Hit line">36</a></td>
+            <td class="headerCovTableEntry"><a href="#L84" title="goto first Missed line">6</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">3</td>
+            <td class="headerCovTableEntry">3</td>
+            <td class="headerCovTableEntry"></td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2026 Pengchao Zhang</span>
+<span id="L3"><span class="lineNum">       3</span>                 : </span>
+<span id="L4"><span class="lineNum">       4</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L5"><span class="lineNum">       5</span>                 : </span>
+<span id="L6"><span class="lineNum">       6</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L7"><span class="lineNum">       7</span>                 : </span>
+<span id="L8"><span class="lineNum">       8</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L9"><span class="lineNum">       9</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    (at your option) any later version.</span>
+<span id="L12"><span class="lineNum">      12</span>                 : </span>
+<span id="L13"><span class="lineNum">      13</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L14"><span class="lineNum">      14</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L17"><span class="lineNum">      17</span>                 : </span>
+<span id="L18"><span class="lineNum">      18</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L19"><span class="lineNum">      19</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L20"><span class="lineNum">      20</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L21"><span class="lineNum">      21</span>                 : #include &quot;function/Function.h&quot;</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #include &quot;core/ActionRegister.h&quot;</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #include &lt;algorithm&gt;</span>
+<span id="L24"><span class="lineNum">      24</span>                 : #include &lt;cmath&gt;</span>
+<span id="L25"><span class="lineNum">      25</span>                 : </span>
+<span id="L26"><span class="lineNum">      26</span>                 : namespace PLMD {</span>
+<span id="L27"><span class="lineNum">      27</span>                 : namespace pathbias {</span>
+<span id="L28"><span class="lineNum">      28</span>                 : </span>
+<span id="L29"><span class="lineNum">      29</span>                 : //+PLUMEDOC FUNCTION PROBABILITY_MIX</span>
+<span id="L30"><span class="lineNum">      30</span>                 : /*</span>
+<span id="L31"><span class="lineNum">      31</span>                 : Mix two frozen path potentials with a fixed global normalization.</span>
+<span id="L32"><span class="lineNum">      32</span>                 : </span>
+<span id="L33"><span class="lineNum">      33</span>                 : ARG contains two nonperiodic energy scalars V_c,V_A. The output is</span>
+<span id="L34"><span class="lineNum">      34</span>                 : -kBT log[(1-eta) exp(-V_c/kBT)+eta exp(-V_A/kBT)/C], where COUPLING is</span>
+<span id="L35"><span class="lineNum">      35</span>                 : eta in [0,1) and LOG_NORMALIZER is log C. With C=Z_A/Z_c this samples the</span>
+<span id="L36"><span class="lineNum">      36</span>                 : normalized mixture (1-eta)q_c+eta q_A. An approximate frozen C still defines</span>
+<span id="L37"><span class="lineNum">      37</span>                 : a conservative potential but changes the actual mixture fraction. C is</span>
+<span id="L38"><span class="lineNum">      38</span>                 : global, not the coordinate-dependent normalizer of CONDITIONAL_PATH.</span>
+<span id="L39"><span class="lineNum">      39</span>                 : Derivatives are (1-chi,chi). All replicas must use identical parameters and</span>
+<span id="L40"><span class="lineNum">      40</span>                 : the same shared full-path inputs. This function neither learns nor biases</span>
+<span id="L41"><span class="lineNum">      41</span>                 : directly; apply the result using BIASVALUE.</span>
+<span id="L42"><span class="lineNum">      42</span>                 : </span>
+<span id="L43"><span class="lineNum">      43</span>                 : ```plumed</span>
+<span id="L44"><span class="lineNum">      44</span>                 : c: DISTANCE ATOMS=1,2 NOPBC</span>
+<span id="L45"><span class="lineNum">      45</span>                 : vc: CUSTOM ARG=c FUNC=x*x PERIODIC=NO</span>
+<span id="L46"><span class="lineNum">      46</span>                 : va: CUSTOM ARG=c FUNC=2*x*x PERIODIC=NO</span>
+<span id="L47"><span class="lineNum">      47</span>                 : total: PROBABILITY_MIX ARG=vc,va KBT=2.5 COUPLING=0.5 LOG_NORMALIZER=0</span>
+<span id="L48"><span class="lineNum">      48</span>                 : bias: BIASVALUE ARG=total</span>
+<span id="L49"><span class="lineNum">      49</span>                 : ```</span>
+<span id="L50"><span class="lineNum">      50</span>                 : </span>
+<span id="L51"><span class="lineNum">      51</span>                 : The example illustrates composition only; its C is not a fitted partition</span>
+<span id="L52"><span class="lineNum">      52</span>                 : function ratio. KBT and both arguments must use the same energy units.</span>
+<span id="L53"><span class="lineNum">      53</span>                 : At eta=0 this function returns V_c with derivatives (1,0), but PLUMED still</span>
+<span id="L54"><span class="lineNum">      54</span>                 : evaluates upstream actions: generate a centroid-only graph to avoid evaluating</span>
+<span id="L55"><span class="lineNum">      55</span>                 : an invalid or expensive inactive field. Pure V_A is a separate graph.</span>
+<span id="L56"><span class="lineNum">      56</span>                 : */</span>
+<span id="L57"><span class="lineNum">      57</span>                 : //+ENDPLUMEDOC</span>
+<span id="L58"><span class="lineNum">      58</span>                 : </span>
+<span id="L59"><span class="lineNum">      59</span>                 : class ProbabilityMix : public function::Function {</span>
+<span id="L60"><span class="lineNum">      60</span>                 :   double kbt=0;</span>
+<span id="L61"><span class="lineNum">      61</span>                 :   double coupling=0;</span>
+<span id="L62"><span class="lineNum">      62</span>                 :   double logNormalizer=0;</span>
+<span id="L63"><span class="lineNum">      63</span>                 : public:</span>
+<span id="L64"><span class="lineNum">      64</span>                 :   explicit ProbabilityMix(const ActionOptions&amp;);</span>
+<span id="L65"><span class="lineNum">      65</span>                 :   static void registerKeywords(Keywords&amp;);</span>
+<span id="L66"><span class="lineNum">      66</span>                 :   void calculate() override;</span>
+<span id="L67"><span class="lineNum">      67</span>                 : };</span>
+<span id="L68"><span class="lineNum">      68</span>                 : </span>
+<span id="L69"><span class="lineNum">      69</span>                 : PLUMED_REGISTER_ACTION(ProbabilityMix,&quot;PROBABILITY_MIX&quot;)</span>
+<span id="L70"><span class="lineNum">      70</span>                 : </span>
+<span id="L71"><span class="lineNum">      71</span> <a href="#L86" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          93 : void ProbabilityMix::registerKeywords(Keywords&amp; keys) {</span></span>
+<span id="L72"><span class="lineNum">      72</span> <span class="tlaGNC">             93 :   Function::registerKeywords(keys);</span></span>
+<span id="L73"><span class="lineNum">      73</span> <span class="tlaGNC">             93 :   keys.add(&quot;compulsory&quot;,&quot;KBT&quot;,&quot;positive thermal energy in the argument energy units&quot;);</span></span>
+<span id="L74"><span class="lineNum">      74</span> <span class="tlaGNC">             93 :   keys.add(&quot;compulsory&quot;,&quot;COUPLING&quot;,&quot;mixture fraction in [0,1)&quot;);</span></span>
+<span id="L75"><span class="lineNum">      75</span> <span class="tlaGNC">             93 :   keys.add(&quot;compulsory&quot;,&quot;LOG_NORMALIZER&quot;,&quot;fixed dimensionless global log partition-function ratio&quot;);</span></span>
+<span id="L76"><span class="lineNum">      76</span> <span class="tlaGNC">            186 :   keys.setValueDescription(&quot;scalar&quot;,&quot;the complete-path mixed bias energy&quot;);</span></span>
+<span id="L77"><span class="lineNum">      77</span> <span class="tlaGNC">             93 : }</span></span>
+<span id="L78"><span class="lineNum">      78</span>                 : </span>
+<span id="L79"><span class="lineNum">      79</span> <span class="tlaGNC">             72 : ProbabilityMix::ProbabilityMix(const ActionOptions&amp; ao):Action(ao),Function(ao) {</span></span>
+<span id="L80"><span class="lineNum">      80</span> <span class="tlaGNC">             72 :   parse(&quot;KBT&quot;,kbt);</span></span>
+<span id="L81"><span class="lineNum">      81</span> <span class="tlaGNC">             72 :   parse(&quot;COUPLING&quot;,coupling);</span></span>
+<span id="L82"><span class="lineNum">      82</span> <span class="tlaGNC">            144 :   parse(&quot;LOG_NORMALIZER&quot;,logNormalizer);</span></span>
+<span id="L83"><span class="lineNum">      83</span> <span class="tlaGNC">             72 :   if(getNumberOfArguments()!=2) {</span></span>
+<span id="L84"><span class="lineNum">      84</span> <a href="#L88" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     error(&quot;ARG requires the centroid and arithmetic path energies&quot;);</span></span>
+<span id="L85"><span class="lineNum">      85</span>                 :   }</span>
+<span id="L86"><span class="lineNum">      86</span> <a href="#L91" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         216 :   for(unsigned i=0; i&lt;2; ++i) {</span></span>
+<span id="L87"><span class="lineNum">      87</span> <span class="tlaGNC">            144 :     if(getPntrToArgument(i)-&gt;getRank()!=0 || getPntrToArgument(i)-&gt;isPeriodic()) {</span></span>
+<span id="L88"><span class="lineNum">      88</span> <a href="#L92" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       error(&quot;arguments must be nonperiodic scalars&quot;);</span></span>
+<span id="L89"><span class="lineNum">      89</span>                 :     }</span>
+<span id="L90"><span class="lineNum">      90</span>                 :   }</span>
+<span id="L91"><span class="lineNum">      91</span> <a href="#L94" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          72 :   if(!std::isfinite(kbt) || kbt&lt;=0 || !std::isfinite(coupling) || coupling&lt;0 || coupling&gt;=1 || !std::isfinite(logNormalizer)) {</span></span>
+<span id="L92"><span class="lineNum">      92</span> <a href="#L102" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     error(&quot;KBT must be positive, COUPLING in [0,1), and all parameters finite&quot;);</span></span>
+<span id="L93"><span class="lineNum">      93</span>                 :   }</span>
+<span id="L94"><span class="lineNum">      94</span> <a href="#L104" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          72 :   checkRead();</span></span>
+<span id="L95"><span class="lineNum">      95</span> <span class="tlaGNC">             72 :   addValueWithDerivatives();</span></span>
+<span id="L96"><span class="lineNum">      96</span> <span class="tlaGNC">             72 :   setNotPeriodic();</span></span>
+<span id="L97"><span class="lineNum">      97</span> <span class="tlaGNC">             72 : }</span></span>
+<span id="L98"><span class="lineNum">      98</span>                 : </span>
+<span id="L99"><span class="lineNum">      99</span> <span class="tlaGNC">            612 : void ProbabilityMix::calculate() {</span></span>
+<span id="L100"><span class="lineNum">     100</span> <span class="tlaGNC">            612 :   const double vc=getArgument(0);</span></span>
+<span id="L101"><span class="lineNum">     101</span> <span class="tlaGNC">            612 :   if(!std::isfinite(vc)) {</span></span>
+<span id="L102"><span class="lineNum">     102</span> <a href="#L110" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     error(&quot;centroid energy must be finite&quot;);</span></span>
+<span id="L103"><span class="lineNum">     103</span>                 :   }</span>
+<span id="L104"><span class="lineNum">     104</span> <a href="#L112" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         612 :   double value=vc,chi=0;</span></span>
+<span id="L105"><span class="lineNum">     105</span> <span class="tlaGNC">            612 :   if(coupling&gt;0) {</span></span>
+<span id="L106"><span class="lineNum">     106</span> <span class="tlaGNC">            408 :     const double va=getArgument(1);</span></span>
+<span id="L107"><span class="lineNum">     107</span> <span class="tlaGNC">            408 :     const double lhs=std::log1p(-coupling)-vc/kbt;</span></span>
+<span id="L108"><span class="lineNum">     108</span> <span class="tlaGNC">            408 :     const double rhs=std::log(coupling)-va/kbt-logNormalizer;</span></span>
+<span id="L109"><span class="lineNum">     109</span> <span class="tlaGNC">            408 :     if(!std::isfinite(va) || !std::isfinite(lhs) || !std::isfinite(rhs)) {</span></span>
+<span id="L110"><span class="lineNum">     110</span> <a href="#L117" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       error(&quot;mixture component log densities must be finite&quot;);</span></span>
+<span id="L111"><span class="lineNum">     111</span>                 :     }</span>
+<span id="L112"><span class="lineNum">     112</span> <a href="#L120" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         408 :     const double maximum=std::max(lhs,rhs);</span></span>
+<span id="L113"><span class="lineNum">     113</span> <span class="tlaGNC">            408 :     const double sum=std::exp(lhs-maximum)+std::exp(rhs-maximum);</span></span>
+<span id="L114"><span class="lineNum">     114</span> <span class="tlaGNC">            408 :     value=-kbt*(maximum+std::log(sum));</span></span>
+<span id="L115"><span class="lineNum">     115</span> <span class="tlaGNC">            408 :     chi=std::exp(rhs-maximum)/sum;</span></span>
+<span id="L116"><span class="lineNum">     116</span> <span class="tlaGNC">            408 :     if(!std::isfinite(value)) {</span></span>
+<span id="L117"><span class="lineNum">     117</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       error(&quot;mixed energy exceeds floating-point range&quot;);</span></span>
+<span id="L118"><span class="lineNum">     118</span>                 :     }</span>
+<span id="L119"><span class="lineNum">     119</span>                 :   }</span>
+<span id="L120"><span class="lineNum">     120</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         612 :   setValue(value);</span></span>
+<span id="L121"><span class="lineNum">     121</span> <span class="tlaGNC">            612 :   setDerivative(0,1-chi);</span></span>
+<span id="L122"><span class="lineNum">     122</span>                 :   setDerivative(1,chi);</span>
+<span id="L123"><span class="lineNum">     123</span> <span class="tlaGNC">            612 : }</span></span>
+<span id="L124"><span class="lineNum">     124</span>                 : </span>
+<span id="L125"><span class="lineNum">     125</span>                 : }</span>
+<span id="L126"><span class="lineNum">     126</span>                 : }</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

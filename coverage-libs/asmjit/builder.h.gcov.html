@@ -1,0 +1,1492 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage (other modules) - asmjit/builder.h</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory asmjit">asmjit</a> - builder.h<span style="font-size: 80%;"> (source / <a href="builder.h.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage (other modules)</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryLo">53.3&nbsp;%</td>
+            <td class="headerCovTableEntry">120</td>
+            <td class="headerCovTableEntry"><a href="#L130" title="goto first Hit line">64</a></td>
+            <td class="headerCovTableEntry"><a href="#L204" title="goto first Missed line">56</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:48</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryLo">47.4&nbsp;%</td>
+            <td class="headerCovTableEntry">19</td>
+            <td class="headerCovTableEntry">9</td>
+            <td class="headerCovTableEntry">10</td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 : Copyright (c) 2008-2017, Petr Kobalicek</span>
+<span id="L3"><span class="lineNum">       3</span>                 : </span>
+<span id="L4"><span class="lineNum">       4</span>                 : This software is provided 'as-is', without any express or implied</span>
+<span id="L5"><span class="lineNum">       5</span>                 : warranty. In no event will the authors be held liable for any damages</span>
+<span id="L6"><span class="lineNum">       6</span>                 : arising from the use of this software.</span>
+<span id="L7"><span class="lineNum">       7</span>                 : </span>
+<span id="L8"><span class="lineNum">       8</span>                 : Permission is granted to anyone to use this software for any purpose,</span>
+<span id="L9"><span class="lineNum">       9</span>                 : including commercial applications, and to alter it and redistribute it</span>
+<span id="L10"><span class="lineNum">      10</span>                 : freely, subject to the following restrictions:</span>
+<span id="L11"><span class="lineNum">      11</span>                 : </span>
+<span id="L12"><span class="lineNum">      12</span>                 : 1. The origin of this software must not be misrepresented; you must not</span>
+<span id="L13"><span class="lineNum">      13</span>                 :    claim that you wrote the original software. If you use this software</span>
+<span id="L14"><span class="lineNum">      14</span>                 :    in a product, an acknowledgment in the product documentation would be</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    appreciated but is not required.</span>
+<span id="L16"><span class="lineNum">      16</span>                 : 2. Altered source versions must be plainly marked as such, and must not be</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    misrepresented as being the original software.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : 3. This notice may not be removed or altered from any source distribution.</span>
+<span id="L19"><span class="lineNum">      19</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L20"><span class="lineNum">      20</span>                 : #ifdef __PLUMED_HAS_ASMJIT</span>
+<span id="L21"><span class="lineNum">      21</span>                 : // This file is part of AsmJit project &lt;https://asmjit.com&gt;</span>
+<span id="L22"><span class="lineNum">      22</span>                 : //</span>
+<span id="L23"><span class="lineNum">      23</span>                 : // See asmjit.h or LICENSE.md for license and copyright information</span>
+<span id="L24"><span class="lineNum">      24</span>                 : // SPDX-License-Identifier: Zlib</span>
+<span id="L25"><span class="lineNum">      25</span>                 : </span>
+<span id="L26"><span class="lineNum">      26</span>                 : #ifndef __PLUMED_asmjit_builder_h</span>
+<span id="L27"><span class="lineNum">      27</span>                 : #define __PLUMED_asmjit_builder_h</span>
+<span id="L28"><span class="lineNum">      28</span>                 : </span>
+<span id="L29"><span class="lineNum">      29</span>                 : #include &quot;api-config.h&quot;</span>
+<span id="L30"><span class="lineNum">      30</span>                 : #ifndef ASMJIT_NO_BUILDER</span>
+<span id="L31"><span class="lineNum">      31</span>                 : </span>
+<span id="L32"><span class="lineNum">      32</span>                 : #include &quot;assembler.h&quot;</span>
+<span id="L33"><span class="lineNum">      33</span>                 : #include &quot;codeholder.h&quot;</span>
+<span id="L34"><span class="lineNum">      34</span>                 : #include &quot;constpool.h&quot;</span>
+<span id="L35"><span class="lineNum">      35</span>                 : #include &quot;formatter.h&quot;</span>
+<span id="L36"><span class="lineNum">      36</span>                 : #include &quot;inst.h&quot;</span>
+<span id="L37"><span class="lineNum">      37</span>                 : #include &quot;operand.h&quot;</span>
+<span id="L38"><span class="lineNum">      38</span>                 : #include &quot;moved_string.h&quot;</span>
+<span id="L39"><span class="lineNum">      39</span>                 : #include &quot;support.h&quot;</span>
+<span id="L40"><span class="lineNum">      40</span>                 : #include &quot;type.h&quot;</span>
+<span id="L41"><span class="lineNum">      41</span>                 : #include &quot;zone.h&quot;</span>
+<span id="L42"><span class="lineNum">      42</span>                 : #include &quot;zonevector.h&quot;</span>
+<span id="L43"><span class="lineNum">      43</span>                 : </span>
+<span id="L44"><span class="lineNum">      44</span>                 : ASMJIT_BEGIN_NAMESPACE</span>
+<span id="L45"><span class="lineNum">      45</span>                 : </span>
+<span id="L46"><span class="lineNum">      46</span>                 : //! \addtogroup asmjit_builder</span>
+<span id="L47"><span class="lineNum">      47</span>                 : //! \{</span>
+<span id="L48"><span class="lineNum">      48</span>                 : </span>
+<span id="L49"><span class="lineNum">      49</span>                 : class BaseBuilder;</span>
+<span id="L50"><span class="lineNum">      50</span>                 : class Pass;</span>
+<span id="L51"><span class="lineNum">      51</span>                 : </span>
+<span id="L52"><span class="lineNum">      52</span>                 : class BaseNode;</span>
+<span id="L53"><span class="lineNum">      53</span>                 : class InstNode;</span>
+<span id="L54"><span class="lineNum">      54</span>                 : class SectionNode;</span>
+<span id="L55"><span class="lineNum">      55</span>                 : class LabelNode;</span>
+<span id="L56"><span class="lineNum">      56</span>                 : class AlignNode;</span>
+<span id="L57"><span class="lineNum">      57</span>                 : class EmbedDataNode;</span>
+<span id="L58"><span class="lineNum">      58</span>                 : class EmbedLabelNode;</span>
+<span id="L59"><span class="lineNum">      59</span>                 : class ConstPoolNode;</span>
+<span id="L60"><span class="lineNum">      60</span>                 : class CommentNode;</span>
+<span id="L61"><span class="lineNum">      61</span>                 : class SentinelNode;</span>
+<span id="L62"><span class="lineNum">      62</span>                 : class LabelDeltaNode;</span>
+<span id="L63"><span class="lineNum">      63</span>                 : </span>
+<span id="L64"><span class="lineNum">      64</span>                 : //! Type of node used by \ref BaseBuilder and \ref BaseCompiler.</span>
+<span id="L65"><span class="lineNum">      65</span>                 : enum class NodeType : uint8_t {</span>
+<span id="L66"><span class="lineNum">      66</span>                 :   //! Invalid node (internal, don't use).</span>
+<span id="L67"><span class="lineNum">      67</span>                 :   kNone = 0,</span>
+<span id="L68"><span class="lineNum">      68</span>                 : </span>
+<span id="L69"><span class="lineNum">      69</span>                 :   // [BaseBuilder]</span>
+<span id="L70"><span class="lineNum">      70</span>                 : </span>
+<span id="L71"><span class="lineNum">      71</span>                 :   //! Node is \ref InstNode or \ref InstExNode.</span>
+<span id="L72"><span class="lineNum">      72</span>                 :   kInst = 1,</span>
+<span id="L73"><span class="lineNum">      73</span>                 :   //! Node is \ref SectionNode.</span>
+<span id="L74"><span class="lineNum">      74</span>                 :   kSection = 2,</span>
+<span id="L75"><span class="lineNum">      75</span>                 :   //! Node is \ref LabelNode.</span>
+<span id="L76"><span class="lineNum">      76</span>                 :   kLabel = 3,</span>
+<span id="L77"><span class="lineNum">      77</span>                 :   //! Node is \ref AlignNode.</span>
+<span id="L78"><span class="lineNum">      78</span>                 :   kAlign = 4,</span>
+<span id="L79"><span class="lineNum">      79</span>                 :   //! Node is \ref EmbedDataNode.</span>
+<span id="L80"><span class="lineNum">      80</span>                 :   kEmbedData = 5,</span>
+<span id="L81"><span class="lineNum">      81</span>                 :   //! Node is \ref EmbedLabelNode.</span>
+<span id="L82"><span class="lineNum">      82</span>                 :   kEmbedLabel = 6,</span>
+<span id="L83"><span class="lineNum">      83</span>                 :   //! Node is \ref EmbedLabelDeltaNode.</span>
+<span id="L84"><span class="lineNum">      84</span>                 :   kEmbedLabelDelta = 7,</span>
+<span id="L85"><span class="lineNum">      85</span>                 :   //! Node is \ref ConstPoolNode.</span>
+<span id="L86"><span class="lineNum">      86</span>                 :   kConstPool = 8,</span>
+<span id="L87"><span class="lineNum">      87</span>                 :   //! Node is \ref CommentNode.</span>
+<span id="L88"><span class="lineNum">      88</span>                 :   kComment = 9,</span>
+<span id="L89"><span class="lineNum">      89</span>                 :   //! Node is \ref SentinelNode.</span>
+<span id="L90"><span class="lineNum">      90</span>                 :   kSentinel = 10,</span>
+<span id="L91"><span class="lineNum">      91</span>                 : </span>
+<span id="L92"><span class="lineNum">      92</span>                 :   // [BaseCompiler]</span>
+<span id="L93"><span class="lineNum">      93</span>                 : </span>
+<span id="L94"><span class="lineNum">      94</span>                 :   //! Node is \ref JumpNode (acts as InstNode).</span>
+<span id="L95"><span class="lineNum">      95</span>                 :   kJump = 15,</span>
+<span id="L96"><span class="lineNum">      96</span>                 :   //! Node is \ref FuncNode (acts as LabelNode).</span>
+<span id="L97"><span class="lineNum">      97</span>                 :   kFunc = 16,</span>
+<span id="L98"><span class="lineNum">      98</span>                 :   //! Node is \ref FuncRetNode (acts as InstNode).</span>
+<span id="L99"><span class="lineNum">      99</span>                 :   kFuncRet = 17,</span>
+<span id="L100"><span class="lineNum">     100</span>                 :   //! Node is \ref InvokeNode (acts as InstNode).</span>
+<span id="L101"><span class="lineNum">     101</span>                 :   kInvoke = 18,</span>
+<span id="L102"><span class="lineNum">     102</span>                 : </span>
+<span id="L103"><span class="lineNum">     103</span>                 :   // [UserDefined]</span>
+<span id="L104"><span class="lineNum">     104</span>                 : </span>
+<span id="L105"><span class="lineNum">     105</span>                 :   //! First id of a user-defined node.</span>
+<span id="L106"><span class="lineNum">     106</span>                 :   kUser = 32</span>
+<span id="L107"><span class="lineNum">     107</span>                 : };</span>
+<span id="L108"><span class="lineNum">     108</span>                 : </span>
+<span id="L109"><span class="lineNum">     109</span>                 : //! Node flags, specify what the node is and/or does.</span>
+<span id="L110"><span class="lineNum">     110</span>                 : enum class NodeFlags : uint8_t {</span>
+<span id="L111"><span class="lineNum">     111</span>                 :   //! No flags.</span>
+<span id="L112"><span class="lineNum">     112</span>                 :   kNone = 0,</span>
+<span id="L113"><span class="lineNum">     113</span>                 :   //! Node is code that can be executed (instruction, label, align, etc...).</span>
+<span id="L114"><span class="lineNum">     114</span>                 :   kIsCode = 0x01u,</span>
+<span id="L115"><span class="lineNum">     115</span>                 :   //! Node is data that cannot be executed (data, const-pool, etc...).</span>
+<span id="L116"><span class="lineNum">     116</span>                 :   kIsData = 0x02u,</span>
+<span id="L117"><span class="lineNum">     117</span>                 :   //! Node is informative, can be removed and ignored.</span>
+<span id="L118"><span class="lineNum">     118</span>                 :   kIsInformative = 0x04u,</span>
+<span id="L119"><span class="lineNum">     119</span>                 :   //! Node can be safely removed if unreachable.</span>
+<span id="L120"><span class="lineNum">     120</span>                 :   kIsRemovable = 0x08u,</span>
+<span id="L121"><span class="lineNum">     121</span>                 :   //! Node does nothing when executed (label, align, explicit nop).</span>
+<span id="L122"><span class="lineNum">     122</span>                 :   kHasNoEffect = 0x10u,</span>
+<span id="L123"><span class="lineNum">     123</span>                 :   //! Node is an instruction or acts as it.</span>
+<span id="L124"><span class="lineNum">     124</span>                 :   kActsAsInst = 0x20u,</span>
+<span id="L125"><span class="lineNum">     125</span>                 :   //! Node is a label or acts as it.</span>
+<span id="L126"><span class="lineNum">     126</span>                 :   kActsAsLabel = 0x40u,</span>
+<span id="L127"><span class="lineNum">     127</span>                 :   //! Node is active (part of the code).</span>
+<span id="L128"><span class="lineNum">     128</span>                 :   kIsActive = 0x80u</span>
+<span id="L129"><span class="lineNum">     129</span>                 : };</span>
+<span id="L130"><span class="lineNum">     130</span> <a href="#L214" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">     1346268 : ASMJIT_DEFINE_ENUM_FLAGS(NodeFlags)</span></span>
+<span id="L131"><span class="lineNum">     131</span>                 : </span>
+<span id="L132"><span class="lineNum">     132</span>                 : //! Type of the sentinel (purery informative purpose).</span>
+<span id="L133"><span class="lineNum">     133</span>                 : enum class SentinelType : uint8_t {</span>
+<span id="L134"><span class="lineNum">     134</span>                 :   //! Type of the sentinel is not known.</span>
+<span id="L135"><span class="lineNum">     135</span>                 :   kUnknown = 0u,</span>
+<span id="L136"><span class="lineNum">     136</span>                 :   //! This is a sentinel used at the end of \ref FuncNode.</span>
+<span id="L137"><span class="lineNum">     137</span>                 :   kFuncEnd = 1u</span>
+<span id="L138"><span class="lineNum">     138</span>                 : };</span>
+<span id="L139"><span class="lineNum">     139</span>                 : </span>
+<span id="L140"><span class="lineNum">     140</span>                 : //! Builder interface.</span>
+<span id="L141"><span class="lineNum">     141</span>                 : //!</span>
+<span id="L142"><span class="lineNum">     142</span>                 : //! `BaseBuilder` interface was designed to be used as a \ref BaseAssembler replacement in case pre-processing or</span>
+<span id="L143"><span class="lineNum">     143</span>                 : //! post-processing of the generated code is required. The code can be modified during or after code generation.</span>
+<span id="L144"><span class="lineNum">     144</span>                 : //! Pre processing or post processing can be done manually or through a \ref Pass object. \ref BaseBuilder stores</span>
+<span id="L145"><span class="lineNum">     145</span>                 : //! the emitted code as a double-linked list of nodes, which allows O(1) insertion and removal during processing.</span>
+<span id="L146"><span class="lineNum">     146</span>                 : //!</span>
+<span id="L147"><span class="lineNum">     147</span>                 : //! Check out architecture specific builders for more details and examples:</span>
+<span id="L148"><span class="lineNum">     148</span>                 : //!</span>
+<span id="L149"><span class="lineNum">     149</span>                 : //!   - \ref x86::Builder - X86/X64 builder implementation.</span>
+<span id="L150"><span class="lineNum">     150</span>                 : class ASMJIT_VIRTAPI BaseBuilder : public BaseEmitter {</span>
+<span id="L151"><span class="lineNum">     151</span>                 : public:</span>
+<span id="L152"><span class="lineNum">     152</span>                 :   ASMJIT_NONCOPYABLE(BaseBuilder)</span>
+<span id="L153"><span class="lineNum">     153</span>                 :   typedef BaseEmitter Base;</span>
+<span id="L154"><span class="lineNum">     154</span>                 : </span>
+<span id="L155"><span class="lineNum">     155</span>                 :   //! \name Members</span>
+<span id="L156"><span class="lineNum">     156</span>                 :   //! \{</span>
+<span id="L157"><span class="lineNum">     157</span>                 : </span>
+<span id="L158"><span class="lineNum">     158</span>                 :   //! Base zone used to allocate nodes and passes.</span>
+<span id="L159"><span class="lineNum">     159</span>                 :   Zone _codeZone;</span>
+<span id="L160"><span class="lineNum">     160</span>                 :   //! Data zone used to allocate data and names.</span>
+<span id="L161"><span class="lineNum">     161</span>                 :   Zone _dataZone;</span>
+<span id="L162"><span class="lineNum">     162</span>                 :   //! Pass zone, passed to `Pass::run()`.</span>
+<span id="L163"><span class="lineNum">     163</span>                 :   Zone _passZone;</span>
+<span id="L164"><span class="lineNum">     164</span>                 :   //! Allocator that uses `_codeZone`.</span>
+<span id="L165"><span class="lineNum">     165</span>                 :   ZoneAllocator _allocator;</span>
+<span id="L166"><span class="lineNum">     166</span>                 : </span>
+<span id="L167"><span class="lineNum">     167</span>                 :   //! Array of `Pass` objects.</span>
+<span id="L168"><span class="lineNum">     168</span>                 :   ZoneVector&lt;Pass*&gt; _passes {};</span>
+<span id="L169"><span class="lineNum">     169</span>                 :   //! Maps section indexes to `LabelNode` nodes.</span>
+<span id="L170"><span class="lineNum">     170</span>                 :   ZoneVector&lt;SectionNode*&gt; _sectionNodes {};</span>
+<span id="L171"><span class="lineNum">     171</span>                 :   //! Maps label indexes to `LabelNode` nodes.</span>
+<span id="L172"><span class="lineNum">     172</span>                 :   ZoneVector&lt;LabelNode*&gt; _labelNodes {};</span>
+<span id="L173"><span class="lineNum">     173</span>                 : </span>
+<span id="L174"><span class="lineNum">     174</span>                 :   //! Current node (cursor).</span>
+<span id="L175"><span class="lineNum">     175</span>                 :   BaseNode* _cursor = nullptr;</span>
+<span id="L176"><span class="lineNum">     176</span>                 :   //! First node of the current section.</span>
+<span id="L177"><span class="lineNum">     177</span>                 :   BaseNode* _firstNode = nullptr;</span>
+<span id="L178"><span class="lineNum">     178</span>                 :   //! Last node of the current section.</span>
+<span id="L179"><span class="lineNum">     179</span>                 :   BaseNode* _lastNode = nullptr;</span>
+<span id="L180"><span class="lineNum">     180</span>                 : </span>
+<span id="L181"><span class="lineNum">     181</span>                 :   //! Flags assigned to each new node.</span>
+<span id="L182"><span class="lineNum">     182</span>                 :   NodeFlags _nodeFlags = NodeFlags::kNone;</span>
+<span id="L183"><span class="lineNum">     183</span>                 :   //! The sections links are dirty (used internally).</span>
+<span id="L184"><span class="lineNum">     184</span>                 :   bool _dirtySectionLinks = false;</span>
+<span id="L185"><span class="lineNum">     185</span>                 : </span>
+<span id="L186"><span class="lineNum">     186</span>                 :   //! \}</span>
+<span id="L187"><span class="lineNum">     187</span>                 : </span>
+<span id="L188"><span class="lineNum">     188</span>                 :   //! \name Construction &amp; Destruction</span>
+<span id="L189"><span class="lineNum">     189</span>                 :   //! \{</span>
+<span id="L190"><span class="lineNum">     190</span>                 : </span>
+<span id="L191"><span class="lineNum">     191</span>                 :   //! Creates a new `BaseBuilder` instance.</span>
+<span id="L192"><span class="lineNum">     192</span>                 :   ASMJIT_API BaseBuilder() noexcept;</span>
+<span id="L193"><span class="lineNum">     193</span>                 :   //! Destroys the `BaseBuilder` instance.</span>
+<span id="L194"><span class="lineNum">     194</span>                 :   ASMJIT_API virtual ~BaseBuilder() noexcept;</span>
+<span id="L195"><span class="lineNum">     195</span>                 : </span>
+<span id="L196"><span class="lineNum">     196</span>                 :   //! \}</span>
+<span id="L197"><span class="lineNum">     197</span>                 : </span>
+<span id="L198"><span class="lineNum">     198</span>                 :   //! \name Node Management</span>
+<span id="L199"><span class="lineNum">     199</span>                 :   //! \{</span>
+<span id="L200"><span class="lineNum">     200</span>                 : </span>
+<span id="L201"><span class="lineNum">     201</span>                 :   //! Returns the first node.</span>
+<span id="L202"><span class="lineNum">     202</span> <span class="tlaGNC">          38592 :   inline BaseNode* firstNode() const noexcept { return _firstNode; }</span></span>
+<span id="L203"><span class="lineNum">     203</span>                 :   //! Returns the last node.</span>
+<span id="L204"><span class="lineNum">     204</span> <a href="#L217" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :   inline BaseNode* lastNode() const noexcept { return _lastNode; }</span></span>
+<span id="L205"><span class="lineNum">     205</span>                 : </span>
+<span id="L206"><span class="lineNum">     206</span>                 :   //! Allocates and instantiates a new node of type `T` and returns its instance. If the allocation fails `nullptr`</span>
+<span id="L207"><span class="lineNum">     207</span>                 :   //! is returned.</span>
+<span id="L208"><span class="lineNum">     208</span>                 :   //!</span>
+<span id="L209"><span class="lineNum">     209</span>                 :   //! The template argument `T` must be a type that is extends \ref BaseNode.</span>
+<span id="L210"><span class="lineNum">     210</span>                 :   //!</span>
+<span id="L211"><span class="lineNum">     211</span>                 :   //! \remarks The pointer returned (if non-null) is owned by the Builder or Compiler. When the Builder/Compiler</span>
+<span id="L212"><span class="lineNum">     212</span>                 :   //! is destroyed it destroys all nodes it created so no manual memory management is required.</span>
+<span id="L213"><span class="lineNum">     213</span>                 :   template&lt;typename T, typename... Args&gt;</span>
+<span id="L214"><span class="lineNum">     214</span> <a href="#L250" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">      203170 :   inline Error _newNodeT(T** ASMJIT_NONNULL(out), Args&amp;&amp;... args) {</span></span>
+<span id="L215"><span class="lineNum">     215</span> <span class="tlaGNC">         203170 :     *out = _allocator.newT&lt;T&gt;(this, std::forward&lt;Args&gt;(args)...);</span></span>
+<span id="L216"><span class="lineNum">     216</span> <span class="tlaGNC">         203170 :     if (ASMJIT_UNLIKELY(!*out))</span></span>
+<span id="L217"><span class="lineNum">     217</span> <a href="#L289" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       return reportError(DebugUtils::errored(kErrorOutOfMemory));</span></span>
+<span id="L218"><span class="lineNum">     218</span>                 :     return kErrorOk;</span>
+<span id="L219"><span class="lineNum">     219</span>                 :   }</span>
+<span id="L220"><span class="lineNum">     220</span>                 : </span>
+<span id="L221"><span class="lineNum">     221</span>                 :   //! Creates a new \ref InstNode.</span>
+<span id="L222"><span class="lineNum">     222</span>                 :   ASMJIT_API Error newInstNode(InstNode** ASMJIT_NONNULL(out), InstId instId, InstOptions instOptions, uint32_t opCount);</span>
+<span id="L223"><span class="lineNum">     223</span>                 :   //! Creates a new \ref LabelNode.</span>
+<span id="L224"><span class="lineNum">     224</span>                 :   ASMJIT_API Error newLabelNode(LabelNode** ASMJIT_NONNULL(out));</span>
+<span id="L225"><span class="lineNum">     225</span>                 :   //! Creates a new \ref AlignNode.</span>
+<span id="L226"><span class="lineNum">     226</span>                 :   ASMJIT_API Error newAlignNode(AlignNode** ASMJIT_NONNULL(out), AlignMode alignMode, uint32_t alignment);</span>
+<span id="L227"><span class="lineNum">     227</span>                 :   //! Creates a new \ref EmbedDataNode.</span>
+<span id="L228"><span class="lineNum">     228</span>                 :   ASMJIT_API Error newEmbedDataNode(EmbedDataNode** ASMJIT_NONNULL(out), TypeId typeId, const void* data, size_t itemCount, size_t repeatCount = 1);</span>
+<span id="L229"><span class="lineNum">     229</span>                 :   //! Creates a new \ref ConstPoolNode.</span>
+<span id="L230"><span class="lineNum">     230</span>                 :   ASMJIT_API Error newConstPoolNode(ConstPoolNode** ASMJIT_NONNULL(out));</span>
+<span id="L231"><span class="lineNum">     231</span>                 :   //! Creates a new \ref CommentNode.</span>
+<span id="L232"><span class="lineNum">     232</span>                 :   ASMJIT_API Error newCommentNode(CommentNode** ASMJIT_NONNULL(out), const char* data, size_t size);</span>
+<span id="L233"><span class="lineNum">     233</span>                 : </span>
+<span id="L234"><span class="lineNum">     234</span>                 :   //! Adds `node` after the current and sets the current node to the given `node`.</span>
+<span id="L235"><span class="lineNum">     235</span>                 :   ASMJIT_API BaseNode* addNode(BaseNode* ASMJIT_NONNULL(node)) noexcept;</span>
+<span id="L236"><span class="lineNum">     236</span>                 :   //! Inserts the given `node` after `ref`.</span>
+<span id="L237"><span class="lineNum">     237</span>                 :   ASMJIT_API BaseNode* addAfter(BaseNode* ASMJIT_NONNULL(node), BaseNode* ASMJIT_NONNULL(ref)) noexcept;</span>
+<span id="L238"><span class="lineNum">     238</span>                 :   //! Inserts the given `node` before `ref`.</span>
+<span id="L239"><span class="lineNum">     239</span>                 :   ASMJIT_API BaseNode* addBefore(BaseNode* ASMJIT_NONNULL(node), BaseNode* ASMJIT_NONNULL(ref)) noexcept;</span>
+<span id="L240"><span class="lineNum">     240</span>                 :   //! Removes the given `node`.</span>
+<span id="L241"><span class="lineNum">     241</span>                 :   ASMJIT_API BaseNode* removeNode(BaseNode* ASMJIT_NONNULL(node)) noexcept;</span>
+<span id="L242"><span class="lineNum">     242</span>                 :   //! Removes multiple nodes.</span>
+<span id="L243"><span class="lineNum">     243</span>                 :   ASMJIT_API void removeNodes(BaseNode* first, BaseNode* last) noexcept;</span>
+<span id="L244"><span class="lineNum">     244</span>                 : </span>
+<span id="L245"><span class="lineNum">     245</span>                 :   //! Returns the cursor.</span>
+<span id="L246"><span class="lineNum">     246</span>                 :   //!</span>
+<span id="L247"><span class="lineNum">     247</span>                 :   //! When the Builder/Compiler is created it automatically creates a '.text' \ref SectionNode, which will be the</span>
+<span id="L248"><span class="lineNum">     248</span>                 :   //! initial one. When instructions are added they are always added after the cursor and the cursor is changed</span>
+<span id="L249"><span class="lineNum">     249</span>                 :   //! to be that newly added node. Use `setCursor()` to change where new nodes are inserted.</span>
+<span id="L250"><span class="lineNum">     250</span> <a href="#L352" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">       38592 :   inline BaseNode* cursor() const noexcept { return _cursor; }</span></span>
+<span id="L251"><span class="lineNum">     251</span>                 : </span>
+<span id="L252"><span class="lineNum">     252</span>                 :   //! Sets the current node to `node` and return the previous one.</span>
+<span id="L253"><span class="lineNum">     253</span>                 :   ASMJIT_API BaseNode* setCursor(BaseNode* node) noexcept;</span>
+<span id="L254"><span class="lineNum">     254</span>                 : </span>
+<span id="L255"><span class="lineNum">     255</span>                 :   //! Sets the current node without returning the previous node.</span>
+<span id="L256"><span class="lineNum">     256</span>                 :   //!</span>
+<span id="L257"><span class="lineNum">     257</span>                 :   //! Only use this function if you are concerned about performance and want this inlined (for example if you set</span>
+<span id="L258"><span class="lineNum">     258</span>                 :   //! the cursor in a loop, etc...).</span>
+<span id="L259"><span class="lineNum">     259</span> <span class="tlaGNC">         164650 :   inline void _setCursor(BaseNode* node) noexcept { _cursor = node; }</span></span>
+<span id="L260"><span class="lineNum">     260</span>                 : </span>
+<span id="L261"><span class="lineNum">     261</span>                 :   //! \}</span>
+<span id="L262"><span class="lineNum">     262</span>                 : </span>
+<span id="L263"><span class="lineNum">     263</span>                 :   //! \name Section Management</span>
+<span id="L264"><span class="lineNum">     264</span>                 :   //! \{</span>
+<span id="L265"><span class="lineNum">     265</span>                 : </span>
+<span id="L266"><span class="lineNum">     266</span>                 :   //! Returns a vector of SectionNode objects.</span>
+<span id="L267"><span class="lineNum">     267</span>                 :   //!</span>
+<span id="L268"><span class="lineNum">     268</span>                 :   //! \note If a section of some id is not associated with the Builder/Compiler it would be null, so always check</span>
+<span id="L269"><span class="lineNum">     269</span>                 :   //! for nulls if you iterate over the vector.</span>
+<span id="L270"><span class="lineNum">     270</span>                 :   inline const ZoneVector&lt;SectionNode*&gt;&amp; sectionNodes() const noexcept {</span>
+<span id="L271"><span class="lineNum">     271</span>                 :     return _sectionNodes;</span>
+<span id="L272"><span class="lineNum">     272</span>                 :   }</span>
+<span id="L273"><span class="lineNum">     273</span>                 : </span>
+<span id="L274"><span class="lineNum">     274</span>                 :   //! Tests whether the `SectionNode` of the given `sectionId` was registered.</span>
+<span id="L275"><span class="lineNum">     275</span>                 :   inline bool hasRegisteredSectionNode(uint32_t sectionId) const noexcept {</span>
+<span id="L276"><span class="lineNum">     276</span>                 :     return sectionId &lt; _sectionNodes.size() &amp;&amp; _sectionNodes[sectionId] != nullptr;</span>
+<span id="L277"><span class="lineNum">     277</span>                 :   }</span>
+<span id="L278"><span class="lineNum">     278</span>                 : </span>
+<span id="L279"><span class="lineNum">     279</span>                 :   //! Returns or creates a `SectionNode` that matches the given `sectionId`.</span>
+<span id="L280"><span class="lineNum">     280</span>                 :   //!</span>
+<span id="L281"><span class="lineNum">     281</span>                 :   //! \remarks This function will either get the existing `SectionNode` or create it in case it wasn't created before.</span>
+<span id="L282"><span class="lineNum">     282</span>                 :   //! You can check whether a section has a registered `SectionNode` by using `BaseBuilder::hasRegisteredSectionNode()`.</span>
+<span id="L283"><span class="lineNum">     283</span>                 :   ASMJIT_API Error sectionNodeOf(SectionNode** ASMJIT_NONNULL(out), uint32_t sectionId);</span>
+<span id="L284"><span class="lineNum">     284</span>                 : </span>
+<span id="L285"><span class="lineNum">     285</span>                 :   ASMJIT_API Error section(Section* ASMJIT_NONNULL(section)) override;</span>
+<span id="L286"><span class="lineNum">     286</span>                 : </span>
+<span id="L287"><span class="lineNum">     287</span>                 :   //! Returns whether the section links of active section nodes are dirty. You can update these links by calling</span>
+<span id="L288"><span class="lineNum">     288</span>                 :   //! `updateSectionLinks()` in such case.</span>
+<span id="L289"><span class="lineNum">     289</span> <a href="#L596" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :   inline bool hasDirtySectionLinks() const noexcept { return _dirtySectionLinks; }</span></span>
+<span id="L290"><span class="lineNum">     290</span>                 : </span>
+<span id="L291"><span class="lineNum">     291</span>                 :   //! Updates links of all active section nodes.</span>
+<span id="L292"><span class="lineNum">     292</span>                 :   ASMJIT_API void updateSectionLinks() noexcept;</span>
+<span id="L293"><span class="lineNum">     293</span>                 : </span>
+<span id="L294"><span class="lineNum">     294</span>                 :   //! \}</span>
+<span id="L295"><span class="lineNum">     295</span>                 : </span>
+<span id="L296"><span class="lineNum">     296</span>                 :   //! \name Label Management</span>
+<span id="L297"><span class="lineNum">     297</span>                 :   //! \{</span>
+<span id="L298"><span class="lineNum">     298</span>                 : </span>
+<span id="L299"><span class="lineNum">     299</span>                 :   //! Returns a vector of \ref LabelNode nodes.</span>
+<span id="L300"><span class="lineNum">     300</span>                 :   //!</span>
+<span id="L301"><span class="lineNum">     301</span>                 :   //! \note If a label of some id is not associated with the Builder/Compiler it would be null, so always check for</span>
+<span id="L302"><span class="lineNum">     302</span>                 :   //! nulls if you iterate over the vector.</span>
+<span id="L303"><span class="lineNum">     303</span>                 :   inline const ZoneVector&lt;LabelNode*&gt;&amp; labelNodes() const noexcept { return _labelNodes; }</span>
+<span id="L304"><span class="lineNum">     304</span>                 : </span>
+<span id="L305"><span class="lineNum">     305</span>                 :   //! Tests whether the `LabelNode` of the given `labelId` was registered.</span>
+<span id="L306"><span class="lineNum">     306</span>                 :   inline bool hasRegisteredLabelNode(uint32_t labelId) const noexcept {</span>
+<span id="L307"><span class="lineNum">     307</span>                 :     return labelId &lt; _labelNodes.size() &amp;&amp; _labelNodes[labelId] != nullptr;</span>
+<span id="L308"><span class="lineNum">     308</span>                 :   }</span>
+<span id="L309"><span class="lineNum">     309</span>                 : </span>
+<span id="L310"><span class="lineNum">     310</span>                 :   //! \overload</span>
+<span id="L311"><span class="lineNum">     311</span>                 :   inline bool hasRegisteredLabelNode(const Label&amp; label) const noexcept {</span>
+<span id="L312"><span class="lineNum">     312</span>                 :     return hasRegisteredLabelNode(label.id());</span>
+<span id="L313"><span class="lineNum">     313</span>                 :   }</span>
+<span id="L314"><span class="lineNum">     314</span>                 : </span>
+<span id="L315"><span class="lineNum">     315</span>                 :   //! Gets or creates a \ref LabelNode that matches the given `labelId`.</span>
+<span id="L316"><span class="lineNum">     316</span>                 :   //!</span>
+<span id="L317"><span class="lineNum">     317</span>                 :   //! \remarks This function will either get the existing `LabelNode` or create it in case it wasn't created before.</span>
+<span id="L318"><span class="lineNum">     318</span>                 :   //! You can check whether a label has a registered `LabelNode` by calling \ref BaseBuilder::hasRegisteredLabelNode().</span>
+<span id="L319"><span class="lineNum">     319</span>                 :   ASMJIT_API Error labelNodeOf(LabelNode** ASMJIT_NONNULL(out), uint32_t labelId);</span>
+<span id="L320"><span class="lineNum">     320</span>                 : </span>
+<span id="L321"><span class="lineNum">     321</span>                 :   //! \overload</span>
+<span id="L322"><span class="lineNum">     322</span>                 :   inline Error labelNodeOf(LabelNode** ASMJIT_NONNULL(out), const Label&amp; label) {</span>
+<span id="L323"><span class="lineNum">     323</span> <span class="tlaUNC">              0 :     return labelNodeOf(out, label.id());</span></span>
+<span id="L324"><span class="lineNum">     324</span>                 :   }</span>
+<span id="L325"><span class="lineNum">     325</span>                 : </span>
+<span id="L326"><span class="lineNum">     326</span>                 :   //! Registers this \ref LabelNode (internal).</span>
+<span id="L327"><span class="lineNum">     327</span>                 :   //!</span>
+<span id="L328"><span class="lineNum">     328</span>                 :   //! This function is used internally to register a newly created `LabelNode` with this instance of Builder/Compiler.</span>
+<span id="L329"><span class="lineNum">     329</span>                 :   //! Use \ref labelNodeOf() functions to get back \ref LabelNode from a label or its identifier.</span>
+<span id="L330"><span class="lineNum">     330</span>                 :   ASMJIT_API Error registerLabelNode(LabelNode* ASMJIT_NONNULL(node));</span>
+<span id="L331"><span class="lineNum">     331</span>                 : </span>
+<span id="L332"><span class="lineNum">     332</span>                 :   ASMJIT_API Label newLabel() override;</span>
+<span id="L333"><span class="lineNum">     333</span>                 :   ASMJIT_API Label newNamedLabel(const char* name, size_t nameSize = SIZE_MAX, LabelType type = LabelType::kGlobal, uint32_t parentId = Globals::kInvalidId) override;</span>
+<span id="L334"><span class="lineNum">     334</span>                 :   ASMJIT_API Error bind(const Label&amp; label) override;</span>
+<span id="L335"><span class="lineNum">     335</span>                 : </span>
+<span id="L336"><span class="lineNum">     336</span>                 :   //! \}</span>
+<span id="L337"><span class="lineNum">     337</span>                 : </span>
+<span id="L338"><span class="lineNum">     338</span>                 :   //! \name Passes</span>
+<span id="L339"><span class="lineNum">     339</span>                 :   //! \{</span>
+<span id="L340"><span class="lineNum">     340</span>                 : </span>
+<span id="L341"><span class="lineNum">     341</span>                 :   //! Returns a vector of `Pass` instances that will be executed by `runPasses()`.</span>
+<span id="L342"><span class="lineNum">     342</span>                 :   inline const ZoneVector&lt;Pass*&gt;&amp; passes() const noexcept { return _passes; }</span>
+<span id="L343"><span class="lineNum">     343</span>                 : </span>
+<span id="L344"><span class="lineNum">     344</span>                 :   //! Allocates and instantiates a new pass of type `T` and returns its instance. If the allocation fails `nullptr` is</span>
+<span id="L345"><span class="lineNum">     345</span>                 :   //! returned.</span>
+<span id="L346"><span class="lineNum">     346</span>                 :   //!</span>
+<span id="L347"><span class="lineNum">     347</span>                 :   //! The template argument `T` must be a type that is extends \ref Pass.</span>
+<span id="L348"><span class="lineNum">     348</span>                 :   //!</span>
+<span id="L349"><span class="lineNum">     349</span>                 :   //! \remarks The pointer returned (if non-null) is owned by the Builder or Compiler. When the Builder/Compiler is</span>
+<span id="L350"><span class="lineNum">     350</span>                 :   //! destroyed it destroys all passes it created so no manual memory management is required.</span>
+<span id="L351"><span class="lineNum">     351</span>                 :   template&lt;typename T&gt;</span>
+<span id="L352"><span class="lineNum">     352</span> <a href="#L624" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">       77208 :   inline T* newPassT() noexcept { return _codeZone.newT&lt;T&gt;(); }</span></span>
+<span id="L353"><span class="lineNum">     353</span>                 : </span>
+<span id="L354"><span class="lineNum">     354</span>                 :   //! \overload</span>
+<span id="L355"><span class="lineNum">     355</span>                 :   template&lt;typename T, typename... Args&gt;</span>
+<span id="L356"><span class="lineNum">     356</span>                 :   inline T* newPassT(Args&amp;&amp;... args) noexcept { return _codeZone.newT&lt;T&gt;(std::forward&lt;Args&gt;(args)...); }</span>
+<span id="L357"><span class="lineNum">     357</span>                 : </span>
+<span id="L358"><span class="lineNum">     358</span>                 :   template&lt;typename T&gt;</span>
+<span id="L359"><span class="lineNum">     359</span> <span class="tlaGNC">          77208 :   inline Error addPassT() { return addPass(newPassT&lt;T&gt;()); }</span></span>
+<span id="L360"><span class="lineNum">     360</span>                 : </span>
+<span id="L361"><span class="lineNum">     361</span>                 :   template&lt;typename T, typename... Args&gt;</span>
+<span id="L362"><span class="lineNum">     362</span>                 :   inline Error addPassT(Args&amp;&amp;... args) { return addPass(newPassT&lt;T, Args...&gt;(std::forward&lt;Args&gt;(args)...)); }</span>
+<span id="L363"><span class="lineNum">     363</span>                 : </span>
+<span id="L364"><span class="lineNum">     364</span>                 :   //! Returns `Pass` by name.</span>
+<span id="L365"><span class="lineNum">     365</span>                 :   //!</span>
+<span id="L366"><span class="lineNum">     366</span>                 :   //! If the pass having the given `name` doesn't exist `nullptr` is returned.</span>
+<span id="L367"><span class="lineNum">     367</span>                 :   ASMJIT_API Pass* passByName(const char* name) const noexcept;</span>
+<span id="L368"><span class="lineNum">     368</span>                 :   //! Adds `pass` to the list of passes.</span>
+<span id="L369"><span class="lineNum">     369</span>                 :   ASMJIT_API Error addPass(Pass* pass) noexcept;</span>
+<span id="L370"><span class="lineNum">     370</span>                 :   //! Removes `pass` from the list of passes and delete it.</span>
+<span id="L371"><span class="lineNum">     371</span>                 :   ASMJIT_API Error deletePass(Pass* pass) noexcept;</span>
+<span id="L372"><span class="lineNum">     372</span>                 : </span>
+<span id="L373"><span class="lineNum">     373</span>                 :   //! Runs all passes in order.</span>
+<span id="L374"><span class="lineNum">     374</span>                 :   ASMJIT_API Error runPasses();</span>
+<span id="L375"><span class="lineNum">     375</span>                 : </span>
+<span id="L376"><span class="lineNum">     376</span>                 :   //! \}</span>
+<span id="L377"><span class="lineNum">     377</span>                 : </span>
+<span id="L378"><span class="lineNum">     378</span>                 :   //! \name Emit</span>
+<span id="L379"><span class="lineNum">     379</span>                 :   //! \{</span>
+<span id="L380"><span class="lineNum">     380</span>                 : </span>
+<span id="L381"><span class="lineNum">     381</span>                 :   ASMJIT_API Error _emit(InstId instId, const Operand_&amp; o0, const Operand_&amp; o1, const Operand_&amp; o2, const Operand_* opExt) override;</span>
+<span id="L382"><span class="lineNum">     382</span>                 : </span>
+<span id="L383"><span class="lineNum">     383</span>                 :   //! \}</span>
+<span id="L384"><span class="lineNum">     384</span>                 : </span>
+<span id="L385"><span class="lineNum">     385</span>                 :   //! \name Align</span>
+<span id="L386"><span class="lineNum">     386</span>                 :   //! \{</span>
+<span id="L387"><span class="lineNum">     387</span>                 : </span>
+<span id="L388"><span class="lineNum">     388</span>                 :   ASMJIT_API Error align(AlignMode alignMode, uint32_t alignment) override;</span>
+<span id="L389"><span class="lineNum">     389</span>                 : </span>
+<span id="L390"><span class="lineNum">     390</span>                 :   //! \}</span>
+<span id="L391"><span class="lineNum">     391</span>                 : </span>
+<span id="L392"><span class="lineNum">     392</span>                 :   //! \name Embed</span>
+<span id="L393"><span class="lineNum">     393</span>                 :   //! \{</span>
+<span id="L394"><span class="lineNum">     394</span>                 : </span>
+<span id="L395"><span class="lineNum">     395</span>                 :   ASMJIT_API Error embed(const void* data, size_t dataSize) override;</span>
+<span id="L396"><span class="lineNum">     396</span>                 :   ASMJIT_API Error embedDataArray(TypeId typeId, const void* data, size_t count, size_t repeat = 1) override;</span>
+<span id="L397"><span class="lineNum">     397</span>                 :   ASMJIT_API Error embedConstPool(const Label&amp; label, const ConstPool&amp; pool) override;</span>
+<span id="L398"><span class="lineNum">     398</span>                 : </span>
+<span id="L399"><span class="lineNum">     399</span>                 :   ASMJIT_API Error embedLabel(const Label&amp; label, size_t dataSize = 0) override;</span>
+<span id="L400"><span class="lineNum">     400</span>                 :   ASMJIT_API Error embedLabelDelta(const Label&amp; label, const Label&amp; base, size_t dataSize = 0) override;</span>
+<span id="L401"><span class="lineNum">     401</span>                 : </span>
+<span id="L402"><span class="lineNum">     402</span>                 :   //! \}</span>
+<span id="L403"><span class="lineNum">     403</span>                 : </span>
+<span id="L404"><span class="lineNum">     404</span>                 :   //! \name Comment</span>
+<span id="L405"><span class="lineNum">     405</span>                 :   //! \{</span>
+<span id="L406"><span class="lineNum">     406</span>                 : </span>
+<span id="L407"><span class="lineNum">     407</span>                 :   ASMJIT_API Error comment(const char* data, size_t size = SIZE_MAX) override;</span>
+<span id="L408"><span class="lineNum">     408</span>                 : </span>
+<span id="L409"><span class="lineNum">     409</span>                 :   //! \}</span>
+<span id="L410"><span class="lineNum">     410</span>                 : </span>
+<span id="L411"><span class="lineNum">     411</span>                 :   //! \name Serialization</span>
+<span id="L412"><span class="lineNum">     412</span>                 :   //! \{</span>
+<span id="L413"><span class="lineNum">     413</span>                 : </span>
+<span id="L414"><span class="lineNum">     414</span>                 :   //! Serializes everything the given emitter `dst`.</span>
+<span id="L415"><span class="lineNum">     415</span>                 :   //!</span>
+<span id="L416"><span class="lineNum">     416</span>                 :   //! Although not explicitly required the emitter will most probably be of Assembler type. The reason is that</span>
+<span id="L417"><span class="lineNum">     417</span>                 :   //! there is no known use of serializing nodes held by Builder/Compiler into another Builder-like emitter.</span>
+<span id="L418"><span class="lineNum">     418</span>                 :   ASMJIT_API Error serializeTo(BaseEmitter* dst);</span>
+<span id="L419"><span class="lineNum">     419</span>                 : </span>
+<span id="L420"><span class="lineNum">     420</span>                 :   //! \}</span>
+<span id="L421"><span class="lineNum">     421</span>                 : </span>
+<span id="L422"><span class="lineNum">     422</span>                 :   //! \name Events</span>
+<span id="L423"><span class="lineNum">     423</span>                 :   //! \{</span>
+<span id="L424"><span class="lineNum">     424</span>                 : </span>
+<span id="L425"><span class="lineNum">     425</span>                 :   ASMJIT_API Error onAttach(CodeHolder* code) noexcept override;</span>
+<span id="L426"><span class="lineNum">     426</span>                 :   ASMJIT_API Error onDetach(CodeHolder* code) noexcept override;</span>
+<span id="L427"><span class="lineNum">     427</span>                 : </span>
+<span id="L428"><span class="lineNum">     428</span>                 :   //! \}</span>
+<span id="L429"><span class="lineNum">     429</span>                 : };</span>
+<span id="L430"><span class="lineNum">     430</span>                 : </span>
+<span id="L431"><span class="lineNum">     431</span>                 : //! Base node.</span>
+<span id="L432"><span class="lineNum">     432</span>                 : //!</span>
+<span id="L433"><span class="lineNum">     433</span>                 : //! Every node represents a building-block used by \ref BaseBuilder. It can be instruction, data, label, comment,</span>
+<span id="L434"><span class="lineNum">     434</span>                 : //! directive, or any other high-level representation that can be transformed to the building blocks mentioned.</span>
+<span id="L435"><span class="lineNum">     435</span>                 : //! Every class that inherits \ref BaseBuilder can define its own high-level nodes that can be later lowered to</span>
+<span id="L436"><span class="lineNum">     436</span>                 : //! basic nodes like instructions.</span>
+<span id="L437"><span class="lineNum">     437</span>                 : class BaseNode {</span>
+<span id="L438"><span class="lineNum">     438</span>                 : public:</span>
+<span id="L439"><span class="lineNum">     439</span>                 :   ASMJIT_NONCOPYABLE(BaseNode)</span>
+<span id="L440"><span class="lineNum">     440</span>                 : </span>
+<span id="L441"><span class="lineNum">     441</span>                 :   //! \name Members</span>
+<span id="L442"><span class="lineNum">     442</span>                 :   //! \{</span>
+<span id="L443"><span class="lineNum">     443</span>                 : </span>
+<span id="L444"><span class="lineNum">     444</span>                 :   union {</span>
+<span id="L445"><span class="lineNum">     445</span>                 :     struct {</span>
+<span id="L446"><span class="lineNum">     446</span>                 :       //! Previous node.</span>
+<span id="L447"><span class="lineNum">     447</span>                 :       BaseNode* _prev;</span>
+<span id="L448"><span class="lineNum">     448</span>                 :       //! Next node.</span>
+<span id="L449"><span class="lineNum">     449</span>                 :       BaseNode* _next;</span>
+<span id="L450"><span class="lineNum">     450</span>                 :     };</span>
+<span id="L451"><span class="lineNum">     451</span>                 :     //! Links (an alternative view to previous and next nodes).</span>
+<span id="L452"><span class="lineNum">     452</span>                 :     BaseNode* _links[2];</span>
+<span id="L453"><span class="lineNum">     453</span>                 :   };</span>
+<span id="L454"><span class="lineNum">     454</span>                 : </span>
+<span id="L455"><span class="lineNum">     455</span>                 :   //! Data shared between all types of nodes.</span>
+<span id="L456"><span class="lineNum">     456</span>                 :   struct AnyData {</span>
+<span id="L457"><span class="lineNum">     457</span>                 :     //! Node type.</span>
+<span id="L458"><span class="lineNum">     458</span>                 :     NodeType _nodeType;</span>
+<span id="L459"><span class="lineNum">     459</span>                 :     //! Node flags.</span>
+<span id="L460"><span class="lineNum">     460</span>                 :     NodeFlags _nodeFlags;</span>
+<span id="L461"><span class="lineNum">     461</span>                 :     //! Not used by BaseNode.</span>
+<span id="L462"><span class="lineNum">     462</span>                 :     uint8_t _reserved0;</span>
+<span id="L463"><span class="lineNum">     463</span>                 :     //! Not used by BaseNode.</span>
+<span id="L464"><span class="lineNum">     464</span>                 :     uint8_t _reserved1;</span>
+<span id="L465"><span class="lineNum">     465</span>                 :   };</span>
+<span id="L466"><span class="lineNum">     466</span>                 : </span>
+<span id="L467"><span class="lineNum">     467</span>                 :   //! Data used by \ref AlignNode.</span>
+<span id="L468"><span class="lineNum">     468</span>                 :   struct AlignData {</span>
+<span id="L469"><span class="lineNum">     469</span>                 :     //! Node type.</span>
+<span id="L470"><span class="lineNum">     470</span>                 :     NodeType _nodeType;</span>
+<span id="L471"><span class="lineNum">     471</span>                 :     //! Node flags.</span>
+<span id="L472"><span class="lineNum">     472</span>                 :     NodeFlags _nodeFlags;</span>
+<span id="L473"><span class="lineNum">     473</span>                 :     //! Align mode.</span>
+<span id="L474"><span class="lineNum">     474</span>                 :     AlignMode _alignMode;</span>
+<span id="L475"><span class="lineNum">     475</span>                 :     //! Not used by AlignNode.</span>
+<span id="L476"><span class="lineNum">     476</span>                 :     uint8_t _reserved;</span>
+<span id="L477"><span class="lineNum">     477</span>                 :   };</span>
+<span id="L478"><span class="lineNum">     478</span>                 : </span>
+<span id="L479"><span class="lineNum">     479</span>                 :   //! Data used by \ref InstNode.</span>
+<span id="L480"><span class="lineNum">     480</span>                 :   struct InstData {</span>
+<span id="L481"><span class="lineNum">     481</span>                 :     //! Node type.</span>
+<span id="L482"><span class="lineNum">     482</span>                 :     NodeType _nodeType;</span>
+<span id="L483"><span class="lineNum">     483</span>                 :     //! Node flags.</span>
+<span id="L484"><span class="lineNum">     484</span>                 :     NodeFlags _nodeFlags;</span>
+<span id="L485"><span class="lineNum">     485</span>                 :     //! Instruction operands count (used).</span>
+<span id="L486"><span class="lineNum">     486</span>                 :     uint8_t _opCount;</span>
+<span id="L487"><span class="lineNum">     487</span>                 :     //! Instruction operands capacity (allocated).</span>
+<span id="L488"><span class="lineNum">     488</span>                 :     uint8_t _opCapacity;</span>
+<span id="L489"><span class="lineNum">     489</span>                 :   };</span>
+<span id="L490"><span class="lineNum">     490</span>                 : </span>
+<span id="L491"><span class="lineNum">     491</span>                 :   //! Data used by \ref EmbedDataNode.</span>
+<span id="L492"><span class="lineNum">     492</span>                 :   struct EmbedData {</span>
+<span id="L493"><span class="lineNum">     493</span>                 :     //! Node type.</span>
+<span id="L494"><span class="lineNum">     494</span>                 :     NodeType _nodeType;</span>
+<span id="L495"><span class="lineNum">     495</span>                 :     //! Node flags.</span>
+<span id="L496"><span class="lineNum">     496</span>                 :     NodeFlags _nodeFlags;</span>
+<span id="L497"><span class="lineNum">     497</span>                 :     //! Type id.</span>
+<span id="L498"><span class="lineNum">     498</span>                 :     TypeId _typeId;</span>
+<span id="L499"><span class="lineNum">     499</span>                 :     //! Size of `_typeId`.</span>
+<span id="L500"><span class="lineNum">     500</span>                 :     uint8_t _typeSize;</span>
+<span id="L501"><span class="lineNum">     501</span>                 :   };</span>
+<span id="L502"><span class="lineNum">     502</span>                 : </span>
+<span id="L503"><span class="lineNum">     503</span>                 :   //! Data used by \ref SentinelNode.</span>
+<span id="L504"><span class="lineNum">     504</span>                 :   struct SentinelData {</span>
+<span id="L505"><span class="lineNum">     505</span>                 :     //! Node type.</span>
+<span id="L506"><span class="lineNum">     506</span>                 :     NodeType _nodeType;</span>
+<span id="L507"><span class="lineNum">     507</span>                 :     //! Node flags.</span>
+<span id="L508"><span class="lineNum">     508</span>                 :     NodeFlags _nodeFlags;</span>
+<span id="L509"><span class="lineNum">     509</span>                 :     //! Sentinel type.</span>
+<span id="L510"><span class="lineNum">     510</span>                 :     SentinelType _sentinelType;</span>
+<span id="L511"><span class="lineNum">     511</span>                 :     //! Not used by BaseNode.</span>
+<span id="L512"><span class="lineNum">     512</span>                 :     uint8_t _reserved1;</span>
+<span id="L513"><span class="lineNum">     513</span>                 :   };</span>
+<span id="L514"><span class="lineNum">     514</span>                 : </span>
+<span id="L515"><span class="lineNum">     515</span>                 :   //! Data that can have different meaning dependning on \ref NodeType.</span>
+<span id="L516"><span class="lineNum">     516</span>                 :   union {</span>
+<span id="L517"><span class="lineNum">     517</span>                 :     //! Data useful by any node type.</span>
+<span id="L518"><span class="lineNum">     518</span>                 :     AnyData _any;</span>
+<span id="L519"><span class="lineNum">     519</span>                 :     //! Data specific to \ref AlignNode.</span>
+<span id="L520"><span class="lineNum">     520</span>                 :     AlignData _alignData;</span>
+<span id="L521"><span class="lineNum">     521</span>                 :     //! Data specific to \ref InstNode.</span>
+<span id="L522"><span class="lineNum">     522</span>                 :     InstData _inst;</span>
+<span id="L523"><span class="lineNum">     523</span>                 :     //! Data specific to \ref EmbedDataNode.</span>
+<span id="L524"><span class="lineNum">     524</span>                 :     EmbedData _embed;</span>
+<span id="L525"><span class="lineNum">     525</span>                 :     //! Data specific to \ref SentinelNode.</span>
+<span id="L526"><span class="lineNum">     526</span>                 :     SentinelData _sentinel;</span>
+<span id="L527"><span class="lineNum">     527</span>                 :   };</span>
+<span id="L528"><span class="lineNum">     528</span>                 : </span>
+<span id="L529"><span class="lineNum">     529</span>                 :   //! Node position in code (should be unique).</span>
+<span id="L530"><span class="lineNum">     530</span>                 :   uint32_t _position;</span>
+<span id="L531"><span class="lineNum">     531</span>                 : </span>
+<span id="L532"><span class="lineNum">     532</span>                 :   //! Value reserved for AsmJit users never touched by AsmJit itself.</span>
+<span id="L533"><span class="lineNum">     533</span>                 :   union {</span>
+<span id="L534"><span class="lineNum">     534</span>                 :     //! User data as 64-bit integer.</span>
+<span id="L535"><span class="lineNum">     535</span>                 :     uint64_t _userDataU64;</span>
+<span id="L536"><span class="lineNum">     536</span>                 :     //! User data as pointer.</span>
+<span id="L537"><span class="lineNum">     537</span>                 :     void* _userDataPtr;</span>
+<span id="L538"><span class="lineNum">     538</span>                 :   };</span>
+<span id="L539"><span class="lineNum">     539</span>                 : </span>
+<span id="L540"><span class="lineNum">     540</span>                 :   //! Data used exclusively by the current `Pass`.</span>
+<span id="L541"><span class="lineNum">     541</span>                 :   void* _passData;</span>
+<span id="L542"><span class="lineNum">     542</span>                 : </span>
+<span id="L543"><span class="lineNum">     543</span>                 :   //! Inline comment/annotation or nullptr if not used.</span>
+<span id="L544"><span class="lineNum">     544</span>                 :   const char* _inlineComment;</span>
+<span id="L545"><span class="lineNum">     545</span>                 : </span>
+<span id="L546"><span class="lineNum">     546</span>                 :   //! \}</span>
+<span id="L547"><span class="lineNum">     547</span>                 : </span>
+<span id="L548"><span class="lineNum">     548</span>                 :   //! \name Construction &amp; Destruction</span>
+<span id="L549"><span class="lineNum">     549</span>                 :   //! \{</span>
+<span id="L550"><span class="lineNum">     550</span>                 : </span>
+<span id="L551"><span class="lineNum">     551</span>                 :   //! Creates a new `BaseNode` - always use `BaseBuilder` to allocate nodes.</span>
+<span id="L552"><span class="lineNum">     552</span> <span class="tlaGNC">         668029 :   inline BaseNode(BaseBuilder* cb, NodeType nodeType, NodeFlags nodeFlags = NodeFlags::kNone) noexcept {</span></span>
+<span id="L553"><span class="lineNum">     553</span> <span class="tlaGNC">         668029 :     _prev = nullptr;</span></span>
+<span id="L554"><span class="lineNum">     554</span> <span class="tlaGNC">         668029 :     _next = nullptr;</span></span>
+<span id="L555"><span class="lineNum">     555</span> <span class="tlaGNC">         629437 :     _any._nodeType = nodeType;</span></span>
+<span id="L556"><span class="lineNum">     556</span> <span class="tlaGNC">         668029 :     _any._nodeFlags = nodeFlags | cb-&gt;_nodeFlags;</span></span>
+<span id="L557"><span class="lineNum">     557</span> <span class="tlaGNC">         115776 :     _any._reserved0 = 0;</span></span>
+<span id="L558"><span class="lineNum">     558</span> <span class="tlaGNC">         154368 :     _any._reserved1 = 0;</span></span>
+<span id="L559"><span class="lineNum">     559</span> <span class="tlaGNC">         668029 :     _position = 0;</span></span>
+<span id="L560"><span class="lineNum">     560</span> <span class="tlaGNC">         668029 :     _userDataU64 = 0;</span></span>
+<span id="L561"><span class="lineNum">     561</span> <span class="tlaGNC">         668029 :     _passData = nullptr;</span></span>
+<span id="L562"><span class="lineNum">     562</span> <span class="tlaGNC">         668029 :     _inlineComment = nullptr;</span></span>
+<span id="L563"><span class="lineNum">     563</span>                 :   }</span>
+<span id="L564"><span class="lineNum">     564</span>                 : </span>
+<span id="L565"><span class="lineNum">     565</span>                 :   //! \}</span>
+<span id="L566"><span class="lineNum">     566</span>                 : </span>
+<span id="L567"><span class="lineNum">     567</span>                 :   //! \name Accessors</span>
+<span id="L568"><span class="lineNum">     568</span>                 :   //! \{</span>
+<span id="L569"><span class="lineNum">     569</span>                 : </span>
+<span id="L570"><span class="lineNum">     570</span>                 :   //! Casts this node to `T*`.</span>
+<span id="L571"><span class="lineNum">     571</span>                 :   template&lt;typename T&gt;</span>
+<span id="L572"><span class="lineNum">     572</span>                 :   inline T* as() noexcept { return static_cast&lt;T*&gt;(this); }</span>
+<span id="L573"><span class="lineNum">     573</span>                 :   //! Casts this node to `const T*`.</span>
+<span id="L574"><span class="lineNum">     574</span>                 :   template&lt;typename T&gt;</span>
+<span id="L575"><span class="lineNum">     575</span>                 :   inline const T* as() const noexcept { return static_cast&lt;const T*&gt;(this); }</span>
+<span id="L576"><span class="lineNum">     576</span>                 : </span>
+<span id="L577"><span class="lineNum">     577</span>                 :   //! Returns previous node or `nullptr` if this node is either first or not</span>
+<span id="L578"><span class="lineNum">     578</span>                 :   //! part of Builder/Compiler node-list.</span>
+<span id="L579"><span class="lineNum">     579</span> <span class="tlaGNC">        1179364 :   inline BaseNode* prev() const noexcept { return _prev; }</span></span>
+<span id="L580"><span class="lineNum">     580</span>                 :   //! Returns next node or `nullptr` if this node is either last or not part</span>
+<span id="L581"><span class="lineNum">     581</span>                 :   //! of Builder/Compiler node-list.</span>
+<span id="L582"><span class="lineNum">     582</span> <span class="tlaGNC">        2113691 :   inline BaseNode* next() const noexcept { return _next; }</span></span>
+<span id="L583"><span class="lineNum">     583</span>                 : </span>
+<span id="L584"><span class="lineNum">     584</span>                 :   //! Returns the type of the node, see `NodeType`.</span>
+<span id="L585"><span class="lineNum">     585</span> <span class="tlaGNC">        4539255 :   inline NodeType type() const noexcept { return _any._nodeType; }</span></span>
+<span id="L586"><span class="lineNum">     586</span>                 : </span>
+<span id="L587"><span class="lineNum">     587</span>                 :   //! Sets the type of the node, see `NodeType` (internal).</span>
+<span id="L588"><span class="lineNum">     588</span>                 :   //!</span>
+<span id="L589"><span class="lineNum">     589</span>                 :   //! \remarks You should never set a type of a node to anything else than the initial value. This function is only</span>
+<span id="L590"><span class="lineNum">     590</span>                 :   //! provided for users that use custom nodes and need to change the type either during construction or later.</span>
+<span id="L591"><span class="lineNum">     591</span> <span class="tlaGNC">          10210 :   inline void setType(NodeType type) noexcept { _any._nodeType = type; }</span></span>
+<span id="L592"><span class="lineNum">     592</span>                 : </span>
+<span id="L593"><span class="lineNum">     593</span>                 :   //! Tests whether this node is either `InstNode` or extends it.</span>
+<span id="L594"><span class="lineNum">     594</span>                 :   inline bool isInst() const noexcept { return hasFlag(NodeFlags::kActsAsInst); }</span>
+<span id="L595"><span class="lineNum">     595</span>                 :   //! Tests whether this node is `SectionNode`.</span>
+<span id="L596"><span class="lineNum">     596</span> <a href="#L648" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :   inline bool isSection() const noexcept { return type() == NodeType::kSection; }</span></span>
+<span id="L597"><span class="lineNum">     597</span>                 :   //! Tests whether this node is either `LabelNode` or extends it.</span>
+<span id="L598"><span class="lineNum">     598</span>                 :   inline bool isLabel() const noexcept { return hasFlag(NodeFlags::kActsAsLabel); }</span>
+<span id="L599"><span class="lineNum">     599</span>                 :   //! Tests whether this node is `AlignNode`.</span>
+<span id="L600"><span class="lineNum">     600</span>                 :   inline bool isAlign() const noexcept { return type() == NodeType::kAlign; }</span>
+<span id="L601"><span class="lineNum">     601</span>                 :   //! Tests whether this node is `EmbedDataNode`.</span>
+<span id="L602"><span class="lineNum">     602</span>                 :   inline bool isEmbedData() const noexcept { return type() == NodeType::kEmbedData; }</span>
+<span id="L603"><span class="lineNum">     603</span>                 :   //! Tests whether this node is `EmbedLabelNode`.</span>
+<span id="L604"><span class="lineNum">     604</span>                 :   inline bool isEmbedLabel() const noexcept { return type() == NodeType::kEmbedLabel; }</span>
+<span id="L605"><span class="lineNum">     605</span>                 :   //! Tests whether this node is `EmbedLabelDeltaNode`.</span>
+<span id="L606"><span class="lineNum">     606</span>                 :   inline bool isEmbedLabelDelta() const noexcept { return type() == NodeType::kEmbedLabelDelta; }</span>
+<span id="L607"><span class="lineNum">     607</span>                 :   //! Tests whether this node is `ConstPoolNode`.</span>
+<span id="L608"><span class="lineNum">     608</span>                 :   inline bool isConstPool() const noexcept { return type() == NodeType::kConstPool; }</span>
+<span id="L609"><span class="lineNum">     609</span>                 :   //! Tests whether this node is `CommentNode`.</span>
+<span id="L610"><span class="lineNum">     610</span>                 :   inline bool isComment() const noexcept { return type() == NodeType::kComment; }</span>
+<span id="L611"><span class="lineNum">     611</span>                 :   //! Tests whether this node is `SentinelNode`.</span>
+<span id="L612"><span class="lineNum">     612</span>                 :   inline bool isSentinel() const noexcept { return type() == NodeType::kSentinel; }</span>
+<span id="L613"><span class="lineNum">     613</span>                 : </span>
+<span id="L614"><span class="lineNum">     614</span>                 :   //! Tests whether this node is `FuncNode`.</span>
+<span id="L615"><span class="lineNum">     615</span>                 :   inline bool isFunc() const noexcept { return type() == NodeType::kFunc; }</span>
+<span id="L616"><span class="lineNum">     616</span>                 :   //! Tests whether this node is `FuncRetNode`.</span>
+<span id="L617"><span class="lineNum">     617</span>                 :   inline bool isFuncRet() const noexcept { return type() == NodeType::kFuncRet; }</span>
+<span id="L618"><span class="lineNum">     618</span>                 :   //! Tests whether this node is `InvokeNode`.</span>
+<span id="L619"><span class="lineNum">     619</span>                 :   inline bool isInvoke() const noexcept { return type() == NodeType::kInvoke; }</span>
+<span id="L620"><span class="lineNum">     620</span>                 : </span>
+<span id="L621"><span class="lineNum">     621</span>                 :   //! Returns the node flags.</span>
+<span id="L622"><span class="lineNum">     622</span>                 :   inline NodeFlags flags() const noexcept { return _any._nodeFlags; }</span>
+<span id="L623"><span class="lineNum">     623</span>                 :   //! Tests whether the node has the given `flag` set.</span>
+<span id="L624"><span class="lineNum">     624</span> <a href="#L650" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">     3286354 :   inline bool hasFlag(NodeFlags flag) const noexcept { return Support::test(_any._nodeFlags, flag); }</span></span>
+<span id="L625"><span class="lineNum">     625</span>                 :   //! Replaces node flags with `flags`.</span>
+<span id="L626"><span class="lineNum">     626</span> <span class="tlaGNC">          38592 :   inline void setFlags(NodeFlags flags) noexcept { _any._nodeFlags = flags; }</span></span>
+<span id="L627"><span class="lineNum">     627</span>                 :   //! Adds the given `flags` to node flags.</span>
+<span id="L628"><span class="lineNum">     628</span>                 :   inline void addFlags(NodeFlags flags) noexcept { _any._nodeFlags |= flags; }</span>
+<span id="L629"><span class="lineNum">     629</span>                 :   //! Clears the given `flags` from node flags.</span>
+<span id="L630"><span class="lineNum">     630</span>                 :   inline void clearFlags(NodeFlags flags) noexcept { _any._nodeFlags &amp;= ~flags; }</span>
+<span id="L631"><span class="lineNum">     631</span>                 : </span>
+<span id="L632"><span class="lineNum">     632</span>                 :   //! Tests whether the node is code that can be executed.</span>
+<span id="L633"><span class="lineNum">     633</span>                 :   inline bool isCode() const noexcept { return hasFlag(NodeFlags::kIsCode); }</span>
+<span id="L634"><span class="lineNum">     634</span>                 :   //! Tests whether the node is data that cannot be executed.</span>
+<span id="L635"><span class="lineNum">     635</span>                 :   inline bool isData() const noexcept { return hasFlag(NodeFlags::kIsData); }</span>
+<span id="L636"><span class="lineNum">     636</span>                 :   //! Tests whether the node is informative only (is never encoded like comment, etc...).</span>
+<span id="L637"><span class="lineNum">     637</span>                 :   inline bool isInformative() const noexcept { return hasFlag(NodeFlags::kIsInformative); }</span>
+<span id="L638"><span class="lineNum">     638</span>                 :   //! Tests whether the node is removable if it's in an unreachable code block.</span>
+<span id="L639"><span class="lineNum">     639</span>                 :   inline bool isRemovable() const noexcept { return hasFlag(NodeFlags::kIsRemovable); }</span>
+<span id="L640"><span class="lineNum">     640</span>                 :   //! Tests whether the node has no effect when executed (label, .align, nop, ...).</span>
+<span id="L641"><span class="lineNum">     641</span>                 :   inline bool hasNoEffect() const noexcept { return hasFlag(NodeFlags::kHasNoEffect); }</span>
+<span id="L642"><span class="lineNum">     642</span>                 :   //! Tests whether the node is part of the code.</span>
+<span id="L643"><span class="lineNum">     643</span>                 :   inline bool isActive() const noexcept { return hasFlag(NodeFlags::kIsActive); }</span>
+<span id="L644"><span class="lineNum">     644</span>                 : </span>
+<span id="L645"><span class="lineNum">     645</span>                 :   //! Tests whether the node has a position assigned.</span>
+<span id="L646"><span class="lineNum">     646</span>                 :   //!</span>
+<span id="L647"><span class="lineNum">     647</span>                 :   //! \remarks Returns `true` if node position is non-zero.</span>
+<span id="L648"><span class="lineNum">     648</span> <a href="#L695" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :   inline bool hasPosition() const noexcept { return _position != 0; }</span></span>
+<span id="L649"><span class="lineNum">     649</span>                 :   //! Returns node position.</span>
+<span id="L650"><span class="lineNum">     650</span> <a href="#L697" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">       48917 :   inline uint32_t position() const noexcept { return _position; }</span></span>
+<span id="L651"><span class="lineNum">     651</span>                 :   //! Sets node position.</span>
+<span id="L652"><span class="lineNum">     652</span>                 :   //!</span>
+<span id="L653"><span class="lineNum">     653</span>                 :   //! Node position is a 32-bit unsigned integer that is used by Compiler to track where the node is relatively to</span>
+<span id="L654"><span class="lineNum">     654</span>                 :   //! the start of the function. It doesn't describe a byte position in a binary, instead it's just a pseudo position</span>
+<span id="L655"><span class="lineNum">     655</span>                 :   //! used by liveness analysis and other tools around Compiler.</span>
+<span id="L656"><span class="lineNum">     656</span>                 :   //!</span>
+<span id="L657"><span class="lineNum">     657</span>                 :   //! If you don't use Compiler then you may use `position()` and `setPosition()` freely for your own purposes if</span>
+<span id="L658"><span class="lineNum">     658</span>                 :   //! the 32-bit value limit is okay for you.</span>
+<span id="L659"><span class="lineNum">     659</span> <span class="tlaGNC">         420085 :   inline void setPosition(uint32_t position) noexcept { _position = position; }</span></span>
+<span id="L660"><span class="lineNum">     660</span>                 : </span>
+<span id="L661"><span class="lineNum">     661</span>                 :   //! Returns user data casted to `T*`.</span>
+<span id="L662"><span class="lineNum">     662</span>                 :   //!</span>
+<span id="L663"><span class="lineNum">     663</span>                 :   //! User data is decicated to be used only by AsmJit users and not touched by the library. The data has a pointer</span>
+<span id="L664"><span class="lineNum">     664</span>                 :   //! size so you can either store a pointer or `intptr_t` value through `setUserDataAsIntPtr()`.</span>
+<span id="L665"><span class="lineNum">     665</span>                 :   template&lt;typename T&gt;</span>
+<span id="L666"><span class="lineNum">     666</span>                 :   inline T* userDataAsPtr() const noexcept { return static_cast&lt;T*&gt;(_userDataPtr); }</span>
+<span id="L667"><span class="lineNum">     667</span>                 :   //! Returns user data casted to `int64_t`.</span>
+<span id="L668"><span class="lineNum">     668</span>                 :   inline int64_t userDataAsInt64() const noexcept { return int64_t(_userDataU64); }</span>
+<span id="L669"><span class="lineNum">     669</span>                 :   //! Returns user data casted to `uint64_t`.</span>
+<span id="L670"><span class="lineNum">     670</span>                 :   inline uint64_t userDataAsUInt64() const noexcept { return _userDataU64; }</span>
+<span id="L671"><span class="lineNum">     671</span>                 : </span>
+<span id="L672"><span class="lineNum">     672</span>                 :   //! Sets user data to `data`.</span>
+<span id="L673"><span class="lineNum">     673</span>                 :   template&lt;typename T&gt;</span>
+<span id="L674"><span class="lineNum">     674</span>                 :   inline void setUserDataAsPtr(T* data) noexcept { _userDataPtr = static_cast&lt;void*&gt;(data); }</span>
+<span id="L675"><span class="lineNum">     675</span>                 :   //! Sets used data to the given 64-bit signed `value`.</span>
+<span id="L676"><span class="lineNum">     676</span>                 :   inline void setUserDataAsInt64(int64_t value) noexcept { _userDataU64 = uint64_t(value); }</span>
+<span id="L677"><span class="lineNum">     677</span>                 :   //! Sets used data to the given 64-bit unsigned `value`.</span>
+<span id="L678"><span class="lineNum">     678</span>                 :   inline void setUserDataAsUInt64(uint64_t value) noexcept { _userDataU64 = value; }</span>
+<span id="L679"><span class="lineNum">     679</span>                 : </span>
+<span id="L680"><span class="lineNum">     680</span>                 :   //! Resets user data to zero / nullptr.</span>
+<span id="L681"><span class="lineNum">     681</span>                 :   inline void resetUserData() noexcept { _userDataU64 = 0; }</span>
+<span id="L682"><span class="lineNum">     682</span>                 : </span>
+<span id="L683"><span class="lineNum">     683</span>                 :   //! Tests whether the node has an associated pass data.</span>
+<span id="L684"><span class="lineNum">     684</span> <span class="tlaGNC">          38616 :   inline bool hasPassData() const noexcept { return _passData != nullptr; }</span></span>
+<span id="L685"><span class="lineNum">     685</span>                 :   //! Returns the node pass data - data used during processing &amp; transformations.</span>
+<span id="L686"><span class="lineNum">     686</span>                 :   template&lt;typename T&gt;</span>
+<span id="L687"><span class="lineNum">     687</span> <span class="tlaGNC">        1708018 :   inline T* passData() const noexcept { return (T*)_passData; }</span></span>
+<span id="L688"><span class="lineNum">     688</span>                 :   //! Sets the node pass data to `data`.</span>
+<span id="L689"><span class="lineNum">     689</span>                 :   template&lt;typename T&gt;</span>
+<span id="L690"><span class="lineNum">     690</span> <span class="tlaGNC">         458519 :   inline void setPassData(T* data) noexcept { _passData = (void*)data; }</span></span>
+<span id="L691"><span class="lineNum">     691</span>                 :   //! Resets the node pass data to nullptr.</span>
+<span id="L692"><span class="lineNum">     692</span> <span class="tlaGNC">         419903 :   inline void resetPassData() noexcept { _passData = nullptr; }</span></span>
+<span id="L693"><span class="lineNum">     693</span>                 : </span>
+<span id="L694"><span class="lineNum">     694</span>                 :   //! Tests whether the node has an inline comment/annotation.</span>
+<span id="L695"><span class="lineNum">     695</span> <a href="#L699" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :   inline bool hasInlineComment() const noexcept { return _inlineComment != nullptr; }</span></span>
+<span id="L696"><span class="lineNum">     696</span>                 :   //! Returns an inline comment/annotation string.</span>
+<span id="L697"><span class="lineNum">     697</span> <a href="#L740" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">      629437 :   inline const char* inlineComment() const noexcept { return _inlineComment; }</span></span>
+<span id="L698"><span class="lineNum">     698</span>                 :   //! Sets an inline comment/annotation string to `s`.</span>
+<span id="L699"><span class="lineNum">     699</span> <a href="#L760" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :   inline void setInlineComment(const char* s) noexcept { _inlineComment = s; }</span></span>
+<span id="L700"><span class="lineNum">     700</span>                 :   //! Resets an inline comment/annotation string to nullptr.</span>
+<span id="L701"><span class="lineNum">     701</span>                 :   inline void resetInlineComment() noexcept { _inlineComment = nullptr; }</span>
+<span id="L702"><span class="lineNum">     702</span>                 : </span>
+<span id="L703"><span class="lineNum">     703</span>                 :   //! \}</span>
+<span id="L704"><span class="lineNum">     704</span>                 : };</span>
+<span id="L705"><span class="lineNum">     705</span>                 : </span>
+<span id="L706"><span class="lineNum">     706</span>                 : //! Instruction node.</span>
+<span id="L707"><span class="lineNum">     707</span>                 : //!</span>
+<span id="L708"><span class="lineNum">     708</span>                 : //! Wraps an instruction with its options and operands.</span>
+<span id="L709"><span class="lineNum">     709</span>                 : class InstNode : public BaseNode {</span>
+<span id="L710"><span class="lineNum">     710</span>                 : public:</span>
+<span id="L711"><span class="lineNum">     711</span>                 :   ASMJIT_NONCOPYABLE(InstNode)</span>
+<span id="L712"><span class="lineNum">     712</span>                 : </span>
+<span id="L713"><span class="lineNum">     713</span>                 :   //! \name Constants</span>
+<span id="L714"><span class="lineNum">     714</span>                 :   //! \{</span>
+<span id="L715"><span class="lineNum">     715</span>                 : </span>
+<span id="L716"><span class="lineNum">     716</span>                 :   enum : uint32_t {</span>
+<span id="L717"><span class="lineNum">     717</span>                 :     //! Count of embedded operands per `InstNode` that are always allocated as a part of the instruction. Minimum</span>
+<span id="L718"><span class="lineNum">     718</span>                 :     //! embedded operands is 4, but in 32-bit more pointers are smaller and we can embed 5. The rest (up to 6 operands)</span>
+<span id="L719"><span class="lineNum">     719</span>                 :     //! is always stored in `InstExNode`.</span>
+<span id="L720"><span class="lineNum">     720</span>                 :     kBaseOpCapacity = uint32_t((128 - sizeof(BaseNode) - sizeof(BaseInst)) / sizeof(Operand_))</span>
+<span id="L721"><span class="lineNum">     721</span>                 :   };</span>
+<span id="L722"><span class="lineNum">     722</span>                 : </span>
+<span id="L723"><span class="lineNum">     723</span>                 :   //! \}</span>
+<span id="L724"><span class="lineNum">     724</span>                 : </span>
+<span id="L725"><span class="lineNum">     725</span>                 :   //! \name Members</span>
+<span id="L726"><span class="lineNum">     726</span>                 :   //! \{</span>
+<span id="L727"><span class="lineNum">     727</span>                 : </span>
+<span id="L728"><span class="lineNum">     728</span>                 :   //! Base instruction data.</span>
+<span id="L729"><span class="lineNum">     729</span>                 :   BaseInst _baseInst;</span>
+<span id="L730"><span class="lineNum">     730</span>                 :   //! First 4 or 5 operands (indexed from 0).</span>
+<span id="L731"><span class="lineNum">     731</span>                 :   Operand_ _opArray[kBaseOpCapacity];</span>
+<span id="L732"><span class="lineNum">     732</span>                 : </span>
+<span id="L733"><span class="lineNum">     733</span>                 :   //! \}</span>
+<span id="L734"><span class="lineNum">     734</span>                 : </span>
+<span id="L735"><span class="lineNum">     735</span>                 :   //! \name Construction &amp; Destruction</span>
+<span id="L736"><span class="lineNum">     736</span>                 :   //! \{</span>
+<span id="L737"><span class="lineNum">     737</span>                 : </span>
+<span id="L738"><span class="lineNum">     738</span>                 :   //! Creates a new `InstNode` instance.</span>
+<span id="L739"><span class="lineNum">     739</span>                 :   inline InstNode(BaseBuilder* cb, InstId instId, InstOptions options, uint32_t opCount, uint32_t opCapacity = kBaseOpCapacity) noexcept</span>
+<span id="L740"><span class="lineNum">     740</span> <a href="#L811" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">      513661 :     : BaseNode(cb, NodeType::kInst, NodeFlags::kIsCode | NodeFlags::kIsRemovable | NodeFlags::kActsAsInst),</span></span>
+<span id="L741"><span class="lineNum">     741</span>                 :       _baseInst(instId, options) {</span>
+<span id="L742"><span class="lineNum">     742</span> <span class="tlaGNC">         513661 :     _inst._opCapacity = uint8_t(opCapacity);</span></span>
+<span id="L743"><span class="lineNum">     743</span> <span class="tlaGNC">         513661 :     _inst._opCount = uint8_t(opCount);</span></span>
+<span id="L744"><span class="lineNum">     744</span>                 :   }</span>
+<span id="L745"><span class="lineNum">     745</span>                 : </span>
+<span id="L746"><span class="lineNum">     746</span>                 :   //! \cond INTERNAL</span>
+<span id="L747"><span class="lineNum">     747</span>                 :   //! Reset all built-in operands, including `extraReg`.</span>
+<span id="L748"><span class="lineNum">     748</span> <span class="tlaGNC">          10210 :   inline void _resetOps() noexcept {</span></span>
+<span id="L749"><span class="lineNum">     749</span>                 :     _baseInst.resetExtraReg();</span>
+<span id="L750"><span class="lineNum">     750</span>                 :     resetOpRange(0, opCapacity());</span>
+<span id="L751"><span class="lineNum">     751</span> <span class="tlaGNC">          10210 :   }</span></span>
+<span id="L752"><span class="lineNum">     752</span>                 :   //! \endcond</span>
+<span id="L753"><span class="lineNum">     753</span>                 : </span>
+<span id="L754"><span class="lineNum">     754</span>                 :   //! \}</span>
+<span id="L755"><span class="lineNum">     755</span>                 : </span>
+<span id="L756"><span class="lineNum">     756</span>                 :   //! \name Instruction Object</span>
+<span id="L757"><span class="lineNum">     757</span>                 :   //! \{</span>
+<span id="L758"><span class="lineNum">     758</span>                 : </span>
+<span id="L759"><span class="lineNum">     759</span> <span class="tlaGNC">         381287 :   inline BaseInst&amp; baseInst() noexcept { return _baseInst; }</span></span>
+<span id="L760"><span class="lineNum">     760</span> <a href="#L821" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :   inline const BaseInst&amp; baseInst() const noexcept { return _baseInst; }</span></span>
+<span id="L761"><span class="lineNum">     761</span>                 : </span>
+<span id="L762"><span class="lineNum">     762</span>                 :   //! \}</span>
+<span id="L763"><span class="lineNum">     763</span>                 : </span>
+<span id="L764"><span class="lineNum">     764</span>                 :   //! \name Instruction Id</span>
+<span id="L765"><span class="lineNum">     765</span>                 :   //! \{</span>
+<span id="L766"><span class="lineNum">     766</span>                 : </span>
+<span id="L767"><span class="lineNum">     767</span>                 :   //! Returns the instruction id, see `BaseInst::Id`.</span>
+<span id="L768"><span class="lineNum">     768</span>                 :   inline InstId id() const noexcept { return _baseInst.id(); }</span>
+<span id="L769"><span class="lineNum">     769</span>                 :   //! Returns the instruction real id, see `BaseInst::Id`.</span>
+<span id="L770"><span class="lineNum">     770</span>                 :   inline InstId realId() const noexcept { return _baseInst.realId(); }</span>
+<span id="L771"><span class="lineNum">     771</span>                 : </span>
+<span id="L772"><span class="lineNum">     772</span>                 :   //! Sets the instruction id to `id`, see `BaseInst::Id`.</span>
+<span id="L773"><span class="lineNum">     773</span> <span class="tlaUNC">              0 :   inline void setId(InstId id) noexcept { _baseInst.setId(id); }</span></span>
+<span id="L774"><span class="lineNum">     774</span>                 : </span>
+<span id="L775"><span class="lineNum">     775</span>                 :   //! \}</span>
+<span id="L776"><span class="lineNum">     776</span>                 : </span>
+<span id="L777"><span class="lineNum">     777</span>                 :   //! \name Instruction Options</span>
+<span id="L778"><span class="lineNum">     778</span>                 :   //! \{</span>
+<span id="L779"><span class="lineNum">     779</span>                 : </span>
+<span id="L780"><span class="lineNum">     780</span>                 :   inline InstOptions options() const noexcept { return _baseInst.options(); }</span>
+<span id="L781"><span class="lineNum">     781</span>                 :   inline bool hasOption(InstOptions option) const noexcept { return _baseInst.hasOption(option); }</span>
+<span id="L782"><span class="lineNum">     782</span>                 :   inline void setOptions(InstOptions options) noexcept { _baseInst.setOptions(options); }</span>
+<span id="L783"><span class="lineNum">     783</span>                 :   inline void addOptions(InstOptions options) noexcept { _baseInst.addOptions(options); }</span>
+<span id="L784"><span class="lineNum">     784</span>                 :   inline void clearOptions(InstOptions options) noexcept { _baseInst.clearOptions(options); }</span>
+<span id="L785"><span class="lineNum">     785</span>                 :   inline void resetOptions() noexcept { _baseInst.resetOptions(); }</span>
+<span id="L786"><span class="lineNum">     786</span>                 : </span>
+<span id="L787"><span class="lineNum">     787</span>                 :   //! \}</span>
+<span id="L788"><span class="lineNum">     788</span>                 : </span>
+<span id="L789"><span class="lineNum">     789</span>                 :   //! \name Extra Register</span>
+<span id="L790"><span class="lineNum">     790</span>                 :   //! \{</span>
+<span id="L791"><span class="lineNum">     791</span>                 : </span>
+<span id="L792"><span class="lineNum">     792</span>                 :   //! Tests whether the node has an extra register operand.</span>
+<span id="L793"><span class="lineNum">     793</span>                 :   inline bool hasExtraReg() const noexcept { return _baseInst.hasExtraReg(); }</span>
+<span id="L794"><span class="lineNum">     794</span>                 :   //! Returns extra register operand.</span>
+<span id="L795"><span class="lineNum">     795</span>                 :   inline RegOnly&amp; extraReg() noexcept { return _baseInst.extraReg(); }</span>
+<span id="L796"><span class="lineNum">     796</span>                 :   //! \overload</span>
+<span id="L797"><span class="lineNum">     797</span>                 :   inline const RegOnly&amp; extraReg() const noexcept { return _baseInst.extraReg(); }</span>
+<span id="L798"><span class="lineNum">     798</span>                 :   //! Sets extra register operand to `reg`.</span>
+<span id="L799"><span class="lineNum">     799</span>                 :   inline void setExtraReg(const BaseReg&amp; reg) noexcept { _baseInst.setExtraReg(reg); }</span>
+<span id="L800"><span class="lineNum">     800</span>                 :   //! Sets extra register operand to `reg`.</span>
+<span id="L801"><span class="lineNum">     801</span>                 :   inline void setExtraReg(const RegOnly&amp; reg) noexcept { _baseInst.setExtraReg(reg); }</span>
+<span id="L802"><span class="lineNum">     802</span>                 :   //! Resets extra register operand.</span>
+<span id="L803"><span class="lineNum">     803</span>                 :   inline void resetExtraReg() noexcept { _baseInst.resetExtraReg(); }</span>
+<span id="L804"><span class="lineNum">     804</span>                 : </span>
+<span id="L805"><span class="lineNum">     805</span>                 :   //! \}</span>
+<span id="L806"><span class="lineNum">     806</span>                 : </span>
+<span id="L807"><span class="lineNum">     807</span>                 :   //! \name Instruction Operands</span>
+<span id="L808"><span class="lineNum">     808</span>                 :   //! \{</span>
+<span id="L809"><span class="lineNum">     809</span>                 : </span>
+<span id="L810"><span class="lineNum">     810</span>                 :   //! Returns operand count.</span>
+<span id="L811"><span class="lineNum">     811</span> <a href="#L838" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">      475069 :   inline uint32_t opCount() const noexcept { return _inst._opCount; }</span></span>
+<span id="L812"><span class="lineNum">     812</span>                 :   //! Returns operand capacity.</span>
+<span id="L813"><span class="lineNum">     813</span> <span class="tlaGNC">          59012 :   inline uint32_t opCapacity() const noexcept { return _inst._opCapacity; }</span></span>
+<span id="L814"><span class="lineNum">     814</span>                 : </span>
+<span id="L815"><span class="lineNum">     815</span>                 :   //! Sets operand count.</span>
+<span id="L816"><span class="lineNum">     816</span> <span class="tlaGNC">          48802 :   inline void setOpCount(uint32_t opCount) noexcept { _inst._opCount = uint8_t(opCount); }</span></span>
+<span id="L817"><span class="lineNum">     817</span>                 : </span>
+<span id="L818"><span class="lineNum">     818</span>                 :   //! Returns operands array.</span>
+<span id="L819"><span class="lineNum">     819</span> <span class="tlaGNC">        1467571 :   inline Operand* operands() noexcept { return (Operand*)_opArray; }</span></span>
+<span id="L820"><span class="lineNum">     820</span>                 :   //! Returns operands array (const).</span>
+<span id="L821"><span class="lineNum">     821</span> <a href="#L839" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :   inline const Operand* operands() const noexcept { return (const Operand*)_opArray; }</span></span>
+<span id="L822"><span class="lineNum">     822</span>                 : </span>
+<span id="L823"><span class="lineNum">     823</span>                 :   //! Returns operand at the given `index`.</span>
+<span id="L824"><span class="lineNum">     824</span>                 :   inline Operand&amp; op(uint32_t index) noexcept {</span>
+<span id="L825"><span class="lineNum">     825</span>                 :     ASMJIT_ASSERT(index &lt; opCapacity());</span>
+<span id="L826"><span class="lineNum">     826</span> <span class="tlaUNC">              0 :     return _opArray[index].as&lt;Operand&gt;();</span></span>
+<span id="L827"><span class="lineNum">     827</span>                 :   }</span>
+<span id="L828"><span class="lineNum">     828</span>                 : </span>
+<span id="L829"><span class="lineNum">     829</span>                 :   //! Returns operand at the given `index` (const).</span>
+<span id="L830"><span class="lineNum">     830</span>                 :   inline const Operand&amp; op(uint32_t index) const noexcept {</span>
+<span id="L831"><span class="lineNum">     831</span>                 :     ASMJIT_ASSERT(index &lt; opCapacity());</span>
+<span id="L832"><span class="lineNum">     832</span>                 :     return _opArray[index].as&lt;Operand&gt;();</span>
+<span id="L833"><span class="lineNum">     833</span>                 :   }</span>
+<span id="L834"><span class="lineNum">     834</span>                 : </span>
+<span id="L835"><span class="lineNum">     835</span>                 :   //! Sets operand at the given `index` to `op`.</span>
+<span id="L836"><span class="lineNum">     836</span>                 :   inline void setOp(uint32_t index, const Operand_&amp; op) noexcept {</span>
+<span id="L837"><span class="lineNum">     837</span>                 :     ASMJIT_ASSERT(index &lt; opCapacity());</span>
+<span id="L838"><span class="lineNum">     838</span> <a href="#L849" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">      515635 :     _opArray[index].copyFrom(op);</span></span>
+<span id="L839"><span class="lineNum">     839</span> <a href="#L1051" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :   }</span></span>
+<span id="L840"><span class="lineNum">     840</span>                 : </span>
+<span id="L841"><span class="lineNum">     841</span>                 :   //! Resets operand at the given `index` to none.</span>
+<span id="L842"><span class="lineNum">     842</span>                 :   inline void resetOp(uint32_t index) noexcept {</span>
+<span id="L843"><span class="lineNum">     843</span>                 :     ASMJIT_ASSERT(index &lt; opCapacity());</span>
+<span id="L844"><span class="lineNum">     844</span>                 :     _opArray[index].reset();</span>
+<span id="L845"><span class="lineNum">     845</span>                 :   }</span>
+<span id="L846"><span class="lineNum">     846</span>                 : </span>
+<span id="L847"><span class="lineNum">     847</span>                 :   //! Resets operands at `[start, end)` range.</span>
+<span id="L848"><span class="lineNum">     848</span>                 :   inline void resetOpRange(uint32_t start, uint32_t end) noexcept {</span>
+<span id="L849"><span class="lineNum">     849</span> <a href="#L1339" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">     1518506 :     for (uint32_t i = start; i &lt; end; i++)</span></span>
+<span id="L850"><span class="lineNum">     850</span> <span class="tlaGNC">         994635 :       _opArray[i].reset();</span></span>
+<span id="L851"><span class="lineNum">     851</span>                 :   }</span>
+<span id="L852"><span class="lineNum">     852</span>                 : </span>
+<span id="L853"><span class="lineNum">     853</span>                 :   //! \}</span>
+<span id="L854"><span class="lineNum">     854</span>                 : </span>
+<span id="L855"><span class="lineNum">     855</span>                 :   //! \name Utilities</span>
+<span id="L856"><span class="lineNum">     856</span>                 :   //! \{</span>
+<span id="L857"><span class="lineNum">     857</span>                 : </span>
+<span id="L858"><span class="lineNum">     858</span>                 :   inline bool hasOpType(OperandType opType) const noexcept {</span>
+<span id="L859"><span class="lineNum">     859</span>                 :     for (uint32_t i = 0, count = opCount(); i &lt; count; i++)</span>
+<span id="L860"><span class="lineNum">     860</span>                 :       if (_opArray[i].opType() == opType)</span>
+<span id="L861"><span class="lineNum">     861</span>                 :         return true;</span>
+<span id="L862"><span class="lineNum">     862</span>                 :     return false;</span>
+<span id="L863"><span class="lineNum">     863</span>                 :   }</span>
+<span id="L864"><span class="lineNum">     864</span>                 : </span>
+<span id="L865"><span class="lineNum">     865</span>                 :   inline bool hasRegOp() const noexcept { return hasOpType(OperandType::kReg); }</span>
+<span id="L866"><span class="lineNum">     866</span>                 :   inline bool hasMemOp() const noexcept { return hasOpType(OperandType::kMem); }</span>
+<span id="L867"><span class="lineNum">     867</span>                 :   inline bool hasImmOp() const noexcept { return hasOpType(OperandType::kImm); }</span>
+<span id="L868"><span class="lineNum">     868</span>                 :   inline bool hasLabelOp() const noexcept { return hasOpType(OperandType::kLabel); }</span>
+<span id="L869"><span class="lineNum">     869</span>                 : </span>
+<span id="L870"><span class="lineNum">     870</span>                 :   inline uint32_t indexOfOpType(OperandType opType) const noexcept {</span>
+<span id="L871"><span class="lineNum">     871</span>                 :     uint32_t i = 0;</span>
+<span id="L872"><span class="lineNum">     872</span>                 :     uint32_t count = opCount();</span>
+<span id="L873"><span class="lineNum">     873</span>                 : </span>
+<span id="L874"><span class="lineNum">     874</span>                 :     while (i &lt; count) {</span>
+<span id="L875"><span class="lineNum">     875</span>                 :       if (_opArray[i].opType() == opType)</span>
+<span id="L876"><span class="lineNum">     876</span>                 :         break;</span>
+<span id="L877"><span class="lineNum">     877</span>                 :       i++;</span>
+<span id="L878"><span class="lineNum">     878</span>                 :     }</span>
+<span id="L879"><span class="lineNum">     879</span>                 : </span>
+<span id="L880"><span class="lineNum">     880</span>                 :     return i;</span>
+<span id="L881"><span class="lineNum">     881</span>                 :   }</span>
+<span id="L882"><span class="lineNum">     882</span>                 : </span>
+<span id="L883"><span class="lineNum">     883</span>                 :   inline uint32_t indexOfMemOp() const noexcept { return indexOfOpType(OperandType::kMem); }</span>
+<span id="L884"><span class="lineNum">     884</span>                 :   inline uint32_t indexOfImmOp() const noexcept { return indexOfOpType(OperandType::kImm); }</span>
+<span id="L885"><span class="lineNum">     885</span>                 :   inline uint32_t indexOfLabelOp() const noexcept { return indexOfOpType(OperandType::kLabel); }</span>
+<span id="L886"><span class="lineNum">     886</span>                 : </span>
+<span id="L887"><span class="lineNum">     887</span>                 :   //! \}</span>
+<span id="L888"><span class="lineNum">     888</span>                 : </span>
+<span id="L889"><span class="lineNum">     889</span>                 :   //! \name Rewriting</span>
+<span id="L890"><span class="lineNum">     890</span>                 :   //! \{</span>
+<span id="L891"><span class="lineNum">     891</span>                 : </span>
+<span id="L892"><span class="lineNum">     892</span>                 :   //! \cond INTERNAL</span>
+<span id="L893"><span class="lineNum">     893</span> <span class="tlaGNC">         772289 :   inline uint32_t* _getRewriteArray() noexcept { return &amp;_baseInst._extraReg._id; }</span></span>
+<span id="L894"><span class="lineNum">     894</span> <span class="tlaGNC">         792335 :   inline const uint32_t* _getRewriteArray() const noexcept { return &amp;_baseInst._extraReg._id; }</span></span>
+<span id="L895"><span class="lineNum">     895</span>                 : </span>
+<span id="L896"><span class="lineNum">     896</span>                 :   inline uint32_t getRewriteIndex(const uint32_t* id) const noexcept {</span>
+<span id="L897"><span class="lineNum">     897</span>                 :     const uint32_t* array = _getRewriteArray();</span>
+<span id="L898"><span class="lineNum">     898</span>                 :     ASMJIT_ASSERT(array &lt;= id);</span>
+<span id="L899"><span class="lineNum">     899</span>                 : </span>
+<span id="L900"><span class="lineNum">     900</span> <span class="tlaGNC">         792335 :     size_t index = (size_t)(id - array);</span></span>
+<span id="L901"><span class="lineNum">     901</span>                 :     ASMJIT_ASSERT(index &lt; 32);</span>
+<span id="L902"><span class="lineNum">     902</span>                 : </span>
+<span id="L903"><span class="lineNum">     903</span> <span class="tlaGNC">         792335 :     return uint32_t(index);</span></span>
+<span id="L904"><span class="lineNum">     904</span>                 :   }</span>
+<span id="L905"><span class="lineNum">     905</span>                 : </span>
+<span id="L906"><span class="lineNum">     906</span>                 :   inline void rewriteIdAtIndex(uint32_t index, uint32_t id) noexcept {</span>
+<span id="L907"><span class="lineNum">     907</span>                 :     uint32_t* array = _getRewriteArray();</span>
+<span id="L908"><span class="lineNum">     908</span> <span class="tlaGNC">         772289 :     array[index] = id;</span></span>
+<span id="L909"><span class="lineNum">     909</span> <span class="tlaGNC">         772289 :   }</span></span>
+<span id="L910"><span class="lineNum">     910</span>                 :   //! \endcond</span>
+<span id="L911"><span class="lineNum">     911</span>                 : </span>
+<span id="L912"><span class="lineNum">     912</span>                 :   //! \}</span>
+<span id="L913"><span class="lineNum">     913</span>                 : </span>
+<span id="L914"><span class="lineNum">     914</span>                 :   //! \name Static Functions</span>
+<span id="L915"><span class="lineNum">     915</span>                 :   //! \{</span>
+<span id="L916"><span class="lineNum">     916</span>                 : </span>
+<span id="L917"><span class="lineNum">     917</span>                 :   //! \cond INTERNAL</span>
+<span id="L918"><span class="lineNum">     918</span>                 :   static inline uint32_t capacityOfOpCount(uint32_t opCount) noexcept {</span>
+<span id="L919"><span class="lineNum">     919</span> <span class="tlaGNC">         464859 :     return opCount &lt;= kBaseOpCapacity ? kBaseOpCapacity : Globals::kMaxOpCount;</span></span>
+<span id="L920"><span class="lineNum">     920</span>                 :   }</span>
+<span id="L921"><span class="lineNum">     921</span>                 : </span>
+<span id="L922"><span class="lineNum">     922</span>                 :   static inline size_t nodeSizeOfOpCapacity(uint32_t opCapacity) noexcept {</span>
+<span id="L923"><span class="lineNum">     923</span>                 :     size_t base = sizeof(InstNode) - kBaseOpCapacity * sizeof(Operand);</span>
+<span id="L924"><span class="lineNum">     924</span> <span class="tlaGNC">         464859 :     return base + opCapacity * sizeof(Operand);</span></span>
+<span id="L925"><span class="lineNum">     925</span>                 :   }</span>
+<span id="L926"><span class="lineNum">     926</span>                 :   //! \endcond</span>
+<span id="L927"><span class="lineNum">     927</span>                 : </span>
+<span id="L928"><span class="lineNum">     928</span>                 :   //! \}</span>
+<span id="L929"><span class="lineNum">     929</span>                 : };</span>
+<span id="L930"><span class="lineNum">     930</span>                 : </span>
+<span id="L931"><span class="lineNum">     931</span>                 : //! Instruction node with maximum number of operands.</span>
+<span id="L932"><span class="lineNum">     932</span>                 : //!</span>
+<span id="L933"><span class="lineNum">     933</span>                 : //! This node is created automatically by Builder/Compiler in case that the required number of operands exceeds</span>
+<span id="L934"><span class="lineNum">     934</span>                 : //! the default capacity of `InstNode`.</span>
+<span id="L935"><span class="lineNum">     935</span>                 : class InstExNode : public InstNode {</span>
+<span id="L936"><span class="lineNum">     936</span>                 : public:</span>
+<span id="L937"><span class="lineNum">     937</span>                 :   ASMJIT_NONCOPYABLE(InstExNode)</span>
+<span id="L938"><span class="lineNum">     938</span>                 : </span>
+<span id="L939"><span class="lineNum">     939</span>                 :   //! \name Members</span>
+<span id="L940"><span class="lineNum">     940</span>                 :   //! \{</span>
+<span id="L941"><span class="lineNum">     941</span>                 : </span>
+<span id="L942"><span class="lineNum">     942</span>                 :   //! Continued `_opArray[]` to hold up to `kMaxOpCount` operands.</span>
+<span id="L943"><span class="lineNum">     943</span>                 :   Operand_ _opArrayEx[Globals::kMaxOpCount - kBaseOpCapacity];</span>
+<span id="L944"><span class="lineNum">     944</span>                 : </span>
+<span id="L945"><span class="lineNum">     945</span>                 :   //! \}</span>
+<span id="L946"><span class="lineNum">     946</span>                 : </span>
+<span id="L947"><span class="lineNum">     947</span>                 :   //! \name Construction &amp; Destruction</span>
+<span id="L948"><span class="lineNum">     948</span>                 :   //! \{</span>
+<span id="L949"><span class="lineNum">     949</span>                 : </span>
+<span id="L950"><span class="lineNum">     950</span>                 :   //! Creates a new `InstExNode` instance.</span>
+<span id="L951"><span class="lineNum">     951</span>                 :   inline InstExNode(BaseBuilder* cb, InstId instId, InstOptions options, uint32_t opCapacity = Globals::kMaxOpCount) noexcept</span>
+<span id="L952"><span class="lineNum">     952</span>                 :     : InstNode(cb, instId, options, opCapacity) {}</span>
+<span id="L953"><span class="lineNum">     953</span>                 : </span>
+<span id="L954"><span class="lineNum">     954</span>                 :   //! \}</span>
+<span id="L955"><span class="lineNum">     955</span>                 : };</span>
+<span id="L956"><span class="lineNum">     956</span>                 : </span>
+<span id="L957"><span class="lineNum">     957</span>                 : //! Section node.</span>
+<span id="L958"><span class="lineNum">     958</span>                 : class SectionNode : public BaseNode {</span>
+<span id="L959"><span class="lineNum">     959</span>                 : public:</span>
+<span id="L960"><span class="lineNum">     960</span>                 :   ASMJIT_NONCOPYABLE(SectionNode)</span>
+<span id="L961"><span class="lineNum">     961</span>                 : </span>
+<span id="L962"><span class="lineNum">     962</span>                 :   //! \name Members</span>
+<span id="L963"><span class="lineNum">     963</span>                 :   //! \{</span>
+<span id="L964"><span class="lineNum">     964</span>                 : </span>
+<span id="L965"><span class="lineNum">     965</span>                 :   //! Section id.</span>
+<span id="L966"><span class="lineNum">     966</span>                 :   uint32_t _id;</span>
+<span id="L967"><span class="lineNum">     967</span>                 : </span>
+<span id="L968"><span class="lineNum">     968</span>                 :   //! Next section node that follows this section.</span>
+<span id="L969"><span class="lineNum">     969</span>                 :   //!</span>
+<span id="L970"><span class="lineNum">     970</span>                 :   //! This link is only valid when the section is active (is part of the code) and when `Builder::hasDirtySectionLinks()`</span>
+<span id="L971"><span class="lineNum">     971</span>                 :   //! returns `false`. If you intend to use this field you should always call `Builder::updateSectionLinks()` before you</span>
+<span id="L972"><span class="lineNum">     972</span>                 :   //! do so.</span>
+<span id="L973"><span class="lineNum">     973</span>                 :   SectionNode* _nextSection;</span>
+<span id="L974"><span class="lineNum">     974</span>                 : </span>
+<span id="L975"><span class="lineNum">     975</span>                 :   //! \}</span>
+<span id="L976"><span class="lineNum">     976</span>                 : </span>
+<span id="L977"><span class="lineNum">     977</span>                 :   //! \name Construction &amp; Destruction</span>
+<span id="L978"><span class="lineNum">     978</span>                 :   //! \{</span>
+<span id="L979"><span class="lineNum">     979</span>                 : </span>
+<span id="L980"><span class="lineNum">     980</span>                 :   //! Creates a new `SectionNode` instance.</span>
+<span id="L981"><span class="lineNum">     981</span>                 :   inline SectionNode(BaseBuilder* cb, uint32_t secionId = 0) noexcept</span>
+<span id="L982"><span class="lineNum">     982</span> <span class="tlaGNC">          38592 :     : BaseNode(cb, NodeType::kSection, NodeFlags::kHasNoEffect),</span></span>
+<span id="L983"><span class="lineNum">     983</span> <span class="tlaGNC">          38592 :       _id(secionId),</span></span>
+<span id="L984"><span class="lineNum">     984</span> <span class="tlaGNC">          38592 :       _nextSection(nullptr) {}</span></span>
+<span id="L985"><span class="lineNum">     985</span>                 : </span>
+<span id="L986"><span class="lineNum">     986</span>                 :   //! \}</span>
+<span id="L987"><span class="lineNum">     987</span>                 : </span>
+<span id="L988"><span class="lineNum">     988</span>                 :   //! \name Accessors</span>
+<span id="L989"><span class="lineNum">     989</span>                 :   //! \{</span>
+<span id="L990"><span class="lineNum">     990</span>                 : </span>
+<span id="L991"><span class="lineNum">     991</span>                 :   //! Returns the section id.</span>
+<span id="L992"><span class="lineNum">     992</span> <span class="tlaGNC">          38592 :   inline uint32_t id() const noexcept { return _id; }</span></span>
+<span id="L993"><span class="lineNum">     993</span>                 : </span>
+<span id="L994"><span class="lineNum">     994</span>                 :   //! \}</span>
+<span id="L995"><span class="lineNum">     995</span>                 : };</span>
+<span id="L996"><span class="lineNum">     996</span>                 : </span>
+<span id="L997"><span class="lineNum">     997</span>                 : //! Label node.</span>
+<span id="L998"><span class="lineNum">     998</span>                 : class LabelNode : public BaseNode {</span>
+<span id="L999"><span class="lineNum">     999</span>                 : public:</span>
+<span id="L1000"><span class="lineNum">    1000</span>                 :   ASMJIT_NONCOPYABLE(LabelNode)</span>
+<span id="L1001"><span class="lineNum">    1001</span>                 : </span>
+<span id="L1002"><span class="lineNum">    1002</span>                 :   //! \name Members</span>
+<span id="L1003"><span class="lineNum">    1003</span>                 :   //! \{</span>
+<span id="L1004"><span class="lineNum">    1004</span>                 : </span>
+<span id="L1005"><span class="lineNum">    1005</span>                 :   //! Label identifier.</span>
+<span id="L1006"><span class="lineNum">    1006</span>                 :   uint32_t _labelId;</span>
+<span id="L1007"><span class="lineNum">    1007</span>                 : </span>
+<span id="L1008"><span class="lineNum">    1008</span>                 :   //! \}</span>
+<span id="L1009"><span class="lineNum">    1009</span>                 : </span>
+<span id="L1010"><span class="lineNum">    1010</span>                 :   //! \name Construction &amp; Destruction</span>
+<span id="L1011"><span class="lineNum">    1011</span>                 :   //! \{</span>
+<span id="L1012"><span class="lineNum">    1012</span>                 : </span>
+<span id="L1013"><span class="lineNum">    1013</span>                 :   //! Creates a new `LabelNode` instance.</span>
+<span id="L1014"><span class="lineNum">    1014</span>                 :   inline LabelNode(BaseBuilder* cb, uint32_t labelId = 0) noexcept</span>
+<span id="L1015"><span class="lineNum">    1015</span> <span class="tlaGNC">          77184 :     : BaseNode(cb, NodeType::kLabel, NodeFlags::kHasNoEffect | NodeFlags::kActsAsLabel),</span></span>
+<span id="L1016"><span class="lineNum">    1016</span> <span class="tlaGNC">          77184 :       _labelId(labelId) {}</span></span>
+<span id="L1017"><span class="lineNum">    1017</span>                 : </span>
+<span id="L1018"><span class="lineNum">    1018</span>                 :   //! \}</span>
+<span id="L1019"><span class="lineNum">    1019</span>                 : </span>
+<span id="L1020"><span class="lineNum">    1020</span>                 :   //! \name Accessors</span>
+<span id="L1021"><span class="lineNum">    1021</span>                 :   //! \{</span>
+<span id="L1022"><span class="lineNum">    1022</span>                 : </span>
+<span id="L1023"><span class="lineNum">    1023</span>                 :   //! Returns \ref Label representation of the \ref LabelNode.</span>
+<span id="L1024"><span class="lineNum">    1024</span> <span class="tlaGNC">          77184 :   inline Label label() const noexcept { return Label(_labelId); }</span></span>
+<span id="L1025"><span class="lineNum">    1025</span>                 :   //! Returns the id of the label.</span>
+<span id="L1026"><span class="lineNum">    1026</span> <span class="tlaGNC">          77232 :   inline uint32_t labelId() const noexcept { return _labelId; }</span></span>
+<span id="L1027"><span class="lineNum">    1027</span>                 : </span>
+<span id="L1028"><span class="lineNum">    1028</span>                 :   //! \}</span>
+<span id="L1029"><span class="lineNum">    1029</span>                 : };</span>
+<span id="L1030"><span class="lineNum">    1030</span>                 : </span>
+<span id="L1031"><span class="lineNum">    1031</span>                 : //! Align directive (BaseBuilder).</span>
+<span id="L1032"><span class="lineNum">    1032</span>                 : //!</span>
+<span id="L1033"><span class="lineNum">    1033</span>                 : //! Wraps `.align` directive.</span>
+<span id="L1034"><span class="lineNum">    1034</span>                 : class AlignNode : public BaseNode {</span>
+<span id="L1035"><span class="lineNum">    1035</span>                 : public:</span>
+<span id="L1036"><span class="lineNum">    1036</span>                 :   ASMJIT_NONCOPYABLE(AlignNode)</span>
+<span id="L1037"><span class="lineNum">    1037</span>                 : </span>
+<span id="L1038"><span class="lineNum">    1038</span>                 :   //! \name Members</span>
+<span id="L1039"><span class="lineNum">    1039</span>                 :   //! \{</span>
+<span id="L1040"><span class="lineNum">    1040</span>                 : </span>
+<span id="L1041"><span class="lineNum">    1041</span>                 :   //! Alignment (in bytes).</span>
+<span id="L1042"><span class="lineNum">    1042</span>                 :   uint32_t _alignment;</span>
+<span id="L1043"><span class="lineNum">    1043</span>                 : </span>
+<span id="L1044"><span class="lineNum">    1044</span>                 :   //! \}</span>
+<span id="L1045"><span class="lineNum">    1045</span>                 : </span>
+<span id="L1046"><span class="lineNum">    1046</span>                 :   //! \name Construction &amp; Destruction</span>
+<span id="L1047"><span class="lineNum">    1047</span>                 :   //! \{</span>
+<span id="L1048"><span class="lineNum">    1048</span>                 : </span>
+<span id="L1049"><span class="lineNum">    1049</span>                 :   //! Creates a new `AlignNode` instance.</span>
+<span id="L1050"><span class="lineNum">    1050</span>                 :   inline AlignNode(BaseBuilder* cb, AlignMode alignMode, uint32_t alignment) noexcept</span>
+<span id="L1051"><span class="lineNum">    1051</span> <a href="#L1349" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     : BaseNode(cb, NodeType::kAlign, NodeFlags::kIsCode | NodeFlags::kHasNoEffect) {</span></span>
+<span id="L1052"><span class="lineNum">    1052</span>                 : </span>
+<span id="L1053"><span class="lineNum">    1053</span> <span class="tlaUNC">              0 :     _alignData._alignMode = alignMode;</span></span>
+<span id="L1054"><span class="lineNum">    1054</span> <span class="tlaUNC">              0 :     _alignment = alignment;</span></span>
+<span id="L1055"><span class="lineNum">    1055</span>                 :   }</span>
+<span id="L1056"><span class="lineNum">    1056</span>                 : </span>
+<span id="L1057"><span class="lineNum">    1057</span>                 :   //! \}</span>
+<span id="L1058"><span class="lineNum">    1058</span>                 : </span>
+<span id="L1059"><span class="lineNum">    1059</span>                 :   //! \name Accessors</span>
+<span id="L1060"><span class="lineNum">    1060</span>                 :   //! \{</span>
+<span id="L1061"><span class="lineNum">    1061</span>                 : </span>
+<span id="L1062"><span class="lineNum">    1062</span>                 :   //! Returns align mode.</span>
+<span id="L1063"><span class="lineNum">    1063</span> <span class="tlaUNC">              0 :   inline AlignMode alignMode() const noexcept { return _alignData._alignMode; }</span></span>
+<span id="L1064"><span class="lineNum">    1064</span>                 :   //! Sets align mode to `alignMode`.</span>
+<span id="L1065"><span class="lineNum">    1065</span>                 :   inline void setAlignMode(AlignMode alignMode) noexcept { _alignData._alignMode = alignMode; }</span>
+<span id="L1066"><span class="lineNum">    1066</span>                 : </span>
+<span id="L1067"><span class="lineNum">    1067</span>                 :   //! Returns align offset in bytes.</span>
+<span id="L1068"><span class="lineNum">    1068</span> <span class="tlaUNC">              0 :   inline uint32_t alignment() const noexcept { return _alignment; }</span></span>
+<span id="L1069"><span class="lineNum">    1069</span>                 :   //! Sets align offset in bytes to `offset`.</span>
+<span id="L1070"><span class="lineNum">    1070</span>                 :   inline void setAlignment(uint32_t alignment) noexcept { _alignment = alignment; }</span>
+<span id="L1071"><span class="lineNum">    1071</span>                 : </span>
+<span id="L1072"><span class="lineNum">    1072</span>                 :   //! \}</span>
+<span id="L1073"><span class="lineNum">    1073</span>                 : };</span>
+<span id="L1074"><span class="lineNum">    1074</span>                 : </span>
+<span id="L1075"><span class="lineNum">    1075</span>                 : //! Embed data node.</span>
+<span id="L1076"><span class="lineNum">    1076</span>                 : //!</span>
+<span id="L1077"><span class="lineNum">    1077</span>                 : //! Wraps `.data` directive. The node contains data that will be placed at the node's position in the assembler</span>
+<span id="L1078"><span class="lineNum">    1078</span>                 : //! stream. The data is considered to be RAW; no analysis nor byte-order conversion is performed on RAW data.</span>
+<span id="L1079"><span class="lineNum">    1079</span>                 : class EmbedDataNode : public BaseNode {</span>
+<span id="L1080"><span class="lineNum">    1080</span>                 : public:</span>
+<span id="L1081"><span class="lineNum">    1081</span>                 :   ASMJIT_NONCOPYABLE(EmbedDataNode)</span>
+<span id="L1082"><span class="lineNum">    1082</span>                 : </span>
+<span id="L1083"><span class="lineNum">    1083</span>                 :   //! \cond INTERNAL</span>
+<span id="L1084"><span class="lineNum">    1084</span>                 :   enum : uint32_t {</span>
+<span id="L1085"><span class="lineNum">    1085</span>                 :     kInlineBufferSize = 128 - (sizeof(BaseNode) + sizeof(size_t) * 2)</span>
+<span id="L1086"><span class="lineNum">    1086</span>                 :   };</span>
+<span id="L1087"><span class="lineNum">    1087</span>                 :   //! \endcond</span>
+<span id="L1088"><span class="lineNum">    1088</span>                 : </span>
+<span id="L1089"><span class="lineNum">    1089</span>                 :   //! \name Members</span>
+<span id="L1090"><span class="lineNum">    1090</span>                 :   //! \{</span>
+<span id="L1091"><span class="lineNum">    1091</span>                 : </span>
+<span id="L1092"><span class="lineNum">    1092</span>                 :   size_t _itemCount;</span>
+<span id="L1093"><span class="lineNum">    1093</span>                 :   size_t _repeatCount;</span>
+<span id="L1094"><span class="lineNum">    1094</span>                 : </span>
+<span id="L1095"><span class="lineNum">    1095</span>                 :   union {</span>
+<span id="L1096"><span class="lineNum">    1096</span>                 :     uint8_t* _externalData;</span>
+<span id="L1097"><span class="lineNum">    1097</span>                 :     uint8_t _inlineData[kInlineBufferSize];</span>
+<span id="L1098"><span class="lineNum">    1098</span>                 :   };</span>
+<span id="L1099"><span class="lineNum">    1099</span>                 : </span>
+<span id="L1100"><span class="lineNum">    1100</span>                 :   //! \}</span>
+<span id="L1101"><span class="lineNum">    1101</span>                 : </span>
+<span id="L1102"><span class="lineNum">    1102</span>                 :   //! \name Construction &amp; Destruction</span>
+<span id="L1103"><span class="lineNum">    1103</span>                 :   //! \{</span>
+<span id="L1104"><span class="lineNum">    1104</span>                 : </span>
+<span id="L1105"><span class="lineNum">    1105</span>                 :   //! Creates a new `EmbedDataNode` instance.</span>
+<span id="L1106"><span class="lineNum">    1106</span> <span class="tlaUNC">              0 :   inline EmbedDataNode(BaseBuilder* cb) noexcept</span></span>
+<span id="L1107"><span class="lineNum">    1107</span> <span class="tlaUNC">              0 :     : BaseNode(cb, NodeType::kEmbedData, NodeFlags::kIsData),</span></span>
+<span id="L1108"><span class="lineNum">    1108</span> <span class="tlaUNC">              0 :       _itemCount(0),</span></span>
+<span id="L1109"><span class="lineNum">    1109</span> <span class="tlaUNC">              0 :       _repeatCount(0) {</span></span>
+<span id="L1110"><span class="lineNum">    1110</span> <span class="tlaUNC">              0 :     _embed._typeId = TypeId::kUInt8;</span></span>
+<span id="L1111"><span class="lineNum">    1111</span> <span class="tlaUNC">              0 :     _embed._typeSize = uint8_t(1);</span></span>
+<span id="L1112"><span class="lineNum">    1112</span> <span class="tlaUNC">              0 :     memset(_inlineData, 0, kInlineBufferSize);</span></span>
+<span id="L1113"><span class="lineNum">    1113</span> <span class="tlaUNC">              0 :   }</span></span>
+<span id="L1114"><span class="lineNum">    1114</span>                 : </span>
+<span id="L1115"><span class="lineNum">    1115</span>                 :   //! \}</span>
+<span id="L1116"><span class="lineNum">    1116</span>                 : </span>
+<span id="L1117"><span class="lineNum">    1117</span>                 :   //! \name Accessors</span>
+<span id="L1118"><span class="lineNum">    1118</span>                 :   //! \{</span>
+<span id="L1119"><span class="lineNum">    1119</span>                 : </span>
+<span id="L1120"><span class="lineNum">    1120</span>                 :   //! Returns data type as \ref TypeId.</span>
+<span id="L1121"><span class="lineNum">    1121</span> <span class="tlaUNC">              0 :   inline TypeId typeId() const noexcept { return _embed._typeId; }</span></span>
+<span id="L1122"><span class="lineNum">    1122</span>                 :   //! Returns the size of a single data element.</span>
+<span id="L1123"><span class="lineNum">    1123</span> <span class="tlaUNC">              0 :   inline uint32_t typeSize() const noexcept { return _embed._typeSize; }</span></span>
+<span id="L1124"><span class="lineNum">    1124</span>                 : </span>
+<span id="L1125"><span class="lineNum">    1125</span>                 :   //! Returns a pointer to the data casted to `uint8_t`.</span>
+<span id="L1126"><span class="lineNum">    1126</span>                 :   inline uint8_t* data() const noexcept {</span>
+<span id="L1127"><span class="lineNum">    1127</span> <span class="tlaUNC">              0 :     return dataSize() &lt;= kInlineBufferSize ? const_cast&lt;uint8_t*&gt;(_inlineData) : _externalData;</span></span>
+<span id="L1128"><span class="lineNum">    1128</span>                 :   }</span>
+<span id="L1129"><span class="lineNum">    1129</span>                 : </span>
+<span id="L1130"><span class="lineNum">    1130</span>                 :   //! Returns a pointer to the data casted to `T`.</span>
+<span id="L1131"><span class="lineNum">    1131</span>                 :   template&lt;typename T&gt;</span>
+<span id="L1132"><span class="lineNum">    1132</span>                 :   inline T* dataAs() const noexcept { return reinterpret_cast&lt;T*&gt;(data()); }</span>
+<span id="L1133"><span class="lineNum">    1133</span>                 : </span>
+<span id="L1134"><span class="lineNum">    1134</span>                 :   //! Returns the number of (typed) items in the array.</span>
+<span id="L1135"><span class="lineNum">    1135</span> <span class="tlaUNC">              0 :   inline size_t itemCount() const noexcept { return _itemCount; }</span></span>
+<span id="L1136"><span class="lineNum">    1136</span>                 : </span>
+<span id="L1137"><span class="lineNum">    1137</span>                 :   //! Returns how many times the data is repeated (default 1).</span>
+<span id="L1138"><span class="lineNum">    1138</span>                 :   //!</span>
+<span id="L1139"><span class="lineNum">    1139</span>                 :   //! Repeated data is useful when defining constants for SIMD, for example.</span>
+<span id="L1140"><span class="lineNum">    1140</span> <span class="tlaUNC">              0 :   inline size_t repeatCount() const noexcept { return _repeatCount; }</span></span>
+<span id="L1141"><span class="lineNum">    1141</span>                 : </span>
+<span id="L1142"><span class="lineNum">    1142</span>                 :   //! Returns the size of the data, not considering the number of times it repeats.</span>
+<span id="L1143"><span class="lineNum">    1143</span>                 :   //!</span>
+<span id="L1144"><span class="lineNum">    1144</span>                 :   //! \note The returned value is the same as `typeSize() * itemCount()`.</span>
+<span id="L1145"><span class="lineNum">    1145</span> <span class="tlaUNC">              0 :   inline size_t dataSize() const noexcept { return typeSize() * _itemCount; }</span></span>
+<span id="L1146"><span class="lineNum">    1146</span>                 : </span>
+<span id="L1147"><span class="lineNum">    1147</span>                 :   //! \}</span>
+<span id="L1148"><span class="lineNum">    1148</span>                 : };</span>
+<span id="L1149"><span class="lineNum">    1149</span>                 : </span>
+<span id="L1150"><span class="lineNum">    1150</span>                 : //! Label data node.</span>
+<span id="L1151"><span class="lineNum">    1151</span>                 : class EmbedLabelNode : public BaseNode {</span>
+<span id="L1152"><span class="lineNum">    1152</span>                 : public:</span>
+<span id="L1153"><span class="lineNum">    1153</span>                 :   ASMJIT_NONCOPYABLE(EmbedLabelNode)</span>
+<span id="L1154"><span class="lineNum">    1154</span>                 : </span>
+<span id="L1155"><span class="lineNum">    1155</span>                 :   //! \name Members</span>
+<span id="L1156"><span class="lineNum">    1156</span>                 :   //! \{</span>
+<span id="L1157"><span class="lineNum">    1157</span>                 : </span>
+<span id="L1158"><span class="lineNum">    1158</span>                 :   uint32_t _labelId;</span>
+<span id="L1159"><span class="lineNum">    1159</span>                 :   uint32_t _dataSize;</span>
+<span id="L1160"><span class="lineNum">    1160</span>                 : </span>
+<span id="L1161"><span class="lineNum">    1161</span>                 :   //! \}</span>
+<span id="L1162"><span class="lineNum">    1162</span>                 : </span>
+<span id="L1163"><span class="lineNum">    1163</span>                 :   //! \name Construction &amp; Destruction</span>
+<span id="L1164"><span class="lineNum">    1164</span>                 :   //! \{</span>
+<span id="L1165"><span class="lineNum">    1165</span>                 : </span>
+<span id="L1166"><span class="lineNum">    1166</span>                 :   //! Creates a new `EmbedLabelNode` instance.</span>
+<span id="L1167"><span class="lineNum">    1167</span>                 :   inline EmbedLabelNode(BaseBuilder* cb, uint32_t labelId = 0, uint32_t dataSize = 0) noexcept</span>
+<span id="L1168"><span class="lineNum">    1168</span> <span class="tlaUNC">              0 :     : BaseNode(cb, NodeType::kEmbedLabel, NodeFlags::kIsData),</span></span>
+<span id="L1169"><span class="lineNum">    1169</span> <span class="tlaUNC">              0 :       _labelId(labelId),</span></span>
+<span id="L1170"><span class="lineNum">    1170</span> <span class="tlaUNC">              0 :       _dataSize(dataSize) {}</span></span>
+<span id="L1171"><span class="lineNum">    1171</span>                 : </span>
+<span id="L1172"><span class="lineNum">    1172</span>                 :   //! \}</span>
+<span id="L1173"><span class="lineNum">    1173</span>                 : </span>
+<span id="L1174"><span class="lineNum">    1174</span>                 :   //! \name Accessors</span>
+<span id="L1175"><span class="lineNum">    1175</span>                 :   //! \{</span>
+<span id="L1176"><span class="lineNum">    1176</span>                 : </span>
+<span id="L1177"><span class="lineNum">    1177</span>                 :   //! Returns the label to embed as \ref Label operand.</span>
+<span id="L1178"><span class="lineNum">    1178</span> <span class="tlaUNC">              0 :   inline Label label() const noexcept { return Label(_labelId); }</span></span>
+<span id="L1179"><span class="lineNum">    1179</span>                 :   //! Returns the id of the label.</span>
+<span id="L1180"><span class="lineNum">    1180</span> <span class="tlaUNC">              0 :   inline uint32_t labelId() const noexcept { return _labelId; }</span></span>
+<span id="L1181"><span class="lineNum">    1181</span>                 : </span>
+<span id="L1182"><span class="lineNum">    1182</span>                 :   //! Sets the label id from `label` operand.</span>
+<span id="L1183"><span class="lineNum">    1183</span>                 :   inline void setLabel(const Label&amp; label) noexcept { setLabelId(label.id()); }</span>
+<span id="L1184"><span class="lineNum">    1184</span>                 :   //! Sets the label id (use with caution, improper use can break a lot of things).</span>
+<span id="L1185"><span class="lineNum">    1185</span>                 :   inline void setLabelId(uint32_t labelId) noexcept { _labelId = labelId; }</span>
+<span id="L1186"><span class="lineNum">    1186</span>                 : </span>
+<span id="L1187"><span class="lineNum">    1187</span>                 :   //! Returns the data size.</span>
+<span id="L1188"><span class="lineNum">    1188</span> <span class="tlaUNC">              0 :   inline uint32_t dataSize() const noexcept { return _dataSize; }</span></span>
+<span id="L1189"><span class="lineNum">    1189</span>                 :   //! Sets the data size.</span>
+<span id="L1190"><span class="lineNum">    1190</span>                 :   inline void setDataSize(uint32_t dataSize) noexcept { _dataSize = dataSize; }</span>
+<span id="L1191"><span class="lineNum">    1191</span>                 : </span>
+<span id="L1192"><span class="lineNum">    1192</span>                 :   //! \}</span>
+<span id="L1193"><span class="lineNum">    1193</span>                 : };</span>
+<span id="L1194"><span class="lineNum">    1194</span>                 : </span>
+<span id="L1195"><span class="lineNum">    1195</span>                 : //! Label data node.</span>
+<span id="L1196"><span class="lineNum">    1196</span>                 : class EmbedLabelDeltaNode : public BaseNode {</span>
+<span id="L1197"><span class="lineNum">    1197</span>                 : public:</span>
+<span id="L1198"><span class="lineNum">    1198</span>                 :   ASMJIT_NONCOPYABLE(EmbedLabelDeltaNode)</span>
+<span id="L1199"><span class="lineNum">    1199</span>                 : </span>
+<span id="L1200"><span class="lineNum">    1200</span>                 :   //! \name Members</span>
+<span id="L1201"><span class="lineNum">    1201</span>                 :   //! \{</span>
+<span id="L1202"><span class="lineNum">    1202</span>                 : </span>
+<span id="L1203"><span class="lineNum">    1203</span>                 :   uint32_t _labelId;</span>
+<span id="L1204"><span class="lineNum">    1204</span>                 :   uint32_t _baseLabelId;</span>
+<span id="L1205"><span class="lineNum">    1205</span>                 :   uint32_t _dataSize;</span>
+<span id="L1206"><span class="lineNum">    1206</span>                 : </span>
+<span id="L1207"><span class="lineNum">    1207</span>                 :   //! \}</span>
+<span id="L1208"><span class="lineNum">    1208</span>                 : </span>
+<span id="L1209"><span class="lineNum">    1209</span>                 :   //! \name Construction &amp; Destruction</span>
+<span id="L1210"><span class="lineNum">    1210</span>                 :   //! \{</span>
+<span id="L1211"><span class="lineNum">    1211</span>                 : </span>
+<span id="L1212"><span class="lineNum">    1212</span>                 :   //! Creates a new `EmbedLabelDeltaNode` instance.</span>
+<span id="L1213"><span class="lineNum">    1213</span>                 :   inline EmbedLabelDeltaNode(BaseBuilder* cb, uint32_t labelId = 0, uint32_t baseLabelId = 0, uint32_t dataSize = 0) noexcept</span>
+<span id="L1214"><span class="lineNum">    1214</span> <span class="tlaUNC">              0 :     : BaseNode(cb, NodeType::kEmbedLabelDelta, NodeFlags::kIsData),</span></span>
+<span id="L1215"><span class="lineNum">    1215</span> <span class="tlaUNC">              0 :       _labelId(labelId),</span></span>
+<span id="L1216"><span class="lineNum">    1216</span> <span class="tlaUNC">              0 :       _baseLabelId(baseLabelId),</span></span>
+<span id="L1217"><span class="lineNum">    1217</span> <span class="tlaUNC">              0 :       _dataSize(dataSize) {}</span></span>
+<span id="L1218"><span class="lineNum">    1218</span>                 : </span>
+<span id="L1219"><span class="lineNum">    1219</span>                 :   //! \}</span>
+<span id="L1220"><span class="lineNum">    1220</span>                 : </span>
+<span id="L1221"><span class="lineNum">    1221</span>                 :   //! \name Accessors</span>
+<span id="L1222"><span class="lineNum">    1222</span>                 :   //! \{</span>
+<span id="L1223"><span class="lineNum">    1223</span>                 : </span>
+<span id="L1224"><span class="lineNum">    1224</span>                 :   //! Returns the label as `Label` operand.</span>
+<span id="L1225"><span class="lineNum">    1225</span> <span class="tlaUNC">              0 :   inline Label label() const noexcept { return Label(_labelId); }</span></span>
+<span id="L1226"><span class="lineNum">    1226</span>                 :   //! Returns the id of the label.</span>
+<span id="L1227"><span class="lineNum">    1227</span> <span class="tlaUNC">              0 :   inline uint32_t labelId() const noexcept { return _labelId; }</span></span>
+<span id="L1228"><span class="lineNum">    1228</span>                 : </span>
+<span id="L1229"><span class="lineNum">    1229</span>                 :   //! Sets the label id from `label` operand.</span>
+<span id="L1230"><span class="lineNum">    1230</span>                 :   inline void setLabel(const Label&amp; label) noexcept { setLabelId(label.id()); }</span>
+<span id="L1231"><span class="lineNum">    1231</span>                 :   //! Sets the label id.</span>
+<span id="L1232"><span class="lineNum">    1232</span>                 :   inline void setLabelId(uint32_t labelId) noexcept { _labelId = labelId; }</span>
+<span id="L1233"><span class="lineNum">    1233</span>                 : </span>
+<span id="L1234"><span class="lineNum">    1234</span>                 :   //! Returns the base label as `Label` operand.</span>
+<span id="L1235"><span class="lineNum">    1235</span> <span class="tlaUNC">              0 :   inline Label baseLabel() const noexcept { return Label(_baseLabelId); }</span></span>
+<span id="L1236"><span class="lineNum">    1236</span>                 :   //! Returns the id of the base label.</span>
+<span id="L1237"><span class="lineNum">    1237</span> <span class="tlaUNC">              0 :   inline uint32_t baseLabelId() const noexcept { return _baseLabelId; }</span></span>
+<span id="L1238"><span class="lineNum">    1238</span>                 : </span>
+<span id="L1239"><span class="lineNum">    1239</span>                 :   //! Sets the base label id from `label` operand.</span>
+<span id="L1240"><span class="lineNum">    1240</span>                 :   inline void setBaseLabel(const Label&amp; baseLabel) noexcept { setBaseLabelId(baseLabel.id()); }</span>
+<span id="L1241"><span class="lineNum">    1241</span>                 :   //! Sets the base label id.</span>
+<span id="L1242"><span class="lineNum">    1242</span>                 :   inline void setBaseLabelId(uint32_t baseLabelId) noexcept { _baseLabelId = baseLabelId; }</span>
+<span id="L1243"><span class="lineNum">    1243</span>                 : </span>
+<span id="L1244"><span class="lineNum">    1244</span>                 :   //! Returns the size of the embedded label address.</span>
+<span id="L1245"><span class="lineNum">    1245</span> <span class="tlaUNC">              0 :   inline uint32_t dataSize() const noexcept { return _dataSize; }</span></span>
+<span id="L1246"><span class="lineNum">    1246</span>                 :   //! Sets the size of the embedded label address.</span>
+<span id="L1247"><span class="lineNum">    1247</span>                 :   inline void setDataSize(uint32_t dataSize) noexcept { _dataSize = dataSize; }</span>
+<span id="L1248"><span class="lineNum">    1248</span>                 : </span>
+<span id="L1249"><span class="lineNum">    1249</span>                 :   //! \}</span>
+<span id="L1250"><span class="lineNum">    1250</span>                 : };</span>
+<span id="L1251"><span class="lineNum">    1251</span>                 : </span>
+<span id="L1252"><span class="lineNum">    1252</span>                 : //! A node that wraps `ConstPool`.</span>
+<span id="L1253"><span class="lineNum">    1253</span>                 : class ConstPoolNode : public LabelNode {</span>
+<span id="L1254"><span class="lineNum">    1254</span>                 : public:</span>
+<span id="L1255"><span class="lineNum">    1255</span>                 :   ASMJIT_NONCOPYABLE(ConstPoolNode)</span>
+<span id="L1256"><span class="lineNum">    1256</span>                 : </span>
+<span id="L1257"><span class="lineNum">    1257</span>                 :   //! \name Members</span>
+<span id="L1258"><span class="lineNum">    1258</span>                 :   //! \{</span>
+<span id="L1259"><span class="lineNum">    1259</span>                 : </span>
+<span id="L1260"><span class="lineNum">    1260</span>                 :   ConstPool _constPool;</span>
+<span id="L1261"><span class="lineNum">    1261</span>                 : </span>
+<span id="L1262"><span class="lineNum">    1262</span>                 :   //! \}</span>
+<span id="L1263"><span class="lineNum">    1263</span>                 : </span>
+<span id="L1264"><span class="lineNum">    1264</span>                 :   //! \name Construction &amp; Destruction</span>
+<span id="L1265"><span class="lineNum">    1265</span>                 :   //! \{</span>
+<span id="L1266"><span class="lineNum">    1266</span>                 : </span>
+<span id="L1267"><span class="lineNum">    1267</span>                 :   //! Creates a new `ConstPoolNode` instance.</span>
+<span id="L1268"><span class="lineNum">    1268</span> <span class="tlaUNC">              0 :   inline ConstPoolNode(BaseBuilder* cb, uint32_t id = 0) noexcept</span></span>
+<span id="L1269"><span class="lineNum">    1269</span> <span class="tlaUNC">              0 :     : LabelNode(cb, id),</span></span>
+<span id="L1270"><span class="lineNum">    1270</span> <span class="tlaUNC">              0 :       _constPool(&amp;cb-&gt;_codeZone) {</span></span>
+<span id="L1271"><span class="lineNum">    1271</span>                 : </span>
+<span id="L1272"><span class="lineNum">    1272</span>                 :     setType(NodeType::kConstPool);</span>
+<span id="L1273"><span class="lineNum">    1273</span>                 :     addFlags(NodeFlags::kIsData);</span>
+<span id="L1274"><span class="lineNum">    1274</span>                 :     clearFlags(NodeFlags::kIsCode | NodeFlags::kHasNoEffect);</span>
+<span id="L1275"><span class="lineNum">    1275</span> <span class="tlaUNC">              0 :   }</span></span>
+<span id="L1276"><span class="lineNum">    1276</span>                 : </span>
+<span id="L1277"><span class="lineNum">    1277</span>                 :   //! \}</span>
+<span id="L1278"><span class="lineNum">    1278</span>                 : </span>
+<span id="L1279"><span class="lineNum">    1279</span>                 :   //! \name Accessors</span>
+<span id="L1280"><span class="lineNum">    1280</span>                 :   //! \{</span>
+<span id="L1281"><span class="lineNum">    1281</span>                 : </span>
+<span id="L1282"><span class="lineNum">    1282</span>                 :   //! Tests whether the constant-pool is empty.</span>
+<span id="L1283"><span class="lineNum">    1283</span>                 :   inline bool empty() const noexcept { return _constPool.empty(); }</span>
+<span id="L1284"><span class="lineNum">    1284</span>                 :   //! Returns the size of the constant-pool in bytes.</span>
+<span id="L1285"><span class="lineNum">    1285</span>                 :   inline size_t size() const noexcept { return _constPool.size(); }</span>
+<span id="L1286"><span class="lineNum">    1286</span>                 :   //! Returns minimum alignment.</span>
+<span id="L1287"><span class="lineNum">    1287</span>                 :   inline size_t alignment() const noexcept { return _constPool.alignment(); }</span>
+<span id="L1288"><span class="lineNum">    1288</span>                 : </span>
+<span id="L1289"><span class="lineNum">    1289</span>                 :   //! Returns the wrapped `ConstPool` instance.</span>
+<span id="L1290"><span class="lineNum">    1290</span> <span class="tlaUNC">              0 :   inline ConstPool&amp; constPool() noexcept { return _constPool; }</span></span>
+<span id="L1291"><span class="lineNum">    1291</span>                 :   //! Returns the wrapped `ConstPool` instance (const).</span>
+<span id="L1292"><span class="lineNum">    1292</span>                 :   inline const ConstPool&amp; constPool() const noexcept { return _constPool; }</span>
+<span id="L1293"><span class="lineNum">    1293</span>                 : </span>
+<span id="L1294"><span class="lineNum">    1294</span>                 :   //! \}</span>
+<span id="L1295"><span class="lineNum">    1295</span>                 : </span>
+<span id="L1296"><span class="lineNum">    1296</span>                 :   //! \name Utilities</span>
+<span id="L1297"><span class="lineNum">    1297</span>                 :   //! \{</span>
+<span id="L1298"><span class="lineNum">    1298</span>                 : </span>
+<span id="L1299"><span class="lineNum">    1299</span>                 :   //! See `ConstPool::add()`.</span>
+<span id="L1300"><span class="lineNum">    1300</span>                 :   inline Error add(const void* data, size_t size, size_t&amp; dstOffset) noexcept {</span>
+<span id="L1301"><span class="lineNum">    1301</span> <span class="tlaUNC">              0 :     return _constPool.add(data, size, dstOffset);</span></span>
+<span id="L1302"><span class="lineNum">    1302</span>                 :   }</span>
+<span id="L1303"><span class="lineNum">    1303</span>                 : </span>
+<span id="L1304"><span class="lineNum">    1304</span>                 :   //! \}</span>
+<span id="L1305"><span class="lineNum">    1305</span>                 : };</span>
+<span id="L1306"><span class="lineNum">    1306</span>                 : </span>
+<span id="L1307"><span class="lineNum">    1307</span>                 : //! Comment node.</span>
+<span id="L1308"><span class="lineNum">    1308</span>                 : class CommentNode : public BaseNode {</span>
+<span id="L1309"><span class="lineNum">    1309</span>                 : public:</span>
+<span id="L1310"><span class="lineNum">    1310</span>                 :   ASMJIT_NONCOPYABLE(CommentNode)</span>
+<span id="L1311"><span class="lineNum">    1311</span>                 : </span>
+<span id="L1312"><span class="lineNum">    1312</span>                 :   //! \name Construction &amp; Destruction</span>
+<span id="L1313"><span class="lineNum">    1313</span>                 :   //! \{</span>
+<span id="L1314"><span class="lineNum">    1314</span>                 : </span>
+<span id="L1315"><span class="lineNum">    1315</span>                 :   //! Creates a new `CommentNode` instance.</span>
+<span id="L1316"><span class="lineNum">    1316</span>                 :   inline CommentNode(BaseBuilder* cb, const char* comment) noexcept</span>
+<span id="L1317"><span class="lineNum">    1317</span>                 :     : BaseNode(cb, NodeType::kComment, NodeFlags::kIsInformative | NodeFlags::kHasNoEffect | NodeFlags::kIsRemovable) {</span>
+<span id="L1318"><span class="lineNum">    1318</span> <span class="tlaUNC">              0 :     _inlineComment = comment;</span></span>
+<span id="L1319"><span class="lineNum">    1319</span>                 :   }</span>
+<span id="L1320"><span class="lineNum">    1320</span>                 : </span>
+<span id="L1321"><span class="lineNum">    1321</span>                 :   //! \}</span>
+<span id="L1322"><span class="lineNum">    1322</span>                 : };</span>
+<span id="L1323"><span class="lineNum">    1323</span>                 : </span>
+<span id="L1324"><span class="lineNum">    1324</span>                 : //! Sentinel node.</span>
+<span id="L1325"><span class="lineNum">    1325</span>                 : //!</span>
+<span id="L1326"><span class="lineNum">    1326</span>                 : //! Sentinel is a marker that is completely ignored by the code builder. It's used to remember a position in a code</span>
+<span id="L1327"><span class="lineNum">    1327</span>                 : //! as it never gets removed by any pass.</span>
+<span id="L1328"><span class="lineNum">    1328</span>                 : class SentinelNode : public BaseNode {</span>
+<span id="L1329"><span class="lineNum">    1329</span>                 : public:</span>
+<span id="L1330"><span class="lineNum">    1330</span>                 :   ASMJIT_NONCOPYABLE(SentinelNode)</span>
+<span id="L1331"><span class="lineNum">    1331</span>                 : </span>
+<span id="L1332"><span class="lineNum">    1332</span>                 :   //! \name Construction &amp; Destruction</span>
+<span id="L1333"><span class="lineNum">    1333</span>                 :   //! \{</span>
+<span id="L1334"><span class="lineNum">    1334</span>                 : </span>
+<span id="L1335"><span class="lineNum">    1335</span>                 :   //! Creates a new `SentinelNode` instance.</span>
+<span id="L1336"><span class="lineNum">    1336</span>                 :   inline SentinelNode(BaseBuilder* cb, SentinelType sentinelType = SentinelType::kUnknown) noexcept</span>
+<span id="L1337"><span class="lineNum">    1337</span>                 :     : BaseNode(cb, NodeType::kSentinel, NodeFlags::kIsInformative | NodeFlags::kHasNoEffect) {</span>
+<span id="L1338"><span class="lineNum">    1338</span>                 : </span>
+<span id="L1339"><span class="lineNum">    1339</span> <a href="#L1388" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">       38592 :     _sentinel._sentinelType = sentinelType;</span></span>
+<span id="L1340"><span class="lineNum">    1340</span>                 :   }</span>
+<span id="L1341"><span class="lineNum">    1341</span>                 : </span>
+<span id="L1342"><span class="lineNum">    1342</span>                 :   //! \}</span>
+<span id="L1343"><span class="lineNum">    1343</span>                 : </span>
+<span id="L1344"><span class="lineNum">    1344</span>                 :   //! \name Accessors</span>
+<span id="L1345"><span class="lineNum">    1345</span>                 :   //! \{</span>
+<span id="L1346"><span class="lineNum">    1346</span>                 : </span>
+<span id="L1347"><span class="lineNum">    1347</span>                 :   //! Returns the type of the sentinel.</span>
+<span id="L1348"><span class="lineNum">    1348</span>                 :   inline SentinelType sentinelType() const noexcept {</span>
+<span id="L1349"><span class="lineNum">    1349</span> <a href="#L1390" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     return _sentinel._sentinelType;</span></span>
+<span id="L1350"><span class="lineNum">    1350</span>                 :   }</span>
+<span id="L1351"><span class="lineNum">    1351</span>                 : </span>
+<span id="L1352"><span class="lineNum">    1352</span>                 :   //! Sets the type of the sentinel.</span>
+<span id="L1353"><span class="lineNum">    1353</span>                 :   inline void setSentinelType(SentinelType type) noexcept {</span>
+<span id="L1354"><span class="lineNum">    1354</span>                 :     _sentinel._sentinelType = type;</span>
+<span id="L1355"><span class="lineNum">    1355</span>                 :   }</span>
+<span id="L1356"><span class="lineNum">    1356</span>                 : </span>
+<span id="L1357"><span class="lineNum">    1357</span>                 :   //! \}</span>
+<span id="L1358"><span class="lineNum">    1358</span>                 : };</span>
+<span id="L1359"><span class="lineNum">    1359</span>                 : </span>
+<span id="L1360"><span class="lineNum">    1360</span>                 : //! Pass can be used to implement code transformations, analysis, and lowering.</span>
+<span id="L1361"><span class="lineNum">    1361</span>                 : class ASMJIT_VIRTAPI Pass {</span>
+<span id="L1362"><span class="lineNum">    1362</span>                 : public:</span>
+<span id="L1363"><span class="lineNum">    1363</span>                 :   ASMJIT_BASE_CLASS(Pass)</span>
+<span id="L1364"><span class="lineNum">    1364</span>                 :   ASMJIT_NONCOPYABLE(Pass)</span>
+<span id="L1365"><span class="lineNum">    1365</span>                 : </span>
+<span id="L1366"><span class="lineNum">    1366</span>                 :   //! \name Members</span>
+<span id="L1367"><span class="lineNum">    1367</span>                 :   //! \{</span>
+<span id="L1368"><span class="lineNum">    1368</span>                 : </span>
+<span id="L1369"><span class="lineNum">    1369</span>                 :   //! BaseBuilder this pass is assigned to.</span>
+<span id="L1370"><span class="lineNum">    1370</span>                 :   BaseBuilder* _cb = nullptr;</span>
+<span id="L1371"><span class="lineNum">    1371</span>                 :   //! Name of the pass.</span>
+<span id="L1372"><span class="lineNum">    1372</span>                 :   const char* _name = nullptr;</span>
+<span id="L1373"><span class="lineNum">    1373</span>                 : </span>
+<span id="L1374"><span class="lineNum">    1374</span>                 :   //! \}</span>
+<span id="L1375"><span class="lineNum">    1375</span>                 : </span>
+<span id="L1376"><span class="lineNum">    1376</span>                 :   //! \name Construction &amp; Destruction</span>
+<span id="L1377"><span class="lineNum">    1377</span>                 :   //! \{</span>
+<span id="L1378"><span class="lineNum">    1378</span>                 : </span>
+<span id="L1379"><span class="lineNum">    1379</span>                 :   ASMJIT_API Pass(const char* name) noexcept;</span>
+<span id="L1380"><span class="lineNum">    1380</span>                 :   ASMJIT_API virtual ~Pass() noexcept;</span>
+<span id="L1381"><span class="lineNum">    1381</span>                 : </span>
+<span id="L1382"><span class="lineNum">    1382</span>                 :   //! \}</span>
+<span id="L1383"><span class="lineNum">    1383</span>                 : </span>
+<span id="L1384"><span class="lineNum">    1384</span>                 :   //! \name Accessors</span>
+<span id="L1385"><span class="lineNum">    1385</span>                 :   //! \{</span>
+<span id="L1386"><span class="lineNum">    1386</span>                 : </span>
+<span id="L1387"><span class="lineNum">    1387</span>                 :   //! Returns \ref BaseBuilder associated with the pass.</span>
+<span id="L1388"><span class="lineNum">    1388</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">       38592 :   inline const BaseBuilder* cb() const noexcept { return _cb; }</span></span>
+<span id="L1389"><span class="lineNum">    1389</span>                 :   //! Returns the name of the pass.</span>
+<span id="L1390"><span class="lineNum">    1390</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :   inline const char* name() const noexcept { return _name; }</span></span>
+<span id="L1391"><span class="lineNum">    1391</span>                 : </span>
+<span id="L1392"><span class="lineNum">    1392</span>                 :   //! \}</span>
+<span id="L1393"><span class="lineNum">    1393</span>                 : </span>
+<span id="L1394"><span class="lineNum">    1394</span>                 :   //! \name Pass Interface</span>
+<span id="L1395"><span class="lineNum">    1395</span>                 :   //! \{</span>
+<span id="L1396"><span class="lineNum">    1396</span>                 : </span>
+<span id="L1397"><span class="lineNum">    1397</span>                 :   //! Processes the code stored in Builder or Compiler.</span>
+<span id="L1398"><span class="lineNum">    1398</span>                 :   //!</span>
+<span id="L1399"><span class="lineNum">    1399</span>                 :   //! This is the only function that is called by the `BaseBuilder` to process the code. It passes `zone`,</span>
+<span id="L1400"><span class="lineNum">    1400</span>                 :   //! which will be reset after the `run()` finishes.</span>
+<span id="L1401"><span class="lineNum">    1401</span>                 :   virtual Error run(Zone* zone, Logger* logger) = 0;</span>
+<span id="L1402"><span class="lineNum">    1402</span>                 : </span>
+<span id="L1403"><span class="lineNum">    1403</span>                 :   //! \}</span>
+<span id="L1404"><span class="lineNum">    1404</span>                 : };</span>
+<span id="L1405"><span class="lineNum">    1405</span>                 : </span>
+<span id="L1406"><span class="lineNum">    1406</span>                 : //! \}</span>
+<span id="L1407"><span class="lineNum">    1407</span>                 : </span>
+<span id="L1408"><span class="lineNum">    1408</span>                 : ASMJIT_END_NAMESPACE</span>
+<span id="L1409"><span class="lineNum">    1409</span>                 : </span>
+<span id="L1410"><span class="lineNum">    1410</span>                 : #endif // !ASMJIT_NO_BUILDER</span>
+<span id="L1411"><span class="lineNum">    1411</span>                 : #endif // __PLUMED_asmjit_builder_h</span>
+<span id="L1412"><span class="lineNum">    1412</span>                 : </span>
+<span id="L1413"><span class="lineNum">    1413</span>                 : #endif // __PLUMED_HAS_ASMJIT</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

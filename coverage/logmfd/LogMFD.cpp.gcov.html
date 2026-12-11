@@ -1,0 +1,1453 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - logmfd/LogMFD.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory logmfd">logmfd</a> - LogMFD.cpp<span style="font-size: 80%;"> (source / <a href="LogMFD.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">97.2&nbsp;%</td>
+            <td class="headerCovTableEntry">464</td>
+            <td class="headerCovTableEntry"><a href="#L439" title="goto first Hit line">451</a></td>
+            <td class="headerCovTableEntry"><a href="#L662" title="goto first Missed line">13</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">17</td>
+            <td class="headerCovTableEntry">17</td>
+            <td class="headerCovTableEntry"></td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 : Copyright (c) 2019</span>
+<span id="L3"><span class="lineNum">       3</span>                 : National Institute of Advanced Industrial Science and Technology (AIST), Japan.</span>
+<span id="L4"><span class="lineNum">       4</span>                 : This file contains module for LogMFD method proposed by Tetsuya Morishita(AIST).</span>
+<span id="L5"><span class="lineNum">       5</span>                 : </span>
+<span id="L6"><span class="lineNum">       6</span>                 : The LogMFD module is free software: you can redistribute it and/or modify</span>
+<span id="L7"><span class="lineNum">       7</span>                 : it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L8"><span class="lineNum">       8</span>                 : the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L9"><span class="lineNum">       9</span>                 : (at your option) any later version.</span>
+<span id="L10"><span class="lineNum">      10</span>                 : </span>
+<span id="L11"><span class="lineNum">      11</span>                 : The LogMFD module is distributed in the hope that it will be useful,</span>
+<span id="L12"><span class="lineNum">      12</span>                 : but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L13"><span class="lineNum">      13</span>                 : MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L14"><span class="lineNum">      14</span>                 : GNU Lesser General Public License for more details.</span>
+<span id="L15"><span class="lineNum">      15</span>                 : </span>
+<span id="L16"><span class="lineNum">      16</span>                 : You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L17"><span class="lineNum">      17</span>                 : along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L19"><span class="lineNum">      19</span>                 : </span>
+<span id="L20"><span class="lineNum">      20</span>                 : //+PLUMEDOC BIAS LOGMFD</span>
+<span id="L21"><span class="lineNum">      21</span>                 : /*</span>
+<span id="L22"><span class="lineNum">      22</span>                 : Used to perform LogMFD, LogPD, and TAMD/d-AFED.</span>
+<span id="L23"><span class="lineNum">      23</span>                 : </span>
+<span id="L24"><span class="lineNum">      24</span>                 : ## LogMFD</span>
+<span id="L25"><span class="lineNum">      25</span>                 : </span>
+<span id="L26"><span class="lineNum">      26</span>                 : Consider a physical system of $N_q$ particles, for which the Hamiltonian is given as</span>
+<span id="L27"><span class="lineNum">      27</span>                 : </span>
+<span id="L28"><span class="lineNum">      28</span>                 : $$</span>
+<span id="L29"><span class="lineNum">      29</span>                 :   {H_{\rm MD}}\left( {\bf{\Gamma}} \right) = \sum\limits_{j = 1}^{{N_q}} {\frac{{{\bf{p}}_j^2}}{{2{m_j}}}}  + \Phi \left( {\bf{q}} \right)</span>
+<span id="L30"><span class="lineNum">      30</span>                 : $$</span>
+<span id="L31"><span class="lineNum">      31</span>                 : </span>
+<span id="L32"><span class="lineNum">      32</span>                 : where ${\bf q}_j$, ${\bf p}_j$ ($\bf{\Gamma}={\bf q},{\bf p}$), and $m_j$ are the position, momentum, and mass of particle $j$ respectively,</span>
+<span id="L33"><span class="lineNum">      33</span>                 : and $\Phi$ is the potential energy function for ${\bf q}$.</span>
+<span id="L34"><span class="lineNum">      34</span>                 : The free energy $F({\bf X})$ as a function of a set of $N$ collective variables (CVs) is given as</span>
+<span id="L35"><span class="lineNum">      35</span>                 : </span>
+<span id="L36"><span class="lineNum">      36</span>                 : $$</span>
+<span id="L37"><span class="lineNum">      37</span>                 : \begin{aligned}</span>
+<span id="L38"><span class="lineNum">      38</span>                 :   F\left( {{\bf X}} \right) &amp;=  - {k_B}T\log \int {\exp \left[ { - \beta {H_{\rm MD}}} \right]\prod\limits_{i = 1}^N {\delta \left( {{s_i}\left( {{\bf q}} \right) - {X_i}} \right)} d{\bf{\Gamma }}} \\</span>
+<span id="L39"><span class="lineNum">      39</span>                 :   &amp;\simeq  - {k_B}T\log \int {\exp \left[ { - \beta \left\{ {{H_{\rm MD}} + \sum\limits_i^N {\frac{{{K_i}}}{2}{{\left( {{s_i}\left( {{\bf q}} \right) - {X_i}} \right)}^2}} } \right\}} \right]} d{\bf{\Gamma }}</span>
+<span id="L40"><span class="lineNum">      40</span>                 : \end{aligned}</span>
+<span id="L41"><span class="lineNum">      41</span>                 : $$</span>
+<span id="L42"><span class="lineNum">      42</span>                 : </span>
+<span id="L43"><span class="lineNum">      43</span>                 : where $\bf{s}$ are the CVs, $k_B$ is Boltzmann constant, $\beta=1/k_BT$,</span>
+<span id="L44"><span class="lineNum">      44</span>                 : and $K_i$ is the spring constant which is large enough to invoke</span>
+<span id="L45"><span class="lineNum">      45</span>                 : </span>
+<span id="L46"><span class="lineNum">      46</span>                 : $$</span>
+<span id="L47"><span class="lineNum">      47</span>                 :  \delta \left( x \right) = \lim_{k \to \infty } \sqrt {\beta k/2\pi} \exp \left( -\beta kx^2/2 \right)</span>
+<span id="L48"><span class="lineNum">      48</span>                 : $$</span>
+<span id="L49"><span class="lineNum">      49</span>                 : </span>
+<span id="L50"><span class="lineNum">      50</span>                 : In mean-force dynamics, ${\bf X}$ are treated as fictitious dynamical variables, which are associated with the following Hamiltonian,</span>
+<span id="L51"><span class="lineNum">      51</span>                 : </span>
+<span id="L52"><span class="lineNum">      52</span>                 : $$</span>
+<span id="L53"><span class="lineNum">      53</span>                 :  {H_{\rm log}} = \sum\limits_{i = 1}^N {\frac{{P_{{X_i}}^2}}{{2{M_i}}} + \Psi \left( {{\bf X}} \right)}</span>
+<span id="L54"><span class="lineNum">      54</span>                 : $$</span>
+<span id="L55"><span class="lineNum">      55</span>                 : </span>
+<span id="L56"><span class="lineNum">      56</span>                 : where ${P_{{X_i}}}$  and $M_i$ are the momentum and mass of $X_i$, respectively, and $\Psi$ is the potential function for ${\bf X}$.</span>
+<span id="L57"><span class="lineNum">      57</span>                 : We assume that $\Psi$ is a functional of $F({\bf X})$; $Ψ[F({\bf X})]$. The simplest form of $\Psi$ is $\Psi = F({\bf X})$,</span>
+<span id="L58"><span class="lineNum">      58</span>                 : which corresponds to the TAMD/d-AFED methods that are discussed in the first two papers cited below (or the extended Lagrangian dynamics in the limit of the adiabatic decoupling between $\bf{q}$ and ${\bf X}$).</span>
+<span id="L59"><span class="lineNum">      59</span>                 :  In the case of LogMFD, the following form of $\Psi$ is introduced and discussed in the third paper cited below.</span>
+<span id="L60"><span class="lineNum">      60</span>                 : </span>
+<span id="L61"><span class="lineNum">      61</span>                 : </span>
+<span id="L62"><span class="lineNum">      62</span>                 : $$</span>
+<span id="L63"><span class="lineNum">      63</span>                 :   {\Psi _{\rm log}}\left( {{\bf X}} \right) = \gamma \log \left[ {\alpha F\left( {{\bf X}} \right) + 1} \right]</span>
+<span id="L64"><span class="lineNum">      64</span>                 : $$</span>
+<span id="L65"><span class="lineNum">      65</span>                 : </span>
+<span id="L66"><span class="lineNum">      66</span>                 : where $\alpha$ (ALPHA) and $\gamma$ (GAMMA) are positive parameters. The logarithmic form of $\Psi_{\rm log}$ ensures the dynamics of ${\bf X}$ on a much smoother energy surface [i.e., $\Psi_{\rm log}({\bf X})$] than $F({\bf X})$, thus enhancing the sampling in the ${\bf X}$-space. The parameters $\alpha$ and $\gamma$ determine the degree of flatness of $\Psi_{\rm log}$, but adjusting only $\alpha$ is normally sufficient to have a relatively flat surface (with keeping the relation $\gamma=1/\alpha$).</span>
+<span id="L67"><span class="lineNum">      67</span>                 : </span>
+<span id="L68"><span class="lineNum">      68</span>                 : The equation of motion for $X_i$ in LogMFD (no thermostat) is</span>
+<span id="L69"><span class="lineNum">      69</span>                 : </span>
+<span id="L70"><span class="lineNum">      70</span>                 : $$</span>
+<span id="L71"><span class="lineNum">      71</span>                 :  {M_i}{\ddot X_i} =  - \left( {\frac{{\alpha \gamma }}{{\alpha F + 1}}} \right)\frac{{\partial F}}{{\partial {X_i}}}</span>
+<span id="L72"><span class="lineNum">      72</span>                 : $$</span>
+<span id="L73"><span class="lineNum">      73</span>                 : </span>
+<span id="L74"><span class="lineNum">      74</span>                 : where $-\partial F/\partial X_i$  is evaluated as a canonical average under the condition that ${\bf X}$ is fixed;</span>
+<span id="L75"><span class="lineNum">      75</span>                 : </span>
+<span id="L76"><span class="lineNum">      76</span>                 : $$</span>
+<span id="L77"><span class="lineNum">      77</span>                 : \begin{aligned}</span>
+<span id="L78"><span class="lineNum">      78</span>                 :  - \frac{{\partial F}}{{\partial {X_i}}} &amp;\simeq \frac{1}{Z}\int {{K_i}\left( {{s_i}\left( {{\bf q}} \right) - {X_i}} \right)\exp \left[ { - \beta \left\{ {{H_{\rm MD}} + \sum\limits_i^N {\frac{{{K_i}}}{2}{{\left( {{s_i}\left( {{\bf q}} \right) - {X_i}} \right)}^2}} } \right\}} \right]} d{\bf{\Gamma }}\\</span>
+<span id="L79"><span class="lineNum">      79</span>                 :  &amp;\equiv {\left\langle {{K_i}\left( {{s_i}\left( {{\bf q}} \right) - {X_i}} \right)} \right\rangle _{{\bf X}}}</span>
+<span id="L80"><span class="lineNum">      80</span>                 : \end{aligned}</span>
+<span id="L81"><span class="lineNum">      81</span>                 : $$</span>
+<span id="L82"><span class="lineNum">      82</span>                 : </span>
+<span id="L83"><span class="lineNum">      83</span>                 : where</span>
+<span id="L84"><span class="lineNum">      84</span>                 : </span>
+<span id="L85"><span class="lineNum">      85</span>                 : $$</span>
+<span id="L86"><span class="lineNum">      86</span>                 :  Z = \int {\exp \left[ { - \beta \left\{ {{H_{\rm MD}} + \sum\limits_i^N {\frac{{{K_i}}}{2}{{\left( {{s_i}\left( {{\bf q}} \right) - {X_i}} \right)}^2}} } \right\}} \right]} d{\bf{\Gamma }}</span>
+<span id="L87"><span class="lineNum">      87</span>                 : $$</span>
+<span id="L88"><span class="lineNum">      88</span>                 : </span>
+<span id="L89"><span class="lineNum">      89</span>                 : The mean-force (MF) is practically evaluated by performing a shot-time canonical MD run of $N_m$ steps each time ${\bf X}$ is updated according to the equation of motion for ${\bf X}$.</span>
+<span id="L90"><span class="lineNum">      90</span>                 : </span>
+<span id="L91"><span class="lineNum">      91</span>                 : If the canonical average for the MF is effectively converged, the dynamical variables ${\bf q}$ and ${\bf X}$ are decoupled and they evolve adiabatically, which can be exploited for the on-the-fly evaluation of $F({\bf X})$. I.e., $H_{\rm log}$ should be a constant of motion in this case, thus $F({\bf X})$ can be evaluated each time ${\bf X}$ is updated as</span>
+<span id="L92"><span class="lineNum">      92</span>                 : </span>
+<span id="L93"><span class="lineNum">      93</span>                 : </span>
+<span id="L94"><span class="lineNum">      94</span>                 : $$</span>
+<span id="L95"><span class="lineNum">      95</span>                 :  F\left( {{{\bf X}}\left( t \right)} \right) = \frac{1}{\alpha} \left[</span>
+<span id="L96"><span class="lineNum">      96</span>                 :   \exp \frac{1}{\gamma} \left\{ \left( H_{\rm log} - \sum_i \frac{P_{X_i}^2}{2M_i} \right) \right\} - 1 \right]</span>
+<span id="L97"><span class="lineNum">      97</span>                 : $$</span>
+<span id="L98"><span class="lineNum">      98</span>                 : </span>
+<span id="L99"><span class="lineNum">      99</span>                 : </span>
+<span id="L100"><span class="lineNum">     100</span>                 : This means that $F({\bf X})$ can be constructed without post processing (on-the-fly free energy reconstruction). Note that the on-the-fly free energy reconstruction is also possible in TAMD/d-AFED if the Hamiltonian-like conserved quantity is available (e.g., the Nose-Hoover type dynamics).</span>
+<span id="L101"><span class="lineNum">     101</span>                 : </span>
+<span id="L102"><span class="lineNum">     102</span>                 : </span>
+<span id="L103"><span class="lineNum">     103</span>                 : ## LogPD</span>
+<span id="L104"><span class="lineNum">     104</span>                 : </span>
+<span id="L105"><span class="lineNum">     105</span>                 : </span>
+<span id="L106"><span class="lineNum">     106</span>                 : The accuracy in the MF is critical to the on-the-fly free energy reconstruction. To improve the evaluation of the MF, parallel-dynamics (PD) is incorporated into LogMFD, leading to logarithmic parallel-dynamics (LogPD) that is discussed in the fourth paper in the reference section.</span>
+<span id="L107"><span class="lineNum">     107</span>                 : </span>
+<span id="L108"><span class="lineNum">     108</span>                 : </span>
+<span id="L109"><span class="lineNum">     109</span>                 : In PD, the MF is evaluated by a non-equilibrium path-ensemble based on the Crooks-Jarzynski non-equilibrium work relation. To this end, multiple replicas of the MD system which run in parallel are introduced. The CVs [${\bf s}({\bf q})$] in each replica is restrained to the same value of ${\bf X}(t)$. A canonical MD run with $N_m$ steps is performed in each replica, then the MF on $X_i$ is evaluated using the MD trajectories from all replicas.</span>
+<span id="L110"><span class="lineNum">     110</span>                 : The MF is practically calculated as</span>
+<span id="L111"><span class="lineNum">     111</span>                 : </span>
+<span id="L112"><span class="lineNum">     112</span>                 : </span>
+<span id="L113"><span class="lineNum">     113</span>                 : $$</span>
+<span id="L114"><span class="lineNum">     114</span>                 :  - \frac{{\partial F}}{{\partial {X_i}}} = \sum\limits_{k = 1}^{{N_r}} {{W_k}} \sum\limits_{n = 1}^{{N_m}} {\frac{1}{{{N_m}}}{K_i}\left[ {{s_i}\left( {{{\bf q}}_n^k} \right) - {X_i}} \right]}</span>
+<span id="L115"><span class="lineNum">     115</span>                 : $$</span>
+<span id="L116"><span class="lineNum">     116</span>                 : </span>
+<span id="L117"><span class="lineNum">     117</span>                 : </span>
+<span id="L118"><span class="lineNum">     118</span>                 : </span>
+<span id="L119"><span class="lineNum">     119</span>                 : where ${\bf q}^k_n$  indicates the ${\bf q}$-configuration at time step $n$ in the $N_m$-step shot-time MD run in the $k$th replica among $N_r$ replicas. $W_k$ is given as</span>
+<span id="L120"><span class="lineNum">     120</span>                 : </span>
+<span id="L121"><span class="lineNum">     121</span>                 : $$</span>
+<span id="L122"><span class="lineNum">     122</span>                 :  {W_k} = \frac{{{e^{ - \beta {w_k}\left( t \right)}}}}{{\sum\limits_{k=1}^{{N_r}} {{e^{ - \beta {w_k}\left( t \right)}}} }}</span>
+<span id="L123"><span class="lineNum">     123</span>                 : $$</span>
+<span id="L124"><span class="lineNum">     124</span>                 : </span>
+<span id="L125"><span class="lineNum">     125</span>                 : </span>
+<span id="L126"><span class="lineNum">     126</span>                 : where</span>
+<span id="L127"><span class="lineNum">     127</span>                 : </span>
+<span id="L128"><span class="lineNum">     128</span>                 : </span>
+<span id="L129"><span class="lineNum">     129</span>                 : $$</span>
+<span id="L130"><span class="lineNum">     130</span>                 :  {w_k}\left( t \right) = \int\limits_{{X_0}}^{X\left( t \right)} {\sum\limits_{i=1}^N {\frac{{\partial H_{\rm MD}^k}}{{\partial {X_i}}}d{X_i}} }</span>
+<span id="L131"><span class="lineNum">     131</span>                 : $$</span>
+<span id="L132"><span class="lineNum">     132</span>                 : </span>
+<span id="L133"><span class="lineNum">     133</span>                 : $$</span>
+<span id="L134"><span class="lineNum">     134</span>                 :  H_{\rm MD}^k\left( {{\bf{\Gamma }},{{\bf X}}} \right) = {H_{\rm MD}}\left( {{{\bf{\Gamma }}^k}} \right) + \sum\limits_{i = 1}^N {\frac{{{K_i}}}{2}{{\left( {s_i^k - {X_i}} \right)}^2}}</span>
+<span id="L135"><span class="lineNum">     135</span>                 : $$</span>
+<span id="L136"><span class="lineNum">     136</span>                 : </span>
+<span id="L137"><span class="lineNum">     137</span>                 : and $s^k_i$ is the $i$th CV in the $k$th replica.</span>
+<span id="L138"><span class="lineNum">     138</span>                 : </span>
+<span id="L139"><span class="lineNum">     139</span>                 : $W_k$ comes from the Crooks-Jarzynski non-equilibrium work relation by which we can evaluate an equilibrium ensemble average from a set of non-equilibrium trajectories. Note that, to avoid possible numerical errors in the exponential function, the following form of $W_k$ is instead used in PLUMED,</span>
+<span id="L140"><span class="lineNum">     140</span>                 : </span>
+<span id="L141"><span class="lineNum">     141</span>                 : $$</span>
+<span id="L142"><span class="lineNum">     142</span>                 :  {W_k}\left( t \right) = \frac{{\exp \left[ { - \beta \left\{ {{w_k}\left( t \right) - {w_{\min }}\left( t \right)} \right\}} \right]}}{{\sum\nolimits_k {\exp \left[ { - \beta \left\{ {{w_k}\left( t \right) - {w_{\min }}\left( t \right)} \right\}} \right]} }}</span>
+<span id="L143"><span class="lineNum">     143</span>                 : $$</span>
+<span id="L144"><span class="lineNum">     144</span>                 : </span>
+<span id="L145"><span class="lineNum">     145</span>                 : where</span>
+<span id="L146"><span class="lineNum">     146</span>                 : </span>
+<span id="L147"><span class="lineNum">     147</span>                 : $$</span>
+<span id="L148"><span class="lineNum">     148</span>                 :  {w_{\min }}\left( t \right) = {\rm Min}_k\left[ {{w_k}\left( t \right)} \right]</span>
+<span id="L149"><span class="lineNum">     149</span>                 : $$</span>
+<span id="L150"><span class="lineNum">     150</span>                 : </span>
+<span id="L151"><span class="lineNum">     151</span>                 : With the MF evaluated using the PD approach, free energy profiles can be reconstructed more efficiently (requiring less elapsed computing time) in LogPD than with a single MD system in LogMFD. In the case that there exist more than one stable state separated by high energy barriers in the hidden subspace orthogonal to the CV-subspace, LogPD is particularly of use to incorporate all the contributions from such hidden states with appropriate weights (in the limit $N_r\to\infty$ ).</span>
+<span id="L152"><span class="lineNum">     152</span>                 : </span>
+<span id="L153"><span class="lineNum">     153</span>                 : Note that LogPD calculations should always be initiated with an equilibrium ${\bf q}$-configuration in each replica, because the Crooks-Jarzynski non-equilibrium work relation is invoked. Also note that LogPD is currently available only with Gromacs, while LogMFD can be performed with LAMMPS, Gromacs, Quantum Espresso, NAMD, and so on.</span>
+<span id="L154"><span class="lineNum">     154</span>                 : </span>
+<span id="L155"><span class="lineNum">     155</span>                 : ## Using LogMFD/PD with a thermostat</span>
+<span id="L156"><span class="lineNum">     156</span>                 : </span>
+<span id="L157"><span class="lineNum">     157</span>                 : Introducing a thermostat on ${\bf X}$ is often recommended in LogMFD/PD to maintain the adiabatic decoupling between ${\bf q}$ and ${\bf X}$. In the framework of the LogMFD approach, the Nose-Hoover type thermostat and the Gaussian isokinetic (velocity scaling) thermostat can be used to control the kinetic energy of ${\bf X}$.</span>
+<span id="L158"><span class="lineNum">     158</span>                 : </span>
+<span id="L159"><span class="lineNum">     159</span>                 : ## Nose-Hoover LogMFD/PD</span>
+<span id="L160"><span class="lineNum">     160</span>                 : </span>
+<span id="L161"><span class="lineNum">     161</span>                 : The equation of motion for $X_i$ coupled to a Nose-Hoover thermostat variable $\eta$ (single heat bath) is</span>
+<span id="L162"><span class="lineNum">     162</span>                 : </span>
+<span id="L163"><span class="lineNum">     163</span>                 : $$</span>
+<span id="L164"><span class="lineNum">     164</span>                 :  {M_i}{\ddot X_i} =  - \left( {\frac{{\alpha \gamma }}{{\alpha F + 1}}} \right)\frac{{\partial F}}{{\partial {X_i}}} - {M_i}{\dot X_i}\dot \eta</span>
+<span id="L165"><span class="lineNum">     165</span>                 : $$</span>
+<span id="L166"><span class="lineNum">     166</span>                 : </span>
+<span id="L167"><span class="lineNum">     167</span>                 : The equation of motion for $\eta$ is</span>
+<span id="L168"><span class="lineNum">     168</span>                 : </span>
+<span id="L169"><span class="lineNum">     169</span>                 : $$</span>
+<span id="L170"><span class="lineNum">     170</span>                 :  Q\ddot \eta  = \sum\limits_{i = 1}^N {\frac{{P_{{X_i}}^2}}{{{M_i}}} - N{k_B}T}</span>
+<span id="L171"><span class="lineNum">     171</span>                 : $$</span>
+<span id="L172"><span class="lineNum">     172</span>                 : </span>
+<span id="L173"><span class="lineNum">     173</span>                 : where $N$ is the number of the CVs. Since the following pseudo-Hamiltonian is a constant of motion in Nose-Hoover LogMFD/PD,</span>
+<span id="L174"><span class="lineNum">     174</span>                 : </span>
+<span id="L175"><span class="lineNum">     175</span>                 : $$</span>
+<span id="L176"><span class="lineNum">     176</span>                 :  H_{\rm log}^{\rm NH} = \sum\limits_{i = 1}^N {\frac{{P_{{X_i}}^2}}{{2{M_i}}} + \gamma \log \left[ {\alpha F\left( {{\bf X}} \right) + 1} \right] + \frac{1}{2}Q{{\dot \eta }^2} + N{k_B}T\eta}</span>
+<span id="L177"><span class="lineNum">     177</span>                 : $$</span>
+<span id="L178"><span class="lineNum">     178</span>                 : </span>
+<span id="L179"><span class="lineNum">     179</span>                 : $F({\bf X}(t))$ is obtained at each MFD step as</span>
+<span id="L180"><span class="lineNum">     180</span>                 : </span>
+<span id="L181"><span class="lineNum">     181</span>                 : $$</span>
+<span id="L182"><span class="lineNum">     182</span>                 :  F\left( {{{\bf X}}\left( t \right)} \right) = \frac{1}{\alpha }\left[ {\exp \left\{ {{{ \frac{1}{\gamma} \left( {H_{\rm log}^{\rm NH} - \sum_i {\frac{{P_{{X_i}}^2}}{{2{M_i}}}}  - \frac{1}{2}Q{{\dot \eta }^2} - N{k_B}T\eta} \right)}  }} \right\} - 1} \right]</span>
+<span id="L183"><span class="lineNum">     183</span>                 : $$</span>
+<span id="L184"><span class="lineNum">     184</span>                 : </span>
+<span id="L185"><span class="lineNum">     185</span>                 : ## Velocity scaling LogMFD/PD</span>
+<span id="L186"><span class="lineNum">     186</span>                 : </span>
+<span id="L187"><span class="lineNum">     187</span>                 : The velocity scaling algorithm (which is equivalent to the Gaussian isokinetic dynamics in the limit $\Delta t\to 0$) can also be employed to control the velocity of ${\bf X}$, $\bf{V}_x$.</span>
+<span id="L188"><span class="lineNum">     188</span>                 : </span>
+<span id="L189"><span class="lineNum">     189</span>                 : The following algorithm is introduced to perform the isokinetic LogMFD calculations that are discussed in the fifth paper cited belo;</span>
+<span id="L190"><span class="lineNum">     190</span>                 : </span>
+<span id="L191"><span class="lineNum">     191</span>                 : $$</span>
+<span id="L192"><span class="lineNum">     192</span>                 : \begin{aligned}</span>
+<span id="L193"><span class="lineNum">     193</span>                 : {V_{{X_i}}}\left( {{t_{n + 1}}} \right)</span>
+<span id="L194"><span class="lineNum">     194</span>                 : &amp;=</span>
+<span id="L195"><span class="lineNum">     195</span>                 :  V_{X_i}^\prime \left( {{t_n}} \right) + \Delta t \left[</span>
+<span id="L196"><span class="lineNum">     196</span>                 :   { - \left( {\frac{{\alpha \gamma }}{{\alpha F\left( {{t_n}} \right) + 1}}} \right)</span>
+<span id="L197"><span class="lineNum">     197</span>                 :   \frac{{\partial F\left( {{t_n}} \right)}}{{\partial {X_i}}}}</span>
+<span id="L198"><span class="lineNum">     198</span>                 :  \right]\\</span>
+<span id="L199"><span class="lineNum">     199</span>                 : S\left( {{t_{n + 1}}} \right)</span>
+<span id="L200"><span class="lineNum">     200</span>                 : &amp;=</span>
+<span id="L201"><span class="lineNum">     201</span>                 :  \sqrt {\frac{{N{k_B}T}}{{\sum\limits_i {{M_i}V_{{X_i}}^2\left( {{t_{n + 1}}} \right)} }}} \\</span>
+<span id="L202"><span class="lineNum">     202</span>                 : {V_{{X_i}}}^\prime \left( {{t_{n + 1}}} \right)</span>
+<span id="L203"><span class="lineNum">     203</span>                 : &amp;=</span>
+<span id="L204"><span class="lineNum">     204</span>                 : S\left( {{t_{n + 1}}} \right){V_{{X_i}}}\left( {{t_{n + 1}}} \right)\\</span>
+<span id="L205"><span class="lineNum">     205</span>                 : {X_i}\left( {{t_{n + 1}}} \right)</span>
+<span id="L206"><span class="lineNum">     206</span>                 : &amp;=</span>
+<span id="L207"><span class="lineNum">     207</span>                 : {X_i}\left( {{t_n}} \right) + \Delta t V_{X_i}^\prime \left( {{t_{n + 1}}} \right)\\</span>
+<span id="L208"><span class="lineNum">     208</span>                 : {\Psi_{\rm log}}\left( {{t_{n + 1}}} \right)</span>
+<span id="L209"><span class="lineNum">     209</span>                 : &amp;=</span>
+<span id="L210"><span class="lineNum">     210</span>                 : N{k_B}T\log S\left( {{t_{n + 1}}} \right) + {\Psi_{\rm log}}\left( {{t_n}} \right)\\</span>
+<span id="L211"><span class="lineNum">     211</span>                 : F\left( {{t_{n + 1}}} \right)</span>
+<span id="L212"><span class="lineNum">     212</span>                 : &amp;=</span>
+<span id="L213"><span class="lineNum">     213</span>                 : \frac{1}{\alpha} \left[</span>
+<span id="L214"><span class="lineNum">     214</span>                 :   \exp \left\{ \Psi_{\rm log} \left( t_{n+1} \right) / \gamma \right\} - 1</span>
+<span id="L215"><span class="lineNum">     215</span>                 : \right]</span>
+<span id="L216"><span class="lineNum">     216</span>                 : \end{aligned}</span>
+<span id="L217"><span class="lineNum">     217</span>                 : $$</span>
+<span id="L218"><span class="lineNum">     218</span>                 : </span>
+<span id="L219"><span class="lineNum">     219</span>                 : Note that $V_{X_i}^\prime\left( {{t_0}} \right)$ is assumed to be initially given, which meets the following relation,</span>
+<span id="L220"><span class="lineNum">     220</span>                 : </span>
+<span id="L221"><span class="lineNum">     221</span>                 : $$</span>
+<span id="L222"><span class="lineNum">     222</span>                 :   \sum\limits_{i = 1}^N M_i V_{X_i}^{\prime 2} \left( t_0 \right)  = N{k_B}{T}</span>
+<span id="L223"><span class="lineNum">     223</span>                 : $$</span>
+<span id="L224"><span class="lineNum">     224</span>                 : </span>
+<span id="L225"><span class="lineNum">     225</span>                 : It should be stressed that, in the same way as in the NVE and Nose-Hoover LogMFD/PD, $F({\bf X}(t))$ can be evaluated at each MFD step (on-the-fly free energy reconstruction) in Velocity Scaling LogMFD/PD.</span>
+<span id="L226"><span class="lineNum">     226</span>                 : </span>
+<span id="L227"><span class="lineNum">     227</span>                 : </span>
+<span id="L228"><span class="lineNum">     228</span>                 : ## Examples</span>
+<span id="L229"><span class="lineNum">     229</span>                 : </span>
+<span id="L230"><span class="lineNum">     230</span>                 : ### Example-LoGMFD Example of LogMFD</span>
+<span id="L231"><span class="lineNum">     231</span>                 : </span>
+<span id="L232"><span class="lineNum">     232</span>                 : The following input file is called plumed.dat and tells plumed to restrain collective variables</span>
+<span id="L233"><span class="lineNum">     233</span>                 : to the fictitious dynamical variables in LogMFD/PD.</span>
+<span id="L234"><span class="lineNum">     234</span>                 : </span>
+<span id="L235"><span class="lineNum">     235</span>                 : ```plumed</span>
+<span id="L236"><span class="lineNum">     236</span>                 : UNITS TIME=fs LENGTH=1.0 ENERGY=kcal/mol MASS=1.0 CHARGE=1.0</span>
+<span id="L237"><span class="lineNum">     237</span>                 : phi: TORSION ATOMS=5,7,9,15</span>
+<span id="L238"><span class="lineNum">     238</span>                 : psi: TORSION ATOMS=7,9,15,17</span>
+<span id="L239"><span class="lineNum">     239</span>                 : </span>
+<span id="L240"><span class="lineNum">     240</span>                 : # LogMFD</span>
+<span id="L241"><span class="lineNum">     241</span>                 : LOGMFD ...</span>
+<span id="L242"><span class="lineNum">     242</span>                 : LABEL=logmfd</span>
+<span id="L243"><span class="lineNum">     243</span>                 : ARG=phi,psi</span>
+<span id="L244"><span class="lineNum">     244</span>                 : KAPPA=1000.0,1000.0</span>
+<span id="L245"><span class="lineNum">     245</span>                 : DELTA_T=1.0</span>
+<span id="L246"><span class="lineNum">     246</span>                 : INTERVAL=200</span>
+<span id="L247"><span class="lineNum">     247</span>                 : TEMP=300.0</span>
+<span id="L248"><span class="lineNum">     248</span>                 : FLOG=2.0</span>
+<span id="L249"><span class="lineNum">     249</span>                 : MFICT=5000000,5000000</span>
+<span id="L250"><span class="lineNum">     250</span>                 : VFICT=3.5e-4,3.5e-4</span>
+<span id="L251"><span class="lineNum">     251</span>                 : ALPHA=4.0</span>
+<span id="L252"><span class="lineNum">     252</span>                 : THERMOSTAT=NVE</span>
+<span id="L253"><span class="lineNum">     253</span>                 : FICT_MAX=3.15,3.15</span>
+<span id="L254"><span class="lineNum">     254</span>                 : FICT_MIN=-3.15,-3.15</span>
+<span id="L255"><span class="lineNum">     255</span>                 : ... LOGMFD</span>
+<span id="L256"><span class="lineNum">     256</span>                 : ```</span>
+<span id="L257"><span class="lineNum">     257</span>                 : </span>
+<span id="L258"><span class="lineNum">     258</span>                 : To submit this simulation with Gromacs, use the following command line</span>
+<span id="L259"><span class="lineNum">     259</span>                 : to execute a LogMFD run with Gromacs-MD.</span>
+<span id="L260"><span class="lineNum">     260</span>                 : Here topol.tpr is the input file</span>
+<span id="L261"><span class="lineNum">     261</span>                 : which contains atomic coordinates and Gromacs parameters.</span>
+<span id="L262"><span class="lineNum">     262</span>                 : </span>
+<span id="L263"><span class="lineNum">     263</span>                 : ````</span>
+<span id="L264"><span class="lineNum">     264</span>                 : gmx_mpi mdrun -s topol.tpr -plumed</span>
+<span id="L265"><span class="lineNum">     265</span>                 : ````</span>
+<span id="L266"><span class="lineNum">     266</span>                 : </span>
+<span id="L267"><span class="lineNum">     267</span>                 : This command will output files named logmfd.out and replica.out.</span>
+<span id="L268"><span class="lineNum">     268</span>                 : </span>
+<span id="L269"><span class="lineNum">     269</span>                 : The output file logmfd.out records free energy and all fictitious dynamical variables at every MFD step.</span>
+<span id="L270"><span class="lineNum">     270</span>                 : </span>
+<span id="L271"><span class="lineNum">     271</span>                 : </span>
+<span id="L272"><span class="lineNum">     272</span>                 : ````</span>
+<span id="L273"><span class="lineNum">     273</span>                 : # LogMFD</span>
+<span id="L274"><span class="lineNum">     274</span>                 : # CVs : phi psi</span>
+<span id="L275"><span class="lineNum">     275</span>                 : # Mass for CV particles : 5000000.000000 5000000.000000</span>
+<span id="L276"><span class="lineNum">     276</span>                 : # Mass for thermostat   :   11923.224809</span>
+<span id="L277"><span class="lineNum">     277</span>                 : # 1:iter_mfd, 2:Flog, 3:2*Ekin/gkb[K], 4:eta, 5:Veta,</span>
+<span id="L278"><span class="lineNum">     278</span>                 : # 6:phi_fict(t), 7:phi_vfict(t), 8:phi_force(t),</span>
+<span id="L279"><span class="lineNum">     279</span>                 : # 9:psi_fict(t), 10:psi_vfict(t), 11:psi_force(t),</span>
+<span id="L280"><span class="lineNum">     280</span>                 :        0       2.000000     308.221983       0.000000       0.000000      -2.442363       0.000350       5.522717       2.426650       0.000350       7.443177</span>
+<span id="L281"><span class="lineNum">     281</span>                 :        1       1.995466     308.475775       0.000000       0.000000      -2.442013       0.000350      -4.406246       2.427000       0.000350      11.531345</span>
+<span id="L282"><span class="lineNum">     282</span>                 :        2       1.992970     308.615664       0.000000       0.000000      -2.441663       0.000350      -3.346513       2.427350       0.000350      15.763196</span>
+<span id="L283"><span class="lineNum">     283</span>                 :        3       1.988619     308.859946       0.000000       0.000000      -2.441313       0.000350       6.463092       2.427701       0.000351       6.975422</span>
+<span id="L284"><span class="lineNum">     284</span>                 : ...</span>
+<span id="L285"><span class="lineNum">     285</span>                 : ````</span>
+<span id="L286"><span class="lineNum">     286</span>                 : </span>
+<span id="L287"><span class="lineNum">     287</span>                 : The output file replica.out records all collective variables at every MFD step.</span>
+<span id="L288"><span class="lineNum">     288</span>                 : </span>
+<span id="L289"><span class="lineNum">     289</span>                 : ````</span>
+<span id="L290"><span class="lineNum">     290</span>                 :  Replica No. 0 of 1.</span>
+<span id="L291"><span class="lineNum">     291</span>                 : # 1:iter_mfd, 2:work, 3:weight,</span>
+<span id="L292"><span class="lineNum">     292</span>                 : # 4:phi(q)</span>
+<span id="L293"><span class="lineNum">     293</span>                 : # 5:psi(q)</span>
+<span id="L294"><span class="lineNum">     294</span>                 :        0    0.000000e+00     1.000000e+00       -2.436841       2.434093</span>
+<span id="L295"><span class="lineNum">     295</span>                 :        1   -4.539972e-03     1.000000e+00       -2.446420       2.438531</span>
+<span id="L296"><span class="lineNum">     296</span>                 :        2   -7.038516e-03     1.000000e+00       -2.445010       2.443114</span>
+<span id="L297"><span class="lineNum">     297</span>                 :        3   -1.139672e-02     1.000000e+00       -2.434850       2.434677</span>
+<span id="L298"><span class="lineNum">     298</span>                 : ...</span>
+<span id="L299"><span class="lineNum">     299</span>                 : ````</span>
+<span id="L300"><span class="lineNum">     300</span>                 : </span>
+<span id="L301"><span class="lineNum">     301</span>                 : ###  Example of LogPD</span>
+<span id="L302"><span class="lineNum">     302</span>                 : </span>
+<span id="L303"><span class="lineNum">     303</span>                 : Use the following command line to execute a LogPD run using two MD replicas (note that only Gromacs is currently available for LogPD).</span>
+<span id="L304"><span class="lineNum">     304</span>                 : Here 0/topol.tpr and 1/topol.tpr are the input files,</span>
+<span id="L305"><span class="lineNum">     305</span>                 : each containing the atomic coordinates for the corresponding replica and Gromacs parameters. All the directories, 0/ and 1/, should contain the same plumed.dat.</span>
+<span id="L306"><span class="lineNum">     306</span>                 : </span>
+<span id="L307"><span class="lineNum">     307</span>                 : ````</span>
+<span id="L308"><span class="lineNum">     308</span>                 : mpirun -np 2 gmx_mpi mdrun -s topol -plumed -multidir 0 1</span>
+<span id="L309"><span class="lineNum">     309</span>                 : ````</span>
+<span id="L310"><span class="lineNum">     310</span>                 : </span>
+<span id="L311"><span class="lineNum">     311</span>                 : This command will output files named logmfd.out in 0/, and replica.out.0 and replica.out.1 in 0/ and 1/, respectively.</span>
+<span id="L312"><span class="lineNum">     312</span>                 : </span>
+<span id="L313"><span class="lineNum">     313</span>                 : The output file logmfd.out records free energy and all fictitious dynamical variables at every MFD step.</span>
+<span id="L314"><span class="lineNum">     314</span>                 : </span>
+<span id="L315"><span class="lineNum">     315</span>                 : ````</span>
+<span id="L316"><span class="lineNum">     316</span>                 : # LogPD, replica parallel of LogMFD</span>
+<span id="L317"><span class="lineNum">     317</span>                 : # number of replica : 2</span>
+<span id="L318"><span class="lineNum">     318</span>                 : # CVs : phi psi</span>
+<span id="L319"><span class="lineNum">     319</span>                 : # Mass for CV particles : 5000000.000000 5000000.000000</span>
+<span id="L320"><span class="lineNum">     320</span>                 : # Mass for thermostat   :   11923.224809</span>
+<span id="L321"><span class="lineNum">     321</span>                 : # 1:iter_mfd, 2:Flog, 3:2*Ekin/gkb[K], 4:eta, 5:Veta,</span>
+<span id="L322"><span class="lineNum">     322</span>                 : # 6:phi_fict(t), 7:phi_vfict(t), 8:phi_force(t),</span>
+<span id="L323"><span class="lineNum">     323</span>                 : # 9:psi_fict(t), 10:psi_vfict(t), 11:psi_force(t),</span>
+<span id="L324"><span class="lineNum">     324</span>                 :        0       2.000000     308.221983       0.000000       0.000000      -2.417903       0.000350       4.930899       2.451475       0.000350      -3.122024</span>
+<span id="L325"><span class="lineNum">     325</span>                 :        1       1.999367     308.257404       0.000000       0.000000      -2.417552       0.000350       0.851133       2.451825       0.000350      -1.552718</span>
+<span id="L326"><span class="lineNum">     326</span>                 :        2       1.999612     308.243683       0.000000       0.000000      -2.417202       0.000350      -1.588175       2.452175       0.000350       1.601274</span>
+<span id="L327"><span class="lineNum">     327</span>                 :        3       1.999608     308.243922       0.000000       0.000000      -2.416852       0.000350       4.267745       2.452525       0.000350      -4.565621</span>
+<span id="L328"><span class="lineNum">     328</span>                 : ...</span>
+<span id="L329"><span class="lineNum">     329</span>                 : ````</span>
+<span id="L330"><span class="lineNum">     330</span>                 : </span>
+<span id="L331"><span class="lineNum">     331</span>                 : </span>
+<span id="L332"><span class="lineNum">     332</span>                 : The output file replica.out.0 records all collective variables and the Jarzynski weight of replica No.0 at every MFD step.</span>
+<span id="L333"><span class="lineNum">     333</span>                 : </span>
+<span id="L334"><span class="lineNum">     334</span>                 : ````</span>
+<span id="L335"><span class="lineNum">     335</span>                 : # Replica No. 0 of 2.</span>
+<span id="L336"><span class="lineNum">     336</span>                 : # 1:iter_mfd, 2:work, 3:weight,</span>
+<span id="L337"><span class="lineNum">     337</span>                 : # 4:phi(q)</span>
+<span id="L338"><span class="lineNum">     338</span>                 : # 5:psi(q)</span>
+<span id="L339"><span class="lineNum">     339</span>                 :        0    0.000000e+00     5.000000e-01       -2.412607       2.446191</span>
+<span id="L340"><span class="lineNum">     340</span>                 :        1   -4.649101e-06     4.994723e-01       -2.421403       2.451318</span>
+<span id="L341"><span class="lineNum">     341</span>                 :        2    1.520985e-03     4.983996e-01       -2.420269       2.455049</span>
+<span id="L342"><span class="lineNum">     342</span>                 :        3    1.588855e-03     4.983392e-01       -2.411081       2.447394</span>
+<span id="L343"><span class="lineNum">     343</span>                 : ...</span>
+<span id="L344"><span class="lineNum">     344</span>                 : ````</span>
+<span id="L345"><span class="lineNum">     345</span>                 : </span>
+<span id="L346"><span class="lineNum">     346</span>                 : The output file replica.out.1 records all collective variables and the Jarzynski weight of replica No.1 at every MFD step.</span>
+<span id="L347"><span class="lineNum">     347</span>                 : </span>
+<span id="L348"><span class="lineNum">     348</span>                 : ````</span>
+<span id="L349"><span class="lineNum">     349</span>                 : # Replica No. 1 of 2.</span>
+<span id="L350"><span class="lineNum">     350</span>                 : # 1:iter_mfd, 2:work, 3:weight,</span>
+<span id="L351"><span class="lineNum">     351</span>                 : # 4:phi(q)</span>
+<span id="L352"><span class="lineNum">     352</span>                 : # 5:psi(q)</span>
+<span id="L353"><span class="lineNum">     353</span>                 :        0    0.000000e+00     5.000000e-01       -2.413336       2.450516</span>
+<span id="L354"><span class="lineNum">     354</span>                 :        1   -1.263077e-03     5.005277e-01       -2.412009       2.449229</span>
+<span id="L355"><span class="lineNum">     355</span>                 :        2   -2.295444e-03     5.016004e-01       -2.417322       2.452512</span>
+<span id="L356"><span class="lineNum">     356</span>                 :        3   -2.371507e-03     5.016608e-01       -2.414078       2.448521</span>
+<span id="L357"><span class="lineNum">     357</span>                 : ...</span>
+<span id="L358"><span class="lineNum">     358</span>                 : ````</span>
+<span id="L359"><span class="lineNum">     359</span>                 : </span>
+<span id="L360"><span class="lineNum">     360</span>                 : ## Restart</span>
+<span id="L361"><span class="lineNum">     361</span>                 : </span>
+<span id="L362"><span class="lineNum">     362</span>                 : With [CHECKPOINT](CHECKPOINT.md) the fictitious variables, velocities, forces, thermostat variables, averages and works are stored in the checkpoint, and the `logmfd.out` and `replica.out` files are cut to the size they had at the checkpoint, so that the restart is exact.</span>
+<span id="L363"><span class="lineNum">     363</span>                 : </span>
+<span id="L364"><span class="lineNum">     364</span>                 : */</span>
+<span id="L365"><span class="lineNum">     365</span>                 : //+ENDPLUMEDOC</span>
+<span id="L366"><span class="lineNum">     366</span>                 : </span>
+<span id="L367"><span class="lineNum">     367</span>                 : #include &quot;bias/Bias.h&quot;</span>
+<span id="L368"><span class="lineNum">     368</span>                 : #include &quot;core/ActionRegister.h&quot;</span>
+<span id="L369"><span class="lineNum">     369</span>                 : #include &quot;tools/Communicator.h&quot;</span>
+<span id="L370"><span class="lineNum">     370</span>                 : #include &quot;tools/Checkpoint.h&quot;</span>
+<span id="L371"><span class="lineNum">     371</span>                 : #include &quot;tools/FileTools.h&quot;</span>
+<span id="L372"><span class="lineNum">     372</span>                 : </span>
+<span id="L373"><span class="lineNum">     373</span>                 : #include &lt;filesystem&gt;</span>
+<span id="L374"><span class="lineNum">     374</span>                 : </span>
+<span id="L375"><span class="lineNum">     375</span>                 : #include &lt;iostream&gt;</span>
+<span id="L376"><span class="lineNum">     376</span>                 : </span>
+<span id="L377"><span class="lineNum">     377</span>                 : using namespace std;</span>
+<span id="L378"><span class="lineNum">     378</span>                 : using namespace PLMD;</span>
+<span id="L379"><span class="lineNum">     379</span>                 : using namespace bias;</span>
+<span id="L380"><span class="lineNum">     380</span>                 : </span>
+<span id="L381"><span class="lineNum">     381</span>                 : namespace PLMD {</span>
+<span id="L382"><span class="lineNum">     382</span>                 : namespace logmfd {</span>
+<span id="L383"><span class="lineNum">     383</span>                 : /**</span>
+<span id="L384"><span class="lineNum">     384</span>                 :    \brief class for LogMFD parameters, variables and subroutines.</span>
+<span id="L385"><span class="lineNum">     385</span>                 :  */</span>
+<span id="L386"><span class="lineNum">     386</span>                 : class LogMFD : public Bias {</span>
+<span id="L387"><span class="lineNum">     387</span>                 :   bool firsttime;               ///&lt; flag that indicates first MFD step or not.</span>
+<span id="L388"><span class="lineNum">     388</span>                 :   int    step_initial;          ///&lt; initial MD step.</span>
+<span id="L389"><span class="lineNum">     389</span>                 :   int    interval;              ///&lt; input parameter, period of MD steps when fictitious dynamical variables are evolved.</span>
+<span id="L390"><span class="lineNum">     390</span>                 :   double delta_t;               ///&lt; input parameter, one time step of MFD when fictitious dynamical variables are evolved.</span>
+<span id="L391"><span class="lineNum">     391</span>                 :   string thermostat;            ///&lt; input parameter, type of thermostat for canonical dyanamics.</span>
+<span id="L392"><span class="lineNum">     392</span>                 :   double kbt;                   ///&lt; k_B*temperature</span>
+<span id="L393"><span class="lineNum">     393</span>                 :   double kbtpd;                   ///&lt; k_B*temperature for PD</span>
+<span id="L394"><span class="lineNum">     394</span>                 : </span>
+<span id="L395"><span class="lineNum">     395</span>                 :   int    TAMD;                  ///&lt; input parameter, perform TAMD instead of LogMFD.</span>
+<span id="L396"><span class="lineNum">     396</span>                 :   double alpha;                 ///&lt; input parameter, alpha parameter for LogMFD.</span>
+<span id="L397"><span class="lineNum">     397</span>                 :   double gamma;                 ///&lt; input parameter, gamma parameter for LogMFD.</span>
+<span id="L398"><span class="lineNum">     398</span>                 :   std::vector&lt;double&gt; kappa;    ///&lt; input parameter, strength of the harmonic restraining potential.</span>
+<span id="L399"><span class="lineNum">     399</span>                 : </span>
+<span id="L400"><span class="lineNum">     400</span>                 :   std::vector&lt;double&gt; fict_max; ///&lt; input parameter, maximum of each fictitous dynamical variable.</span>
+<span id="L401"><span class="lineNum">     401</span>                 :   std::vector&lt;double&gt; fict_min; ///&lt; input parameter, minimum of each fictitous dynamical variable.</span>
+<span id="L402"><span class="lineNum">     402</span>                 : </span>
+<span id="L403"><span class="lineNum">     403</span>                 : </span>
+<span id="L404"><span class="lineNum">     404</span>                 :   std::vector&lt;double&gt;  fict;    ///&lt; current values of each fictitous dynamical variable.</span>
+<span id="L405"><span class="lineNum">     405</span>                 :   std::vector&lt;double&gt; vfict;    ///&lt; current velocity of each fictitous dynamical variable.</span>
+<span id="L406"><span class="lineNum">     406</span>                 :   std::vector&lt;double&gt; mfict;    ///&lt; mass of each fictitous dynamical variable.</span>
+<span id="L407"><span class="lineNum">     407</span>                 : </span>
+<span id="L408"><span class="lineNum">     408</span>                 :   double xeta;                  ///&lt; current eta variable of thermostat.</span>
+<span id="L409"><span class="lineNum">     409</span>                 :   double veta;                  ///&lt; current velocity of eta variable of thermostat.</span>
+<span id="L410"><span class="lineNum">     410</span>                 :   double meta;                  ///&lt; mass of eta variable of thermostat.</span>
+<span id="L411"><span class="lineNum">     411</span>                 : </span>
+<span id="L412"><span class="lineNum">     412</span>                 :   double phivs;                 ///&lt; potential used in VS method</span>
+<span id="L413"><span class="lineNum">     413</span>                 :   double work;                  ///&lt; current works done by fictitious dynamical variables in this replica.</span>
+<span id="L414"><span class="lineNum">     414</span>                 :   double weight;                ///&lt; current weight of this replica.</span>
+<span id="L415"><span class="lineNum">     415</span>                 :   double flog;                  ///&lt; current free energy</span>
+<span id="L416"><span class="lineNum">     416</span>                 :   double hlog;                  ///&lt; value invariant</span>
+<span id="L417"><span class="lineNum">     417</span>                 : </span>
+<span id="L418"><span class="lineNum">     418</span>                 :   struct {</span>
+<span id="L419"><span class="lineNum">     419</span>                 :     std::vector&lt;double&gt;  fict;</span>
+<span id="L420"><span class="lineNum">     420</span>                 :     std::vector&lt;double&gt; vfict;</span>
+<span id="L421"><span class="lineNum">     421</span>                 :     std::vector&lt;double&gt; ffict;</span>
+<span id="L422"><span class="lineNum">     422</span>                 :     double xeta;</span>
+<span id="L423"><span class="lineNum">     423</span>                 :     double veta;</span>
+<span id="L424"><span class="lineNum">     424</span>                 :     double phivs;</span>
+<span id="L425"><span class="lineNum">     425</span>                 :     double work;</span>
+<span id="L426"><span class="lineNum">     426</span>                 :     double weight;</span>
+<span id="L427"><span class="lineNum">     427</span>                 :   } backup;</span>
+<span id="L428"><span class="lineNum">     428</span>                 : </span>
+<span id="L429"><span class="lineNum">     429</span>                 :   std::vector&lt;double&gt; ffict;    ///&lt; current force of each fictitous dynamical variable.</span>
+<span id="L430"><span class="lineNum">     430</span>                 :   std::vector&lt;double&gt; fict_ave; ///&lt; averaged values of each collective variable.</span>
+<span id="L431"><span class="lineNum">     431</span>                 : </span>
+<span id="L432"><span class="lineNum">     432</span>                 :   std::vector&lt;Value*&gt;  fictValue; ///&lt; pointers to fictitious dynamical variables</span>
+<span id="L433"><span class="lineNum">     433</span>                 :   std::vector&lt;Value*&gt; vfictValue; ///&lt; pointers to velocity of fictitious dynamical variables</span>
+<span id="L434"><span class="lineNum">     434</span>                 : </span>
+<span id="L435"><span class="lineNum">     435</span>                 : public:</span>
+<span id="L436"><span class="lineNum">     436</span>                 :   static void registerKeywords(Keywords&amp; keys);</span>
+<span id="L437"><span class="lineNum">     437</span>                 : </span>
+<span id="L438"><span class="lineNum">     438</span>                 :   explicit LogMFD(const ActionOptions&amp;);</span>
+<span id="L439"><span class="lineNum">     439</span> <a href="#L664" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          81 :   bool hasCheckpointState() const override {</span></span>
+<span id="L440"><span class="lineNum">     440</span> <span class="tlaGNC">             81 :     return true;</span></span>
+<span id="L441"><span class="lineNum">     441</span>                 :   }</span>
+<span id="L442"><span class="lineNum">     442</span>                 :   void writeCheckpoint(CheckpointWriter&amp; w) override;</span>
+<span id="L443"><span class="lineNum">     443</span>                 :   void readCheckpoint(CheckpointReader&amp; r) override;</span>
+<span id="L444"><span class="lineNum">     444</span>                 :   void calculate() override;</span>
+<span id="L445"><span class="lineNum">     445</span>                 :   void update() override;</span>
+<span id="L446"><span class="lineNum">     446</span>                 :   void updateNVE();</span>
+<span id="L447"><span class="lineNum">     447</span>                 :   void updateNVT();</span>
+<span id="L448"><span class="lineNum">     448</span>                 :   void updateVS();</span>
+<span id="L449"><span class="lineNum">     449</span>                 :   void updateWork();</span>
+<span id="L450"><span class="lineNum">     450</span>                 :   void calcMeanForce();</span>
+<span id="L451"><span class="lineNum">     451</span>                 :   double calcEkin();</span>
+<span id="L452"><span class="lineNum">     452</span>                 :   double calcFlog();</span>
+<span id="L453"><span class="lineNum">     453</span>                 :   double calcClog();</span>
+<span id="L454"><span class="lineNum">     454</span>                 : </span>
+<span id="L455"><span class="lineNum">     455</span>                 : private:</span>
+<span id="L456"><span class="lineNum">     456</span>                 :   double sgn( double x ) {</span>
+<span id="L457"><span class="lineNum">     457</span> <span class="tlaGNC">            942 :     return x&gt;0.0 ? 1.0 : x&lt;0.0 ? -1.0 : 0.0;</span></span>
+<span id="L458"><span class="lineNum">     458</span>                 :   }</span>
+<span id="L459"><span class="lineNum">     459</span>                 : };</span>
+<span id="L460"><span class="lineNum">     460</span>                 : </span>
+<span id="L461"><span class="lineNum">     461</span>                 : PLUMED_REGISTER_ACTION(LogMFD,&quot;LOGMFD&quot;)</span>
+<span id="L462"><span class="lineNum">     462</span>                 : </span>
+<span id="L463"><span class="lineNum">     463</span>                 : /**</span>
+<span id="L464"><span class="lineNum">     464</span>                 :    \brief instruction of parameters for Plumed manual.</span>
+<span id="L465"><span class="lineNum">     465</span>                 : */</span>
+<span id="L466"><span class="lineNum">     466</span> <span class="tlaGNC">             55 : void LogMFD::registerKeywords(Keywords&amp; keys) {</span></span>
+<span id="L467"><span class="lineNum">     467</span> <span class="tlaGNC">             55 :   Bias::registerKeywords(keys);</span></span>
+<span id="L468"><span class="lineNum">     468</span> <span class="tlaGNC">             55 :   keys.add(&quot;compulsory&quot;,&quot;INTERVAL&quot;,</span></span>
+<span id="L469"><span class="lineNum">     469</span>                 :            &quot;Period of MD steps (N_m) to update fictitious dynamical variables.&quot; );</span>
+<span id="L470"><span class="lineNum">     470</span> <span class="tlaGNC">             55 :   keys.add(&quot;compulsory&quot;,&quot;DELTA_T&quot;,</span></span>
+<span id="L471"><span class="lineNum">     471</span>                 :            &quot;Time step for the fictitious dynamical variables (DELTA_T=1 often works).&quot; );</span>
+<span id="L472"><span class="lineNum">     472</span> <span class="tlaGNC">             55 :   keys.add(&quot;compulsory&quot;,&quot;THERMOSTAT&quot;,</span></span>
+<span id="L473"><span class="lineNum">     473</span>                 :            &quot;Type of thermostat for the fictitious dynamical variables. NVE, NVT, VS are available.&quot; );</span>
+<span id="L474"><span class="lineNum">     474</span> <span class="tlaGNC">             55 :   keys.add(&quot;optional&quot;,&quot;TEMP&quot;,</span></span>
+<span id="L475"><span class="lineNum">     475</span>                 :            &quot;Target temperature for the fictitious dynamical variables in LogMFD/PD. &quot;</span>
+<span id="L476"><span class="lineNum">     476</span>                 :            &quot;It is recommended to set TEMP to be the same as &quot;</span>
+<span id="L477"><span class="lineNum">     477</span>                 :            &quot;the temperature of the MD system in any thermostated LogMFD/PD run. &quot;</span>
+<span id="L478"><span class="lineNum">     478</span>                 :            &quot;If not provided, it will be taken from the temperature of the MD system (Gromacs only).&quot; );</span>
+<span id="L479"><span class="lineNum">     479</span>                 : </span>
+<span id="L480"><span class="lineNum">     480</span> <span class="tlaGNC">             55 :   keys.add(&quot;optional&quot;,&quot;TAMD&quot;,</span></span>
+<span id="L481"><span class="lineNum">     481</span>                 :            &quot;When TAMD=1, TAMD/d-AFED calculations can be performed instead of LogMFD. Otherwise, the LogMFD protocol is switched on (default).&quot; );</span>
+<span id="L482"><span class="lineNum">     482</span>                 : </span>
+<span id="L483"><span class="lineNum">     483</span> <span class="tlaGNC">             55 :   keys.add(&quot;optional&quot;,&quot;ALPHA&quot;,</span></span>
+<span id="L484"><span class="lineNum">     484</span>                 :            &quot;Alpha parameter for LogMFD. &quot;</span>
+<span id="L485"><span class="lineNum">     485</span>                 :            &quot;If not provided or provided as 0, it will be taken as 1/gamma. &quot;</span>
+<span id="L486"><span class="lineNum">     486</span>                 :            &quot;If gamma is also not provided, Alpha is set as 4, which is a sensible value when the unit of kcal/mol is used.&quot; );</span>
+<span id="L487"><span class="lineNum">     487</span> <span class="tlaGNC">             55 :   keys.add(&quot;optional&quot;,&quot;GAMMA&quot;,</span></span>
+<span id="L488"><span class="lineNum">     488</span>                 :            &quot;Gamma parameter for LogMFD. &quot;</span>
+<span id="L489"><span class="lineNum">     489</span>                 :            &quot;If not provided or provided as 0, it will be taken as 1/alpha. &quot;</span>
+<span id="L490"><span class="lineNum">     490</span>                 :            &quot;If alpha is also not provided, Gamma is set as 0.25, which is a sensible value when the unit of kcal/mol is used.&quot; );</span>
+<span id="L491"><span class="lineNum">     491</span> <span class="tlaGNC">             55 :   keys.add(&quot;compulsory&quot;,&quot;KAPPA&quot;,</span></span>
+<span id="L492"><span class="lineNum">     492</span>                 :            &quot;Spring constant of the harmonic restraining potential.&quot; );</span>
+<span id="L493"><span class="lineNum">     493</span>                 : </span>
+<span id="L494"><span class="lineNum">     494</span> <span class="tlaGNC">             55 :   keys.add(&quot;compulsory&quot;,&quot;FICT_MAX&quot;,</span></span>
+<span id="L495"><span class="lineNum">     495</span>                 :            &quot;Maximum values reachable for the fictitious dynamical variables. The variables will elastically bounce back at the boundary (mirror boundary).&quot; );</span>
+<span id="L496"><span class="lineNum">     496</span> <span class="tlaGNC">             55 :   keys.add(&quot;compulsory&quot;,&quot;FICT_MIN&quot;,</span></span>
+<span id="L497"><span class="lineNum">     497</span>                 :            &quot;Minimum values reachable for the fictitious dynamical variables. The variables will elastically bounce back at the boundary (mirror boundary).&quot; );</span>
+<span id="L498"><span class="lineNum">     498</span>                 : </span>
+<span id="L499"><span class="lineNum">     499</span> <span class="tlaGNC">             55 :   keys.add(&quot;optional&quot;,&quot;FICT&quot;,</span></span>
+<span id="L500"><span class="lineNum">     500</span>                 :            &quot;The initial values of the fictitious dynamical variables. &quot;</span>
+<span id="L501"><span class="lineNum">     501</span>                 :            &quot;If not provided, they are set equal to their corresponding CVs for the initial atomic configuration.&quot; );</span>
+<span id="L502"><span class="lineNum">     502</span> <span class="tlaGNC">             55 :   keys.add(&quot;optional&quot;,&quot;VFICT&quot;,</span></span>
+<span id="L503"><span class="lineNum">     503</span>                 :            &quot;The initial velocities of the fictitious dynamical variables. &quot;</span>
+<span id="L504"><span class="lineNum">     504</span>                 :            &quot;If not provided, they will be taken as 0. &quot;</span>
+<span id="L505"><span class="lineNum">     505</span>                 :            &quot;If THERMOSTAT=VS, they are instead automatically adjusted according to TEMP. &quot;  );</span>
+<span id="L506"><span class="lineNum">     506</span> <span class="tlaGNC">             55 :   keys.add(&quot;optional&quot;,&quot;MFICT&quot;,</span></span>
+<span id="L507"><span class="lineNum">     507</span>                 :            &quot;Masses of each fictitious dynamical variable. &quot;</span>
+<span id="L508"><span class="lineNum">     508</span>                 :            &quot;If not provided, they will be taken as 10000.&quot; );</span>
+<span id="L509"><span class="lineNum">     509</span>                 : </span>
+<span id="L510"><span class="lineNum">     510</span> <span class="tlaGNC">             55 :   keys.add(&quot;optional&quot;,&quot;XETA&quot;,</span></span>
+<span id="L511"><span class="lineNum">     511</span>                 :            &quot;The initial eta variable of the Nose-Hoover thermostat &quot;</span>
+<span id="L512"><span class="lineNum">     512</span>                 :            &quot;for the fictitious dynamical variables. &quot;</span>
+<span id="L513"><span class="lineNum">     513</span>                 :            &quot;If not provided, it will be taken as 0.&quot; );</span>
+<span id="L514"><span class="lineNum">     514</span> <span class="tlaGNC">             55 :   keys.add(&quot;optional&quot;,&quot;VETA&quot;,</span></span>
+<span id="L515"><span class="lineNum">     515</span>                 :            &quot;The initial velocity of eta variable. &quot;</span>
+<span id="L516"><span class="lineNum">     516</span>                 :            &quot;If not provided, it will be taken as 0.&quot; );</span>
+<span id="L517"><span class="lineNum">     517</span> <span class="tlaGNC">             55 :   keys.add(&quot;optional&quot;,&quot;META&quot;,</span></span>
+<span id="L518"><span class="lineNum">     518</span>                 :            &quot;Mass of eta variable. &quot;</span>
+<span id="L519"><span class="lineNum">     519</span>                 :            &quot;If not provided, it will be taken as N*kb*T*100*100.&quot; );</span>
+<span id="L520"><span class="lineNum">     520</span>                 : </span>
+<span id="L521"><span class="lineNum">     521</span> <span class="tlaGNC">             55 :   keys.add(&quot;compulsory&quot;,&quot;FLOG&quot;,</span></span>
+<span id="L522"><span class="lineNum">     522</span>                 :            &quot;The initial free energy value in the LogMFD/PD run.&quot;</span>
+<span id="L523"><span class="lineNum">     523</span>                 :            &quot;The origin of the free energy profile is adjusted by FLOG to &quot;</span>
+<span id="L524"><span class="lineNum">     524</span>                 :            &quot;realize F({X}(t)) &gt; 0 at any X(t), &quot;</span>
+<span id="L525"><span class="lineNum">     525</span>                 :            &quot;resulting in enhanced barrier-crossing. &quot;</span>
+<span id="L526"><span class="lineNum">     526</span>                 :            &quot;(The value of H_log is automatically &quot;</span>
+<span id="L527"><span class="lineNum">     527</span>                 :            &quot;set according to FLOG). &quot;</span>
+<span id="L528"><span class="lineNum">     528</span>                 :            &quot;In fact, F({X}(t)) is correctly &quot;</span>
+<span id="L529"><span class="lineNum">     529</span>                 :            &quot;estimated in PLUMED even when F({X}(t)) &lt; 0 in &quot;</span>
+<span id="L530"><span class="lineNum">     530</span>                 :            &quot;the LogMFD/PD run.&quot; );</span>
+<span id="L531"><span class="lineNum">     531</span>                 : </span>
+<span id="L532"><span class="lineNum">     532</span> <span class="tlaGNC">             55 :   keys.add(&quot;optional&quot;,&quot;WORK&quot;,</span></span>
+<span id="L533"><span class="lineNum">     533</span>                 :            &quot;The initial value of the work done by fictitious dynamical &quot;</span>
+<span id="L534"><span class="lineNum">     534</span>                 :            &quot;variables in each replica. &quot;</span>
+<span id="L535"><span class="lineNum">     535</span>                 :            &quot;If not provided, it will be taken as 0.&quot;);</span>
+<span id="L536"><span class="lineNum">     536</span>                 : </span>
+<span id="L537"><span class="lineNum">     537</span> <span class="tlaGNC">             55 :   keys.add(&quot;optional&quot;,&quot;TEMPPD&quot;,</span></span>
+<span id="L538"><span class="lineNum">     538</span>                 :            &quot;Temperature of the Boltzmann factor in the Jarzynski weight in LogPD (Gromacs only). &quot;</span>
+<span id="L539"><span class="lineNum">     539</span>                 :            &quot;TEMPPD should be the same as the &quot;</span>
+<span id="L540"><span class="lineNum">     540</span>                 :            &quot;temperature of the MD system, while TEMP may be (in principle) different from it. &quot;</span>
+<span id="L541"><span class="lineNum">     541</span>                 :            &quot;If not provided, TEMPPD is set to be the same value as TEMP.&quot; );</span>
+<span id="L542"><span class="lineNum">     542</span>                 : </span>
+<span id="L543"><span class="lineNum">     543</span> <span class="tlaGNC">            110 :   keys.addOutputComponent(&quot;_fict&quot;,&quot;default&quot;,&quot;scalar&quot;,</span></span>
+<span id="L544"><span class="lineNum">     544</span>                 :                           &quot;For example, the fictitious collective variable for LogMFD is specified as &quot;</span>
+<span id="L545"><span class="lineNum">     545</span>                 :                           &quot;ARG=dist12 and LABEL=logmfd in LOGMFD section in Plumed input file, &quot;</span>
+<span id="L546"><span class="lineNum">     546</span>                 :                           &quot;the associated fictitious dynamical variable can be specified as &quot;</span>
+<span id="L547"><span class="lineNum">     547</span>                 :                           &quot;PRINT ARG=dist12,logmfd.dist12_fict FILE=COLVAR&quot;);</span>
+<span id="L548"><span class="lineNum">     548</span> <span class="tlaGNC">            110 :   keys.addOutputComponent(&quot;_vfict&quot;,&quot;default&quot;,&quot;scalar&quot;,</span></span>
+<span id="L549"><span class="lineNum">     549</span>                 :                           &quot;For example, the fictitious collective variable for LogMFD is specified as &quot;</span>
+<span id="L550"><span class="lineNum">     550</span>                 :                           &quot;ARG=dist12 and LABEL=logmfd in LOGMFD section in Plumed input file, the &quot;</span>
+<span id="L551"><span class="lineNum">     551</span>                 :                           &quot;velocity of the associated fictitious dynamical variable can be specified as &quot;</span>
+<span id="L552"><span class="lineNum">     552</span>                 :                           &quot;PRINT ARG=dist12,logmfd.dist12_vfict FILE=COLVAR&quot;);</span>
+<span id="L553"><span class="lineNum">     553</span> <span class="tlaGNC">             55 :   keys.addDOI(&quot;10.1021/jp805039u&quot;);</span></span>
+<span id="L554"><span class="lineNum">     554</span> <span class="tlaGNC">             55 :   keys.addDOI(&quot;10.1016/j.cplett.2006.05.062&quot;);</span></span>
+<span id="L555"><span class="lineNum">     555</span> <span class="tlaGNC">             55 :   keys.addDOI(&quot;10.1103/PhysRevE.85.066702&quot;);</span></span>
+<span id="L556"><span class="lineNum">     556</span> <span class="tlaGNC">             55 :   keys.addDOI(&quot;10.1021/acs.jctc.7b00252&quot;);</span></span>
+<span id="L557"><span class="lineNum">     557</span> <span class="tlaGNC">             55 :   keys.addDOI(&quot;10.1016/j.cplett.2018.07.011&quot;);</span></span>
+<span id="L558"><span class="lineNum">     558</span> <span class="tlaGNC">             55 : }</span></span>
+<span id="L559"><span class="lineNum">     559</span>                 : </span>
+<span id="L560"><span class="lineNum">     560</span>                 : </span>
+<span id="L561"><span class="lineNum">     561</span>                 : /**</span>
+<span id="L562"><span class="lineNum">     562</span>                 :    \brief constructor of LogMFD class</span>
+<span id="L563"><span class="lineNum">     563</span>                 :    \details This constructor initializes all parameters and variables,</span>
+<span id="L564"><span class="lineNum">     564</span>                 :    reads input file and set value of parameters and initial value of variables,</span>
+<span id="L565"><span class="lineNum">     565</span>                 :    and writes messages as Plumed log.</span>
+<span id="L566"><span class="lineNum">     566</span>                 : */</span>
+<span id="L567"><span class="lineNum">     567</span> <span class="tlaGNC">             34 : LogMFD::LogMFD( const ActionOptions&amp; ao ):</span></span>
+<span id="L568"><span class="lineNum">     568</span>                 :   PLUMED_BIAS_INIT(ao),</span>
+<span id="L569"><span class="lineNum">     569</span> <span class="tlaGNC">             34 :   firsttime(true),</span></span>
+<span id="L570"><span class="lineNum">     570</span> <span class="tlaGNC">             34 :   step_initial(0),</span></span>
+<span id="L571"><span class="lineNum">     571</span> <span class="tlaGNC">             34 :   interval(10),</span></span>
+<span id="L572"><span class="lineNum">     572</span> <span class="tlaGNC">             34 :   delta_t(1.0),</span></span>
+<span id="L573"><span class="lineNum">     573</span> <span class="tlaGNC">             69 :   thermostat(&quot;NVE&quot;),</span></span>
+<span id="L574"><span class="lineNum">     574</span> <span class="tlaGNC">             34 :   kbt(-1.0),</span></span>
+<span id="L575"><span class="lineNum">     575</span> <span class="tlaGNC">             34 :   kbtpd(-1.0),</span></span>
+<span id="L576"><span class="lineNum">     576</span> <span class="tlaGNC">             34 :   TAMD(0),</span></span>
+<span id="L577"><span class="lineNum">     577</span> <span class="tlaGNC">             34 :   alpha(0.0),</span></span>
+<span id="L578"><span class="lineNum">     578</span> <span class="tlaGNC">             34 :   gamma(0.0),</span></span>
+<span id="L579"><span class="lineNum">     579</span> <span class="tlaGNC">             35 :   kappa(getNumberOfArguments(),0.0),</span></span>
+<span id="L580"><span class="lineNum">     580</span> <span class="tlaGNC">             35 :   fict_max(getNumberOfArguments(),0.0),</span></span>
+<span id="L581"><span class="lineNum">     581</span> <span class="tlaGNC">             35 :   fict_min(getNumberOfArguments(),0.0),</span></span>
+<span id="L582"><span class="lineNum">     582</span> <span class="tlaGNC">             35 :   fict (getNumberOfArguments(),-999.0), // -999 means no initial values given in plumed.dat</span></span>
+<span id="L583"><span class="lineNum">     583</span> <span class="tlaGNC">             35 :   vfict(getNumberOfArguments(),0.0),</span></span>
+<span id="L584"><span class="lineNum">     584</span> <span class="tlaGNC">             35 :   mfict(getNumberOfArguments(),10000.0),</span></span>
+<span id="L585"><span class="lineNum">     585</span> <span class="tlaGNC">             34 :   xeta(0.0),</span></span>
+<span id="L586"><span class="lineNum">     586</span> <span class="tlaGNC">             34 :   veta(0.0),</span></span>
+<span id="L587"><span class="lineNum">     587</span> <span class="tlaGNC">             34 :   meta(0.0),</span></span>
+<span id="L588"><span class="lineNum">     588</span> <span class="tlaGNC">             34 :   phivs(0.0),</span></span>
+<span id="L589"><span class="lineNum">     589</span> <span class="tlaGNC">             34 :   work(0.0),</span></span>
+<span id="L590"><span class="lineNum">     590</span> <span class="tlaGNC">             34 :   weight(0.0),</span></span>
+<span id="L591"><span class="lineNum">     591</span> <span class="tlaGNC">             34 :   flog(0.0),</span></span>
+<span id="L592"><span class="lineNum">     592</span> <span class="tlaGNC">             34 :   hlog(0.0),</span></span>
+<span id="L593"><span class="lineNum">     593</span> <span class="tlaGNC">             34 :   ffict(getNumberOfArguments(),0.0),</span></span>
+<span id="L594"><span class="lineNum">     594</span> <span class="tlaGNC">             35 :   fict_ave(getNumberOfArguments(),0.0),</span></span>
+<span id="L595"><span class="lineNum">     595</span> <span class="tlaGNC">             35 :   fictValue(getNumberOfArguments(),NULL),</span></span>
+<span id="L596"><span class="lineNum">     596</span> <span class="tlaGNC">             69 :   vfictValue(getNumberOfArguments(),NULL) {</span></span>
+<span id="L597"><span class="lineNum">     597</span> <span class="tlaGNC">             34 :   backup.fict.resize(getNumberOfArguments(),0.0);</span></span>
+<span id="L598"><span class="lineNum">     598</span> <span class="tlaGNC">             34 :   backup.vfict.resize(getNumberOfArguments(),0.0);</span></span>
+<span id="L599"><span class="lineNum">     599</span> <span class="tlaGNC">             34 :   backup.ffict.resize(getNumberOfArguments(),0.0);</span></span>
+<span id="L600"><span class="lineNum">     600</span> <span class="tlaGNC">             34 :   backup.xeta = 0.0;</span></span>
+<span id="L601"><span class="lineNum">     601</span> <span class="tlaGNC">             34 :   backup.veta = 0.0;</span></span>
+<span id="L602"><span class="lineNum">     602</span> <span class="tlaGNC">             34 :   backup.phivs = 0.0;</span></span>
+<span id="L603"><span class="lineNum">     603</span> <span class="tlaGNC">             34 :   backup.work = 0.0;</span></span>
+<span id="L604"><span class="lineNum">     604</span> <span class="tlaGNC">             34 :   backup.weight = 0.0;</span></span>
+<span id="L605"><span class="lineNum">     605</span>                 : </span>
+<span id="L606"><span class="lineNum">     606</span> <span class="tlaGNC">             34 :   parse(&quot;INTERVAL&quot;,interval);</span></span>
+<span id="L607"><span class="lineNum">     607</span> <span class="tlaGNC">             34 :   if( interval&lt;=0 ) {</span></span>
+<span id="L608"><span class="lineNum">     608</span> <span class="tlaGNC">              1 :     error(&quot;INTERVAL must be positive&quot;);</span></span>
+<span id="L609"><span class="lineNum">     609</span>                 :   }</span>
+<span id="L610"><span class="lineNum">     610</span> <span class="tlaGNC">             33 :   parse(&quot;DELTA_T&quot;,delta_t);</span></span>
+<span id="L611"><span class="lineNum">     611</span> <span class="tlaGNC">             33 :   parse(&quot;THERMOSTAT&quot;,thermostat);</span></span>
+<span id="L612"><span class="lineNum">     612</span> <span class="tlaGNC">             33 :   kbt = getkBT(); // read as temperature</span></span>
+<span id="L613"><span class="lineNum">     613</span> <span class="tlaGNC">             33 :   parse(&quot;TEMPPD&quot;,kbtpd); // read as temperature</span></span>
+<span id="L614"><span class="lineNum">     614</span>                 : </span>
+<span id="L615"><span class="lineNum">     615</span> <span class="tlaGNC">             33 :   parse(&quot;TAMD&quot;,TAMD);</span></span>
+<span id="L616"><span class="lineNum">     616</span> <span class="tlaGNC">             33 :   parse(&quot;ALPHA&quot;,alpha);</span></span>
+<span id="L617"><span class="lineNum">     617</span> <span class="tlaGNC">             33 :   parse(&quot;GAMMA&quot;,gamma);</span></span>
+<span id="L618"><span class="lineNum">     618</span> <span class="tlaGNC">             33 :   parseVector(&quot;KAPPA&quot;,kappa);</span></span>
+<span id="L619"><span class="lineNum">     619</span>                 : </span>
+<span id="L620"><span class="lineNum">     620</span> <span class="tlaGNC">             33 :   parseVector(&quot;FICT_MAX&quot;,fict_max);</span></span>
+<span id="L621"><span class="lineNum">     621</span> <span class="tlaGNC">             33 :   parseVector(&quot;FICT_MIN&quot;,fict_min);</span></span>
+<span id="L622"><span class="lineNum">     622</span>                 : </span>
+<span id="L623"><span class="lineNum">     623</span> <span class="tlaGNC">             33 :   parseVector(&quot;FICT&quot;,fict);</span></span>
+<span id="L624"><span class="lineNum">     624</span> <span class="tlaGNC">             33 :   parseVector(&quot;VFICT&quot;,vfict);</span></span>
+<span id="L625"><span class="lineNum">     625</span> <span class="tlaGNC">             66 :   parseVector(&quot;MFICT&quot;,mfict);</span></span>
+<span id="L626"><span class="lineNum">     626</span>                 :   // FICT, VFICT and MFICT are optional, and parseVector empties the vector of an</span>
+<span id="L627"><span class="lineNum">     627</span>                 :   // optional keyword that is absent: put back the defaults.</span>
+<span id="L628"><span class="lineNum">     628</span> <span class="tlaGNC">             33 :   if( fict.empty() ) {</span></span>
+<span id="L629"><span class="lineNum">     629</span> <span class="tlaGNC">             26 :     fict.assign(getNumberOfArguments(),-999.0);</span></span>
+<span id="L630"><span class="lineNum">     630</span>                 :   }</span>
+<span id="L631"><span class="lineNum">     631</span> <span class="tlaGNC">             33 :   if( vfict.empty() ) {</span></span>
+<span id="L632"><span class="lineNum">     632</span> <span class="tlaGNC">              8 :     vfict.assign(getNumberOfArguments(),0.0);</span></span>
+<span id="L633"><span class="lineNum">     633</span>                 :   }</span>
+<span id="L634"><span class="lineNum">     634</span> <span class="tlaGNC">             33 :   if( mfict.empty() ) {</span></span>
+<span id="L635"><span class="lineNum">     635</span> <span class="tlaGNC">              2 :     mfict.assign(getNumberOfArguments(),10000.0);</span></span>
+<span id="L636"><span class="lineNum">     636</span>                 :   }</span>
+<span id="L637"><span class="lineNum">     637</span>                 : </span>
+<span id="L638"><span class="lineNum">     638</span> <span class="tlaGNC">             33 :   parse(&quot;XETA&quot;,xeta);</span></span>
+<span id="L639"><span class="lineNum">     639</span> <span class="tlaGNC">             33 :   parse(&quot;VETA&quot;,veta);</span></span>
+<span id="L640"><span class="lineNum">     640</span> <span class="tlaGNC">             33 :   parse(&quot;META&quot;,meta);</span></span>
+<span id="L641"><span class="lineNum">     641</span>                 : </span>
+<span id="L642"><span class="lineNum">     642</span> <span class="tlaGNC">             33 :   parse(&quot;FLOG&quot;,flog);</span></span>
+<span id="L643"><span class="lineNum">     643</span>                 : </span>
+<span id="L644"><span class="lineNum">     644</span>                 :   // read initial value of work for each replica of LogPD.</span>
+<span id="L645"><span class="lineNum">     645</span>                 :   // multi_sim_comm is only valid on the first process of each replica (see Action::multi_sim_comm),</span>
+<span id="L646"><span class="lineNum">     646</span>                 :   // so the number of replicas and the replica index are taken from getNumberOfReplicas()</span>
+<span id="L647"><span class="lineNum">     647</span>                 :   // and getReplicaIndex(), which are correct on every process.</span>
+<span id="L648"><span class="lineNum">     648</span> <span class="tlaGNC">             33 :   if( getNumberOfReplicas()&gt;1 ) {</span></span>
+<span id="L649"><span class="lineNum">     649</span> <span class="tlaGNC">             15 :     vector&lt;double&gt; vwork(getNumberOfReplicas(),0.0);</span></span>
+<span id="L650"><span class="lineNum">     650</span> <span class="tlaGNC">             28 :     parseVector(&quot;WORK&quot;,vwork);</span></span>
+<span id="L651"><span class="lineNum">     651</span>                 :     // WORK is optional and defaults to 0: parseVector empties vwork if it is absent</span>
+<span id="L652"><span class="lineNum">     652</span> <span class="tlaGNC">             14 :     if( vwork.empty() ) {</span></span>
+<span id="L653"><span class="lineNum">     653</span> <span class="tlaGNC">              6 :       vwork.assign(getNumberOfReplicas(),0.0);</span></span>
+<span id="L654"><span class="lineNum">     654</span>                 :     }</span>
+<span id="L655"><span class="lineNum">     655</span>                 :     // initial work of this replica</span>
+<span id="L656"><span class="lineNum">     656</span> <span class="tlaGNC">             14 :     work = vwork[getReplicaIndex()];</span></span>
+<span id="L657"><span class="lineNum">     657</span>                 :   } else {</span>
+<span id="L658"><span class="lineNum">     658</span> <span class="tlaGNC">             19 :     work = 0.0;</span></span>
+<span id="L659"><span class="lineNum">     659</span>                 :   }</span>
+<span id="L660"><span class="lineNum">     660</span>                 : </span>
+<span id="L661"><span class="lineNum">     661</span> <span class="tlaGNC">             33 :   if( kbtpd&gt;=0.0 ) {</span></span>
+<span id="L662"><span class="lineNum">     662</span> <a href="#L677" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     kbtpd *= getKBoltzmann();</span></span>
+<span id="L663"><span class="lineNum">     663</span>                 :   } else {</span>
+<span id="L664"><span class="lineNum">     664</span> <a href="#L681" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          33 :     kbtpd = kbt;</span></span>
+<span id="L665"><span class="lineNum">     665</span>                 :   }</span>
+<span id="L666"><span class="lineNum">     666</span>                 : </span>
+<span id="L667"><span class="lineNum">     667</span> <span class="tlaGNC">             33 :   if( meta == 0.0 ) {</span></span>
+<span id="L668"><span class="lineNum">     668</span> <span class="tlaGNC">             32 :     const double nkt = getNumberOfArguments()*kbt;</span></span>
+<span id="L669"><span class="lineNum">     669</span> <span class="tlaGNC">             32 :     meta = nkt*100.0*100.0;</span></span>
+<span id="L670"><span class="lineNum">     670</span>                 :   }</span>
+<span id="L671"><span class="lineNum">     671</span>                 : </span>
+<span id="L672"><span class="lineNum">     672</span> <span class="tlaGNC">             33 :   if(alpha == 0.0 &amp;&amp; gamma == 0.0) {</span></span>
+<span id="L673"><span class="lineNum">     673</span> <span class="tlaGNC">             26 :     alpha = 4.0;</span></span>
+<span id="L674"><span class="lineNum">     674</span> <span class="tlaGNC">             26 :     gamma = 1 / alpha;</span></span>
+<span id="L675"><span class="lineNum">     675</span> <span class="tlaGNC">              7 :   } else if(alpha != 0.0 &amp;&amp; gamma == 0.0) {</span></span>
+<span id="L676"><span class="lineNum">     676</span> <span class="tlaGNC">              7 :     gamma = 1 / alpha;</span></span>
+<span id="L677"><span class="lineNum">     677</span> <a href="#L686" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :   } else if(alpha == 0.0 &amp;&amp; gamma != 0.0) {</span></span>
+<span id="L678"><span class="lineNum">     678</span> <span class="tlaUNC">              0 :     alpha = 1 / gamma;</span></span>
+<span id="L679"><span class="lineNum">     679</span>                 :   }</span>
+<span id="L680"><span class="lineNum">     680</span>                 : </span>
+<span id="L681"><span class="lineNum">     681</span> <a href="#L688" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          33 :   checkRead();</span></span>
+<span id="L682"><span class="lineNum">     682</span>                 : </span>
+<span id="L683"><span class="lineNum">     683</span>                 :   // output messaages to Plumed's log file</span>
+<span id="L684"><span class="lineNum">     684</span> <span class="tlaGNC">             33 :   if( getNumberOfReplicas()&gt;1 ) {</span></span>
+<span id="L685"><span class="lineNum">     685</span> <span class="tlaGNC">             14 :     if( TAMD ) {</span></span>
+<span id="L686"><span class="lineNum">     686</span> <a href="#L693" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       log.printf(&quot;TAMD-PD, replica parallel of TAMD, no logarithmic flattening.\n&quot;);</span></span>
+<span id="L687"><span class="lineNum">     687</span>                 :     } else {</span>
+<span id="L688"><span class="lineNum">     688</span> <a href="#L695" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          14 :       log.printf(&quot;LogPD, replica parallel of LogMFD.\n&quot;);</span></span>
+<span id="L689"><span class="lineNum">     689</span>                 :     }</span>
+<span id="L690"><span class="lineNum">     690</span> <span class="tlaGNC">             14 :     log.printf(&quot;number of replica : %d.\n&quot;, getNumberOfReplicas() );</span></span>
+<span id="L691"><span class="lineNum">     691</span>                 :   } else {</span>
+<span id="L692"><span class="lineNum">     692</span> <span class="tlaGNC">             19 :     if( TAMD ) {</span></span>
+<span id="L693"><span class="lineNum">     693</span> <a href="#L768" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       log.printf(&quot;TAMD, no logarithmic flattening.\n&quot;);</span></span>
+<span id="L694"><span class="lineNum">     694</span>                 :     } else {</span>
+<span id="L695"><span class="lineNum">     695</span> <a href="#L771" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          19 :       log.printf(&quot;LogMFD, logarithmic flattening.\n&quot;);</span></span>
+<span id="L696"><span class="lineNum">     696</span>                 :     }</span>
+<span id="L697"><span class="lineNum">     697</span>                 :   }</span>
+<span id="L698"><span class="lineNum">     698</span>                 : </span>
+<span id="L699"><span class="lineNum">     699</span> <span class="tlaGNC">             33 :   log.printf(&quot;  with harmonic force constant      &quot;);</span></span>
+<span id="L700"><span class="lineNum">     700</span> <span class="tlaGNC">             92 :   for(unsigned i=0; i&lt;kappa.size(); i++) {</span></span>
+<span id="L701"><span class="lineNum">     701</span> <span class="tlaGNC">             59 :     log.printf(&quot; %f&quot;,kappa[i]);</span></span>
+<span id="L702"><span class="lineNum">     702</span>                 :   }</span>
+<span id="L703"><span class="lineNum">     703</span> <span class="tlaGNC">             33 :   log.printf(&quot;\n&quot;);</span></span>
+<span id="L704"><span class="lineNum">     704</span>                 : </span>
+<span id="L705"><span class="lineNum">     705</span> <span class="tlaGNC">             33 :   log.printf(&quot;  with interval of cv(ideal) update &quot;);</span></span>
+<span id="L706"><span class="lineNum">     706</span> <span class="tlaGNC">             33 :   log.printf(&quot; %d&quot;, interval);</span></span>
+<span id="L707"><span class="lineNum">     707</span> <span class="tlaGNC">             33 :   log.printf(&quot;\n&quot;);</span></span>
+<span id="L708"><span class="lineNum">     708</span>                 : </span>
+<span id="L709"><span class="lineNum">     709</span> <span class="tlaGNC">             33 :   log.printf(&quot;  with time step of cv(ideal) update &quot;);</span></span>
+<span id="L710"><span class="lineNum">     710</span> <span class="tlaGNC">             33 :   log.printf(&quot; %f&quot;, delta_t);</span></span>
+<span id="L711"><span class="lineNum">     711</span> <span class="tlaGNC">             33 :   log.printf(&quot;\n&quot;);</span></span>
+<span id="L712"><span class="lineNum">     712</span>                 : </span>
+<span id="L713"><span class="lineNum">     713</span> <span class="tlaGNC">             33 :   if( !TAMD ) {</span></span>
+<span id="L714"><span class="lineNum">     714</span> <span class="tlaGNC">             33 :     log.printf(&quot;  with alpha, gamma                 &quot;);</span></span>
+<span id="L715"><span class="lineNum">     715</span> <span class="tlaGNC">             33 :     log.printf(&quot; %f %f&quot;, alpha, gamma);</span></span>
+<span id="L716"><span class="lineNum">     716</span> <span class="tlaGNC">             33 :     log.printf(&quot;\n&quot;);</span></span>
+<span id="L717"><span class="lineNum">     717</span>                 :   }</span>
+<span id="L718"><span class="lineNum">     718</span>                 : </span>
+<span id="L719"><span class="lineNum">     719</span> <span class="tlaGNC">             33 :   log.printf(&quot;  with Thermostat for cv(ideal)     &quot;);</span></span>
+<span id="L720"><span class="lineNum">     720</span> <span class="tlaGNC">             33 :   log.printf(&quot; %s&quot;, thermostat.c_str());</span></span>
+<span id="L721"><span class="lineNum">     721</span> <span class="tlaGNC">             33 :   log.printf(&quot;\n&quot;);</span></span>
+<span id="L722"><span class="lineNum">     722</span>                 : </span>
+<span id="L723"><span class="lineNum">     723</span> <span class="tlaGNC">             33 :   log.printf(&quot;  with initial free energy          &quot;);</span></span>
+<span id="L724"><span class="lineNum">     724</span> <span class="tlaGNC">             33 :   log.printf(&quot; %f&quot;, flog);</span></span>
+<span id="L725"><span class="lineNum">     725</span> <span class="tlaGNC">             33 :   log.printf(&quot;\n&quot;);</span></span>
+<span id="L726"><span class="lineNum">     726</span>                 : </span>
+<span id="L727"><span class="lineNum">     727</span> <span class="tlaGNC">             33 :   log.printf(&quot;  with mass of cv(ideal)&quot;);</span></span>
+<span id="L728"><span class="lineNum">     728</span> <span class="tlaGNC">             92 :   for(unsigned i=0; i&lt;mfict.size(); i++) {</span></span>
+<span id="L729"><span class="lineNum">     729</span> <span class="tlaGNC">             59 :     log.printf(&quot; %f&quot;, mfict[i]);</span></span>
+<span id="L730"><span class="lineNum">     730</span>                 :   }</span>
+<span id="L731"><span class="lineNum">     731</span> <span class="tlaGNC">             33 :   log.printf(&quot;\n&quot;);</span></span>
+<span id="L732"><span class="lineNum">     732</span>                 : </span>
+<span id="L733"><span class="lineNum">     733</span> <span class="tlaGNC">             33 :   log.printf(&quot;  with initial value of cv(ideal)&quot;);</span></span>
+<span id="L734"><span class="lineNum">     734</span> <span class="tlaGNC">             92 :   for(unsigned i=0; i&lt;fict.size(); i++) {</span></span>
+<span id="L735"><span class="lineNum">     735</span> <span class="tlaGNC">             59 :     log.printf(&quot; %f&quot;, fict[i]);</span></span>
+<span id="L736"><span class="lineNum">     736</span>                 :   }</span>
+<span id="L737"><span class="lineNum">     737</span> <span class="tlaGNC">             33 :   log.printf(&quot;\n&quot;);</span></span>
+<span id="L738"><span class="lineNum">     738</span>                 : </span>
+<span id="L739"><span class="lineNum">     739</span> <span class="tlaGNC">             33 :   log.printf(&quot;  with initial velocity of cv(ideal)&quot;);</span></span>
+<span id="L740"><span class="lineNum">     740</span> <span class="tlaGNC">             92 :   for(unsigned i=0; i&lt;vfict.size(); i++) {</span></span>
+<span id="L741"><span class="lineNum">     741</span> <span class="tlaGNC">             59 :     log.printf(&quot; %f&quot;, vfict[i]);</span></span>
+<span id="L742"><span class="lineNum">     742</span>                 :   }</span>
+<span id="L743"><span class="lineNum">     743</span> <span class="tlaGNC">             33 :   log.printf(&quot;\n&quot;);</span></span>
+<span id="L744"><span class="lineNum">     744</span>                 : </span>
+<span id="L745"><span class="lineNum">     745</span> <span class="tlaGNC">             33 :   log.printf(&quot;  with maximum value of cv(ideal)    &quot;);</span></span>
+<span id="L746"><span class="lineNum">     746</span> <span class="tlaGNC">             92 :   for(unsigned i=0; i&lt;fict_max.size(); i++) {</span></span>
+<span id="L747"><span class="lineNum">     747</span> <span class="tlaGNC">             59 :     log.printf(&quot; %f&quot;,fict_max[i]);</span></span>
+<span id="L748"><span class="lineNum">     748</span>                 :   }</span>
+<span id="L749"><span class="lineNum">     749</span> <span class="tlaGNC">             33 :   log.printf(&quot;\n&quot;);</span></span>
+<span id="L750"><span class="lineNum">     750</span>                 : </span>
+<span id="L751"><span class="lineNum">     751</span> <span class="tlaGNC">             33 :   log.printf(&quot;  with minimum value of cv(ideal)    &quot;);</span></span>
+<span id="L752"><span class="lineNum">     752</span> <span class="tlaGNC">             92 :   for(unsigned i=0; i&lt;fict_min.size(); i++) {</span></span>
+<span id="L753"><span class="lineNum">     753</span> <span class="tlaGNC">             59 :     log.printf(&quot; %f&quot;,fict_min[i]);</span></span>
+<span id="L754"><span class="lineNum">     754</span>                 :   }</span>
+<span id="L755"><span class="lineNum">     755</span> <span class="tlaGNC">             33 :   log.printf(&quot;\n&quot;);</span></span>
+<span id="L756"><span class="lineNum">     756</span>                 : </span>
+<span id="L757"><span class="lineNum">     757</span> <span class="tlaGNC">             33 :   log.printf(&quot;  and kbt                           &quot;);</span></span>
+<span id="L758"><span class="lineNum">     758</span> <span class="tlaGNC">             33 :   log.printf(&quot; %f\n&quot;,kbt);</span></span>
+<span id="L759"><span class="lineNum">     759</span> <span class="tlaGNC">             33 :   log.printf(&quot; kbt for PD %f\n&quot;,kbtpd);</span></span>
+<span id="L760"><span class="lineNum">     760</span>                 : </span>
+<span id="L761"><span class="lineNum">     761</span>                 :   // setup Value* variables</span>
+<span id="L762"><span class="lineNum">     762</span> <span class="tlaGNC">             92 :   for(unsigned i=0; i&lt;getNumberOfArguments(); i++) {</span></span>
+<span id="L763"><span class="lineNum">     763</span> <span class="tlaGNC">             59 :     std::string comp = getPntrToArgument(i)-&gt;getName()+&quot;_fict&quot;;</span></span>
+<span id="L764"><span class="lineNum">     764</span> <span class="tlaGNC">             59 :     addComponentWithDerivatives(comp);</span></span>
+<span id="L765"><span class="lineNum">     765</span>                 : </span>
+<span id="L766"><span class="lineNum">     766</span> <span class="tlaGNC">             59 :     if(getPntrToArgument(i)-&gt;isPeriodic()) {</span></span>
+<span id="L767"><span class="lineNum">     767</span>                 :       std::string a,b;</span>
+<span id="L768"><span class="lineNum">     768</span> <a href="#L837" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       getPntrToArgument(i)-&gt;getDomain(a,b);</span></span>
+<span id="L769"><span class="lineNum">     769</span> <span class="tlaUNC">              0 :       componentIsPeriodic(comp,a,b);</span></span>
+<span id="L770"><span class="lineNum">     770</span>                 :     } else {</span>
+<span id="L771"><span class="lineNum">     771</span> <a href="#L839" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          59 :       componentIsNotPeriodic(comp);</span></span>
+<span id="L772"><span class="lineNum">     772</span>                 :     }</span>
+<span id="L773"><span class="lineNum">     773</span> <span class="tlaGNC">             59 :     fictValue[i] = getPntrToComponent(comp);</span></span>
+<span id="L774"><span class="lineNum">     774</span>                 : </span>
+<span id="L775"><span class="lineNum">     775</span> <span class="tlaGNC">            118 :     comp = getPntrToArgument(i)-&gt;getName()+&quot;_vfict&quot;;</span></span>
+<span id="L776"><span class="lineNum">     776</span> <span class="tlaGNC">             59 :     addComponent(comp);</span></span>
+<span id="L777"><span class="lineNum">     777</span>                 : </span>
+<span id="L778"><span class="lineNum">     778</span> <span class="tlaGNC">             59 :     componentIsNotPeriodic(comp);</span></span>
+<span id="L779"><span class="lineNum">     779</span> <span class="tlaGNC">             59 :     vfictValue[i] = getPntrToComponent(comp);</span></span>
+<span id="L780"><span class="lineNum">     780</span>                 :   }</span>
+<span id="L781"><span class="lineNum">     781</span> <span class="tlaGNC">             36 : }</span></span>
+<span id="L782"><span class="lineNum">     782</span>                 : </span>
+<span id="L783"><span class="lineNum">     783</span>                 : namespace {</span>
+<span id="L784"><span class="lineNum">     784</span>                 : // size of a plain output file (the log files of LogMFD are not OFile, so they are</span>
+<span id="L785"><span class="lineNum">     785</span>                 : // not trimmed by the checkpoint): 0 if it does not exist</span>
+<span id="L786"><span class="lineNum">     786</span> <span class="tlaGNC">            162 : long long fileSizeOrZero(const std::string&amp; name) {</span></span>
+<span id="L787"><span class="lineNum">     787</span>                 :   std::error_code ec;</span>
+<span id="L788"><span class="lineNum">     788</span> <span class="tlaGNC">            324 :   const auto size=std::filesystem::file_size(name,ec);</span></span>
+<span id="L789"><span class="lineNum">     789</span> <span class="tlaGNC">            162 :   return ec ? 0 : static_cast&lt;long long&gt;(size);</span></span>
+<span id="L790"><span class="lineNum">     790</span>                 : }</span>
+<span id="L791"><span class="lineNum">     791</span>                 : // cut a plain output file at the size recorded in the checkpoint</span>
+<span id="L792"><span class="lineNum">     792</span> <span class="tlaGNC">             12 : void cutFile(const std::string&amp; name,long long size) {</span></span>
+<span id="L793"><span class="lineNum">     793</span> <span class="tlaGNC">             12 :   if(fileSizeOrZero(name)&gt;size) {</span></span>
+<span id="L794"><span class="lineNum">     794</span>                 :     std::error_code ec;</span>
+<span id="L795"><span class="lineNum">     795</span> <span class="tlaGNC">             24 :     std::filesystem::resize_file(name,static_cast&lt;std::uintmax_t&gt;(size),ec);</span></span>
+<span id="L796"><span class="lineNum">     796</span>                 :   }</span>
+<span id="L797"><span class="lineNum">     797</span> <span class="tlaGNC">             12 : }</span></span>
+<span id="L798"><span class="lineNum">     798</span>                 : }</span>
+<span id="L799"><span class="lineNum">     799</span>                 : </span>
+<span id="L800"><span class="lineNum">     800</span>                 : // Fictitious variables, velocities, thermostat, work and weight, free energy and</span>
+<span id="L801"><span class="lineNum">     801</span>                 : // invariant, and the forces and averages accumulated since the last MFD update.</span>
+<span id="L802"><span class="lineNum">     802</span>                 : // The backup is set again at every update. logmfd.out and replica.out are written</span>
+<span id="L803"><span class="lineNum">     803</span>                 : // with plain C files: their sizes are stored and they are cut at restart, so that</span>
+<span id="L804"><span class="lineNum">     804</span>                 : // the MFD step that is replayed does not write its line twice.</span>
+<span id="L805"><span class="lineNum">     805</span> <span class="tlaGNC">             75 : void LogMFD::writeCheckpoint(CheckpointWriter&amp; w) {</span></span>
+<span id="L806"><span class="lineNum">     806</span> <span class="tlaGNC">             75 :   w.write(&quot;firsttime&quot;,(long long) firsttime);</span></span>
+<span id="L807"><span class="lineNum">     807</span> <span class="tlaGNC">            150 :   w.write(&quot;step_initial&quot;,(long long) step_initial);</span></span>
+<span id="L808"><span class="lineNum">     808</span> <span class="tlaGNC">            150 :   w.write(&quot;fict&quot;,fict);</span></span>
+<span id="L809"><span class="lineNum">     809</span> <span class="tlaGNC">            150 :   w.write(&quot;vfict&quot;,vfict);</span></span>
+<span id="L810"><span class="lineNum">     810</span> <span class="tlaGNC">            150 :   w.write(&quot;ffict&quot;,ffict);</span></span>
+<span id="L811"><span class="lineNum">     811</span> <span class="tlaGNC">            150 :   w.write(&quot;fict_ave&quot;,fict_ave);</span></span>
+<span id="L812"><span class="lineNum">     812</span> <span class="tlaGNC">             75 :   w.write(&quot;xeta&quot;,xeta);</span></span>
+<span id="L813"><span class="lineNum">     813</span> <span class="tlaGNC">             75 :   w.write(&quot;veta&quot;,veta);</span></span>
+<span id="L814"><span class="lineNum">     814</span> <span class="tlaGNC">             75 :   w.write(&quot;phivs&quot;,phivs);</span></span>
+<span id="L815"><span class="lineNum">     815</span> <span class="tlaGNC">             75 :   w.write(&quot;work&quot;,work);</span></span>
+<span id="L816"><span class="lineNum">     816</span> <span class="tlaGNC">             75 :   w.write(&quot;weight&quot;,weight);</span></span>
+<span id="L817"><span class="lineNum">     817</span> <span class="tlaGNC">             75 :   w.write(&quot;flog&quot;,flog);</span></span>
+<span id="L818"><span class="lineNum">     818</span> <span class="tlaGNC">             75 :   w.write(&quot;hlog&quot;,hlog);</span></span>
+<span id="L819"><span class="lineNum">     819</span> <span class="tlaGNC">            150 :   w.write(&quot;size_logmfd_out&quot;,fileSizeOrZero(&quot;logmfd.out&quot;));</span></span>
+<span id="L820"><span class="lineNum">     820</span> <span class="tlaGNC">            150 :   w.write(&quot;size_replica_out&quot;,fileSizeOrZero(&quot;replica.out&quot;));</span></span>
+<span id="L821"><span class="lineNum">     821</span> <span class="tlaGNC">             75 :   writeComponentValues(w);</span></span>
+<span id="L822"><span class="lineNum">     822</span> <span class="tlaGNC">             75 : }</span></span>
+<span id="L823"><span class="lineNum">     823</span>                 : </span>
+<span id="L824"><span class="lineNum">     824</span> <span class="tlaGNC">              6 : void LogMFD::readCheckpoint(CheckpointReader&amp; r) {</span></span>
+<span id="L825"><span class="lineNum">     825</span> <span class="tlaGNC">              6 :   const unsigned n=getNumberOfArguments();</span></span>
+<span id="L826"><span class="lineNum">     826</span>                 :   long long b;</span>
+<span id="L827"><span class="lineNum">     827</span> <span class="tlaGNC">              6 :   r.read(&quot;firsttime&quot;,b);</span></span>
+<span id="L828"><span class="lineNum">     828</span> <span class="tlaGNC">              6 :   firsttime=b!=0;</span></span>
+<span id="L829"><span class="lineNum">     829</span> <span class="tlaGNC">              6 :   r.read(&quot;step_initial&quot;,b);</span></span>
+<span id="L830"><span class="lineNum">     830</span> <span class="tlaGNC">              6 :   step_initial=static_cast&lt;int&gt;(b);</span></span>
+<span id="L831"><span class="lineNum">     831</span> <span class="tlaGNC">              6 :   std::vector&lt;double&gt; f,v,ff,fa;</span></span>
+<span id="L832"><span class="lineNum">     832</span> <span class="tlaGNC">              6 :   r.read(&quot;fict&quot;,f);</span></span>
+<span id="L833"><span class="lineNum">     833</span> <span class="tlaGNC">              6 :   r.read(&quot;vfict&quot;,v);</span></span>
+<span id="L834"><span class="lineNum">     834</span> <span class="tlaGNC">              6 :   r.read(&quot;ffict&quot;,ff);</span></span>
+<span id="L835"><span class="lineNum">     835</span> <span class="tlaGNC">             12 :   r.read(&quot;fict_ave&quot;,fa);</span></span>
+<span id="L836"><span class="lineNum">     836</span> <span class="tlaGNC">              6 :   if(f.size()!=n || v.size()!=n || ff.size()!=n || fa.size()!=n) {</span></span>
+<span id="L837"><span class="lineNum">     837</span> <a href="#L947" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     error(&quot;the checkpoint was written with a different number of arguments&quot;);</span></span>
+<span id="L838"><span class="lineNum">     838</span>                 :   }</span>
+<span id="L839"><span class="lineNum">     839</span> <a href="#L951" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           6 :   fict=f;</span></span>
+<span id="L840"><span class="lineNum">     840</span> <span class="tlaGNC">              6 :   vfict=v;</span></span>
+<span id="L841"><span class="lineNum">     841</span> <span class="tlaGNC">              6 :   ffict=ff;</span></span>
+<span id="L842"><span class="lineNum">     842</span> <span class="tlaGNC">              6 :   fict_ave=fa;</span></span>
+<span id="L843"><span class="lineNum">     843</span> <span class="tlaGNC">              6 :   r.read(&quot;xeta&quot;,xeta);</span></span>
+<span id="L844"><span class="lineNum">     844</span> <span class="tlaGNC">              6 :   r.read(&quot;veta&quot;,veta);</span></span>
+<span id="L845"><span class="lineNum">     845</span> <span class="tlaGNC">              6 :   r.read(&quot;phivs&quot;,phivs);</span></span>
+<span id="L846"><span class="lineNum">     846</span> <span class="tlaGNC">              6 :   r.read(&quot;work&quot;,work);</span></span>
+<span id="L847"><span class="lineNum">     847</span> <span class="tlaGNC">              6 :   r.read(&quot;weight&quot;,weight);</span></span>
+<span id="L848"><span class="lineNum">     848</span> <span class="tlaGNC">              6 :   r.read(&quot;flog&quot;,flog);</span></span>
+<span id="L849"><span class="lineNum">     849</span> <span class="tlaGNC">              6 :   r.read(&quot;hlog&quot;,hlog);</span></span>
+<span id="L850"><span class="lineNum">     850</span>                 :   long long size;</span>
+<span id="L851"><span class="lineNum">     851</span> <span class="tlaGNC">              6 :   if( comm.Get_rank()==0 ) {</span></span>
+<span id="L852"><span class="lineNum">     852</span> <span class="tlaGNC">              6 :     if( getReplicaIndex()==0 ) {</span></span>
+<span id="L853"><span class="lineNum">     853</span> <span class="tlaGNC">              6 :       r.read(&quot;size_logmfd_out&quot;,size);</span></span>
+<span id="L854"><span class="lineNum">     854</span> <span class="tlaGNC">             12 :       cutFile(&quot;logmfd.out&quot;,size);</span></span>
+<span id="L855"><span class="lineNum">     855</span>                 :     }</span>
+<span id="L856"><span class="lineNum">     856</span> <span class="tlaGNC">              6 :     r.read(&quot;size_replica_out&quot;,size);</span></span>
+<span id="L857"><span class="lineNum">     857</span> <span class="tlaGNC">             12 :     cutFile(&quot;replica.out&quot;,size);</span></span>
+<span id="L858"><span class="lineNum">     858</span>                 :   }</span>
+<span id="L859"><span class="lineNum">     859</span> <span class="tlaGNC">              6 :   readComponentValues(r);</span></span>
+<span id="L860"><span class="lineNum">     860</span> <span class="tlaGNC">              6 : }</span></span>
+<span id="L861"><span class="lineNum">     861</span>                 : </span>
+<span id="L862"><span class="lineNum">     862</span>                 : /**</span>
+<span id="L863"><span class="lineNum">     863</span>                 :    \brief calculate forces for fictitious variables at every MD steps.</span>
+<span id="L864"><span class="lineNum">     864</span>                 :    \details This function calculates initial values of fictitious variables</span>
+<span id="L865"><span class="lineNum">     865</span>                 :    and write header messages to LogMFD log files at the first MFD step,</span>
+<span id="L866"><span class="lineNum">     866</span>                 :    calculates restraining fources comes from difference between the fictitious variable</span>
+<span id="L867"><span class="lineNum">     867</span>                 :    and collective variable at every MD steps.</span>
+<span id="L868"><span class="lineNum">     868</span>                 : */</span>
+<span id="L869"><span class="lineNum">     869</span> <span class="tlaGNC">           2442 : void LogMFD::calculate() {</span></span>
+<span id="L870"><span class="lineNum">     870</span> <span class="tlaGNC">           2442 :   if( firsttime ) {</span></span>
+<span id="L871"><span class="lineNum">     871</span> <span class="tlaGNC">             27 :     firsttime = false;</span></span>
+<span id="L872"><span class="lineNum">     872</span>                 : </span>
+<span id="L873"><span class="lineNum">     873</span> <span class="tlaGNC">             27 :     step_initial = getStep();</span></span>
+<span id="L874"><span class="lineNum">     874</span>                 : </span>
+<span id="L875"><span class="lineNum">     875</span>                 :     // set initial values of fictitious variables if they were not specified.</span>
+<span id="L876"><span class="lineNum">     876</span> <span class="tlaGNC">             74 :     for(unsigned i=0; i&lt;getNumberOfArguments(); ++i) {</span></span>
+<span id="L877"><span class="lineNum">     877</span> <span class="tlaGNC">             47 :       if( fict[i] != -999.0 ) {</span></span>
+<span id="L878"><span class="lineNum">     878</span> <span class="tlaGNC">              7 :         continue;  // -999 means no initial values given in plumed.dat</span></span>
+<span id="L879"><span class="lineNum">     879</span>                 :       }</span>
+<span id="L880"><span class="lineNum">     880</span>                 : </span>
+<span id="L881"><span class="lineNum">     881</span>                 :       // use the collective variables as the initial of the fictitious variable.</span>
+<span id="L882"><span class="lineNum">     882</span> <span class="tlaGNC">             40 :       fict[i] = getArgument(i);</span></span>
+<span id="L883"><span class="lineNum">     883</span>                 : </span>
+<span id="L884"><span class="lineNum">     884</span>                 :       // average values of fictitious variables by all replica.</span>
+<span id="L885"><span class="lineNum">     885</span>                 :       // multi_sim_comm is only valid on the first process of each replica:</span>
+<span id="L886"><span class="lineNum">     886</span>                 :       // sum there and broadcast the result to the other processes of the replica.</span>
+<span id="L887"><span class="lineNum">     887</span> <span class="tlaGNC">             40 :       if( getNumberOfReplicas()&gt;1 ) {</span></span>
+<span id="L888"><span class="lineNum">     888</span> <span class="tlaGNC">             20 :         if( comm.Get_rank()==0 ) {</span></span>
+<span id="L889"><span class="lineNum">     889</span> <span class="tlaGNC">             16 :           multi_sim_comm.Sum(fict[i]);</span></span>
+<span id="L890"><span class="lineNum">     890</span>                 :         }</span>
+<span id="L891"><span class="lineNum">     891</span> <span class="tlaGNC">             20 :         comm.Bcast(fict[i],0);</span></span>
+<span id="L892"><span class="lineNum">     892</span> <span class="tlaGNC">             20 :         fict[i] /= getNumberOfReplicas();</span></span>
+<span id="L893"><span class="lineNum">     893</span>                 :       }</span>
+<span id="L894"><span class="lineNum">     894</span>                 :     }</span>
+<span id="L895"><span class="lineNum">     895</span>                 : </span>
+<span id="L896"><span class="lineNum">     896</span>                 :     // initialize accumulation value to zero</span>
+<span id="L897"><span class="lineNum">     897</span> <span class="tlaGNC">             74 :     for(unsigned i=0; i&lt;getNumberOfArguments(); ++i) {</span></span>
+<span id="L898"><span class="lineNum">     898</span> <span class="tlaGNC">             47 :       fict_ave[i] = 0.0;</span></span>
+<span id="L899"><span class="lineNum">     899</span>                 :     }</span>
+<span id="L900"><span class="lineNum">     900</span>                 : </span>
+<span id="L901"><span class="lineNum">     901</span>                 :     // calculate invariant for NVE</span>
+<span id="L902"><span class="lineNum">     902</span> <span class="tlaGNC">             27 :     if(thermostat == &quot;NVE&quot;) {</span></span>
+<span id="L903"><span class="lineNum">     903</span>                 :       // kinetic energy</span>
+<span id="L904"><span class="lineNum">     904</span> <span class="tlaGNC">             19 :       const double ekin = calcEkin();</span></span>
+<span id="L905"><span class="lineNum">     905</span>                 :       // potential energy</span>
+<span id="L906"><span class="lineNum">     906</span> <span class="tlaGNC">             29 :       const double pot = TAMD ? flog : sgn(flog)*gamma * std::log1p( alpha*fabs(flog) );</span></span>
+<span id="L907"><span class="lineNum">     907</span>                 :       // invariant</span>
+<span id="L908"><span class="lineNum">     908</span> <span class="tlaGNC">             19 :       hlog = pot + ekin;</span></span>
+<span id="L909"><span class="lineNum">     909</span> <span class="tlaGNC">              8 :     } else if(thermostat == &quot;NVT&quot;) {</span></span>
+<span id="L910"><span class="lineNum">     910</span> <span class="tlaGNC">              4 :       const double nkt = getNumberOfArguments()*kbt;</span></span>
+<span id="L911"><span class="lineNum">     911</span>                 :       // kinetic energy</span>
+<span id="L912"><span class="lineNum">     912</span> <span class="tlaGNC">              4 :       const double ekin = calcEkin();</span></span>
+<span id="L913"><span class="lineNum">     913</span>                 :       // bath energy</span>
+<span id="L914"><span class="lineNum">     914</span> <span class="tlaGNC">              4 :       const double ekin_bath = 0.5*veta*veta*meta + xeta*nkt;</span></span>
+<span id="L915"><span class="lineNum">     915</span>                 :       // potential energy</span>
+<span id="L916"><span class="lineNum">     916</span> <span class="tlaGNC">              4 :       const double pot = TAMD ? flog : sgn(flog)*gamma * std::log1p( alpha*fabs(flog) );</span></span>
+<span id="L917"><span class="lineNum">     917</span>                 :       // invariant</span>
+<span id="L918"><span class="lineNum">     918</span> <span class="tlaGNC">              4 :       hlog = pot + ekin + ekin_bath;</span></span>
+<span id="L919"><span class="lineNum">     919</span> <span class="tlaGNC">              4 :     } else if(thermostat == &quot;VS&quot;) {</span></span>
+<span id="L920"><span class="lineNum">     920</span>                 :       // kinetic energy</span>
+<span id="L921"><span class="lineNum">     921</span> <span class="tlaGNC">              4 :       const double ekin = calcEkin();</span></span>
+<span id="L922"><span class="lineNum">     922</span> <span class="tlaGNC">              4 :       if( ekin == 0.0 ) { // this means VFICT is not given.</span></span>
+<span id="L923"><span class="lineNum">     923</span>                 :         // initial velocities</span>
+<span id="L924"><span class="lineNum">     924</span> <span class="tlaGNC">              2 :         for(unsigned i=0; i&lt;getNumberOfArguments(); ++i) {</span></span>
+<span id="L925"><span class="lineNum">     925</span> <span class="tlaGNC">              1 :           vfict[i] = sqrt(kbt/mfict[i]);</span></span>
+<span id="L926"><span class="lineNum">     926</span>                 :         }</span>
+<span id="L927"><span class="lineNum">     927</span>                 :       } else {</span>
+<span id="L928"><span class="lineNum">     928</span> <span class="tlaGNC">              3 :         const double nkt = getNumberOfArguments()*kbt;</span></span>
+<span id="L929"><span class="lineNum">     929</span> <span class="tlaGNC">              3 :         const double svs = sqrt(nkt/ekin/2);</span></span>
+<span id="L930"><span class="lineNum">     930</span> <span class="tlaGNC">              9 :         for(unsigned i=0; i&lt;getNumberOfArguments(); ++i) {</span></span>
+<span id="L931"><span class="lineNum">     931</span> <span class="tlaGNC">              6 :           vfict[i] *= svs; // scale velocities</span></span>
+<span id="L932"><span class="lineNum">     932</span>                 :         }</span>
+<span id="L933"><span class="lineNum">     933</span>                 :       }</span>
+<span id="L934"><span class="lineNum">     934</span>                 :       // initial VS potential</span>
+<span id="L935"><span class="lineNum">     935</span> <span class="tlaGNC">              4 :       phivs = TAMD ? flog : sgn(flog)* gamma*std::log1p( alpha*fabs(flog) );</span></span>
+<span id="L936"><span class="lineNum">     936</span>                 : </span>
+<span id="L937"><span class="lineNum">     937</span>                 :       // invariant</span>
+<span id="L938"><span class="lineNum">     938</span> <span class="tlaGNC">              4 :       hlog = 0.0;</span></span>
+<span id="L939"><span class="lineNum">     939</span>                 :     }</span>
+<span id="L940"><span class="lineNum">     940</span>                 : </span>
+<span id="L941"><span class="lineNum">     941</span> <span class="tlaGNC">             27 :     weight = 1.0; // for replica parallel</span></span>
+<span id="L942"><span class="lineNum">     942</span>                 : </span>
+<span id="L943"><span class="lineNum">     943</span>                 :     // open LogMFD's log file</span>
+<span id="L944"><span class="lineNum">     944</span> <span class="tlaGNC">             27 :     if( comm.Get_rank()==0 &amp;&amp; getReplicaIndex()==0 ) {</span></span>
+<span id="L945"><span class="lineNum">     945</span> <span class="tlaGNC">             19 :       FILE *outlog = fopenUTF8(&quot;logmfd.out&quot;,&quot;w&quot;);</span></span>
+<span id="L946"><span class="lineNum">     946</span> <span class="tlaGNC">             19 :       if (!outlog) {</span></span>
+<span id="L947"><span class="lineNum">     947</span> <a href="#L988" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :         error(&quot;cannot open logmfd.out for writing&quot;);</span></span>
+<span id="L948"><span class="lineNum">     948</span>                 :       }</span>
+<span id="L949"><span class="lineNum">     949</span>                 : </span>
+<span id="L950"><span class="lineNum">     950</span>                 :       // output messages to LogMFD's log file</span>
+<span id="L951"><span class="lineNum">     951</span> <a href="#L990" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          19 :       if( getNumberOfReplicas()&gt;1 ) {</span></span>
+<span id="L952"><span class="lineNum">     952</span>                 :         fprintf(outlog, &quot;# LogPD, replica parallel of LogMFD\n&quot;);</span>
+<span id="L953"><span class="lineNum">     953</span> <span class="tlaGNC">              6 :         fprintf(outlog, &quot;# number of replica : %d\n&quot;, getNumberOfReplicas() );</span></span>
+<span id="L954"><span class="lineNum">     954</span>                 :       } else {</span>
+<span id="L955"><span class="lineNum">     955</span>                 :         fprintf(outlog, &quot;# LogMFD\n&quot;);</span>
+<span id="L956"><span class="lineNum">     956</span>                 :       }</span>
+<span id="L957"><span class="lineNum">     957</span>                 : </span>
+<span id="L958"><span class="lineNum">     958</span>                 :       fprintf(outlog, &quot;# CVs :&quot;);</span>
+<span id="L959"><span class="lineNum">     959</span> <span class="tlaGNC">             52 :       for(unsigned i=0; i&lt;getNumberOfArguments(); ++i) {</span></span>
+<span id="L960"><span class="lineNum">     960</span>                 :         fprintf(outlog, &quot; %s&quot;,  getPntrToArgument(i)-&gt;getName().c_str() );</span>
+<span id="L961"><span class="lineNum">     961</span>                 :       }</span>
+<span id="L962"><span class="lineNum">     962</span>                 :       fprintf(outlog, &quot;\n&quot;);</span>
+<span id="L963"><span class="lineNum">     963</span>                 : </span>
+<span id="L964"><span class="lineNum">     964</span>                 :       fprintf(outlog, &quot;# Mass for CV particles :&quot;);</span>
+<span id="L965"><span class="lineNum">     965</span> <span class="tlaGNC">             52 :       for(unsigned i=0; i&lt;getNumberOfArguments(); ++i) {</span></span>
+<span id="L966"><span class="lineNum">     966</span> <span class="tlaGNC">             33 :         fprintf(outlog, &quot;%15.6f&quot;, mfict[i]);</span></span>
+<span id="L967"><span class="lineNum">     967</span>                 :       }</span>
+<span id="L968"><span class="lineNum">     968</span>                 :       fprintf(outlog, &quot;\n&quot;);</span>
+<span id="L969"><span class="lineNum">     969</span>                 : </span>
+<span id="L970"><span class="lineNum">     970</span>                 :       fprintf(outlog, &quot;# Mass for thermostat   :&quot;);</span>
+<span id="L971"><span class="lineNum">     971</span> <span class="tlaGNC">             19 :       fprintf(outlog, &quot;%15.6f&quot;, meta);</span></span>
+<span id="L972"><span class="lineNum">     972</span>                 :       fprintf(outlog, &quot;\n&quot;);</span>
+<span id="L973"><span class="lineNum">     973</span>                 :       fprintf(outlog, &quot;# 1:iter_mfd, 2:Flog, 3:2*Ekin/gkb[K], 4:eta, 5:Veta,\n&quot;);</span>
+<span id="L974"><span class="lineNum">     974</span>                 : </span>
+<span id="L975"><span class="lineNum">     975</span> <span class="tlaGNC">             52 :       for(unsigned i=0; i&lt;getNumberOfArguments(); ++i) {</span></span>
+<span id="L976"><span class="lineNum">     976</span> <span class="tlaGNC">             33 :         fprintf(outlog, &quot;# %u:%s_fict(t), %u:%s_vfict(t), %u:%s_force(t),\n&quot;,</span></span>
+<span id="L977"><span class="lineNum">     977</span>                 :                 6+i*3, getPntrToArgument(i)-&gt;getName().c_str(),</span>
+<span id="L978"><span class="lineNum">     978</span>                 :                 7+i*3, getPntrToArgument(i)-&gt;getName().c_str(),</span>
+<span id="L979"><span class="lineNum">     979</span> <span class="tlaGNC">             33 :                 8+i*3, getPntrToArgument(i)-&gt;getName().c_str() );</span></span>
+<span id="L980"><span class="lineNum">     980</span>                 :       }</span>
+<span id="L981"><span class="lineNum">     981</span> <span class="tlaGNC">             19 :       fclose(outlog);</span></span>
+<span id="L982"><span class="lineNum">     982</span>                 :     }</span>
+<span id="L983"><span class="lineNum">     983</span>                 : </span>
+<span id="L984"><span class="lineNum">     984</span> <span class="tlaGNC">             27 :     if( comm.Get_rank()==0 ) {</span></span>
+<span id="L985"><span class="lineNum">     985</span>                 :       // the number of replica is added to file name to distingwish replica.</span>
+<span id="L986"><span class="lineNum">     986</span> <span class="tlaGNC">             25 :       FILE *outlog2 = fopenUTF8(&quot;replica.out&quot;,&quot;w&quot;);</span></span>
+<span id="L987"><span class="lineNum">     987</span> <span class="tlaGNC">             25 :       if (!outlog2) {</span></span>
+<span id="L988"><span class="lineNum">     988</span> <a href="#L1073" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :         error(&quot;cannot open replica.out for writing&quot;);</span></span>
+<span id="L989"><span class="lineNum">     989</span>                 :       }</span>
+<span id="L990"><span class="lineNum">     990</span> <a href="#L1075" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          25 :       fprintf(outlog2, &quot;# Replica No. %d of %d.\n&quot;,</span></span>
+<span id="L991"><span class="lineNum">     991</span>                 :               getReplicaIndex(), getNumberOfReplicas() );</span>
+<span id="L992"><span class="lineNum">     992</span>                 : </span>
+<span id="L993"><span class="lineNum">     993</span>                 :       fprintf(outlog2, &quot;# 1:iter_mfd, 2:work, 3:weight,\n&quot;);</span>
+<span id="L994"><span class="lineNum">     994</span> <span class="tlaGNC">             68 :       for(unsigned i=0; i&lt;getNumberOfArguments(); ++i) {</span></span>
+<span id="L995"><span class="lineNum">     995</span> <span class="tlaGNC">             43 :         fprintf(outlog2, &quot;# %u:%s(q)\n&quot;,</span></span>
+<span id="L996"><span class="lineNum">     996</span>                 :                 4+i, getPntrToArgument(i)-&gt;getName().c_str() );</span>
+<span id="L997"><span class="lineNum">     997</span>                 :       }</span>
+<span id="L998"><span class="lineNum">     998</span> <span class="tlaGNC">             25 :       fclose(outlog2);</span></span>
+<span id="L999"><span class="lineNum">     999</span>                 :     }</span>
+<span id="L1000"><span class="lineNum">    1000</span>                 : </span>
+<span id="L1001"><span class="lineNum">    1001</span>                 :     // output messages to Plumed's log file</span>
+<span id="L1002"><span class="lineNum">    1002</span>                 :     //    log.printf(&quot;LOGMFD thermostat parameters Xeta Veta Meta&quot;);</span>
+<span id="L1003"><span class="lineNum">    1003</span>                 :     //    log.printf(&quot; %f %f %f&quot;, xeta, veta, meta);</span>
+<span id="L1004"><span class="lineNum">    1004</span>                 :     //    log.printf(&quot;\n&quot;);</span>
+<span id="L1005"><span class="lineNum">    1005</span>                 :     //    log.printf(&quot;# 1:iter_mfd, 2:Flog, 3:2*Ekin/gkb[K], 4:eta, 5:Veta,&quot;);</span>
+<span id="L1006"><span class="lineNum">    1006</span>                 :     //    log.printf(&quot;# 6:X1(t), 7:V1(t), 8:F1(t), 9:X2(t), 10:V2(t), 11:F2(t), ...&quot;);</span>
+<span id="L1007"><span class="lineNum">    1007</span>                 : </span>
+<span id="L1008"><span class="lineNum">    1008</span>                 :   } // firsttime</span>
+<span id="L1009"><span class="lineNum">    1009</span>                 : </span>
+<span id="L1010"><span class="lineNum">    1010</span>                 :   // calculate force for fictitious variable</span>
+<span id="L1011"><span class="lineNum">    1011</span>                 :   double ene=0.0;</span>
+<span id="L1012"><span class="lineNum">    1012</span> <span class="tlaGNC">           5751 :   for(unsigned i=0; i&lt;getNumberOfArguments(); ++i) {</span></span>
+<span id="L1013"><span class="lineNum">    1013</span>                 :     // difference between fictitious variable and collective variable.</span>
+<span id="L1014"><span class="lineNum">    1014</span> <span class="tlaGNC">           3309 :     const double diff = difference(i,fict[i],getArgument(i));</span></span>
+<span id="L1015"><span class="lineNum">    1015</span>                 :     // restraining force.</span>
+<span id="L1016"><span class="lineNum">    1016</span> <span class="tlaGNC">           3309 :     const double f = -kappa[i]*diff;</span></span>
+<span id="L1017"><span class="lineNum">    1017</span> <span class="tlaGNC">           3309 :     setOutputForce(i,f);</span></span>
+<span id="L1018"><span class="lineNum">    1018</span>                 : </span>
+<span id="L1019"><span class="lineNum">    1019</span>                 :     // restraining energy.</span>
+<span id="L1020"><span class="lineNum">    1020</span> <span class="tlaGNC">           3309 :     ene += 0.5*kappa[i]*diff*diff;</span></span>
+<span id="L1021"><span class="lineNum">    1021</span>                 : </span>
+<span id="L1022"><span class="lineNum">    1022</span>                 :     // accumulate force, later it will be averaged.</span>
+<span id="L1023"><span class="lineNum">    1023</span> <span class="tlaGNC">           3309 :     if(!isCalculationOnly()) {</span></span>
+<span id="L1024"><span class="lineNum">    1024</span> <span class="tlaGNC">           3285 :       ffict[i] += -f;</span></span>
+<span id="L1025"><span class="lineNum">    1025</span>                 :     }</span>
+<span id="L1026"><span class="lineNum">    1026</span>                 : </span>
+<span id="L1027"><span class="lineNum">    1027</span>                 :     // accumulate varience of collective variable, later it will be averaged.</span>
+<span id="L1028"><span class="lineNum">    1028</span> <span class="tlaGNC">           3309 :     if(!isCalculationOnly()) {</span></span>
+<span id="L1029"><span class="lineNum">    1029</span> <span class="tlaGNC">           3285 :       fict_ave[i] += diff;</span></span>
+<span id="L1030"><span class="lineNum">    1030</span>                 :     }</span>
+<span id="L1031"><span class="lineNum">    1031</span>                 :   }</span>
+<span id="L1032"><span class="lineNum">    1032</span>                 : </span>
+<span id="L1033"><span class="lineNum">    1033</span> <span class="tlaGNC">           2442 :   setBias(ene);</span></span>
+<span id="L1034"><span class="lineNum">    1034</span> <span class="tlaGNC">           5751 :   for(unsigned i=0; i&lt;getNumberOfArguments(); ++i) {</span></span>
+<span id="L1035"><span class="lineNum">    1035</span>                 :     // correct fict so that it is inside [min:max].</span>
+<span id="L1036"><span class="lineNum">    1036</span> <span class="tlaGNC">           3309 :     fict[i] = fictValue[i]-&gt;bringBackInPbc(fict[i]);</span></span>
+<span id="L1037"><span class="lineNum">    1037</span> <span class="tlaGNC">           3309 :     fictValue[i]-&gt;set(fict[i]);</span></span>
+<span id="L1038"><span class="lineNum">    1038</span> <span class="tlaGNC">           3309 :     vfictValue[i]-&gt;set(vfict[i]);</span></span>
+<span id="L1039"><span class="lineNum">    1039</span>                 :   }</span>
+<span id="L1040"><span class="lineNum">    1040</span> <span class="tlaGNC">           2442 : } // calculate</span></span>
+<span id="L1041"><span class="lineNum">    1041</span>                 : </span>
+<span id="L1042"><span class="lineNum">    1042</span>                 : /**</span>
+<span id="L1043"><span class="lineNum">    1043</span>                 :    \brief update fictitious variables.</span>
+<span id="L1044"><span class="lineNum">    1044</span>                 :    \details This function manages evolution of fictitious variables.</span>
+<span id="L1045"><span class="lineNum">    1045</span>                 :    This function calculates mean force, updates fictitious variables by one MFD step,</span>
+<span id="L1046"><span class="lineNum">    1046</span>                 :    bounces back variables, updates free energy, and record logs.</span>
+<span id="L1047"><span class="lineNum">    1047</span>                 : */</span>
+<span id="L1048"><span class="lineNum">    1048</span> <span class="tlaGNC">           2418 : void LogMFD::update() {</span></span>
+<span id="L1049"><span class="lineNum">    1049</span> <span class="tlaGNC">           2418 :   if( (getStep()-step_initial)%interval != interval-1 ) {</span></span>
+<span id="L1050"><span class="lineNum">    1050</span>                 :     return;</span>
+<span id="L1051"><span class="lineNum">    1051</span>                 :   }</span>
+<span id="L1052"><span class="lineNum">    1052</span>                 : </span>
+<span id="L1053"><span class="lineNum">    1053</span> <span class="tlaGNC">            861 :   for(unsigned i=0; i&lt;getNumberOfArguments(); ++i) {</span></span>
+<span id="L1054"><span class="lineNum">    1054</span> <span class="tlaGNC">            565 :     backup.fict[i]  =  fict[i];</span></span>
+<span id="L1055"><span class="lineNum">    1055</span> <span class="tlaGNC">            565 :     backup.vfict[i] = vfict[i];</span></span>
+<span id="L1056"><span class="lineNum">    1056</span>                 :   }</span>
+<span id="L1057"><span class="lineNum">    1057</span> <span class="tlaGNC">            296 :   backup.xeta = xeta;</span></span>
+<span id="L1058"><span class="lineNum">    1058</span> <span class="tlaGNC">            296 :   backup.veta = veta;</span></span>
+<span id="L1059"><span class="lineNum">    1059</span> <span class="tlaGNC">            296 :   backup.phivs = phivs;</span></span>
+<span id="L1060"><span class="lineNum">    1060</span> <span class="tlaGNC">            296 :   backup.work = work;</span></span>
+<span id="L1061"><span class="lineNum">    1061</span> <span class="tlaGNC">            296 :   backup.weight = weight;</span></span>
+<span id="L1062"><span class="lineNum">    1062</span>                 : </span>
+<span id="L1063"><span class="lineNum">    1063</span>                 :   // calc mean force for fictitious variables</span>
+<span id="L1064"><span class="lineNum">    1064</span> <span class="tlaGNC">            296 :   calcMeanForce();</span></span>
+<span id="L1065"><span class="lineNum">    1065</span>                 : </span>
+<span id="L1066"><span class="lineNum">    1066</span>                 :   // record log for fictitious variables</span>
+<span id="L1067"><span class="lineNum">    1067</span> <span class="tlaGNC">            296 :   if( comm.Get_rank()==0 &amp;&amp; getReplicaIndex()==0 ) {</span></span>
+<span id="L1068"><span class="lineNum">    1068</span> <span class="tlaGNC">            254 :     const double ekin = calcEkin();</span></span>
+<span id="L1069"><span class="lineNum">    1069</span> <span class="tlaGNC">            254 :     const double temp = 2.0*ekin/getNumberOfArguments()/getKBoltzmann();</span></span>
+<span id="L1070"><span class="lineNum">    1070</span>                 : </span>
+<span id="L1071"><span class="lineNum">    1071</span> <span class="tlaGNC">            254 :     FILE *outlog = fopenUTF8(&quot;logmfd.out&quot;,&quot;a&quot;);</span></span>
+<span id="L1072"><span class="lineNum">    1072</span> <span class="tlaGNC">            254 :     if (!outlog) {</span></span>
+<span id="L1073"><span class="lineNum">    1073</span> <a href="#L1094" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       error(&quot;cannot open logmfd.out for appending&quot;);</span></span>
+<span id="L1074"><span class="lineNum">    1074</span>                 :     }</span>
+<span id="L1075"><span class="lineNum">    1075</span> <a href="#L1096" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         254 :     fprintf(outlog, &quot;%*d&quot;, 8, (int)(getStep()-step_initial)/interval);</span></span>
+<span id="L1076"><span class="lineNum">    1076</span> <span class="tlaGNC">            254 :     fprintf(outlog, &quot;%15.6f&quot;, flog);</span></span>
+<span id="L1077"><span class="lineNum">    1077</span>                 :     fprintf(outlog, &quot;%15.6f&quot;, temp);</span>
+<span id="L1078"><span class="lineNum">    1078</span> <span class="tlaGNC">            254 :     fprintf(outlog, &quot;%15.6f&quot;, xeta);</span></span>
+<span id="L1079"><span class="lineNum">    1079</span> <span class="tlaGNC">            254 :     fprintf(outlog, &quot;%15.6f&quot;, veta);</span></span>
+<span id="L1080"><span class="lineNum">    1080</span> <span class="tlaGNC">            741 :     for(unsigned i=0; i&lt;getNumberOfArguments(); ++i) {</span></span>
+<span id="L1081"><span class="lineNum">    1081</span> <span class="tlaGNC">            487 :       fprintf(outlog, &quot;%15.6f&quot;, fict[i]);</span></span>
+<span id="L1082"><span class="lineNum">    1082</span> <span class="tlaGNC">            487 :       fprintf(outlog, &quot;%15.6f&quot;, vfict[i]);</span></span>
+<span id="L1083"><span class="lineNum">    1083</span> <span class="tlaGNC">            487 :       fprintf(outlog, &quot;%15.6f&quot;, ffict[i]);</span></span>
+<span id="L1084"><span class="lineNum">    1084</span>                 :     }</span>
+<span id="L1085"><span class="lineNum">    1085</span>                 :     fprintf(outlog,&quot; \n&quot;);</span>
+<span id="L1086"><span class="lineNum">    1086</span> <span class="tlaGNC">            254 :     fclose(outlog);</span></span>
+<span id="L1087"><span class="lineNum">    1087</span>                 :   }</span>
+<span id="L1088"><span class="lineNum">    1088</span>                 : </span>
+<span id="L1089"><span class="lineNum">    1089</span>                 :   // record log for collective variables</span>
+<span id="L1090"><span class="lineNum">    1090</span> <span class="tlaGNC">            296 :   if( comm.Get_rank()==0 ) {</span></span>
+<span id="L1091"><span class="lineNum">    1091</span>                 :     // the number of replica is added to file name to distingwish replica.</span>
+<span id="L1092"><span class="lineNum">    1092</span> <span class="tlaGNC">            284 :     FILE *outlog2 = fopenUTF8(&quot;replica.out&quot;,&quot;a&quot;);</span></span>
+<span id="L1093"><span class="lineNum">    1093</span> <span class="tlaGNC">            284 :     if (!outlog2) {</span></span>
+<span id="L1094"><span class="lineNum">    1094</span> <a href="#L1300" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       error(&quot;cannot open replica.out for appending&quot;);</span></span>
+<span id="L1095"><span class="lineNum">    1095</span>                 :     }</span>
+<span id="L1096"><span class="lineNum">    1096</span> <a href="#L1302" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         284 :     fprintf(outlog2, &quot;%*d&quot;, 8, (int)(getStep()-step_initial)/interval);</span></span>
+<span id="L1097"><span class="lineNum">    1097</span> <span class="tlaGNC">            284 :     fprintf(outlog2, &quot;%16.6e &quot;, work);</span></span>
+<span id="L1098"><span class="lineNum">    1098</span> <span class="tlaGNC">            284 :     fprintf(outlog2, &quot;%16.6e &quot;, weight);</span></span>
+<span id="L1099"><span class="lineNum">    1099</span> <span class="tlaGNC">            825 :     for(unsigned i=0; i&lt;getNumberOfArguments(); ++i) {</span></span>
+<span id="L1100"><span class="lineNum">    1100</span> <span class="tlaGNC">            541 :       fprintf(outlog2, &quot;%15.6f&quot;, fict_ave[i]);</span></span>
+<span id="L1101"><span class="lineNum">    1101</span>                 :     }</span>
+<span id="L1102"><span class="lineNum">    1102</span>                 :     fprintf(outlog2,&quot; \n&quot;);</span>
+<span id="L1103"><span class="lineNum">    1103</span> <span class="tlaGNC">            284 :     fclose(outlog2);</span></span>
+<span id="L1104"><span class="lineNum">    1104</span>                 :   }</span>
+<span id="L1105"><span class="lineNum">    1105</span>                 : </span>
+<span id="L1106"><span class="lineNum">    1106</span>                 :   // update fictitious variables</span>
+<span id="L1107"><span class="lineNum">    1107</span> <span class="tlaGNC">            296 :   if(thermostat == &quot;NVE&quot;) {</span></span>
+<span id="L1108"><span class="lineNum">    1108</span> <span class="tlaGNC">            160 :     updateNVE();</span></span>
+<span id="L1109"><span class="lineNum">    1109</span> <span class="tlaGNC">            136 :   } else if(thermostat == &quot;NVT&quot;) {</span></span>
+<span id="L1110"><span class="lineNum">    1110</span> <span class="tlaGNC">             68 :     updateNVT();</span></span>
+<span id="L1111"><span class="lineNum">    1111</span> <span class="tlaGNC">             68 :   } else if(thermostat == &quot;VS&quot;) {</span></span>
+<span id="L1112"><span class="lineNum">    1112</span> <span class="tlaGNC">             68 :     updateVS();</span></span>
+<span id="L1113"><span class="lineNum">    1113</span>                 :   }</span>
+<span id="L1114"><span class="lineNum">    1114</span>                 : </span>
+<span id="L1115"><span class="lineNum">    1115</span>                 :   // update work done by fictitious dynamical variables</span>
+<span id="L1116"><span class="lineNum">    1116</span> <span class="tlaGNC">            296 :   updateWork();</span></span>
+<span id="L1117"><span class="lineNum">    1117</span>                 : </span>
+<span id="L1118"><span class="lineNum">    1118</span>                 :   // check boundary</span>
+<span id="L1119"><span class="lineNum">    1119</span>                 :   bool reject = false;</span>
+<span id="L1120"><span class="lineNum">    1120</span> <span class="tlaGNC">            861 :   for(unsigned i=0; i&lt;getNumberOfArguments(); ++i) {</span></span>
+<span id="L1121"><span class="lineNum">    1121</span> <span class="tlaGNC">            565 :     if( fict[i] &lt; fict_min[i] || fict_max[i] &lt; fict[i] ) {</span></span>
+<span id="L1122"><span class="lineNum">    1122</span>                 :       reject = true;</span>
+<span id="L1123"><span class="lineNum">    1123</span> <span class="tlaGNC">             66 :       backup.vfict[i] *= -1.0;</span></span>
+<span id="L1124"><span class="lineNum">    1124</span>                 :     }</span>
+<span id="L1125"><span class="lineNum">    1125</span>                 :   }</span>
+<span id="L1126"><span class="lineNum">    1126</span> <span class="tlaGNC">            296 :   if( reject ) {</span></span>
+<span id="L1127"><span class="lineNum">    1127</span> <span class="tlaGNC">            165 :     for(unsigned i=0; i&lt;getNumberOfArguments(); ++i) {</span></span>
+<span id="L1128"><span class="lineNum">    1128</span> <span class="tlaGNC">            110 :       fict[i] = backup.fict[i];</span></span>
+<span id="L1129"><span class="lineNum">    1129</span>                 :       vfict[i] = backup.vfict[i];</span>
+<span id="L1130"><span class="lineNum">    1130</span>                 :     }</span>
+<span id="L1131"><span class="lineNum">    1131</span> <span class="tlaGNC">             55 :     xeta = backup.xeta;</span></span>
+<span id="L1132"><span class="lineNum">    1132</span> <span class="tlaGNC">             55 :     veta = backup.veta;</span></span>
+<span id="L1133"><span class="lineNum">    1133</span> <span class="tlaGNC">             55 :     phivs = backup.phivs;</span></span>
+<span id="L1134"><span class="lineNum">    1134</span> <span class="tlaGNC">             55 :     work = backup.work;</span></span>
+<span id="L1135"><span class="lineNum">    1135</span> <span class="tlaGNC">             55 :     weight = backup.weight;</span></span>
+<span id="L1136"><span class="lineNum">    1136</span>                 :   }</span>
+<span id="L1137"><span class="lineNum">    1137</span>                 : </span>
+<span id="L1138"><span class="lineNum">    1138</span>                 :   // update free energy</span>
+<span id="L1139"><span class="lineNum">    1139</span> <span class="tlaGNC">            296 :   flog = calcFlog();</span></span>
+<span id="L1140"><span class="lineNum">    1140</span>                 : </span>
+<span id="L1141"><span class="lineNum">    1141</span>                 :   // reset mean force</span>
+<span id="L1142"><span class="lineNum">    1142</span> <span class="tlaGNC">            861 :   for(unsigned i=0; i&lt;getNumberOfArguments(); ++i) {</span></span>
+<span id="L1143"><span class="lineNum">    1143</span> <span class="tlaGNC">            565 :     ffict[i] = 0.0;</span></span>
+<span id="L1144"><span class="lineNum">    1144</span> <span class="tlaGNC">            565 :     fict_ave[i] = 0.0;</span></span>
+<span id="L1145"><span class="lineNum">    1145</span>                 :   }</span>
+<span id="L1146"><span class="lineNum">    1146</span>                 : </span>
+<span id="L1147"><span class="lineNum">    1147</span>                 : } // update</span>
+<span id="L1148"><span class="lineNum">    1148</span>                 : </span>
+<span id="L1149"><span class="lineNum">    1149</span>                 : /**</span>
+<span id="L1150"><span class="lineNum">    1150</span>                 :    \brief update fictitious variables by NVE mechanics.</span>
+<span id="L1151"><span class="lineNum">    1151</span>                 :    \details This function updates ficitious variables by one NVE-MFD step using mean forces</span>
+<span id="L1152"><span class="lineNum">    1152</span>                 :    and flattening coefficient and free energy.</span>
+<span id="L1153"><span class="lineNum">    1153</span>                 :  */</span>
+<span id="L1154"><span class="lineNum">    1154</span> <span class="tlaGNC">            160 : void LogMFD::updateNVE() {</span></span>
+<span id="L1155"><span class="lineNum">    1155</span> <span class="tlaGNC">            160 :   const double dt = delta_t;</span></span>
+<span id="L1156"><span class="lineNum">    1156</span>                 : </span>
+<span id="L1157"><span class="lineNum">    1157</span>                 :   // get latest free energy and flattening coefficient</span>
+<span id="L1158"><span class="lineNum">    1158</span> <span class="tlaGNC">            160 :   flog = calcFlog();</span></span>
+<span id="L1159"><span class="lineNum">    1159</span> <span class="tlaGNC">            160 :   const double clog = calcClog();</span></span>
+<span id="L1160"><span class="lineNum">    1160</span>                 : </span>
+<span id="L1161"><span class="lineNum">    1161</span>                 :   // update all ficitious variables by one MFD step</span>
+<span id="L1162"><span class="lineNum">    1162</span> <span class="tlaGNC">            463 :   for( unsigned i=0; i&lt;getNumberOfArguments(); ++i ) {</span></span>
+<span id="L1163"><span class="lineNum">    1163</span>                 :     // update velocity (full step)</span>
+<span id="L1164"><span class="lineNum">    1164</span> <span class="tlaGNC">            303 :     vfict[i]+=clog*ffict[i]*dt/mfict[i];</span></span>
+<span id="L1165"><span class="lineNum">    1165</span>                 :     // update position (full step)</span>
+<span id="L1166"><span class="lineNum">    1166</span> <span class="tlaGNC">            303 :     fict[i]+=vfict[i]*dt;</span></span>
+<span id="L1167"><span class="lineNum">    1167</span>                 :   }</span>
+<span id="L1168"><span class="lineNum">    1168</span> <span class="tlaGNC">            160 : } // updateNVE</span></span>
+<span id="L1169"><span class="lineNum">    1169</span>                 : </span>
+<span id="L1170"><span class="lineNum">    1170</span>                 : /**</span>
+<span id="L1171"><span class="lineNum">    1171</span>                 :    \brief update fictitious variables by NVT mechanics.</span>
+<span id="L1172"><span class="lineNum">    1172</span>                 :    \details This function updates ficitious variables by one NVT-MFD step using mean forces</span>
+<span id="L1173"><span class="lineNum">    1173</span>                 :    and flattening coefficient and free energy.</span>
+<span id="L1174"><span class="lineNum">    1174</span>                 :  */</span>
+<span id="L1175"><span class="lineNum">    1175</span> <span class="tlaGNC">             68 : void LogMFD::updateNVT() {</span></span>
+<span id="L1176"><span class="lineNum">    1176</span> <span class="tlaGNC">             68 :   const double dt = delta_t;</span></span>
+<span id="L1177"><span class="lineNum">    1177</span> <span class="tlaGNC">             68 :   const double nkt = getNumberOfArguments()*kbt;</span></span>
+<span id="L1178"><span class="lineNum">    1178</span>                 : </span>
+<span id="L1179"><span class="lineNum">    1179</span>                 :   // backup vfict</span>
+<span id="L1180"><span class="lineNum">    1180</span> <span class="tlaGNC">            199 :   for(unsigned i=0; i&lt;getNumberOfArguments(); ++i) {</span></span>
+<span id="L1181"><span class="lineNum">    1181</span> <span class="tlaGNC">            131 :     backup.vfict[i] = vfict[i];</span></span>
+<span id="L1182"><span class="lineNum">    1182</span>                 :   }</span>
+<span id="L1183"><span class="lineNum">    1183</span>                 : </span>
+<span id="L1184"><span class="lineNum">    1184</span>                 :   const int niter=5;</span>
+<span id="L1185"><span class="lineNum">    1185</span> <span class="tlaGNC">            408 :   for(unsigned j=0; j&lt;niter; ++j) {</span></span>
+<span id="L1186"><span class="lineNum">    1186</span>                 :     // get latest free energy and flattening coefficient</span>
+<span id="L1187"><span class="lineNum">    1187</span> <span class="tlaGNC">            340 :     flog = calcFlog();</span></span>
+<span id="L1188"><span class="lineNum">    1188</span> <span class="tlaGNC">            340 :     const double clog = calcClog();</span></span>
+<span id="L1189"><span class="lineNum">    1189</span>                 : </span>
+<span id="L1190"><span class="lineNum">    1190</span>                 :     // restore vfict from backup.vfict</span>
+<span id="L1191"><span class="lineNum">    1191</span> <span class="tlaGNC">            995 :     for(unsigned i=0; i&lt;getNumberOfArguments(); ++i) {</span></span>
+<span id="L1192"><span class="lineNum">    1192</span> <span class="tlaGNC">            655 :       vfict[i] = backup.vfict[i];</span></span>
+<span id="L1193"><span class="lineNum">    1193</span>                 :     }</span>
+<span id="L1194"><span class="lineNum">    1194</span>                 : </span>
+<span id="L1195"><span class="lineNum">    1195</span>                 :     // evolve vfict from backup.vfict by dt/2</span>
+<span id="L1196"><span class="lineNum">    1196</span> <span class="tlaGNC">            995 :     for(unsigned i=0; i&lt;getNumberOfArguments(); ++i) {</span></span>
+<span id="L1197"><span class="lineNum">    1197</span> <span class="tlaGNC">            655 :       vfict[i] *= exp(-0.25*dt*veta);</span></span>
+<span id="L1198"><span class="lineNum">    1198</span> <span class="tlaGNC">            655 :       vfict[i] += 0.5*dt*clog*ffict[i]/mfict[i];</span></span>
+<span id="L1199"><span class="lineNum">    1199</span> <span class="tlaGNC">            655 :       vfict[i] *= exp(-0.25*dt*veta);</span></span>
+<span id="L1200"><span class="lineNum">    1200</span>                 :     }</span>
+<span id="L1201"><span class="lineNum">    1201</span>                 :   }</span>
+<span id="L1202"><span class="lineNum">    1202</span>                 : </span>
+<span id="L1203"><span class="lineNum">    1203</span>                 :   // get latest free energy and flattening coefficient</span>
+<span id="L1204"><span class="lineNum">    1204</span> <span class="tlaGNC">             68 :   flog = calcFlog();</span></span>
+<span id="L1205"><span class="lineNum">    1205</span> <span class="tlaGNC">             68 :   const double clog = calcClog();</span></span>
+<span id="L1206"><span class="lineNum">    1206</span>                 : </span>
+<span id="L1207"><span class="lineNum">    1207</span>                 :   // evolve vfict by dt/2, and evolve fict by dt</span>
+<span id="L1208"><span class="lineNum">    1208</span> <span class="tlaGNC">            199 :   for(unsigned i=0; i&lt;getNumberOfArguments(); ++i) {</span></span>
+<span id="L1209"><span class="lineNum">    1209</span> <span class="tlaGNC">            131 :     vfict[i] *= exp(-0.25*dt*veta);</span></span>
+<span id="L1210"><span class="lineNum">    1210</span> <span class="tlaGNC">            131 :     vfict[i] += 0.5*dt*clog*ffict[i]/mfict[i];</span></span>
+<span id="L1211"><span class="lineNum">    1211</span> <span class="tlaGNC">            131 :     vfict[i] *= exp(-0.25*dt*veta);</span></span>
+<span id="L1212"><span class="lineNum">    1212</span> <span class="tlaGNC">            131 :     fict[i]  += dt*vfict[i];</span></span>
+<span id="L1213"><span class="lineNum">    1213</span>                 :   }</span>
+<span id="L1214"><span class="lineNum">    1214</span>                 : </span>
+<span id="L1215"><span class="lineNum">    1215</span>                 :   // evolve xeta and veta by dt</span>
+<span id="L1216"><span class="lineNum">    1216</span> <span class="tlaGNC">             68 :   xeta += 0.5*dt*veta;</span></span>
+<span id="L1217"><span class="lineNum">    1217</span> <span class="tlaGNC">             68 :   const double ekin = calcEkin();</span></span>
+<span id="L1218"><span class="lineNum">    1218</span> <span class="tlaGNC">             68 :   veta += dt*(2.0*ekin-nkt)/meta;</span></span>
+<span id="L1219"><span class="lineNum">    1219</span> <span class="tlaGNC">             68 :   xeta += 0.5*dt*veta;</span></span>
+<span id="L1220"><span class="lineNum">    1220</span> <span class="tlaGNC">             68 : } // updateNVT</span></span>
+<span id="L1221"><span class="lineNum">    1221</span>                 : </span>
+<span id="L1222"><span class="lineNum">    1222</span>                 : /**</span>
+<span id="L1223"><span class="lineNum">    1223</span>                 :    \brief update fictitious variables by VS mechanics.</span>
+<span id="L1224"><span class="lineNum">    1224</span>                 :    \details This function updates ficitious variables by one VS-MFD step using mean forces</span>
+<span id="L1225"><span class="lineNum">    1225</span>                 :    and flattening coefficient and free energy.</span>
+<span id="L1226"><span class="lineNum">    1226</span>                 :  */</span>
+<span id="L1227"><span class="lineNum">    1227</span> <span class="tlaGNC">             68 : void LogMFD::updateVS() {</span></span>
+<span id="L1228"><span class="lineNum">    1228</span> <span class="tlaGNC">             68 :   const double dt = delta_t;</span></span>
+<span id="L1229"><span class="lineNum">    1229</span> <span class="tlaGNC">             68 :   const double nkt = getNumberOfArguments()*kbt;</span></span>
+<span id="L1230"><span class="lineNum">    1230</span>                 : </span>
+<span id="L1231"><span class="lineNum">    1231</span>                 :   // get latest free energy and flattening coefficient</span>
+<span id="L1232"><span class="lineNum">    1232</span> <span class="tlaGNC">             68 :   flog = calcFlog();</span></span>
+<span id="L1233"><span class="lineNum">    1233</span> <span class="tlaGNC">             68 :   const double clog = calcClog();</span></span>
+<span id="L1234"><span class="lineNum">    1234</span>                 : </span>
+<span id="L1235"><span class="lineNum">    1235</span> <span class="tlaGNC">            199 :   for(unsigned i=0; i&lt;getNumberOfArguments(); ++i) {</span></span>
+<span id="L1236"><span class="lineNum">    1236</span>                 :     // update velocity (full step)</span>
+<span id="L1237"><span class="lineNum">    1237</span> <span class="tlaGNC">            131 :     vfict[i] += clog*ffict[i]*dt/mfict[i];</span></span>
+<span id="L1238"><span class="lineNum">    1238</span>                 :   }</span>
+<span id="L1239"><span class="lineNum">    1239</span>                 : </span>
+<span id="L1240"><span class="lineNum">    1240</span> <span class="tlaGNC">             68 :   const double ekin = calcEkin();</span></span>
+<span id="L1241"><span class="lineNum">    1241</span> <span class="tlaGNC">             68 :   const double svs = sqrt(nkt/ekin/2);</span></span>
+<span id="L1242"><span class="lineNum">    1242</span>                 : </span>
+<span id="L1243"><span class="lineNum">    1243</span> <span class="tlaGNC">            199 :   for(unsigned i=0; i&lt;getNumberOfArguments(); ++i) {</span></span>
+<span id="L1244"><span class="lineNum">    1244</span>                 :     // update position (full step)</span>
+<span id="L1245"><span class="lineNum">    1245</span> <span class="tlaGNC">            131 :     vfict[i] *= svs;</span></span>
+<span id="L1246"><span class="lineNum">    1246</span> <span class="tlaGNC">            131 :     fict[i] += vfict[i]*dt;</span></span>
+<span id="L1247"><span class="lineNum">    1247</span>                 :   }</span>
+<span id="L1248"><span class="lineNum">    1248</span>                 : </span>
+<span id="L1249"><span class="lineNum">    1249</span>                 :   // evolve VS potential</span>
+<span id="L1250"><span class="lineNum">    1250</span> <span class="tlaGNC">             68 :   phivs += nkt*std::log(svs);</span></span>
+<span id="L1251"><span class="lineNum">    1251</span> <span class="tlaGNC">             68 : } // updateVS</span></span>
+<span id="L1252"><span class="lineNum">    1252</span>                 : </span>
+<span id="L1253"><span class="lineNum">    1253</span>                 : /**</span>
+<span id="L1254"><span class="lineNum">    1254</span>                 :    \brief update work done by fictious variables.</span>
+<span id="L1255"><span class="lineNum">    1255</span>                 :    \details This function updates work done by ficitious variables.</span>
+<span id="L1256"><span class="lineNum">    1256</span>                 :  */</span>
+<span id="L1257"><span class="lineNum">    1257</span> <span class="tlaGNC">            296 : void LogMFD::updateWork() {</span></span>
+<span id="L1258"><span class="lineNum">    1258</span>                 :   // accumulate work, it was initialized as 0.0</span>
+<span id="L1259"><span class="lineNum">    1259</span> <span class="tlaGNC">            861 :   for(unsigned i=0; i&lt;getNumberOfArguments(); ++i) {</span></span>
+<span id="L1260"><span class="lineNum">    1260</span> <span class="tlaGNC">            565 :     work -= backup.ffict[i] * vfict[i] * delta_t;</span></span>
+<span id="L1261"><span class="lineNum">    1261</span>                 :   }</span>
+<span id="L1262"><span class="lineNum">    1262</span> <span class="tlaGNC">            296 : } // updateWork</span></span>
+<span id="L1263"><span class="lineNum">    1263</span>                 : </span>
+<span id="L1264"><span class="lineNum">    1264</span>                 : /**</span>
+<span id="L1265"><span class="lineNum">    1265</span>                 :    \brief calculate mean force for fictitious variables.</span>
+<span id="L1266"><span class="lineNum">    1266</span>                 :    \details This function calculates mean forces by averaging forces accumulated during one MFD step,</span>
+<span id="L1267"><span class="lineNum">    1267</span>                 :    update work variables done by fictitious variables by one MFD step,</span>
+<span id="L1268"><span class="lineNum">    1268</span>                 :    calculate weight variable of this replica for LogPD.</span>
+<span id="L1269"><span class="lineNum">    1269</span>                 : */</span>
+<span id="L1270"><span class="lineNum">    1270</span> <span class="tlaGNC">            296 : void LogMFD::calcMeanForce() {</span></span>
+<span id="L1271"><span class="lineNum">    1271</span>                 :   // cale temporal mean force for each CV</span>
+<span id="L1272"><span class="lineNum">    1272</span> <span class="tlaGNC">            861 :   for(unsigned i=0; i&lt;getNumberOfArguments(); ++i) {</span></span>
+<span id="L1273"><span class="lineNum">    1273</span> <span class="tlaGNC">            565 :     ffict[i] /= interval;</span></span>
+<span id="L1274"><span class="lineNum">    1274</span>                 :     // backup force of replica</span>
+<span id="L1275"><span class="lineNum">    1275</span> <span class="tlaGNC">            565 :     backup.ffict[i] = ffict[i];</span></span>
+<span id="L1276"><span class="lineNum">    1276</span>                 :     // average of diff (getArgument(i)-fict[i])</span>
+<span id="L1277"><span class="lineNum">    1277</span> <span class="tlaGNC">            565 :     fict_ave[i] /= interval;</span></span>
+<span id="L1278"><span class="lineNum">    1278</span>                 :     // average of getArgument(i)</span>
+<span id="L1279"><span class="lineNum">    1279</span> <span class="tlaGNC">            565 :     fict_ave[i] += fict[i];</span></span>
+<span id="L1280"><span class="lineNum">    1280</span>                 : </span>
+<span id="L1281"><span class="lineNum">    1281</span>                 :     // correct fict_ave so that it is inside [min:max].</span>
+<span id="L1282"><span class="lineNum">    1282</span> <span class="tlaGNC">            565 :     fict_ave[i] = fictValue[i]-&gt;bringBackInPbc(fict_ave[i]);</span></span>
+<span id="L1283"><span class="lineNum">    1283</span>                 :   }</span>
+<span id="L1284"><span class="lineNum">    1284</span>                 : </span>
+<span id="L1285"><span class="lineNum">    1285</span>                 :   // for replica parallel.</span>
+<span id="L1286"><span class="lineNum">    1286</span>                 :   // multi_sim_comm is only valid on the first process of each replica:</span>
+<span id="L1287"><span class="lineNum">    1287</span>                 :   // reduce there and broadcast the results to the other processes of the replica,</span>
+<span id="L1288"><span class="lineNum">    1288</span>                 :   // so that all of them evolve the fictitious variables in the same way.</span>
+<span id="L1289"><span class="lineNum">    1289</span> <span class="tlaGNC">            296 :   if( getNumberOfReplicas()&gt;1 ) {</span></span>
+<span id="L1290"><span class="lineNum">    1290</span>                 :     // find the minimum work among all replicas</span>
+<span id="L1291"><span class="lineNum">    1291</span> <span class="tlaGNC">             72 :     double work_min = work;</span></span>
+<span id="L1292"><span class="lineNum">    1292</span> <span class="tlaGNC">             72 :     if( comm.Get_rank()==0 ) {</span></span>
+<span id="L1293"><span class="lineNum">    1293</span> <span class="tlaGNC">             60 :       multi_sim_comm.Min(work_min);</span></span>
+<span id="L1294"><span class="lineNum">    1294</span>                 :     }</span>
+<span id="L1295"><span class="lineNum">    1295</span> <span class="tlaGNC">             72 :     comm.Bcast(work_min,0);</span></span>
+<span id="L1296"><span class="lineNum">    1296</span>                 : </span>
+<span id="L1297"><span class="lineNum">    1297</span>                 :     // weight of this replica.</span>
+<span id="L1298"><span class="lineNum">    1298</span>                 :     // here, work is reduced by work_min to avoid all exp(-work/kbt)s disconverge</span>
+<span id="L1299"><span class="lineNum">    1299</span> <span class="tlaGNC">             72 :     if( kbtpd == 0.0 ) {</span></span>
+<span id="L1300"><span class="lineNum">    1300</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       weight = work==work_min ? 1.0 : 0.0;</span></span>
+<span id="L1301"><span class="lineNum">    1301</span>                 :     } else {</span>
+<span id="L1302"><span class="lineNum">    1302</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          72 :       weight = exp(-(work-work_min)/kbtpd);</span></span>
+<span id="L1303"><span class="lineNum">    1303</span>                 :     }</span>
+<span id="L1304"><span class="lineNum">    1304</span>                 : </span>
+<span id="L1305"><span class="lineNum">    1305</span>                 :     // normalize the weight</span>
+<span id="L1306"><span class="lineNum">    1306</span> <span class="tlaGNC">             72 :     double sum_weight = weight;</span></span>
+<span id="L1307"><span class="lineNum">    1307</span> <span class="tlaGNC">             72 :     if( comm.Get_rank()==0 ) {</span></span>
+<span id="L1308"><span class="lineNum">    1308</span> <span class="tlaGNC">             60 :       multi_sim_comm.Sum(sum_weight);</span></span>
+<span id="L1309"><span class="lineNum">    1309</span>                 :     }</span>
+<span id="L1310"><span class="lineNum">    1310</span> <span class="tlaGNC">             72 :     comm.Bcast(sum_weight,0);</span></span>
+<span id="L1311"><span class="lineNum">    1311</span> <span class="tlaGNC">             72 :     weight /= sum_weight;</span></span>
+<span id="L1312"><span class="lineNum">    1312</span>                 : </span>
+<span id="L1313"><span class="lineNum">    1313</span>                 :     // weighting force of this replica</span>
+<span id="L1314"><span class="lineNum">    1314</span> <span class="tlaGNC">            204 :     for(unsigned i=0; i&lt;getNumberOfArguments(); ++i) {</span></span>
+<span id="L1315"><span class="lineNum">    1315</span> <span class="tlaGNC">            132 :       ffict[i] *= weight;</span></span>
+<span id="L1316"><span class="lineNum">    1316</span>                 :     }</span>
+<span id="L1317"><span class="lineNum">    1317</span>                 : </span>
+<span id="L1318"><span class="lineNum">    1318</span>                 :     // averaged mean forces of all replica.</span>
+<span id="L1319"><span class="lineNum">    1319</span> <span class="tlaGNC">             72 :     if( comm.Get_rank()==0 ) {</span></span>
+<span id="L1320"><span class="lineNum">    1320</span> <span class="tlaGNC">             60 :       multi_sim_comm.Sum(ffict);</span></span>
+<span id="L1321"><span class="lineNum">    1321</span>                 :     }</span>
+<span id="L1322"><span class="lineNum">    1322</span> <span class="tlaGNC">             72 :     comm.Bcast(ffict,0);</span></span>
+<span id="L1323"><span class="lineNum">    1323</span>                 :     // now, mean force is obtained.</span>
+<span id="L1324"><span class="lineNum">    1324</span>                 :   }</span>
+<span id="L1325"><span class="lineNum">    1325</span> <span class="tlaGNC">            296 : } // calcMeanForce</span></span>
+<span id="L1326"><span class="lineNum">    1326</span>                 : </span>
+<span id="L1327"><span class="lineNum">    1327</span>                 : /**</span>
+<span id="L1328"><span class="lineNum">    1328</span>                 :    \brief calculate kinetic energy of fictitious variables.</span>
+<span id="L1329"><span class="lineNum">    1329</span>                 :    \retval kinetic energy.</span>
+<span id="L1330"><span class="lineNum">    1330</span>                 :    \details This function calculates sum of kinetic energy of all fictitious variables.</span>
+<span id="L1331"><span class="lineNum">    1331</span>                 :  */</span>
+<span id="L1332"><span class="lineNum">    1332</span> <span class="tlaGNC">           1349 : double LogMFD::calcEkin() {</span></span>
+<span id="L1333"><span class="lineNum">    1333</span>                 :   double ekin=0.0;</span>
+<span id="L1334"><span class="lineNum">    1334</span> <span class="tlaGNC">           3930 :   for(unsigned i=0; i&lt;getNumberOfArguments(); ++i) {</span></span>
+<span id="L1335"><span class="lineNum">    1335</span> <span class="tlaGNC">           2581 :     ekin += mfict[i]*vfict[i]*vfict[i]*0.5;</span></span>
+<span id="L1336"><span class="lineNum">    1336</span>                 :   }</span>
+<span id="L1337"><span class="lineNum">    1337</span> <span class="tlaGNC">           1349 :   return ekin;</span></span>
+<span id="L1338"><span class="lineNum">    1338</span>                 : } // calcEkin</span>
+<span id="L1339"><span class="lineNum">    1339</span>                 : </span>
+<span id="L1340"><span class="lineNum">    1340</span>                 : /**</span>
+<span id="L1341"><span class="lineNum">    1341</span>                 :    \brief calculate free energy of fictitious variables.</span>
+<span id="L1342"><span class="lineNum">    1342</span>                 :    \retval free energy.</span>
+<span id="L1343"><span class="lineNum">    1343</span>                 :    \details This function calculates free energy by using invariant of canonical mechanics.</span>
+<span id="L1344"><span class="lineNum">    1344</span>                 :  */</span>
+<span id="L1345"><span class="lineNum">    1345</span> <span class="tlaGNC">            932 : double LogMFD::calcFlog() {</span></span>
+<span id="L1346"><span class="lineNum">    1346</span> <span class="tlaGNC">            932 :   const double nkt = getNumberOfArguments()*kbt;</span></span>
+<span id="L1347"><span class="lineNum">    1347</span> <span class="tlaGNC">            932 :   const double ekin = calcEkin();</span></span>
+<span id="L1348"><span class="lineNum">    1348</span>                 :   double pot;</span>
+<span id="L1349"><span class="lineNum">    1349</span>                 : </span>
+<span id="L1350"><span class="lineNum">    1350</span> <span class="tlaGNC">            932 :   if (thermostat == &quot;NVE&quot;) {</span></span>
+<span id="L1351"><span class="lineNum">    1351</span> <span class="tlaGNC">            320 :     pot = hlog - ekin;</span></span>
+<span id="L1352"><span class="lineNum">    1352</span> <span class="tlaGNC">            612 :   } else if (thermostat == &quot;NVT&quot;) {</span></span>
+<span id="L1353"><span class="lineNum">    1353</span> <span class="tlaGNC">            476 :     const double ekin_bath = 0.5*veta*veta*meta+xeta*nkt;</span></span>
+<span id="L1354"><span class="lineNum">    1354</span> <span class="tlaGNC">            476 :     pot = hlog - ekin - ekin_bath;</span></span>
+<span id="L1355"><span class="lineNum">    1355</span> <span class="tlaGNC">            136 :   } else if (thermostat == &quot;VS&quot;) {</span></span>
+<span id="L1356"><span class="lineNum">    1356</span> <span class="tlaGNC">            136 :     pot = phivs;</span></span>
+<span id="L1357"><span class="lineNum">    1357</span>                 :   } else {</span>
+<span id="L1358"><span class="lineNum">    1358</span>                 :     pot = 0.0; // never occurs</span>
+<span id="L1359"><span class="lineNum">    1359</span>                 :   }</span>
+<span id="L1360"><span class="lineNum">    1360</span>                 : </span>
+<span id="L1361"><span class="lineNum">    1361</span> <span class="tlaGNC">           1864 :   return TAMD ? pot : sgn(pot)*expm1(fabs(pot)/gamma)/alpha;</span></span>
+<span id="L1362"><span class="lineNum">    1362</span>                 : } // calcFlog</span>
+<span id="L1363"><span class="lineNum">    1363</span>                 : </span>
+<span id="L1364"><span class="lineNum">    1364</span>                 : /**</span>
+<span id="L1365"><span class="lineNum">    1365</span>                 :    \brief calculate coefficient for flattening.</span>
+<span id="L1366"><span class="lineNum">    1366</span>                 :    \retval flattering coefficient.</span>
+<span id="L1367"><span class="lineNum">    1367</span>                 :    \details This function returns 1.0 for TAMD, flattening coefficient for LogMFD.</span>
+<span id="L1368"><span class="lineNum">    1368</span>                 :  */</span>
+<span id="L1369"><span class="lineNum">    1369</span> <span class="tlaGNC">            636 : double LogMFD::calcClog() {</span></span>
+<span id="L1370"><span class="lineNum">    1370</span> <span class="tlaGNC">            636 :   return TAMD ? 1.0 : alpha*gamma/(alpha*fabs(flog)+1.0);</span></span>
+<span id="L1371"><span class="lineNum">    1371</span>                 : } // calcClog</span>
+<span id="L1372"><span class="lineNum">    1372</span>                 : </span>
+<span id="L1373"><span class="lineNum">    1373</span>                 : } // logmfd</span>
+<span id="L1374"><span class="lineNum">    1374</span>                 : } // PLMD</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

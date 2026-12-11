@@ -1,0 +1,679 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - core/ModuleLoader.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory core">core</a> - ModuleLoader.cpp<span style="font-size: 80%;"> (source / <a href="ModuleLoader.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">90.6&nbsp;%</td>
+            <td class="headerCovTableEntry">319</td>
+            <td class="headerCovTableEntry"><a href="#L46" title="goto first Hit line">289</a></td>
+            <td class="headerCovTableEntry"><a href="#L151" title="goto first Missed line">30</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">28</td>
+            <td class="headerCovTableEntry">28</td>
+            <td class="headerCovTableEntry"></td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2011-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #include &quot;ModuleLoader.h&quot;</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #include &quot;ActionRegister.h&quot;</span>
+<span id="L24"><span class="lineNum">      24</span>                 : #include &quot;CLToolRegister.h&quot;</span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &quot;ModuleMap.h&quot;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : #include &quot;config/Config.h&quot;</span>
+<span id="L27"><span class="lineNum">      27</span>                 : #include &quot;tools/DLLoader.h&quot;</span>
+<span id="L28"><span class="lineNum">      28</span>                 : #include &quot;tools/Exception.h&quot;</span>
+<span id="L29"><span class="lineNum">      29</span>                 : #include &quot;tools/ThreadContext.h&quot;</span>
+<span id="L30"><span class="lineNum">      30</span>                 : #include &quot;tools/FileTools.h&quot;</span>
+<span id="L31"><span class="lineNum">      31</span>                 : #include &lt;algorithm&gt;</span>
+<span id="L32"><span class="lineNum">      32</span>                 : #include &lt;cstdlib&gt;</span>
+<span id="L33"><span class="lineNum">      33</span>                 : #include &lt;filesystem&gt;</span>
+<span id="L34"><span class="lineNum">      34</span>                 : #include &lt;fstream&gt;</span>
+<span id="L35"><span class="lineNum">      35</span>                 : #include &lt;map&gt;</span>
+<span id="L36"><span class="lineNum">      36</span>                 : #include &lt;mutex&gt;</span>
+<span id="L37"><span class="lineNum">      37</span>                 : #include &lt;set&gt;</span>
+<span id="L38"><span class="lineNum">      38</span>                 : #include &lt;sstream&gt;</span>
+<span id="L39"><span class="lineNum">      39</span>                 : #include &lt;stdexcept&gt;</span>
+<span id="L40"><span class="lineNum">      40</span>                 : #include &lt;string_view&gt;</span>
+<span id="L41"><span class="lineNum">      41</span>                 : #ifdef __PLUMED_HAS_DLOPEN</span>
+<span id="L42"><span class="lineNum">      42</span>                 : #include &lt;dlfcn.h&gt;</span>
+<span id="L43"><span class="lineNum">      43</span>                 : #endif</span>
+<span id="L44"><span class="lineNum">      44</span>                 : </span>
+<span id="L45"><span class="lineNum">      45</span>                 : namespace PLMD {</span>
+<span id="L46"><span class="lineNum">      46</span> <a href="#L153" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">       20736 : struct ModuleLoaderContextData {</span></span>
+<span id="L47"><span class="lineNum">      47</span>                 :   std::vector&lt;void*&gt; images;</span>
+<span id="L48"><span class="lineNum">      48</span>                 :   std::vector&lt;std::string&gt; modules;</span>
+<span id="L49"><span class="lineNum">      49</span> <span class="tlaGNC">          10368 :   explicit ModuleLoaderContextData(const DLLoader&amp; loader):</span></span>
+<span id="L50"><span class="lineNum">      50</span> <span class="tlaGNC">          10368 :     images(loader.getHandles()), modules(loader.getModuleNames()) {}</span></span>
+<span id="L51"><span class="lineNum">      51</span>                 : };</span>
+<span id="L52"><span class="lineNum">      52</span>                 : </span>
+<span id="L53"><span class="lineNum">      53</span>                 : namespace {</span>
+<span id="L54"><span class="lineNum">      54</span>                 : namespace fs=std::filesystem;</span>
+<span id="L55"><span class="lineNum">      55</span>                 : // Context owns the snapshot and restores its parent before freeing it.</span>
+<span id="L56"><span class="lineNum">      56</span>                 : struct ModuleContextTag;</span>
+<span id="L57"><span class="lineNum">      57</span>                 : using ModuleContext=ThreadContext&lt;const ModuleLoaderContextData,ModuleContextTag&gt;;</span>
+<span id="L58"><span class="lineNum">      58</span> <span class="tlaGNC">         828948 : const ModuleLoaderContextData* currentContext() {</span></span>
+<span id="L59"><span class="lineNum">      59</span> <span class="tlaGNC">         828948 :   return ModuleContext::get();</span></span>
+<span id="L60"><span class="lineNum">      60</span>                 : }</span>
+<span id="L61"><span class="lineNum">      61</span>                 : struct Module {</span>
+<span id="L62"><span class="lineNum">      62</span>                 :   std::string name, build, variant;</span>
+<span id="L63"><span class="lineNum">      63</span>                 :   fs::path library;</span>
+<span id="L64"><span class="lineNum">      64</span>                 :   std::vector&lt;std::string&gt; dependencies;</span>
+<span id="L65"><span class="lineNum">      65</span>                 : };</span>
+<span id="L66"><span class="lineNum">      66</span>                 : </span>
+<span id="L67"><span class="lineNum">      67</span> <span class="tlaGNC">           4398 : bool validName(const std::string&amp; name) {</span></span>
+<span id="L68"><span class="lineNum">      68</span> <span class="tlaGNC">           4398 :   return !name.empty() &amp;&amp; name.find_first_not_of(&quot;abcdefghijklmnopqrstuvwxyz0123456789_-&quot;)==std::string::npos;</span></span>
+<span id="L69"><span class="lineNum">      69</span>                 : }</span>
+<span id="L70"><span class="lineNum">      70</span>                 : </span>
+<span id="L71"><span class="lineNum">      71</span>                 : #ifdef __PLUMED_HAS_DLOPEN</span>
+<span id="L72"><span class="lineNum">      72</span> <span class="tlaGNC">           1049 : std::string moduleSymbol(const std::string&amp; name) {</span></span>
+<span id="L73"><span class="lineNum">      73</span> <span class="tlaGNC">           1049 :   if(name.find('-')==std::string::npos) {</span></span>
+<span id="L74"><span class="lineNum">      74</span> <span class="tlaGNC">            765 :     return &quot;plumed_module_&quot;+name;</span></span>
+<span id="L75"><span class="lineNum">      75</span>                 :   }</span>
+<span id="L76"><span class="lineNum">      76</span>                 :   // A disjoint prefix preserves existing symbols and avoids aliasing a-b/a_b.</span>
+<span id="L77"><span class="lineNum">      77</span> <span class="tlaGNC">            284 :   std::string result=&quot;plumed_encoded_module_&quot;;</span></span>
+<span id="L78"><span class="lineNum">      78</span> <span class="tlaGNC">            284 :   constexpr char digits[]=&quot;0123456789abcdef&quot;;</span></span>
+<span id="L79"><span class="lineNum">      79</span> <span class="tlaGNC">           3050 :   for(unsigned char c:name) {</span></span>
+<span id="L80"><span class="lineNum">      80</span> <span class="tlaGNC">           2766 :     result+=digits[c&gt;&gt;4];</span></span>
+<span id="L81"><span class="lineNum">      81</span> <span class="tlaGNC">           2766 :     result+=digits[c&amp;15];</span></span>
+<span id="L82"><span class="lineNum">      82</span>                 :   }</span>
+<span id="L83"><span class="lineNum">      83</span> <span class="tlaGNC">            284 :   return result;</span></span>
+<span id="L84"><span class="lineNum">      84</span>                 : }</span>
+<span id="L85"><span class="lineNum">      85</span>                 : #endif</span>
+<span id="L86"><span class="lineNum">      86</span>                 : </span>
+<span id="L87"><span class="lineNum">      87</span>                 : struct State {</span>
+<span id="L88"><span class="lineNum">      88</span>                 :   std::recursive_mutex mutex;</span>
+<span id="L89"><span class="lineNum">      89</span>                 :   std::once_flag discovery;</span>
+<span id="L90"><span class="lineNum">      90</span>                 :   std::map&lt;std::string,Module&gt; catalog;</span>
+<span id="L91"><span class="lineNum">      91</span>                 :   std::set&lt;std::string&gt; ambiguous;</span>
+<span id="L92"><span class="lineNum">      92</span>                 :   // No native handles may survive the last client: an extension can itself</span>
+<span id="L93"><span class="lineNum">      93</span>                 :   // retain the kernel, making static destruction too late to close it safely.</span>
+<span id="L94"><span class="lineNum">      94</span>                 :   std::size_t clients=0;</span>
+<span id="L95"><span class="lineNum">      95</span>                 :   std::unique_ptr&lt;DLLoader&gt; retained;</span>
+<span id="L96"><span class="lineNum">      96</span>                 :   std::string activating;</span>
+<span id="L97"><span class="lineNum">      97</span>                 : </span>
+<span id="L98"><span class="lineNum">      98</span>                 :   struct Activation {</span>
+<span id="L99"><span class="lineNum">      99</span>                 :     std::string&amp; busy;</span>
+<span id="L100"><span class="lineNum">     100</span> <span class="tlaGNC">            840 :     explicit Activation(std::string&amp; flag,const std::string&amp; name):busy(flag) {</span></span>
+<span id="L101"><span class="lineNum">     101</span> <span class="tlaGNC">            840 :       plumed_assert(busy.empty())&lt;&lt;&quot;Recursive module activation of &quot;&lt;&lt;name&lt;&lt;&quot; while loading &quot;&lt;&lt;busy;</span></span>
+<span id="L102"><span class="lineNum">     102</span>                 :       busy=name;</span>
+<span id="L103"><span class="lineNum">     103</span> <span class="tlaGNC">            840 :     }</span></span>
+<span id="L104"><span class="lineNum">     104</span>                 :     ~Activation() {</span>
+<span id="L105"><span class="lineNum">     105</span> <span class="tlaGNC">            689 :       busy.clear();</span></span>
+<span id="L106"><span class="lineNum">     106</span> <span class="tlaGNC">            689 :     }</span></span>
+<span id="L107"><span class="lineNum">     107</span>                 :   };</span>
+<span id="L108"><span class="lineNum">     108</span>                 : </span>
+<span id="L109"><span class="lineNum">     109</span>                 :   void discover() {</span>
+<span id="L110"><span class="lineNum">     110</span> <span class="tlaGNC">            464 :     std::call_once(discovery,[this] {</span></span>
+<span id="L111"><span class="lineNum">     111</span> <span class="tlaGNC">            420 :       std::vector&lt;fs::path&gt; directories;</span></span>
+<span id="L112"><span class="lineNum">     112</span> <span class="tlaGNC">            420 :       const auto kernel=config::getLibraryPath();</span></span>
+<span id="L113"><span class="lineNum">     113</span> <span class="tlaGNC">            420 :       if(!kernel.empty()) {</span></span>
+<span id="L114"><span class="lineNum">     114</span> <span class="tlaGNC">            840 :         directories.push_back(fs::canonical(pathFromUTF8(kernel)).parent_path()/</span></span>
+<span id="L115"><span class="lineNum">     115</span> <span class="tlaGNC">           1680 :                               pathFromUTF8(config::getPlumedInstallationName())/&quot;plugins&quot;);</span></span>
+<span id="L116"><span class="lineNum">     116</span>                 :       }</span>
+<span id="L117"><span class="lineNum">     117</span>                 : #ifdef _WIN32</span>
+<span id="L118"><span class="lineNum">     118</span>                 :       constexpr char separator=';';</span>
+<span id="L119"><span class="lineNum">     119</span>                 : #else</span>
+<span id="L120"><span class="lineNum">     120</span>                 :       constexpr char separator=':';</span>
+<span id="L121"><span class="lineNum">     121</span>                 : #endif</span>
+<span id="L122"><span class="lineNum">     122</span> <span class="tlaGNC">            420 :       if(const char* paths=std::getenv(&quot;PLUMED_MODULE_PATH&quot;)) {</span></span>
+<span id="L123"><span class="lineNum">     123</span> <span class="tlaGNC">            180 :         std::istringstream list(paths);</span></span>
+<span id="L124"><span class="lineNum">     124</span>                 :         std::string entry;</span>
+<span id="L125"><span class="lineNum">     125</span> <span class="tlaGNC">            180 :         while(std::getline(list,entry,separator)) {</span></span>
+<span id="L126"><span class="lineNum">     126</span> <span class="tlaGNC">             90 :           if(!entry.empty()) {</span></span>
+<span id="L127"><span class="lineNum">     127</span> <span class="tlaGNC">            180 :             directories.emplace_back(pathFromUTF8(entry));</span></span>
+<span id="L128"><span class="lineNum">     128</span>                 :           }</span>
+<span id="L129"><span class="lineNum">     129</span>                 :         }</span>
+<span id="L130"><span class="lineNum">     130</span> <span class="tlaGNC">             90 :       }</span></span>
+<span id="L131"><span class="lineNum">     131</span>                 :       // A troubleshooting override selects an exact library for an ambiguous</span>
+<span id="L132"><span class="lineNum">     132</span>                 :       // module. It never bypasses build compatibility or dependency checks.</span>
+<span id="L133"><span class="lineNum">     133</span>                 :       std::map&lt;std::string,fs::path&gt; overrides;</span>
+<span id="L134"><span class="lineNum">     134</span> <span class="tlaGNC">            420 :       if(const char* selections=std::getenv(&quot;PLUMED_MODULE_OVERRIDE&quot;)) {</span></span>
+<span id="L135"><span class="lineNum">     135</span> <span class="tlaGNC">              6 :         std::istringstream list(selections);</span></span>
+<span id="L136"><span class="lineNum">     136</span>                 :         std::string selection;</span>
+<span id="L137"><span class="lineNum">     137</span> <span class="tlaGNC">              4 :         while(std::getline(list,selection,separator)) {</span></span>
+<span id="L138"><span class="lineNum">     138</span> <span class="tlaGNC">              1 :           auto equals=selection.find('=');</span></span>
+<span id="L139"><span class="lineNum">     139</span> <span class="tlaGNC">              1 :           plumed_assert(equals!=std::string::npos)&lt;&lt;&quot;Expected module=/absolute/library in PLUMED_MODULE_OVERRIDE&quot;;</span></span>
+<span id="L140"><span class="lineNum">     140</span> <span class="tlaGNC">              3 :           overrides[selection.substr(0,equals)]=fs::canonical(pathFromUTF8(selection.substr(equals+1)));</span></span>
+<span id="L141"><span class="lineNum">     141</span>                 :         }</span>
+<span id="L142"><span class="lineNum">     142</span> <span class="tlaGNC">              3 :       }</span></span>
+<span id="L143"><span class="lineNum">     143</span>                 :       std::map&lt;std::string,Module&gt; found;</span>
+<span id="L144"><span class="lineNum">     144</span>                 :       std::set&lt;std::string&gt; conflicts;</span>
+<span id="L145"><span class="lineNum">     145</span>                 :       std::set&lt;fs::path&gt; scanned;</span>
+<span id="L146"><span class="lineNum">     146</span> <span class="tlaGNC">            930 :       for(const auto&amp; directory:directories) {</span></span>
+<span id="L147"><span class="lineNum">     147</span> <span class="tlaGNC">            510 :         if(!fs::exists(directory)) {</span></span>
+<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC">             10 :           continue;</span></span>
+<span id="L149"><span class="lineNum">     149</span>                 :         }</span>
+<span id="L150"><span class="lineNum">     150</span> <span class="tlaGNC">           1000 :         if(!scanned.insert(fs::canonical(directory)).second) {</span></span>
+<span id="L151"><span class="lineNum">     151</span> <a href="#L167" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :           continue;</span></span>
+<span id="L152"><span class="lineNum">     152</span>                 :         }</span>
+<span id="L153"><span class="lineNum">     153</span> <a href="#L169" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         500 :         std::vector&lt;fs::path&gt; files;</span></span>
+<span id="L154"><span class="lineNum">     154</span> <span class="tlaGNC">          13854 :         for(const auto&amp; entry:fs::directory_iterator(directory)) {</span></span>
+<span id="L155"><span class="lineNum">     155</span> <span class="tlaGNC">          20031 :           if(entry.path().extension()==&quot;.plumed&quot;) {</span></span>
+<span id="L156"><span class="lineNum">     156</span> <span class="tlaGNC">           3139 :             files.push_back(entry.path());</span></span>
+<span id="L157"><span class="lineNum">     157</span>                 :           }</span>
+<span id="L158"><span class="lineNum">     158</span>                 :         }</span>
+<span id="L159"><span class="lineNum">     159</span> <span class="tlaGNC">            500 :         std::sort(files.begin(),files.end());</span></span>
+<span id="L160"><span class="lineNum">     160</span> <span class="tlaGNC">           3639 :         for(const auto&amp; file:files) {</span></span>
+<span id="L161"><span class="lineNum">     161</span> <span class="tlaGNC">           3139 :           Module module;</span></span>
+<span id="L162"><span class="lineNum">     162</span>                 :           std::ifstream input(file);</span>
+<span id="L163"><span class="lineNum">     163</span> <span class="tlaGNC">           3139 :           plumed_assert(input)&lt;&lt;&quot;Cannot read module registration &quot;&lt;&lt;file.string();</span></span>
+<span id="L164"><span class="lineNum">     164</span>                 :           std::string line;</span>
+<span id="L165"><span class="lineNum">     165</span> <span class="tlaGNC">          15944 :           while(std::getline(input,line)) {</span></span>
+<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">          12805 :             if(line.empty() || line[0]=='#') {</span></span>
+<span id="L167"><span class="lineNum">     167</span> <a href="#L188" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :               continue;</span></span>
+<span id="L168"><span class="lineNum">     168</span>                 :             }</span>
+<span id="L169"><span class="lineNum">     169</span> <a href="#L191" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">       12805 :             const auto space=line.find(' ');</span></span>
+<span id="L170"><span class="lineNum">     170</span> <span class="tlaGNC">          12805 :             plumed_assert(space!=std::string::npos)&lt;&lt;&quot;Malformed module registration &quot;&lt;&lt;file.string();</span></span>
+<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">          12805 :             auto key=line.substr(0,space), value=line.substr(space+1);</span></span>
+<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">          12805 :             if(key==&quot;module&quot;) {</span></span>
+<span id="L173"><span class="lineNum">     173</span>                 :               module.name=value;</span>
+<span id="L174"><span class="lineNum">     174</span> <span class="tlaGNC">           9666 :             } else if(key==&quot;build&quot;) {</span></span>
+<span id="L175"><span class="lineNum">     175</span>                 :               module.build=value;</span>
+<span id="L176"><span class="lineNum">     176</span> <span class="tlaGNC">           6527 :             } else if(key==&quot;variant&quot;) {</span></span>
+<span id="L177"><span class="lineNum">     177</span>                 :               module.variant=value;</span>
+<span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">           6275 :             } else if(key==&quot;library&quot;) {</span></span>
+<span id="L179"><span class="lineNum">     179</span> <span class="tlaGNC">           9417 :               module.library=file.parent_path()/pathFromUTF8(value);</span></span>
+<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">           3136 :             } else if(key==&quot;requires&quot;) {</span></span>
+<span id="L181"><span class="lineNum">     181</span> <span class="tlaGNC">           3136 :               std::istringstream deps(value);</span></span>
+<span id="L182"><span class="lineNum">     182</span>                 :               std::string dep;</span>
+<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">           3222 :               while(deps&gt;&gt;dep) {</span></span>
+<span id="L184"><span class="lineNum">     184</span> <span class="tlaGNC">             86 :                 plumed_assert(validName(dep))&lt;&lt;&quot;Invalid dependency in &quot;&lt;&lt;file.string();</span></span>
+<span id="L185"><span class="lineNum">     185</span> <span class="tlaGNC">             86 :                 module.dependencies.push_back(dep);</span></span>
+<span id="L186"><span class="lineNum">     186</span>                 :               }</span>
+<span id="L187"><span class="lineNum">     187</span> <span class="tlaGNC">           3136 :             } else {</span></span>
+<span id="L188"><span class="lineNum">     188</span> <a href="#L192" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :               plumed_error()&lt;&lt;&quot;Unknown registration field &quot;&lt;&lt;key&lt;&lt;&quot; in &quot;&lt;&lt;file.string();</span></span>
+<span id="L189"><span class="lineNum">     189</span>                 :             }</span>
+<span id="L190"><span class="lineNum">     190</span>                 :           }</span>
+<span id="L191"><span class="lineNum">     191</span> <a href="#L196" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">        3139 :           plumed_assert(validName(module.name) &amp;&amp; !module.build.empty() &amp;&amp; !module.library.empty())</span></span>
+<span id="L192"><span class="lineNum">     192</span> <a href="#L203" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :               &lt;&lt;&quot;Incomplete module registration &quot;&lt;&lt;file.string();</span></span>
+<span id="L193"><span class="lineNum">     193</span>                 :           // Validate compatibility on selection, allowing explicit loading with</span>
+<span id="L194"><span class="lineNum">     194</span>                 :           // autoload disabled to avoid unrelated broken installations.</span>
+<span id="L195"><span class="lineNum">     195</span>                 :           auto override=overrides.find(module.name);</span>
+<span id="L196"><span class="lineNum">     196</span> <a href="#L206" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">        3141 :           if(override!=overrides.end() &amp;&amp; fs::weakly_canonical(module.library)!=override-&gt;second) {</span></span>
+<span id="L197"><span class="lineNum">     197</span>                 :             continue;</span>
+<span id="L198"><span class="lineNum">     198</span>                 :           }</span>
+<span id="L199"><span class="lineNum">     199</span>                 :           auto previous=found.find(module.name);</span>
+<span id="L200"><span class="lineNum">     200</span> <span class="tlaGNC">           3139 :           if(previous!=found.end()) {</span></span>
+<span id="L201"><span class="lineNum">     201</span>                 :             std::error_code error;</span>
+<span id="L202"><span class="lineNum">     202</span> <span class="tlaGNC">              1 :             if(!(fs::equivalent(previous-&gt;second.library,module.library,error)</span></span>
+<span id="L203"><span class="lineNum">     203</span> <a href="#L215" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :                  &amp;&amp; previous-&gt;second.build==module.build</span></span>
+<span id="L204"><span class="lineNum">     204</span> <span class="tlaUNC">              0 :                  &amp;&amp; previous-&gt;second.variant==module.variant</span></span>
+<span id="L205"><span class="lineNum">     205</span> <span class="tlaUNC">              0 :                  &amp;&amp; previous-&gt;second.dependencies==module.dependencies)) {</span></span>
+<span id="L206"><span class="lineNum">     206</span> <a href="#L217" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           1 :               conflicts.insert(module.name);</span></span>
+<span id="L207"><span class="lineNum">     207</span>                 :             }</span>
+<span id="L208"><span class="lineNum">     208</span>                 :           } else {</span>
+<span id="L209"><span class="lineNum">     209</span> <span class="tlaGNC">           3138 :             found.emplace(module.name,std::move(module));</span></span>
+<span id="L210"><span class="lineNum">     210</span>                 :           }</span>
+<span id="L211"><span class="lineNum">     211</span> <span class="tlaGNC">           3139 :         }</span></span>
+<span id="L212"><span class="lineNum">     212</span> <span class="tlaGNC">            500 :       }</span></span>
+<span id="L213"><span class="lineNum">     213</span> <span class="tlaGNC">            421 :       for(const auto&amp; override:overrides) {</span></span>
+<span id="L214"><span class="lineNum">     214</span> <span class="tlaGNC">              1 :         plumed_assert(found.count(override.first))</span></span>
+<span id="L215"><span class="lineNum">     215</span> <a href="#L233" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :             &lt;&lt;&quot;Override did not select an installed module: &quot;&lt;&lt;override.first;</span></span>
+<span id="L216"><span class="lineNum">     216</span>                 :       }</span>
+<span id="L217"><span class="lineNum">     217</span> <a href="#L236" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         420 :       catalog=std::move(found);</span></span>
+<span id="L218"><span class="lineNum">     218</span> <span class="tlaGNC">            420 :       ambiguous=std::move(conflicts);</span></span>
+<span id="L219"><span class="lineNum">     219</span> <span class="tlaGNC">            420 :     });</span></span>
+<span id="L220"><span class="lineNum">     220</span>                 :   }</span>
+<span id="L221"><span class="lineNum">     221</span>                 : </span>
+<span id="L222"><span class="lineNum">     222</span> <span class="tlaGNC">           3313 :   bool builtin(const std::string&amp; name) const {</span></span>
+<span id="L223"><span class="lineNum">     223</span> <span class="tlaGNC">           3313 :     const auto names=config::getBuiltInModules();</span></span>
+<span id="L224"><span class="lineNum">     224</span> <span class="tlaGNC">           3313 :     return std::find(names.begin(),names.end(),name)!=names.end();</span></span>
+<span id="L225"><span class="lineNum">     225</span> <span class="tlaGNC">           3313 :   }</span></span>
+<span id="L226"><span class="lineNum">     226</span>                 : </span>
+<span id="L227"><span class="lineNum">     227</span> <span class="tlaGNC">            966 :   void closure(const std::string&amp; name,std::set&lt;std::string&gt;&amp; visiting,</span></span>
+<span id="L228"><span class="lineNum">     228</span>                 :                std::set&lt;std::string&gt;&amp; done,std::vector&lt;std::string&gt;&amp; result) {</span>
+<span id="L229"><span class="lineNum">     229</span> <span class="tlaGNC">            966 :     if(builtin(name) || done.count(name)) {</span></span>
+<span id="L230"><span class="lineNum">     230</span>                 :       return;</span>
+<span id="L231"><span class="lineNum">     231</span>                 :     }</span>
+<span id="L232"><span class="lineNum">     232</span> <span class="tlaGNC">            966 :     if(!visiting.insert(name).second) {</span></span>
+<span id="L233"><span class="lineNum">     233</span> <a href="#L261" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       throw std::runtime_error(&quot;Cyclic module dependency at &quot;+name);</span></span>
+<span id="L234"><span class="lineNum">     234</span>                 :     }</span>
+<span id="L235"><span class="lineNum">     235</span>                 :     if(ambiguous.count(name)) {</span>
+<span id="L236"><span class="lineNum">     236</span> <a href="#L263" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           1 :       throw std::runtime_error(&quot;Ambiguous module &quot;+name+</span></span>
+<span id="L237"><span class="lineNum">     237</span> <span class="tlaGNC">              3 :                                &quot;. Select one installation or use PLUMED_MODULE_OVERRIDE.&quot;);</span></span>
+<span id="L238"><span class="lineNum">     238</span>                 :     }</span>
+<span id="L239"><span class="lineNum">     239</span>                 :     auto entry=catalog.find(name);</span>
+<span id="L240"><span class="lineNum">     240</span> <span class="tlaGNC">            965 :     if(entry==catalog.end()) {</span></span>
+<span id="L241"><span class="lineNum">     241</span> <span class="tlaGNC">            444 :       throw std::runtime_error(&quot;Module &quot;+name+&quot; is unavailable in this PLUMED installation&quot;);</span></span>
+<span id="L242"><span class="lineNum">     242</span>                 :     }</span>
+<span id="L243"><span class="lineNum">     243</span>                 :     const auto&amp; module=entry-&gt;second;</span>
+<span id="L244"><span class="lineNum">     244</span> <span class="tlaGNC">            817 :     if(module.build!=config::getModuleBuildID()) {</span></span>
+<span id="L245"><span class="lineNum">     245</span> <span class="tlaGNC">              2 :       throw std::runtime_error(&quot;Module &quot;+name+&quot; was built for a different PLUMED base (&quot;+</span></span>
+<span id="L246"><span class="lineNum">     246</span> <span class="tlaGNC">              4 :                                module.build+&quot; versus &quot;+config::getModuleBuildID()+&quot;)&quot;);</span></span>
+<span id="L247"><span class="lineNum">     247</span>                 :     }</span>
+<span id="L248"><span class="lineNum">     248</span> <span class="tlaGNC">            816 :     if(!fs::is_regular_file(module.library)) {</span></span>
+<span id="L249"><span class="lineNum">     249</span> <span class="tlaGNC">              3 :       throw std::runtime_error(&quot;Missing module library &quot;+module.library.string());</span></span>
+<span id="L250"><span class="lineNum">     250</span>                 :     }</span>
+<span id="L251"><span class="lineNum">     251</span> <span class="tlaGNC">            941 :     for(const auto&amp; dep:module.dependencies) {</span></span>
+<span id="L252"><span class="lineNum">     252</span> <span class="tlaGNC">            126 :       closure(dep,visiting,done,result);</span></span>
+<span id="L253"><span class="lineNum">     253</span>                 :     }</span>
+<span id="L254"><span class="lineNum">     254</span>                 :     visiting.erase(name);</span>
+<span id="L255"><span class="lineNum">     255</span> <span class="tlaGNC">            815 :     done.insert(name);</span></span>
+<span id="L256"><span class="lineNum">     256</span> <span class="tlaGNC">            815 :     result.push_back(name);</span></span>
+<span id="L257"><span class="lineNum">     257</span>                 :   }</span>
+<span id="L258"><span class="lineNum">     258</span>                 : </span>
+<span id="L259"><span class="lineNum">     259</span> <span class="tlaGNC">            840 :   void activate(const std::string&amp; name,DLLoader&amp; loader,const std::string&amp; entry=&quot;&quot;,bool command=false) {</span></span>
+<span id="L260"><span class="lineNum">     260</span> <span class="tlaGNC">            840 :     if(builtin(name)) {</span></span>
+<span id="L261"><span class="lineNum">     261</span> <a href="#L288" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       return;</span></span>
+<span id="L262"><span class="lineNum">     262</span>                 :     }</span>
+<span id="L263"><span class="lineNum">     263</span> <a href="#L291" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         840 :     Activation activation(activating,name);</span></span>
+<span id="L264"><span class="lineNum">     264</span>                 :     std::set&lt;std::string&gt; visiting,done;</span>
+<span id="L265"><span class="lineNum">     265</span> <span class="tlaGNC">            840 :     std::vector&lt;std::string&gt; dependencies;</span></span>
+<span id="L266"><span class="lineNum">     266</span> <span class="tlaGNC">            840 :     closure(name,visiting,done,dependencies);</span></span>
+<span id="L267"><span class="lineNum">     267</span>                 :     // Validate the complete closure before any constructors run. Open the root</span>
+<span id="L268"><span class="lineNum">     268</span>                 :     // first: its native links, rather than PLUMED load order, resolve symbols.</span>
+<span id="L269"><span class="lineNum">     269</span> <span class="tlaGNC">            689 :     std::reverse(dependencies.begin(),dependencies.end());</span></span>
+<span id="L270"><span class="lineNum">     270</span> <span class="tlaGNC">            689 :     DLLoader staged;</span></span>
+<span id="L271"><span class="lineNum">     271</span>                 :     std::map&lt;std::string,void*&gt; images;</span>
+<span id="L272"><span class="lineNum">     272</span> <span class="tlaGNC">           1504 :     for(const auto&amp; dep:dependencies) {</span></span>
+<span id="L273"><span class="lineNum">     273</span> <span class="tlaGNC">            815 :       auto&amp; module=catalog.at(dep);</span></span>
+<span id="L274"><span class="lineNum">     274</span> <span class="tlaGNC">            815 :       auto visible=loader.getHandles();</span></span>
+<span id="L275"><span class="lineNum">     275</span> <span class="tlaGNC">            815 :       visible.insert(visible.end(),staged.getHandles().begin(),staged.getHandles().end());</span></span>
+<span id="L276"><span class="lineNum">     276</span> <span class="tlaGNC">            815 :       if(retained) {</span></span>
+<span id="L277"><span class="lineNum">     277</span> <span class="tlaGNC">            347 :         visible.insert(visible.end(),retained-&gt;getHandles().begin(),retained-&gt;getHandles().end());</span></span>
+<span id="L278"><span class="lineNum">     278</span>                 :       }</span>
+<span id="L279"><span class="lineNum">     279</span> <span class="tlaGNC">            815 :       if(const auto* context=currentContext()) {</span></span>
+<span id="L280"><span class="lineNum">     280</span> <span class="tlaGNC">             72 :         visible.insert(visible.end(),context-&gt;images.begin(),context-&gt;images.end());</span></span>
+<span id="L281"><span class="lineNum">     281</span>                 :       }</span>
+<span id="L282"><span class="lineNum">     282</span> <span class="tlaGNC">            815 :       auto image=staged.load(pathToUTF8(fs::canonical(module.library)));</span></span>
+<span id="L283"><span class="lineNum">     283</span>                 : #ifdef __PLUMED_HAS_DLOPEN</span>
+<span id="L284"><span class="lineNum">     284</span> <span class="tlaGNC">            815 :       const auto symbol=moduleSymbol(dep);</span></span>
+<span id="L285"><span class="lineNum">     285</span>                 :       using Identity=const char*(*)();</span>
+<span id="L286"><span class="lineNum">     286</span> <span class="tlaGNC">            815 :       auto identity=reinterpret_cast&lt;Identity&gt;(dlsym(image,symbol.c_str()));</span></span>
+<span id="L287"><span class="lineNum">     287</span> <span class="tlaGNC">            815 :       plumed_assert(identity &amp;&amp; identity()==module.build)</span></span>
+<span id="L288"><span class="lineNum">     288</span> <a href="#L293" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :           &lt;&lt;&quot;Missing or incorrect module identity for &quot;&lt;&lt;dep&lt;&lt;&quot; in &quot;&lt;&lt;module.library.string();</span></span>
+<span id="L289"><span class="lineNum">     289</span>                 : #ifdef __PLUMED_HAS_DLADDR</span>
+<span id="L290"><span class="lineNum">     290</span>                 :       Dl_info owner;</span>
+<span id="L291"><span class="lineNum">     291</span> <a href="#L296" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">        1630 :       plumed_assert(dladdr(reinterpret_cast&lt;const void*&gt;(identity),&amp;owner) &amp;&amp; owner.dli_fname</span></span>
+<span id="L292"><span class="lineNum">     292</span>                 :                     &amp;&amp; fs::equivalent(owner.dli_fname,module.library))</span>
+<span id="L293"><span class="lineNum">     293</span> <a href="#L298" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :           &lt;&lt;&quot;Module &quot;&lt;&lt;dep&lt;&lt;&quot; resolved a different native library than selected: &quot;&lt;&lt;module.library.string();</span></span>
+<span id="L294"><span class="lineNum">     294</span>                 : #endif</span>
+<span id="L295"><span class="lineNum">     295</span>                 :       using Kernel=const void*(*)();</span>
+<span id="L296"><span class="lineNum">     296</span> <a href="#L300" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         815 :       auto kernel=reinterpret_cast&lt;Kernel&gt;(dlsym(image,(symbol+&quot;_kernel&quot;).c_str()));</span></span>
+<span id="L297"><span class="lineNum">     297</span> <span class="tlaGNC">            815 :       plumed_assert(kernel &amp;&amp; kernel()==reinterpret_cast&lt;const void*&gt;(&amp;config::getModuleBuildID))</span></span>
+<span id="L298"><span class="lineNum">     298</span> <a href="#L303" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :           &lt;&lt;&quot;Module &quot;&lt;&lt;dep&lt;&lt;&quot; links to a different PLUMED kernel&quot;;</span></span>
+<span id="L299"><span class="lineNum">     299</span>                 : #endif</span>
+<span id="L300"><span class="lineNum">     300</span> <a href="#L305" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">        1440 :       for(const auto&amp; key:actionRegister().getKeysWithDLHandle(image)) {</span></span>
+<span id="L301"><span class="lineNum">     301</span> <span class="tlaGNC">            625 :         if(std::find(visible.begin(),visible.end(),image)==visible.end()) {</span></span>
+<span id="L302"><span class="lineNum">     302</span> <span class="tlaGNC">            358 :           plumed_assert(!actionRegister().check(visible,key))</span></span>
+<span id="L303"><span class="lineNum">     303</span> <a href="#L309" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :               &lt;&lt;&quot;Conflicting action &quot;&lt;&lt;key&lt;&lt;&quot; while loading module &quot;&lt;&lt;dep;</span></span>
+<span id="L304"><span class="lineNum">     304</span>                 :         }</span>
+<span id="L305"><span class="lineNum">     305</span> <a href="#L311" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         815 :       }</span></span>
+<span id="L306"><span class="lineNum">     306</span> <span class="tlaGNC">           1146 :       for(const auto&amp; key:cltoolRegister().getKeysWithDLHandle(image)) {</span></span>
+<span id="L307"><span class="lineNum">     307</span> <span class="tlaGNC">            331 :         if(std::find(visible.begin(),visible.end(),image)==visible.end()) {</span></span>
+<span id="L308"><span class="lineNum">     308</span> <span class="tlaGNC">            226 :           plumed_assert(!cltoolRegister().check(visible,key))</span></span>
+<span id="L309"><span class="lineNum">     309</span> <a href="#L319" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :               &lt;&lt;&quot;Conflicting command &quot;&lt;&lt;key&lt;&lt;&quot; while loading module &quot;&lt;&lt;dep;</span></span>
+<span id="L310"><span class="lineNum">     310</span>                 :         }</span>
+<span id="L311"><span class="lineNum">     311</span> <a href="#L321" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         815 :       }</span></span>
+<span id="L312"><span class="lineNum">     312</span>                 :       staged.markModule(dep);</span>
+<span id="L313"><span class="lineNum">     313</span> <span class="tlaGNC">            815 :       images[dep]=image;</span></span>
+<span id="L314"><span class="lineNum">     314</span>                 :     }</span>
+<span id="L315"><span class="lineNum">     315</span>                 : #ifdef __PLUMED_HAS_DLOPEN</span>
+<span id="L316"><span class="lineNum">     316</span> <span class="tlaGNC">           1504 :     for(const auto&amp; dep:dependencies) {</span></span>
+<span id="L317"><span class="lineNum">     317</span> <span class="tlaGNC">            941 :       for(const auto&amp; requirement:catalog.at(dep).dependencies) {</span></span>
+<span id="L318"><span class="lineNum">     318</span> <span class="tlaGNC">            126 :         if(builtin(requirement)) {</span></span>
+<span id="L319"><span class="lineNum">     319</span> <a href="#L323" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :           continue;</span></span>
+<span id="L320"><span class="lineNum">     320</span>                 :         }</span>
+<span id="L321"><span class="lineNum">     321</span> <a href="#L327" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         126 :         const auto symbol=moduleSymbol(requirement);</span></span>
+<span id="L322"><span class="lineNum">     322</span> <span class="tlaGNC">            126 :         plumed_assert(dlsym(images.at(dep),symbol.c_str())==dlsym(images.at(requirement),symbol.c_str()))</span></span>
+<span id="L323"><span class="lineNum">     323</span> <a href="#L329" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :             &lt;&lt;&quot;Module &quot;&lt;&lt;dep&lt;&lt;&quot; resolved a different native variant of dependency &quot;&lt;&lt;requirement;</span></span>
+<span id="L324"><span class="lineNum">     324</span>                 :       }</span>
+<span id="L325"><span class="lineNum">     325</span>                 :     }</span>
+<span id="L326"><span class="lineNum">     326</span>                 : #endif</span>
+<span id="L327"><span class="lineNum">     327</span> <a href="#L331" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         758 :     if(!entry.empty() &amp;&amp; !(command ? cltoolRegister().check(staged.getHandles(),entry)</span></span>
+<span id="L328"><span class="lineNum">     328</span> <span class="tlaGNC">             69 :                            : actionRegister().check(staged.getHandles(),entry))) {</span></span>
+<span id="L329"><span class="lineNum">     329</span> <a href="#L377" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       throw std::runtime_error(&quot;Module &quot;+name+&quot; did not register &quot;+(command?&quot;command &quot;:&quot;action &quot;)+entry);</span></span>
+<span id="L330"><span class="lineNum">     330</span>                 :     }</span>
+<span id="L331"><span class="lineNum">     331</span> <a href="#L381" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         689 :     loader.append(std::move(staged));</span></span>
+<span id="L332"><span class="lineNum">     332</span> <span class="tlaGNC">            840 :   }</span></span>
+<span id="L333"><span class="lineNum">     333</span>                 : };</span>
+<span id="L334"><span class="lineNum">     334</span> <span class="tlaGNC">        2494149 : State&amp; state() {</span></span>
+<span id="L335"><span class="lineNum">     335</span> <span class="tlaGNC">        2494149 :   static State instance;</span></span>
+<span id="L336"><span class="lineNum">     336</span> <span class="tlaGNC">        2494149 :   return instance;</span></span>
+<span id="L337"><span class="lineNum">     337</span>                 : }</span>
+<span id="L338"><span class="lineNum">     338</span>                 : enum class AutoloadMode { disabled, eager, onDemand };</span>
+<span id="L339"><span class="lineNum">     339</span>                 : </span>
+<span id="L340"><span class="lineNum">     340</span> <span class="tlaGNC">        1648294 : AutoloadMode autoloadMode() {</span></span>
+<span id="L341"><span class="lineNum">     341</span> <span class="tlaGNC">        1648294 :   const char* setting=std::getenv(&quot;PLUMED_AUTOLOAD&quot;);</span></span>
+<span id="L342"><span class="lineNum">     342</span> <span class="tlaGNC">        1648294 :   if(!setting || std::string_view(setting)==&quot;AUTO&quot; || std::string_view(setting)==&quot;auto&quot;) {</span></span>
+<span id="L343"><span class="lineNum">     343</span> <span class="tlaGNC">          36093 :     return AutoloadMode::onDemand;</span></span>
+<span id="L344"><span class="lineNum">     344</span>                 :   }</span>
+<span id="L345"><span class="lineNum">     345</span> <span class="tlaGNC">        1612201 :   if(std::string_view(setting)==&quot;0&quot;) {</span></span>
+<span id="L346"><span class="lineNum">     346</span>                 :     return AutoloadMode::disabled;</span>
+<span id="L347"><span class="lineNum">     347</span>                 :   }</span>
+<span id="L348"><span class="lineNum">     348</span> <span class="tlaGNC">            113 :   if(std::string_view(setting)==&quot;1&quot;) {</span></span>
+<span id="L349"><span class="lineNum">     349</span>                 :     return AutoloadMode::eager;</span>
+<span id="L350"><span class="lineNum">     350</span>                 :   }</span>
+<span id="L351"><span class="lineNum">     351</span> <span class="tlaGNC">             24 :   throw std::runtime_error(&quot;Invalid PLUMED_AUTOLOAD value '&quot;+std::string(setting)+&quot;'. Expected 0, 1, or AUTO.&quot;);</span></span>
+<span id="L352"><span class="lineNum">     352</span>                 : }</span>
+<span id="L353"><span class="lineNum">     353</span>                 : }</span>
+<span id="L354"><span class="lineNum">     354</span>                 : </span>
+<span id="L355"><span class="lineNum">     355</span> <span class="tlaGNC">         830529 : ModuleLoader::Lifetime::Lifetime() {</span></span>
+<span id="L356"><span class="lineNum">     356</span> <span class="tlaGNC">         830529 :   auto&amp; shared=state();</span></span>
+<span id="L357"><span class="lineNum">     357</span> <span class="tlaGNC">         830529 :   std::lock_guard&lt;std::recursive_mutex&gt; lock(shared.mutex);</span></span>
+<span id="L358"><span class="lineNum">     358</span> <span class="tlaGNC">         830529 :   ++shared.clients;</span></span>
+<span id="L359"><span class="lineNum">     359</span> <span class="tlaGNC">         830529 : }</span></span>
+<span id="L360"><span class="lineNum">     360</span>                 : </span>
+<span id="L361"><span class="lineNum">     361</span> <span class="tlaGNC">         830529 : ModuleLoader::Lifetime::~Lifetime() {</span></span>
+<span id="L362"><span class="lineNum">     362</span> <span class="tlaGNC">         830529 :   auto&amp; shared=state();</span></span>
+<span id="L363"><span class="lineNum">     363</span> <span class="tlaGNC">         830529 :   std::lock_guard&lt;std::recursive_mutex&gt; lock(shared.mutex);</span></span>
+<span id="L364"><span class="lineNum">     364</span> <span class="tlaGNC">         830529 :   if(--shared.clients==0 &amp;&amp; shared.retained) {</span></span>
+<span id="L365"><span class="lineNum">     365</span>                 :     // Withdraw the borrowed registry images before closing their owning handles.</span>
+<span id="L366"><span class="lineNum">     366</span>                 :     // The caller still retains the kernel until after this destructor returns.</span>
+<span id="L367"><span class="lineNum">     367</span> <span class="tlaGNC">             42 :     Register::setAutomaticImages({});</span></span>
+<span id="L368"><span class="lineNum">     368</span>                 :     shared.retained.reset();</span>
+<span id="L369"><span class="lineNum">     369</span>                 :   }</span>
+<span id="L370"><span class="lineNum">     370</span> <span class="tlaGNC">         830529 : }</span></span>
+<span id="L371"><span class="lineNum">     371</span>                 : </span>
+<span id="L372"><span class="lineNum">     372</span> <span class="tlaGNC">          10368 : ModuleLoader::Context::Context(const DLLoader&amp; loader):</span></span>
+<span id="L373"><span class="lineNum">     373</span> <span class="tlaGNC">          10368 :   data(std::make_unique&lt;ModuleLoaderContextData&gt;(loader)), previous(currentContext()) {</span></span>
+<span id="L374"><span class="lineNum">     374</span> <span class="tlaGNC">          10368 :   Register::setContextImages(&amp;data-&gt;images);</span></span>
+<span id="L375"><span class="lineNum">     375</span>                 :   try {</span>
+<span id="L376"><span class="lineNum">     376</span> <span class="tlaGNC">          10368 :     ModuleContext::set(data.get());</span></span>
+<span id="L377"><span class="lineNum">     377</span> <a href="#L409" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :   } catch(...) {</span></span>
+<span id="L378"><span class="lineNum">     378</span> <span class="tlaUNC">              0 :     Register::setContextImages(previous?&amp;previous-&gt;images:nullptr);</span></span>
+<span id="L379"><span class="lineNum">     379</span> <span class="tlaUNC">              0 :     throw;</span></span>
+<span id="L380"><span class="lineNum">     380</span> <span class="tlaUNC">              0 :   }</span></span>
+<span id="L381"><span class="lineNum">     381</span> <a href="#L410" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">       10368 : }</span></span>
+<span id="L382"><span class="lineNum">     382</span>                 : </span>
+<span id="L383"><span class="lineNum">     383</span> <span class="tlaGNC">          10368 : ModuleLoader::Context::~Context() {</span></span>
+<span id="L384"><span class="lineNum">     384</span> <span class="tlaGNC">          10368 :   ModuleContext::set(previous);</span></span>
+<span id="L385"><span class="lineNum">     385</span> <span class="tlaGNC">          10368 :   Register::setContextImages(previous?&amp;previous-&gt;images:nullptr);</span></span>
+<span id="L386"><span class="lineNum">     386</span> <span class="tlaGNC">          10368 : }</span></span>
+<span id="L387"><span class="lineNum">     387</span>                 : </span>
+<span id="L388"><span class="lineNum">     388</span> <span class="tlaGNC">         817765 : void ModuleLoader::inheritContext(DLLoader&amp; loader) {</span></span>
+<span id="L389"><span class="lineNum">     389</span> <span class="tlaGNC">         817765 :   if(const auto* context=currentContext()) {</span></span>
+<span id="L390"><span class="lineNum">     390</span> <span class="tlaGNC">           2890 :     for(const auto&amp; name:context-&gt;modules) {</span></span>
+<span id="L391"><span class="lineNum">     391</span> <span class="tlaGNC">              3 :       load(name,loader);</span></span>
+<span id="L392"><span class="lineNum">     392</span>                 :     }</span>
+<span id="L393"><span class="lineNum">     393</span>                 :   }</span>
+<span id="L394"><span class="lineNum">     394</span> <span class="tlaGNC">         817765 : }</span></span>
+<span id="L395"><span class="lineNum">     395</span>                 : </span>
+<span id="L396"><span class="lineNum">     396</span> <span class="tlaGNC">         830521 : void ModuleLoader::autoload(DLLoader&amp; loader) {</span></span>
+<span id="L397"><span class="lineNum">     397</span> <span class="tlaGNC">         830521 :   auto&amp; shared=state();</span></span>
+<span id="L398"><span class="lineNum">     398</span> <span class="tlaGNC">         830521 :   std::lock_guard&lt;std::recursive_mutex&gt; lock(shared.mutex);</span></span>
+<span id="L399"><span class="lineNum">     399</span> <span class="tlaGNC">         830521 :   plumed_assert(shared.clients&gt;0)&lt;&lt;&quot;Module autoload requires a client lifetime&quot;;</span></span>
+<span id="L400"><span class="lineNum">     400</span> <span class="tlaGNC">         830521 :   if(autoloadMode()!=AutoloadMode::eager) {</span></span>
+<span id="L401"><span class="lineNum">     401</span>                 :     return;</span>
+<span id="L402"><span class="lineNum">     402</span>                 :   }</span>
+<span id="L403"><span class="lineNum">     403</span> <span class="tlaGNC">             60 :   plumed_assert(shared.activating.empty())&lt;&lt;&quot;Recursive module autoload while loading &quot;&lt;&lt;shared.activating;</span></span>
+<span id="L404"><span class="lineNum">     404</span>                 :   shared.discover();</span>
+<span id="L405"><span class="lineNum">     405</span> <span class="tlaGNC">             60 :   if(!shared.retained) {</span></span>
+<span id="L406"><span class="lineNum">     406</span> <span class="tlaGNC">             22 :     auto retained=std::make_unique&lt;DLLoader&gt;();</span></span>
+<span id="L407"><span class="lineNum">     407</span> <span class="tlaGNC">            158 :     for(const auto&amp; entry:shared.catalog) {</span></span>
+<span id="L408"><span class="lineNum">     408</span> <span class="tlaGNC">            137 :       plumed_assert(!shared.builtin(entry.first))</span></span>
+<span id="L409"><span class="lineNum">     409</span> <a href="#L422" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :           &lt;&lt;&quot;Module &quot;&lt;&lt;entry.first&lt;&lt;&quot; is already built into the kernel&quot;;</span></span>
+<span id="L410"><span class="lineNum">     410</span> <a href="#L424" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         273 :       shared.activate(entry.first,*retained);</span></span>
+<span id="L411"><span class="lineNum">     411</span>                 :     }</span>
+<span id="L412"><span class="lineNum">     412</span> <span class="tlaGNC">             21 :     Register::setAutomaticImages(retained-&gt;getHandles());</span></span>
+<span id="L413"><span class="lineNum">     413</span>                 :     shared.retained=std::move(retained);</span>
+<span id="L414"><span class="lineNum">     414</span> <span class="tlaGNC">             22 :   }</span></span>
+<span id="L415"><span class="lineNum">     415</span> <span class="tlaGNC">            361 :   for(const auto&amp; entry:shared.catalog) {</span></span>
+<span id="L416"><span class="lineNum">     416</span> <span class="tlaGNC">            605 :     shared.activate(entry.first,loader);</span></span>
+<span id="L417"><span class="lineNum">     417</span>                 :   }</span>
+<span id="L418"><span class="lineNum">     418</span>                 : }</span>
+<span id="L419"><span class="lineNum">     419</span>                 : </span>
+<span id="L420"><span class="lineNum">     420</span> <span class="tlaGNC">           1173 : void ModuleLoader::load(const std::string&amp; name,DLLoader&amp; loader) {</span></span>
+<span id="L421"><span class="lineNum">     421</span> <span class="tlaGNC">           1173 :   if(!validName(name)) {</span></span>
+<span id="L422"><span class="lineNum">     422</span> <a href="#L469" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     throw std::runtime_error(&quot;Invalid module name: &quot;+name);</span></span>
+<span id="L423"><span class="lineNum">     423</span>                 :   }</span>
+<span id="L424"><span class="lineNum">     424</span> <a href="#L474" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">        1173 :   auto&amp; shared=state();</span></span>
+<span id="L425"><span class="lineNum">     425</span> <span class="tlaGNC">           1173 :   std::lock_guard&lt;std::recursive_mutex&gt; lock(shared.mutex);</span></span>
+<span id="L426"><span class="lineNum">     426</span> <span class="tlaGNC">           1173 :   if(shared.builtin(name) || available(name,loader)) {</span></span>
+<span id="L427"><span class="lineNum">     427</span>                 :     return;</span>
+<span id="L428"><span class="lineNum">     428</span>                 :   }</span>
+<span id="L429"><span class="lineNum">     429</span>                 :   shared.discover();</span>
+<span id="L430"><span class="lineNum">     430</span> <span class="tlaGNC">            660 :   shared.activate(name,loader);</span></span>
+<span id="L431"><span class="lineNum">     431</span>                 : }</span>
+<span id="L432"><span class="lineNum">     432</span>                 : </span>
+<span id="L433"><span class="lineNum">     433</span> <span class="tlaGNC">         817773 : bool ModuleLoader::onDemand() {</span></span>
+<span id="L434"><span class="lineNum">     434</span>                 : #ifdef __PLUMED_HAS_DLOPEN</span>
+<span id="L435"><span class="lineNum">     435</span> <span class="tlaGNC">         817773 :   return autoloadMode()==AutoloadMode::onDemand;</span></span>
+<span id="L436"><span class="lineNum">     436</span>                 : #else</span>
+<span id="L437"><span class="lineNum">     437</span>                 :   return false;</span>
+<span id="L438"><span class="lineNum">     438</span>                 : #endif</span>
+<span id="L439"><span class="lineNum">     439</span>                 : }</span>
+<span id="L440"><span class="lineNum">     440</span>                 : </span>
+<span id="L441"><span class="lineNum">     441</span>                 : namespace {</span>
+<span id="L442"><span class="lineNum">     442</span> <span class="tlaGNC">             75 : bool loadMapped(const std::string&amp; requested,DLLoader&amp; loader,bool command) {</span></span>
+<span id="L443"><span class="lineNum">     443</span>                 : #ifdef __PLUMED_HAS_DLOPEN</span>
+<span id="L444"><span class="lineNum">     444</span> <span class="tlaGNC">             75 :   const auto providers=(command?getCommandModuleMap():getModuleMap()).equal_range(requested);</span></span>
+<span id="L445"><span class="lineNum">     445</span> <span class="tlaGNC">             75 :   if(providers.first==providers.second) {</span></span>
+<span id="L446"><span class="lineNum">     446</span>                 :     return false;</span>
+<span id="L447"><span class="lineNum">     447</span>                 :   }</span>
+<span id="L448"><span class="lineNum">     448</span> <span class="tlaGNC">             71 :   auto&amp; shared=state();</span></span>
+<span id="L449"><span class="lineNum">     449</span> <span class="tlaGNC">             71 :   std::lock_guard&lt;std::recursive_mutex&gt; lock(shared.mutex);</span></span>
+<span id="L450"><span class="lineNum">     450</span>                 :   try {</span>
+<span id="L451"><span class="lineNum">     451</span>                 :     shared.discover();</span>
+<span id="L452"><span class="lineNum">     452</span>                 :     std::set&lt;std::string&gt; installed,compatible;</span>
+<span id="L453"><span class="lineNum">     453</span> <span class="tlaGNC">            142 :     for(auto provider=providers.first; provider!=providers.second; ++provider) {</span></span>
+<span id="L454"><span class="lineNum">     454</span> <span class="tlaGNC">             71 :       const auto&amp; name=provider-&gt;second;</span></span>
+<span id="L455"><span class="lineNum">     455</span>                 :       auto entry=shared.catalog.find(name);</span>
+<span id="L456"><span class="lineNum">     456</span> <span class="tlaGNC">             71 :       if(entry!=shared.catalog.end() &amp;&amp; !shared.builtin(name)) {</span></span>
+<span id="L457"><span class="lineNum">     457</span> <span class="tlaGNC">             71 :         installed.insert(name);</span></span>
+<span id="L458"><span class="lineNum">     458</span> <span class="tlaGNC">            142 :         if(entry-&gt;second.build==config::getModuleBuildID() || shared.ambiguous.count(name)) {</span></span>
+<span id="L459"><span class="lineNum">     459</span> <span class="tlaGNC">             70 :           compatible.insert(name);</span></span>
+<span id="L460"><span class="lineNum">     460</span>                 :         }</span>
+<span id="L461"><span class="lineNum">     461</span>                 :       }</span>
+<span id="L462"><span class="lineNum">     462</span>                 :     }</span>
+<span id="L463"><span class="lineNum">     463</span> <span class="tlaGNC">             71 :     const auto&amp; candidates=compatible.empty() ? installed : compatible;</span></span>
+<span id="L464"><span class="lineNum">     464</span> <span class="tlaGNC">             71 :     if(candidates.empty()) {</span></span>
+<span id="L465"><span class="lineNum">     465</span>                 :       return false;</span>
+<span id="L466"><span class="lineNum">     466</span>                 :     }</span>
+<span id="L467"><span class="lineNum">     467</span> <span class="tlaGNC">             71 :     if(candidates.size()&gt;1) {</span></span>
+<span id="L468"><span class="lineNum">     468</span> <span class="tlaGNC">              2 :       std::string message=&quot;Possible providers:&quot;;</span></span>
+<span id="L469"><span class="lineNum">     469</span> <a href="#L522" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       for(const auto&amp; name:candidates) {</span></span>
+<span id="L470"><span class="lineNum">     470</span> <span class="tlaUNC">              0 :         message+=&quot; &quot;+name;</span></span>
+<span id="L471"><span class="lineNum">     471</span>                 :       }</span>
+<span id="L472"><span class="lineNum">     472</span> <span class="tlaUNC">              0 :       throw std::runtime_error(message+(command?&quot;. Select the intended extension with --load-module.&quot;:&quot;. Select the intended extension with LOAD MODULE.&quot;));</span></span>
+<span id="L473"><span class="lineNum">     473</span>                 :     }</span>
+<span id="L474"><span class="lineNum">     474</span> <a href="#L524" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          71 :     shared.activate(*candidates.begin(),loader,requested,command);</span></span>
+<span id="L475"><span class="lineNum">     475</span>                 :     return true;</span>
+<span id="L476"><span class="lineNum">     476</span> <span class="tlaGNC">              2 :   } catch(const std::exception&amp; error) {</span></span>
+<span id="L477"><span class="lineNum">     477</span> <span class="tlaGNC">             10 :     throw std::runtime_error(std::string(&quot;On-demand loading for &quot;)+(command?&quot;command &quot;:&quot;action &quot;)+requested+&quot; failed. &quot;+error.what());</span></span>
+<span id="L478"><span class="lineNum">     478</span> <span class="tlaGNC">              2 :   }</span></span>
+<span id="L479"><span class="lineNum">     479</span>                 : #else</span>
+<span id="L480"><span class="lineNum">     480</span>                 :   (void)requested;</span>
+<span id="L481"><span class="lineNum">     481</span>                 :   (void)loader;</span>
+<span id="L482"><span class="lineNum">     482</span>                 :   (void)command;</span>
+<span id="L483"><span class="lineNum">     483</span>                 :   return false;</span>
+<span id="L484"><span class="lineNum">     484</span>                 : #endif</span>
+<span id="L485"><span class="lineNum">     485</span>                 : }</span>
+<span id="L486"><span class="lineNum">     486</span>                 : }</span>
+<span id="L487"><span class="lineNum">     487</span>                 : </span>
+<span id="L488"><span class="lineNum">     488</span> <span class="tlaGNC">             73 : bool ModuleLoader::loadAction(const std::string&amp; action,DLLoader&amp; loader) {</span></span>
+<span id="L489"><span class="lineNum">     489</span> <span class="tlaGNC">             73 :   return loadMapped(action,loader,false);</span></span>
+<span id="L490"><span class="lineNum">     490</span>                 : }</span>
+<span id="L491"><span class="lineNum">     491</span>                 : </span>
+<span id="L492"><span class="lineNum">     492</span> <span class="tlaGNC">              2 : bool ModuleLoader::loadCommand(const std::string&amp; command,DLLoader&amp; loader) {</span></span>
+<span id="L493"><span class="lineNum">     493</span> <span class="tlaGNC">              2 :   return loadMapped(command,loader,true);</span></span>
+<span id="L494"><span class="lineNum">     494</span>                 : }</span>
+<span id="L495"><span class="lineNum">     495</span>                 : </span>
+<span id="L496"><span class="lineNum">     496</span> <span class="tlaGNC">            471 : bool ModuleLoader::available(const std::string&amp; name,const DLLoader&amp; loader) {</span></span>
+<span id="L497"><span class="lineNum">     497</span> <span class="tlaGNC">            471 :   const auto names=modules(loader);</span></span>
+<span id="L498"><span class="lineNum">     498</span> <span class="tlaGNC">            471 :   return std::find(names.begin(),names.end(),name)!=names.end();</span></span>
+<span id="L499"><span class="lineNum">     499</span> <span class="tlaGNC">            471 : }</span></span>
+<span id="L500"><span class="lineNum">     500</span>                 : </span>
+<span id="L501"><span class="lineNum">     501</span> <span class="tlaGNC">              3 : std::string ModuleLoader::libraryPath(const std::string&amp; name,const DLLoader&amp; loader) {</span></span>
+<span id="L502"><span class="lineNum">     502</span>                 :   const auto&amp; names=loader.getModuleNames();</span>
+<span id="L503"><span class="lineNum">     503</span> <span class="tlaGNC">              3 :   if(std::find(names.begin(),names.end(),name)==names.end()) {</span></span>
+<span id="L504"><span class="lineNum">     504</span>                 :     return {};</span>
+<span id="L505"><span class="lineNum">     505</span>                 :   }</span>
+<span id="L506"><span class="lineNum">     506</span> <span class="tlaGNC">              2 :   auto&amp; shared=state();</span></span>
+<span id="L507"><span class="lineNum">     507</span> <span class="tlaGNC">              2 :   std::lock_guard&lt;std::recursive_mutex&gt; lock(shared.mutex);</span></span>
+<span id="L508"><span class="lineNum">     508</span> <span class="tlaGNC">              4 :   return pathToUTF8(fs::canonical(shared.catalog.at(name).library));</span></span>
+<span id="L509"><span class="lineNum">     509</span>                 : }</span>
+<span id="L510"><span class="lineNum">     510</span>                 : </span>
+<span id="L511"><span class="lineNum">     511</span> <span class="tlaGNC">              3 : std::vector&lt;std::string&gt; ModuleLoader::installedModules() {</span></span>
+<span id="L512"><span class="lineNum">     512</span> <span class="tlaGNC">              3 :   auto&amp; shared=state();</span></span>
+<span id="L513"><span class="lineNum">     513</span> <span class="tlaGNC">              3 :   std::lock_guard&lt;std::recursive_mutex&gt; lock(shared.mutex);</span></span>
+<span id="L514"><span class="lineNum">     514</span>                 :   shared.discover();</span>
+<span id="L515"><span class="lineNum">     515</span> <span class="tlaGNC">              3 :   auto names=config::getBuiltInModules();</span></span>
+<span id="L516"><span class="lineNum">     516</span> <span class="tlaGNC">             30 :   for(const auto&amp; entry:shared.catalog) {</span></span>
+<span id="L517"><span class="lineNum">     517</span> <span class="tlaGNC">             27 :     names.push_back(entry.first);</span></span>
+<span id="L518"><span class="lineNum">     518</span>                 :   }</span>
+<span id="L519"><span class="lineNum">     519</span> <span class="tlaGNC">              3 :   std::sort(names.begin(),names.end());</span></span>
+<span id="L520"><span class="lineNum">     520</span> <span class="tlaGNC">              3 :   names.erase(std::unique(names.begin(),names.end()),names.end());</span></span>
+<span id="L521"><span class="lineNum">     521</span> <span class="tlaGNC">              3 :   return names;</span></span>
+<span id="L522"><span class="lineNum">     522</span> <a href="#L533" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 : }</span></span>
+<span id="L523"><span class="lineNum">     523</span>                 : </span>
+<span id="L524"><span class="lineNum">     524</span> <a href="#L535" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">        1321 : std::vector&lt;std::string&gt; ModuleLoader::modules(const DLLoader&amp; loader) {</span></span>
+<span id="L525"><span class="lineNum">     525</span> <span class="tlaGNC">           1321 :   auto&amp; shared=state();</span></span>
+<span id="L526"><span class="lineNum">     526</span> <span class="tlaGNC">           1321 :   std::lock_guard&lt;std::recursive_mutex&gt; lock(shared.mutex);</span></span>
+<span id="L527"><span class="lineNum">     527</span> <span class="tlaGNC">           1321 :   auto names=config::getBuiltInModules();</span></span>
+<span id="L528"><span class="lineNum">     528</span>                 :   const auto&amp; extra=loader.getModuleNames();</span>
+<span id="L529"><span class="lineNum">     529</span> <span class="tlaGNC">           1321 :   names.insert(names.end(),extra.begin(),extra.end());</span></span>
+<span id="L530"><span class="lineNum">     530</span> <span class="tlaGNC">           1321 :   std::sort(names.begin(),names.end());</span></span>
+<span id="L531"><span class="lineNum">     531</span> <span class="tlaGNC">           1321 :   names.erase(std::unique(names.begin(),names.end()),names.end());</span></span>
+<span id="L532"><span class="lineNum">     532</span> <span class="tlaGNC">           1321 :   return names;</span></span>
+<span id="L533"><span class="lineNum">     533</span> <a href="#L573" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 : }</span></span>
+<span id="L534"><span class="lineNum">     534</span>                 : </span>
+<span id="L535"><span class="lineNum">     535</span> <a href="#L576" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         142 : std::vector&lt;std::string&gt; ModuleLoader::features(const DLLoader&amp; loader, const std::string&amp; module) {</span></span>
+<span id="L536"><span class="lineNum">     536</span>                 :   std::set&lt;std::string&gt; result;</span>
+<span id="L537"><span class="lineNum">     537</span> <span class="tlaGNC">            889 :   const auto add=[&amp;result](const std::string&amp; words) {</span></span>
+<span id="L538"><span class="lineNum">     538</span> <span class="tlaGNC">            889 :     std::istringstream stream(words);</span></span>
+<span id="L539"><span class="lineNum">     539</span>                 :     std::string feature;</span>
+<span id="L540"><span class="lineNum">     540</span> <span class="tlaGNC">           2916 :     while(stream&gt;&gt;feature) {</span></span>
+<span id="L541"><span class="lineNum">     541</span> <span class="tlaGNC">           2027 :       result.insert(feature);</span></span>
+<span id="L542"><span class="lineNum">     542</span>                 :     }</span>
+<span id="L543"><span class="lineNum">     543</span> <span class="tlaGNC">            889 :   };</span></span>
+<span id="L544"><span class="lineNum">     544</span> <span class="tlaGNC">            142 :   const auto builtin=config::getBuiltInModules();</span></span>
+<span id="L545"><span class="lineNum">     545</span> <span class="tlaGNC">            142 :   const bool inKernel=std::find(builtin.begin(),builtin.end(),module)!=builtin.end();</span></span>
+<span id="L546"><span class="lineNum">     546</span> <span class="tlaGNC">            142 :   if(module.empty() || inKernel) {</span></span>
+<span id="L547"><span class="lineNum">     547</span> <span class="tlaGNC">            142 :     std::istringstream configuration(config::getMakefile());</span></span>
+<span id="L548"><span class="lineNum">     548</span>                 :     std::string line;</span>
+<span id="L549"><span class="lineNum">     549</span> <span class="tlaGNC">             71 :     const std::string prefix=&quot;-D__PLUMED_&quot; &quot;HAS_&quot;;</span></span>
+<span id="L550"><span class="lineNum">     550</span> <span class="tlaGNC">           5822 :     while(std::getline(configuration,line)) {</span></span>
+<span id="L551"><span class="lineNum">     551</span> <span class="tlaGNC">           5751 :       if(line.rfind(&quot;CPPFLAGS=&quot;,0)!=0) {</span></span>
+<span id="L552"><span class="lineNum">     552</span> <span class="tlaGNC">           5680 :         continue;</span></span>
+<span id="L553"><span class="lineNum">     553</span>                 :       }</span>
+<span id="L554"><span class="lineNum">     554</span> <span class="tlaGNC">            142 :       std::istringstream flags(line.substr(9));</span></span>
+<span id="L555"><span class="lineNum">     555</span>                 :       std::string flag;</span>
+<span id="L556"><span class="lineNum">     556</span> <span class="tlaGNC">           3479 :       while(flags&gt;&gt;flag) {</span></span>
+<span id="L557"><span class="lineNum">     557</span> <span class="tlaGNC">           3408 :         if(flag.rfind(prefix,0)!=0 || flag.size()&lt;=prefix.size()) {</span></span>
+<span id="L558"><span class="lineNum">     558</span> <span class="tlaGNC">           2627 :           continue;</span></span>
+<span id="L559"><span class="lineNum">     559</span>                 :         }</span>
+<span id="L560"><span class="lineNum">     560</span> <span class="tlaGNC">            781 :         auto feature=flag.substr(prefix.size());</span></span>
+<span id="L561"><span class="lineNum">     561</span> <span class="tlaGNC">            781 :         const auto equals=feature.find('=');</span></span>
+<span id="L562"><span class="lineNum">     562</span> <span class="tlaGNC">            781 :         if(equals!=std::string::npos) {</span></span>
+<span id="L563"><span class="lineNum">     563</span> <span class="tlaGNC">            781 :           if(feature.substr(equals+1)==&quot;0&quot;) {</span></span>
+<span id="L564"><span class="lineNum">     564</span>                 :             continue;</span>
+<span id="L565"><span class="lineNum">     565</span>                 :           }</span>
+<span id="L566"><span class="lineNum">     566</span> <span class="tlaGNC">            781 :           feature.erase(equals);</span></span>
+<span id="L567"><span class="lineNum">     567</span>                 :         }</span>
+<span id="L568"><span class="lineNum">     568</span>                 :         std::transform(feature.begin(),feature.end(),feature.begin(),[](unsigned char c) {</span>
+<span id="L569"><span class="lineNum">     569</span> <span class="tlaGNC">           5680 :           return c&gt;='A' &amp;&amp; c&lt;='Z'?c-'A'+'a':c;</span></span>
+<span id="L570"><span class="lineNum">     570</span>                 :         });</span>
+<span id="L571"><span class="lineNum">     571</span> <span class="tlaGNC">            781 :         add(feature==&quot;mpi&quot;?&quot;mpi real_mpi&quot;:feature);</span></span>
+<span id="L572"><span class="lineNum">     572</span> <span class="tlaGNC">            781 :         if(feature==&quot;thread_mpi&quot;) {</span></span>
+<span id="L573"><span class="lineNum">     573</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :           add(&quot;mpi&quot;);</span></span>
+<span id="L574"><span class="lineNum">     574</span>                 :         }</span>
+<span id="L575"><span class="lineNum">     575</span>                 :       }</span>
+<span id="L576"><span class="lineNum">     576</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          71 :     }</span></span>
+<span id="L577"><span class="lineNum">     577</span> <span class="tlaGNC">             71 :   }</span></span>
+<span id="L578"><span class="lineNum">     578</span> <span class="tlaGNC">            142 :   if(inKernel) {</span></span>
+<span id="L579"><span class="lineNum">     579</span> <span class="tlaGNC">             64 :     return {result.begin(),result.end()};</span></span>
+<span id="L580"><span class="lineNum">     580</span>                 :   }</span>
+<span id="L581"><span class="lineNum">     581</span>                 : #ifdef __PLUMED_HAS_DLOPEN</span>
+<span id="L582"><span class="lineNum">     582</span> <span class="tlaGNC">            204 :   for(const auto&amp; name:loader.getModuleNames()) {</span></span>
+<span id="L583"><span class="lineNum">     583</span> <span class="tlaGNC">            126 :     if(!module.empty() &amp;&amp; name!=module) {</span></span>
+<span id="L584"><span class="lineNum">     584</span> <span class="tlaGNC">             18 :       continue;</span></span>
+<span id="L585"><span class="lineNum">     585</span>                 :     }</span>
+<span id="L586"><span class="lineNum">     586</span> <span class="tlaGNC">            108 :     const auto symbol=moduleSymbol(name)+&quot;_features&quot;;</span></span>
+<span id="L587"><span class="lineNum">     587</span>                 :     using Features=const char*(*)();</span>
+<span id="L588"><span class="lineNum">     588</span> <span class="tlaGNC">            214 :     for(auto image:loader.getHandles()) {</span></span>
+<span id="L589"><span class="lineNum">     589</span> <span class="tlaGNC">            214 :       auto features=reinterpret_cast&lt;Features&gt;(dlsym(image,symbol.c_str()));</span></span>
+<span id="L590"><span class="lineNum">     590</span> <span class="tlaGNC">            214 :       if(features) {</span></span>
+<span id="L591"><span class="lineNum">     591</span> <span class="tlaGNC">            108 :         add(features());</span></span>
+<span id="L592"><span class="lineNum">     592</span> <span class="tlaGNC">            108 :         break;</span></span>
+<span id="L593"><span class="lineNum">     593</span>                 :       }</span>
+<span id="L594"><span class="lineNum">     594</span>                 :     }</span>
+<span id="L595"><span class="lineNum">     595</span>                 :   }</span>
+<span id="L596"><span class="lineNum">     596</span>                 : #endif</span>
+<span id="L597"><span class="lineNum">     597</span> <span class="tlaGNC">             78 :   return {result.begin(),result.end()};</span></span>
+<span id="L598"><span class="lineNum">     598</span> <span class="tlaGNC">            142 : }</span></span>
+<span id="L599"><span class="lineNum">     599</span>                 : </span>
+<span id="L600"><span class="lineNum">     600</span>                 : }</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

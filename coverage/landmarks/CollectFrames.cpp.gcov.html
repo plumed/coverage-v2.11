@@ -1,0 +1,321 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - landmarks/CollectFrames.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory landmarks">landmarks</a> - CollectFrames.cpp<span style="font-size: 80%;"> (source / <a href="CollectFrames.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">94.4&nbsp;%</td>
+            <td class="headerCovTableEntry">89</td>
+            <td class="headerCovTableEntry"><a href="#L104" title="goto first Hit line">84</a></td>
+            <td class="headerCovTableEntry"><a href="#L149" title="goto first Missed line">5</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">3</td>
+            <td class="headerCovTableEntry">3</td>
+            <td class="headerCovTableEntry"></td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2015-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #include &quot;core/ActionShortcut.h&quot;</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #include &quot;core/ActionRegister.h&quot;</span>
+<span id="L24"><span class="lineNum">      24</span>                 : #include &quot;core/ActionWithArguments.h&quot;</span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &quot;core/PlumedMain.h&quot;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : #include &quot;core/ActionSet.h&quot;</span>
+<span id="L27"><span class="lineNum">      27</span>                 : </span>
+<span id="L28"><span class="lineNum">      28</span>                 : //+PLUMEDOC ANALYSIS COLLECT_FRAMES</span>
+<span id="L29"><span class="lineNum">      29</span>                 : /*</span>
+<span id="L30"><span class="lineNum">      30</span>                 : Collect atomic positions or argument values from the trajectory for later analysis</span>
+<span id="L31"><span class="lineNum">      31</span>                 : </span>
+<span id="L32"><span class="lineNum">      32</span>                 : This shortcut uses [COLLECT](COLLECT.md) actions to collect data from the trajectory that is amenable for later analysis</span>
+<span id="L33"><span class="lineNum">      33</span>                 : using PLUMED's landmark selection actions or dimensionality reduction methods.  You can use this method to collect atomic position</span>
+<span id="L34"><span class="lineNum">      34</span>                 : data as shown in the following example:</span>
+<span id="L35"><span class="lineNum">      35</span>                 : </span>
+<span id="L36"><span class="lineNum">      36</span>                 : ```plumed</span>
+<span id="L37"><span class="lineNum">      37</span>                 : # This stores the positions of all the first 10 atoms in the system for later analysis</span>
+<span id="L38"><span class="lineNum">      38</span>                 : cc: COLLECT_FRAMES ATOMS=1,2,3,4,5,6,7,8,9,10 ALIGN=OPTIMAL</span>
+<span id="L39"><span class="lineNum">      39</span>                 : </span>
+<span id="L40"><span class="lineNum">      40</span>                 : # This should output the atomic positions for the frames that were collected to a pdb file called traj.pdb</span>
+<span id="L41"><span class="lineNum">      41</span>                 : DUMPPDB ATOMS=cc_data ATOM_INDICES=1,2,3,4,5,6,7,8,9,10 FILE=traj.pdb</span>
+<span id="L42"><span class="lineNum">      42</span>                 : ```</span>
+<span id="L43"><span class="lineNum">      43</span>                 : </span>
+<span id="L44"><span class="lineNum">      44</span>                 : If you look at the expanded version of the shortcut above you can see how the position data is stored in a matrix. It is also worth</span>
+<span id="L45"><span class="lineNum">      45</span>                 : noting that all the stored structured are aligned to the first frame before being stored. When we take the difference between the</span>
+<span id="L46"><span class="lineNum">      46</span>                 : stored configurations we are thus excluding any rotation or the reference frame or translation of the center of mass that has taken place.</span>
+<span id="L47"><span class="lineNum">      47</span>                 : </span>
+<span id="L48"><span class="lineNum">      48</span>                 : Instead of storing the positions of the atoms you you can store a time series of argument values as shown below:</span>
+<span id="L49"><span class="lineNum">      49</span>                 : </span>
+<span id="L50"><span class="lineNum">      50</span>                 : ```plumed</span>
+<span id="L51"><span class="lineNum">      51</span>                 : t1: TORSION ATOMS=1,2,3,4</span>
+<span id="L52"><span class="lineNum">      52</span>                 : t2: TORSION ATOMS=5,6,7,8</span>
+<span id="L53"><span class="lineNum">      53</span>                 : t3: TORSION ATOMS=9,10,11,12</span>
+<span id="L54"><span class="lineNum">      54</span>                 : </span>
+<span id="L55"><span class="lineNum">      55</span>                 : # This collects the three torsion angles</span>
+<span id="L56"><span class="lineNum">      56</span>                 : cc: COLLECT_FRAMES ARG=t1,t2,t3 STRIDE=10 CLEAR=1000</span>
+<span id="L57"><span class="lineNum">      57</span>                 : DUMPVECTOR ARG=cc.* FILE=timeseries STRIDE=1000</span>
+<span id="L58"><span class="lineNum">      58</span>                 : ```</span>
+<span id="L59"><span class="lineNum">      59</span>                 : </span>
+<span id="L60"><span class="lineNum">      60</span>                 : Notice that the stored data is in a matrix once again here.  Further note that we are storing the three torsions on every tenth step.  In addition we also delete all the stored data on every 1000th step of trajectory.</span>
+<span id="L61"><span class="lineNum">      61</span>                 : The time series for each consecutive 1000 step segment of trajectory will be output to separate files in the above input.  These output files also contain weights for each of the stored frames.  For the above input</span>
+<span id="L62"><span class="lineNum">      62</span>                 : these weights are all equal to one.  We can, however, pass the weight as an input argument.  This functionality is useful if a bias is acting upon the system and we want to keep track of how much bias is acting upon</span>
+<span id="L63"><span class="lineNum">      63</span>                 : each frame of the traejctory as has been done in the input below.</span>
+<span id="L64"><span class="lineNum">      64</span>                 : </span>
+<span id="L65"><span class="lineNum">      65</span>                 : ```plumed</span>
+<span id="L66"><span class="lineNum">      66</span>                 : t1: TORSION ATOMS=1,2,3,4</span>
+<span id="L67"><span class="lineNum">      67</span>                 : t2: TORSION ATOMS=5,6,7,8</span>
+<span id="L68"><span class="lineNum">      68</span>                 : t3: TORSION ATOMS=9,10,11,12</span>
+<span id="L69"><span class="lineNum">      69</span>                 : </span>
+<span id="L70"><span class="lineNum">      70</span>                 : r: RESTRAINT ARG=t1 AT=pi/2 KAPPA=10</span>
+<span id="L71"><span class="lineNum">      71</span>                 : bw: REWEIGHT_BIAS TEMP=300</span>
+<span id="L72"><span class="lineNum">      72</span>                 : </span>
+<span id="L73"><span class="lineNum">      73</span>                 : # This collects the three torsion angles</span>
+<span id="L74"><span class="lineNum">      74</span>                 : cc: COLLECT_FRAMES ARG=t1,t2,t3 LOGWEIGHTS=bw</span>
+<span id="L75"><span class="lineNum">      75</span>                 : DUMPVECTOR ARG=cc.* FILE=timeseries</span>
+<span id="L76"><span class="lineNum">      76</span>                 : ```</span>
+<span id="L77"><span class="lineNum">      77</span>                 : </span>
+<span id="L78"><span class="lineNum">      78</span>                 : You can learn how to use COLLECT_FRAMES to perform dimensionality reduction calculations by working through [this tutorial](https://www.plumed-tutorials.org/lessons/21/006/data/DIMENSIONALITY.html)</span>
+<span id="L79"><span class="lineNum">      79</span>                 : </span>
+<span id="L80"><span class="lineNum">      80</span>                 : ## Calculating dissimilary matrices</span>
+<span id="L81"><span class="lineNum">      81</span>                 : </span>
+<span id="L82"><span class="lineNum">      82</span>                 : One of the simplest things that we can do if we have stored a set of trajectory frames using this action is we can calculate the dissimilarity between</span>
+<span id="L83"><span class="lineNum">      83</span>                 : every pair of frames we have stored.  This is the first step for many of the dimensionality reduction algorithms described in [the dimred module](module_dimred.md).</span>
+<span id="L84"><span class="lineNum">      84</span>                 : To calculate these dissimilarities you use the [DISSIMILARITIES](DISSIMILARITIES.md) command.</span>
+<span id="L85"><span class="lineNum">      85</span>                 : </span>
+<span id="L86"><span class="lineNum">      86</span>                 : Notice that instead of reading in a trajectory and computing dissimilarities you can read in the dissimilarity matrix directly using [CONSTANT](CONSTANT.md) and then perform all analyses with PLUMED.</span>
+<span id="L87"><span class="lineNum">      87</span>                 : </span>
+<span id="L88"><span class="lineNum">      88</span>                 : */</span>
+<span id="L89"><span class="lineNum">      89</span>                 : //+ENDPLUMEDOC</span>
+<span id="L90"><span class="lineNum">      90</span>                 : </span>
+<span id="L91"><span class="lineNum">      91</span>                 : namespace PLMD {</span>
+<span id="L92"><span class="lineNum">      92</span>                 : namespace landmarks {</span>
+<span id="L93"><span class="lineNum">      93</span>                 : </span>
+<span id="L94"><span class="lineNum">      94</span>                 : class CollectFrames : public ActionShortcut {</span>
+<span id="L95"><span class="lineNum">      95</span>                 : private:</span>
+<span id="L96"><span class="lineNum">      96</span>                 :   std::string fixArgumentName( const std::string&amp; argin );</span>
+<span id="L97"><span class="lineNum">      97</span>                 : public:</span>
+<span id="L98"><span class="lineNum">      98</span>                 :   static void registerKeywords( Keywords&amp; keys );</span>
+<span id="L99"><span class="lineNum">      99</span>                 :   explicit CollectFrames( const ActionOptions&amp; ao );</span>
+<span id="L100"><span class="lineNum">     100</span>                 : };</span>
+<span id="L101"><span class="lineNum">     101</span>                 : </span>
+<span id="L102"><span class="lineNum">     102</span>                 : PLUMED_REGISTER_ACTION(CollectFrames,&quot;COLLECT_FRAMES&quot;)</span>
+<span id="L103"><span class="lineNum">     103</span>                 : </span>
+<span id="L104"><span class="lineNum">     104</span> <a href="#L153" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          71 : void CollectFrames::registerKeywords( Keywords&amp; keys ) {</span></span>
+<span id="L105"><span class="lineNum">     105</span> <span class="tlaGNC">             71 :   ActionShortcut::registerKeywords( keys );</span></span>
+<span id="L106"><span class="lineNum">     106</span> <span class="tlaGNC">            142 :   keys.addInputKeyword(&quot;optional&quot;,&quot;ARG&quot;,&quot;scalar/vector&quot;,&quot;the labels of the values whose time series you would like to collect for later analysis&quot;);</span></span>
+<span id="L107"><span class="lineNum">     107</span> <span class="tlaGNC">             71 :   keys.add(&quot;compulsory&quot;,&quot;STRIDE&quot;,&quot;1&quot;,&quot;the frequency with which data should be stored for analysis.  By default data is collected on every step&quot;);</span></span>
+<span id="L108"><span class="lineNum">     108</span> <span class="tlaGNC">             71 :   keys.add(&quot;compulsory&quot;,&quot;CLEAR&quot;,&quot;0&quot;,&quot;the frequency with which data should all be deleted and restarted&quot;);</span></span>
+<span id="L109"><span class="lineNum">     109</span> <span class="tlaGNC">             71 :   keys.add(&quot;compulsory&quot;,&quot;ALIGN&quot;,&quot;OPTIMAL&quot;,&quot;if storing atoms how would you like the alignment to be done can be SIMPLE/OPTIMAL&quot;);</span></span>
+<span id="L110"><span class="lineNum">     110</span> <span class="tlaGNC">             71 :   keys.add(&quot;optional&quot;,&quot;ATOMS&quot;,&quot;list of atomic positions that you would like to collect and store for later analysis&quot;);</span></span>
+<span id="L111"><span class="lineNum">     111</span> <span class="tlaGNC">             71 :   keys.add(&quot;optional&quot;,&quot;LOGWEIGHTS&quot;,&quot;list of actions that calculates log weights that should be used to weight configurations when calculating averages&quot;);</span></span>
+<span id="L112"><span class="lineNum">     112</span> <span class="tlaGNC">            142 :   keys.addOutputComponent(&quot;data&quot;,&quot;default&quot;,&quot;matrix&quot;,&quot;the data that is being collected by this action&quot;);</span></span>
+<span id="L113"><span class="lineNum">     113</span> <span class="tlaGNC">            142 :   keys.addOutputComponent(&quot;logweights&quot;,&quot;default&quot;,&quot;vector&quot;,&quot;the logarithms of the weights of the data points&quot;);</span></span>
+<span id="L114"><span class="lineNum">     114</span> <span class="tlaGNC">             71 :   keys.needsAction(&quot;POSITION&quot;);</span></span>
+<span id="L115"><span class="lineNum">     115</span> <span class="tlaGNC">             71 :   keys.needsAction(&quot;CONCATENATE&quot;);</span></span>
+<span id="L116"><span class="lineNum">     116</span> <span class="tlaGNC">             71 :   keys.needsAction(&quot;MEAN&quot;);</span></span>
+<span id="L117"><span class="lineNum">     117</span> <span class="tlaGNC">             71 :   keys.needsAction(&quot;CUSTOM&quot;);</span></span>
+<span id="L118"><span class="lineNum">     118</span> <span class="tlaGNC">             71 :   keys.needsAction(&quot;CONCATENATE&quot;);</span></span>
+<span id="L119"><span class="lineNum">     119</span> <span class="tlaGNC">             71 :   keys.needsAction(&quot;COLLECT&quot;);</span></span>
+<span id="L120"><span class="lineNum">     120</span> <span class="tlaGNC">             71 :   keys.needsAction(&quot;TRANSPOSE&quot;);</span></span>
+<span id="L121"><span class="lineNum">     121</span> <span class="tlaGNC">             71 :   keys.needsAction(&quot;RMSD_VECTOR&quot;);</span></span>
+<span id="L122"><span class="lineNum">     122</span> <span class="tlaGNC">             71 :   keys.needsAction(&quot;COMBINE&quot;);</span></span>
+<span id="L123"><span class="lineNum">     123</span> <span class="tlaGNC">             71 :   keys.needsAction(&quot;VSTACK&quot;);</span></span>
+<span id="L124"><span class="lineNum">     124</span> <span class="tlaGNC">             71 :   keys.needsAction(&quot;CONSTANT&quot;);</span></span>
+<span id="L125"><span class="lineNum">     125</span> <span class="tlaGNC">             71 : }</span></span>
+<span id="L126"><span class="lineNum">     126</span>                 : </span>
+<span id="L127"><span class="lineNum">     127</span> <span class="tlaGNC">             88 : std::string CollectFrames::fixArgumentName( const std::string&amp; argin ) {</span></span>
+<span id="L128"><span class="lineNum">     128</span> <span class="tlaGNC">             88 :   std::string argout = argin;</span></span>
+<span id="L129"><span class="lineNum">     129</span> <span class="tlaGNC">             88 :   std::size_t dot=argin.find(&quot;.&quot;);</span></span>
+<span id="L130"><span class="lineNum">     130</span> <span class="tlaGNC">             88 :   if( dot!=std::string::npos ) {</span></span>
+<span id="L131"><span class="lineNum">     131</span> <span class="tlaGNC">             12 :     argout = argin.substr(0,dot) + &quot;_&quot; + argin.substr(dot+1);</span></span>
+<span id="L132"><span class="lineNum">     132</span>                 :   }</span>
+<span id="L133"><span class="lineNum">     133</span> <span class="tlaGNC">             88 :   return argout;</span></span>
+<span id="L134"><span class="lineNum">     134</span>                 : }</span>
+<span id="L135"><span class="lineNum">     135</span>                 : </span>
+<span id="L136"><span class="lineNum">     136</span> <span class="tlaGNC">             36 : CollectFrames::CollectFrames( const ActionOptions&amp; ao ):</span></span>
+<span id="L137"><span class="lineNum">     137</span>                 :   Action(ao),</span>
+<span id="L138"><span class="lineNum">     138</span> <span class="tlaGNC">             36 :   ActionShortcut(ao) {</span></span>
+<span id="L139"><span class="lineNum">     139</span>                 :   std::string stride, clearstride;</span>
+<span id="L140"><span class="lineNum">     140</span> <span class="tlaGNC">             36 :   parse(&quot;STRIDE&quot;,stride);</span></span>
+<span id="L141"><span class="lineNum">     141</span> <span class="tlaGNC">             36 :   parse(&quot;CLEAR&quot;,clearstride);</span></span>
+<span id="L142"><span class="lineNum">     142</span> <span class="tlaGNC">             36 :   std::vector&lt;std::string&gt; argn;</span></span>
+<span id="L143"><span class="lineNum">     143</span> <span class="tlaGNC">             36 :   parseVector(&quot;ARG&quot;,argn);</span></span>
+<span id="L144"><span class="lineNum">     144</span> <span class="tlaGNC">             36 :   std::vector&lt;Value*&gt; theargs;</span></span>
+<span id="L145"><span class="lineNum">     145</span> <span class="tlaGNC">             36 :   ActionWithArguments::interpretArgumentList( argn, plumed.getActionSet(), this, theargs );</span></span>
+<span id="L146"><span class="lineNum">     146</span>                 :   std::string indices;</span>
+<span id="L147"><span class="lineNum">     147</span> <span class="tlaGNC">             72 :   parse(&quot;ATOMS&quot;,indices);</span></span>
+<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC">             36 :   if( theargs.size()==0 &amp;&amp; indices.length()==0 ) {</span></span>
+<span id="L149"><span class="lineNum">     149</span> <a href="#L188" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     error(&quot;no arguments or atoms were specified for collection&quot;);</span></span>
+<span id="L150"><span class="lineNum">     150</span>                 :   }</span>
+<span id="L151"><span class="lineNum">     151</span>                 : </span>
+<span id="L152"><span class="lineNum">     152</span>                 :   // Create the values to collect the atomic positions</span>
+<span id="L153"><span class="lineNum">     153</span> <a href="#L190" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          36 :   if( indices.length()&gt;0 ) {</span></span>
+<span id="L154"><span class="lineNum">     154</span>                 :     // Collect reference position</span>
+<span id="L155"><span class="lineNum">     155</span> <span class="tlaGNC">             22 :     readInputLine( getShortcutLabel() + &quot;_getposx: POSITION ATOMS=&quot; + indices );</span></span>
+<span id="L156"><span class="lineNum">     156</span>                 :     std::string align;</span>
+<span id="L157"><span class="lineNum">     157</span> <span class="tlaGNC">             11 :     parse(&quot;ALIGN&quot;,align);</span></span>
+<span id="L158"><span class="lineNum">     158</span> <span class="tlaGNC">             44 :     readInputLine( getShortcutLabel() + &quot;_getpos: CONCATENATE ARG=&quot; + getShortcutLabel() + &quot;_getposx.x,&quot; + getShortcutLabel() + &quot;_getposx.y,&quot; + getShortcutLabel() + &quot;_getposx.z&quot;);</span></span>
+<span id="L159"><span class="lineNum">     159</span>                 :     // Find atomic center</span>
+<span id="L160"><span class="lineNum">     160</span> <span class="tlaGNC">             22 :     readInputLine( getShortcutLabel() + &quot;_cposx: MEAN ARG=&quot; + getShortcutLabel() + &quot;_getposx.x PERIODIC=NO&quot;);</span></span>
+<span id="L161"><span class="lineNum">     161</span> <span class="tlaGNC">             22 :     readInputLine( getShortcutLabel() + &quot;_cposy: MEAN ARG=&quot; + getShortcutLabel() + &quot;_getposx.y PERIODIC=NO&quot;);</span></span>
+<span id="L162"><span class="lineNum">     162</span> <span class="tlaGNC">             22 :     readInputLine( getShortcutLabel() + &quot;_cposz: MEAN ARG=&quot; + getShortcutLabel() + &quot;_getposx.z PERIODIC=NO&quot;);</span></span>
+<span id="L163"><span class="lineNum">     163</span>                 :     // Subtract atomimc center</span>
+<span id="L164"><span class="lineNum">     164</span> <span class="tlaGNC">             33 :     readInputLine( getShortcutLabel() + &quot;_refx: CUSTOM ARG=&quot; + getShortcutLabel() + &quot;_getposx.x,&quot; + getShortcutLabel() + &quot;_cposx FUNC=x-y PERIODIC=NO&quot;);</span></span>
+<span id="L165"><span class="lineNum">     165</span> <span class="tlaGNC">             33 :     readInputLine( getShortcutLabel() + &quot;_refy: CUSTOM ARG=&quot; + getShortcutLabel() + &quot;_getposx.y,&quot; + getShortcutLabel() + &quot;_cposy FUNC=x-y PERIODIC=NO&quot;);</span></span>
+<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">             33 :     readInputLine( getShortcutLabel() + &quot;_refz: CUSTOM ARG=&quot; + getShortcutLabel() + &quot;_getposx.z,&quot; + getShortcutLabel() + &quot;_cposz FUNC=x-y PERIODIC=NO&quot;);</span></span>
+<span id="L167"><span class="lineNum">     167</span> <span class="tlaGNC">             44 :     readInputLine( getShortcutLabel() + &quot;_ref: CONCATENATE ARG=&quot; + getShortcutLabel() + &quot;_refx,&quot; + getShortcutLabel() + &quot;_refy,&quot; + getShortcutLabel() + &quot;_refz&quot;);</span></span>
+<span id="L168"><span class="lineNum">     168</span>                 :     // Store the reference position in a collect action</span>
+<span id="L169"><span class="lineNum">     169</span> <span class="tlaGNC">             33 :     readInputLine( getShortcutLabel() + &quot;_refpos: COLLECT TYPE=matrix ARG=&quot; + getShortcutLabel() + &quot;_ref STRIDE=&quot; + clearstride + &quot; CLEAR=&quot; + clearstride );</span></span>
+<span id="L170"><span class="lineNum">     170</span> <span class="tlaGNC">             22 :     readInputLine( getShortcutLabel() + &quot;_refposT: TRANSPOSE ARG=&quot; + getShortcutLabel() + &quot;_refpos&quot;);</span></span>
+<span id="L171"><span class="lineNum">     171</span>                 :     // Calculate the RMSD between the instantaneous position and the reference position</span>
+<span id="L172"><span class="lineNum">     172</span>                 :     // The displacement is added to Cartesian coordinates below, so it must</span>
+<span id="L173"><span class="lineNum">     173</span>                 :     // retain its length rather than be normalized by the number of atoms.</span>
+<span id="L174"><span class="lineNum">     174</span> <span class="tlaGNC">             33 :     readInputLine( getShortcutLabel() + &quot;_rmsd: RMSD_VECTOR ARG=&quot; + getShortcutLabel() + &quot;_getpos,&quot; + getShortcutLabel() + &quot;_refpos DISPLACEMENT UNORMALIZED SQUARED TYPE=&quot; + align );</span></span>
+<span id="L175"><span class="lineNum">     175</span>                 :     // Add the reference position to the RMSD displacement</span>
+<span id="L176"><span class="lineNum">     176</span> <span class="tlaGNC">             33 :     readInputLine( getShortcutLabel() + &quot;_fpos: COMBINE ARG=&quot; + getShortcutLabel() + &quot;_refposT,&quot; + getShortcutLabel() + &quot;_rmsd.disp PERIODIC=NO&quot;);</span></span>
+<span id="L177"><span class="lineNum">     177</span>                 :     // Store the reference data</span>
+<span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">             11 :     std::string suffix = &quot;_atomdata&quot;;</span></span>
+<span id="L179"><span class="lineNum">     179</span> <span class="tlaGNC">             11 :     if( theargs.size()==0 ) {</span></span>
+<span id="L180"><span class="lineNum">     180</span>                 :       suffix = &quot;_data&quot;;</span>
+<span id="L181"><span class="lineNum">     181</span>                 :     }</span>
+<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">             55 :     readInputLine( getShortcutLabel() + suffix + &quot;: COLLECT TYPE=matrix ARG=&quot; + getShortcutLabel() + &quot;_fpos STRIDE=&quot; + stride + &quot; CLEAR=&quot; + clearstride );</span></span>
+<span id="L183"><span class="lineNum">     183</span>                 :   }</span>
+<span id="L184"><span class="lineNum">     184</span>                 : </span>
+<span id="L185"><span class="lineNum">     185</span>                 :   // Create all the collect actions for arguments</span>
+<span id="L186"><span class="lineNum">     186</span> <span class="tlaGNC">             80 :   for(unsigned i=0; i&lt;theargs.size(); ++i) {</span></span>
+<span id="L187"><span class="lineNum">     187</span> <span class="tlaGNC">             44 :     if( theargs[i]-&gt;getNumberOfValues()!=theargs[0]-&gt;getNumberOfValues() ) {</span></span>
+<span id="L188"><span class="lineNum">     188</span> <a href="#L207" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       error(&quot;mismatch between number of arguments calculated by each collected argument&quot;);</span></span>
+<span id="L189"><span class="lineNum">     189</span>                 :     }</span>
+<span id="L190"><span class="lineNum">     190</span> <a href="#L211" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         220 :     readInputLine( getShortcutLabel() + &quot;_&quot; + fixArgumentName( theargs[i]-&gt;getName() ) + &quot;: COLLECT ARG=&quot; + theargs[i]-&gt;getName() + &quot; STRIDE=&quot; + stride + &quot; CLEAR=&quot; + clearstride );</span></span>
+<span id="L191"><span class="lineNum">     191</span>                 :   }</span>
+<span id="L192"><span class="lineNum">     192</span>                 :   // Make a list of collect actions</span>
+<span id="L193"><span class="lineNum">     193</span> <span class="tlaGNC">             36 :   if( theargs.size()&gt;0 ) {</span></span>
+<span id="L194"><span class="lineNum">     194</span> <span class="tlaGNC">             50 :     std::string allcol = getShortcutLabel() + &quot;_&quot; + fixArgumentName( theargs[0]-&gt;getName() );</span></span>
+<span id="L195"><span class="lineNum">     195</span> <span class="tlaGNC">             44 :     for(unsigned i=1; i&lt;theargs.size(); ++i) {</span></span>
+<span id="L196"><span class="lineNum">     196</span> <span class="tlaGNC">             57 :       allcol += &quot;,&quot; + getShortcutLabel() + &quot;_&quot; + fixArgumentName( theargs[i]-&gt;getName() );</span></span>
+<span id="L197"><span class="lineNum">     197</span>                 :     }</span>
+<span id="L198"><span class="lineNum">     198</span>                 :     // And transfer everything to a matrix</span>
+<span id="L199"><span class="lineNum">     199</span> <span class="tlaGNC">             25 :     std::string suffix = &quot;_argdata&quot;;</span></span>
+<span id="L200"><span class="lineNum">     200</span> <span class="tlaGNC">             25 :     if( indices.length()==0 ) {</span></span>
+<span id="L201"><span class="lineNum">     201</span>                 :       suffix = &quot;_data&quot;;</span>
+<span id="L202"><span class="lineNum">     202</span>                 :     }</span>
+<span id="L203"><span class="lineNum">     203</span> <span class="tlaGNC">             75 :     readInputLine( getShortcutLabel() + suffix + &quot;: VSTACK ARG=&quot; + allcol );</span></span>
+<span id="L204"><span class="lineNum">     204</span>                 :   }</span>
+<span id="L205"><span class="lineNum">     205</span>                 :   // Merge all the collected data together into a single matrix</span>
+<span id="L206"><span class="lineNum">     206</span> <span class="tlaGNC">             36 :   if( theargs.size()&gt;0 &amp;&amp; indices.length()&gt;0 ) {</span></span>
+<span id="L207"><span class="lineNum">     207</span> <a href="#L218" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     readInputLine( getShortcutLabel() + &quot;_data: CONCATENATE MATRIX11=&quot; + getShortcutLabel() + &quot;_atomdata MATRIX12=&quot; + getShortcutLabel() + &quot;_argdata&quot;);</span></span>
+<span id="L208"><span class="lineNum">     208</span>                 :   }</span>
+<span id="L209"><span class="lineNum">     209</span>                 : </span>
+<span id="L210"><span class="lineNum">     210</span>                 :   // Now get the logweights</span>
+<span id="L211"><span class="lineNum">     211</span> <a href="#L221" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          36 :   std::vector&lt;std::string&gt; logw;</span></span>
+<span id="L212"><span class="lineNum">     212</span> <span class="tlaGNC">             36 :   parseVector(&quot;LOGWEIGHTS&quot;,logw);</span></span>
+<span id="L213"><span class="lineNum">     213</span> <span class="tlaGNC">             36 :   std::vector&lt;Value*&gt; thew;</span></span>
+<span id="L214"><span class="lineNum">     214</span> <span class="tlaGNC">             36 :   if( logw.size()&gt;0 ) {</span></span>
+<span id="L215"><span class="lineNum">     215</span> <span class="tlaGNC">              1 :     ActionWithArguments::interpretArgumentList( logw, plumed.getActionSet(), this, thew );</span></span>
+<span id="L216"><span class="lineNum">     216</span>                 :   }</span>
+<span id="L217"><span class="lineNum">     217</span> <span class="tlaGNC">             36 :   if( logw.size()&gt;1 ) {</span></span>
+<span id="L218"><span class="lineNum">     218</span> <a href="#L232" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     error(&quot;maximum of one argument should be specified for logweights&quot;);</span></span>
+<span id="L219"><span class="lineNum">     219</span>                 :   }</span>
+<span id="L220"><span class="lineNum">     220</span>                 : </span>
+<span id="L221"><span class="lineNum">     221</span> <a href="#L234" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          36 :   if( logw.size()==0 ) {</span></span>
+<span id="L222"><span class="lineNum">     222</span> <span class="tlaGNC">             35 :     std::string zeros=&quot;0&quot;;</span></span>
+<span id="L223"><span class="lineNum">     223</span> <span class="tlaGNC">             35 :     if( theargs.size()&gt;0 ) {</span></span>
+<span id="L224"><span class="lineNum">     224</span> <span class="tlaGNC">             24 :       for(unsigned i=1; i&lt;theargs[0]-&gt;getNumberOfValues(); ++i) {</span></span>
+<span id="L225"><span class="lineNum">     225</span>                 :         zeros += &quot;,0&quot;;</span>
+<span id="L226"><span class="lineNum">     226</span>                 :       }</span>
+<span id="L227"><span class="lineNum">     227</span>                 :     }</span>
+<span id="L228"><span class="lineNum">     228</span> <span class="tlaGNC">             35 :     readInputLine( getShortcutLabel() + &quot;_cweight: CONSTANT VALUE=&quot; + zeros );</span></span>
+<span id="L229"><span class="lineNum">     229</span> <span class="tlaGNC">            140 :     readInputLine( getShortcutLabel() + &quot;_logweights: COLLECT ARG=&quot; + getShortcutLabel() + &quot;_cweight STRIDE=&quot; + stride + &quot; CLEAR=&quot; + clearstride );</span></span>
+<span id="L230"><span class="lineNum">     230</span>                 :   } else {</span>
+<span id="L231"><span class="lineNum">     231</span> <span class="tlaGNC">              1 :     if( theargs[0]-&gt;getNumberOfValues()!=thew[0]-&gt;getNumberOfValues() ) {</span></span>
+<span id="L232"><span class="lineNum">     232</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       error(&quot;mismatch between number of weights and number of collected arguments&quot;);</span></span>
+<span id="L233"><span class="lineNum">     233</span>                 :     }</span>
+<span id="L234"><span class="lineNum">     234</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           4 :     readInputLine( getShortcutLabel() + &quot;_logweights: COLLECT ARG=&quot; + thew[0]-&gt;getName() + &quot; STRIDE=&quot; + stride + &quot; CLEAR=&quot; + clearstride );</span></span>
+<span id="L235"><span class="lineNum">     235</span>                 :   }</span>
+<span id="L236"><span class="lineNum">     236</span>                 :   // And finally create a value that contains as many ones as there are data points (this is used if we want to do Classical MDS</span>
+<span id="L237"><span class="lineNum">     237</span> <span class="tlaGNC">             36 :   readInputLine( getShortcutLabel() + &quot;_one: CONSTANT VALUE=1&quot;);</span></span>
+<span id="L238"><span class="lineNum">     238</span> <span class="tlaGNC">            144 :   readInputLine( getShortcutLabel() + &quot;_ones: COLLECT ARG=&quot; + getShortcutLabel() + &quot;_one STRIDE=&quot; + stride + &quot; CLEAR=&quot; + clearstride );</span></span>
+<span id="L239"><span class="lineNum">     239</span> <span class="tlaGNC">            108 : }</span></span>
+<span id="L240"><span class="lineNum">     240</span>                 : </span>
+<span id="L241"><span class="lineNum">     241</span>                 : }</span>
+<span id="L242"><span class="lineNum">     242</span>                 : }</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

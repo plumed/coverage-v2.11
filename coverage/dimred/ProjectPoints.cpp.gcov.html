@@ -1,0 +1,586 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - dimred/ProjectPoints.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory dimred">dimred</a> - ProjectPoints.cpp<span style="font-size: 80%;"> (source / <a href="ProjectPoints.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryMed">89.3&nbsp;%</td>
+            <td class="headerCovTableEntry">149</td>
+            <td class="headerCovTableEntry"><a href="#L279" title="goto first Hit line">133</a></td>
+            <td class="headerCovTableEntry"><a href="#L272" title="goto first Missed line">16</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryMed">87.5&nbsp;%</td>
+            <td class="headerCovTableEntry">8</td>
+            <td class="headerCovTableEntry">7</td>
+            <td class="headerCovTableEntry">1</td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2016-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #include &quot;core/ActionWithVector.h&quot;</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #include &quot;core/ParallelTaskManager.h&quot;</span>
+<span id="L24"><span class="lineNum">      24</span>                 : #include &quot;core/ActionRegister.h&quot;</span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &quot;tools/ConjugateGradient.h&quot;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : #include &quot;tools/SwitchingFunction.h&quot;</span>
+<span id="L27"><span class="lineNum">      27</span>                 : #include &quot;tools/OpenMP.h&quot;</span>
+<span id="L28"><span class="lineNum">      28</span>                 : #include &quot;tools/Random.h&quot;</span>
+<span id="L29"><span class="lineNum">      29</span>                 : </span>
+<span id="L30"><span class="lineNum">      30</span>                 : namespace PLMD {</span>
+<span id="L31"><span class="lineNum">      31</span>                 : namespace dimred {</span>
+<span id="L32"><span class="lineNum">      32</span>                 : </span>
+<span id="L33"><span class="lineNum">      33</span>                 : //+PLUMEDOC DIMRED PROJECT_POINTS</span>
+<span id="L34"><span class="lineNum">      34</span>                 : /*</span>
+<span id="L35"><span class="lineNum">      35</span>                 : Find the projection of a point in a low dimensional space by matching the (transformed) distance between it and a series of reference configurations that were input</span>
+<span id="L36"><span class="lineNum">      36</span>                 : </span>
+<span id="L37"><span class="lineNum">      37</span>                 : This action and [ARRANGE_POINTS](ARRANGE_POINTS.md) are the workhorses for the implementation of [SKETCHMAP](SKETCHMAP.md) that is provided within PLUMED.</span>
+<span id="L38"><span class="lineNum">      38</span>                 : PROJECT_POINTS allows you to provide the low dimensional coordinate $y_\textrm{min}$ at which the following stress function is minimised:</span>
+<span id="L39"><span class="lineNum">      39</span>                 : </span>
+<span id="L40"><span class="lineNum">      40</span>                 : $$</span>
+<span id="L41"><span class="lineNum">      41</span>                 : \chi(y) = \sum_{i=1}^N w_i [ D(X_i, Y) - d(x_i,y) ]^2</span>
+<span id="L42"><span class="lineNum">      42</span>                 : $$</span>
+<span id="L43"><span class="lineNum">      43</span>                 : </span>
+<span id="L44"><span class="lineNum">      44</span>                 : where $Y$ is a set of coordinates in some high dimensional space, $X_i$ is a set of coordinates for one of $N$ landmark points in this high-dimensional space,</span>
+<span id="L45"><span class="lineNum">      45</span>                 : $x_i$ is a projection for $X_i$ that we have found in some lower dimensional space and $w_i$ is a weight.  The $D$ indicates that we are calculating the dissimilarity between the point $X_i$ and</span>
+<span id="L46"><span class="lineNum">      46</span>                 : $Y$, while $d$ represents the distance between the point $x_i$ and $y$.  In minimising the expression above we are thus finding the point $y$ at which the distances between $y$ and</span>
+<span id="L47"><span class="lineNum">      47</span>                 : each of the projections, $x_i$, of the $N$ landmark points most closely resembles the dissimiarities between $Y$ and the $N$ landmark points in the high-dimensional points.</span>
+<span id="L48"><span class="lineNum">      48</span>                 : </span>
+<span id="L49"><span class="lineNum">      49</span>                 : The example input below illustrates how you can use PROJECT_POINTS to find the projection of a high-dimensional point in practice.</span>
+<span id="L50"><span class="lineNum">      50</span>                 : </span>
+<span id="L51"><span class="lineNum">      51</span>                 : ```plumed</span>
+<span id="L52"><span class="lineNum">      52</span>                 : # The coordinates of the landmarks in the high dimensional space</span>
+<span id="L53"><span class="lineNum">      53</span>                 : d1_ref: CONSTANT VALUES=1.0,2.0,1.5,2.1</span>
+<span id="L54"><span class="lineNum">      54</span>                 : d2_ref: CONSTANT VALUES=0.5,0.7,0.2,1.3</span>
+<span id="L55"><span class="lineNum">      55</span>                 : d3_ref: CONSTANT VALUES=3.1,2.0,1.5,0.5</span>
+<span id="L56"><span class="lineNum">      56</span>                 : </span>
+<span id="L57"><span class="lineNum">      57</span>                 : # The weights of the landmark</span>
+<span id="L58"><span class="lineNum">      58</span>                 : weights: CONSTANT VALUES=1,1,1,1</span>
+<span id="L59"><span class="lineNum">      59</span>                 : </span>
+<span id="L60"><span class="lineNum">      60</span>                 : # The projections of the landmarks in the low dimensional space</span>
+<span id="L61"><span class="lineNum">      61</span>                 : proj1_ref: CONSTANT VALUES=0.5,0.8,0.2,0.4</span>
+<span id="L62"><span class="lineNum">      62</span>                 : proj2_ref: CONSTANT VALUES=0.2,0.9,0.3,0.7</span>
+<span id="L63"><span class="lineNum">      63</span>                 : </span>
+<span id="L64"><span class="lineNum">      64</span>                 : # Calculate the instantaneous values of the three distances</span>
+<span id="L65"><span class="lineNum">      65</span>                 : d1: DISTANCE ATOMS=1,2</span>
+<span id="L66"><span class="lineNum">      66</span>                 : d2: DISTANCE ATOMS=3,4</span>
+<span id="L67"><span class="lineNum">      67</span>                 : d3: DISTANCE ATOMS=5,6</span>
+<span id="L68"><span class="lineNum">      68</span>                 : </span>
+<span id="L69"><span class="lineNum">      69</span>                 : # Calculate the distances between the instananeous points and the current positions</span>
+<span id="L70"><span class="lineNum">      70</span>                 : ed: EUCLIDEAN_DISTANCE SQUARED ARG2=d1,d2,d3 ARG1=d1_ref,d2_ref,d3_ref</span>
+<span id="L71"><span class="lineNum">      71</span>                 : </span>
+<span id="L72"><span class="lineNum">      72</span>                 : # And generate the projection</span>
+<span id="L73"><span class="lineNum">      73</span>                 : proj: PROJECT_POINTS ARG=proj1_ref,proj2_ref TARGET1=ed WEIGHTS1=weights</span>
+<span id="L74"><span class="lineNum">      74</span>                 : </span>
+<span id="L75"><span class="lineNum">      75</span>                 : # And output the projection to a file</span>
+<span id="L76"><span class="lineNum">      76</span>                 : PRINT ARG=proj.* FILE=colvar</span>
+<span id="L77"><span class="lineNum">      77</span>                 : ```</span>
+<span id="L78"><span class="lineNum">      78</span>                 : </span>
+<span id="L79"><span class="lineNum">      79</span>                 : In this example, we use three distances to define the high dimensional coordinates and have four landmarks points.</span>
+<span id="L80"><span class="lineNum">      80</span>                 : </span>
+<span id="L81"><span class="lineNum">      81</span>                 : ## Projecting multiple coordinates at once</span>
+<span id="L82"><span class="lineNum">      82</span>                 : </span>
+<span id="L83"><span class="lineNum">      83</span>                 : The input to the [EUCLIDEAN_DISTANCE](EUCLIDEAN_DISTANCE.md) shortcut in the example in the previous section consisted of three</span>
+<span id="L84"><span class="lineNum">      84</span>                 : scalar-valued quantities.  The two components output by project points are thus also scalars. By contrast, in the input below four</span>
+<span id="L85"><span class="lineNum">      85</span>                 : three-dimenional vectors are input to the [EUCLIDEAN_DISTANCE](EUCLIDEAN_DISTANCE.md) shortcut. The components output by proj and thus</span>
+<span id="L86"><span class="lineNum">      86</span>                 : four-dimensional vectors.</span>
+<span id="L87"><span class="lineNum">      87</span>                 : </span>
+<span id="L88"><span class="lineNum">      88</span>                 : ```plumed</span>
+<span id="L89"><span class="lineNum">      89</span>                 : # The coordinates of the landmarks in the high dimensional space</span>
+<span id="L90"><span class="lineNum">      90</span>                 : d1_ref: CONSTANT VALUES=1.0,2.0,1.5,2.1</span>
+<span id="L91"><span class="lineNum">      91</span>                 : d2_ref: CONSTANT VALUES=0.5,0.7,0.2,1.3</span>
+<span id="L92"><span class="lineNum">      92</span>                 : d3_ref: CONSTANT VALUES=3.1,2.0,1.5,0.5</span>
+<span id="L93"><span class="lineNum">      93</span>                 : </span>
+<span id="L94"><span class="lineNum">      94</span>                 : # The weights of the landmark</span>
+<span id="L95"><span class="lineNum">      95</span>                 : weights: CONSTANT VALUES=1,1,1,1</span>
+<span id="L96"><span class="lineNum">      96</span>                 : </span>
+<span id="L97"><span class="lineNum">      97</span>                 : # The projections of the landmarks in the low dimensional space</span>
+<span id="L98"><span class="lineNum">      98</span>                 : proj1_ref: CONSTANT VALUES=0.5,0.8,0.2,0.4</span>
+<span id="L99"><span class="lineNum">      99</span>                 : proj2_ref: CONSTANT VALUES=0.2,0.9,0.3,0.7</span>
+<span id="L100"><span class="lineNum">     100</span>                 : </span>
+<span id="L101"><span class="lineNum">     101</span>                 : # Calculate the instantaneous values of the distances</span>
+<span id="L102"><span class="lineNum">     102</span>                 : d1: DISTANCE ATOMS1=1,2 ATOMS2=7,8   ATOMS3=13,14 ATOMS4=19,20</span>
+<span id="L103"><span class="lineNum">     103</span>                 : d2: DISTANCE ATOMS1=3,4 ATOMS2=9,10  ATOMS3=15,16 ATOMS4=21,22</span>
+<span id="L104"><span class="lineNum">     104</span>                 : d3: DISTANCE ATOMS1=5,6 ATOMS2=11,12 ATOMS3=17,18 ATOMS4=23,24</span>
+<span id="L105"><span class="lineNum">     105</span>                 : </span>
+<span id="L106"><span class="lineNum">     106</span>                 : # Calculate the distances between the instananeous points and the current positions</span>
+<span id="L107"><span class="lineNum">     107</span>                 : ed: EUCLIDEAN_DISTANCE SQUARED ARG1=d1,d2,d3 ARG2=d1_ref,d2_ref,d3_ref</span>
+<span id="L108"><span class="lineNum">     108</span>                 : </span>
+<span id="L109"><span class="lineNum">     109</span>                 : # And generate the projection</span>
+<span id="L110"><span class="lineNum">     110</span>                 : proj: PROJECT_POINTS ARG=proj1_ref,proj2_ref TARGET1=ed WEIGHTS1=weights</span>
+<span id="L111"><span class="lineNum">     111</span>                 : </span>
+<span id="L112"><span class="lineNum">     112</span>                 : # And output the projection to a file</span>
+<span id="L113"><span class="lineNum">     113</span>                 : PRINT ARG=proj.* FILE=colvar</span>
+<span id="L114"><span class="lineNum">     114</span>                 : ```</span>
+<span id="L115"><span class="lineNum">     115</span>                 : </span>
+<span id="L116"><span class="lineNum">     116</span>                 : ## Using RMSD distances</span>
+<span id="L117"><span class="lineNum">     117</span>                 : </span>
+<span id="L118"><span class="lineNum">     118</span>                 : One can use [RMSD](RMSD.md) distances as the dissimilarities rather than distances in some space of arguments as is illustrated below:</span>
+<span id="L119"><span class="lineNum">     119</span>                 : </span>
+<span id="L120"><span class="lineNum">     120</span>                 : ```plumed</span>
+<span id="L121"><span class="lineNum">     121</span>                 : #SETTINGS INPUTFILES=regtest/trajectories/path_msd/allv.pdb</span>
+<span id="L122"><span class="lineNum">     122</span>                 : </span>
+<span id="L123"><span class="lineNum">     123</span>                 : # This action reads in the landmarks in the high dimensional space and calculates the</span>
+<span id="L124"><span class="lineNum">     124</span>                 : # distances from the instantaneous configuration</span>
+<span id="L125"><span class="lineNum">     125</span>                 : rmsd: RMSD SQUARED TYPE=OPTIMAL REFERENCE=regtest/trajectories/path_msd/allv.pdb</span>
+<span id="L126"><span class="lineNum">     126</span>                 : </span>
+<span id="L127"><span class="lineNum">     127</span>                 : # The weights of the landmarks</span>
+<span id="L128"><span class="lineNum">     128</span>                 : weights: ONES SIZE=42</span>
+<span id="L129"><span class="lineNum">     129</span>                 : </span>
+<span id="L130"><span class="lineNum">     130</span>                 : # The projections of the landmarks in the low dimensional space</span>
+<span id="L131"><span class="lineNum">     131</span>                 : X: PDB2CONSTANT ARG=X NOARGS REFERENCE=regtest/trajectories/path_msd/allv.pdb</span>
+<span id="L132"><span class="lineNum">     132</span>                 : Y: PDB2CONSTANT ARG=Y NOARGS REFERENCE=regtest/trajectories/path_msd/allv.pdb</span>
+<span id="L133"><span class="lineNum">     133</span>                 : </span>
+<span id="L134"><span class="lineNum">     134</span>                 : # Generate the projection of the instantaneous coordinates</span>
+<span id="L135"><span class="lineNum">     135</span>                 : proj: PROJECT_POINTS ARG=X,Y TARGET1=rmsd WEIGHTS1=weights</span>
+<span id="L136"><span class="lineNum">     136</span>                 : </span>
+<span id="L137"><span class="lineNum">     137</span>                 : # And output the projection to a file</span>
+<span id="L138"><span class="lineNum">     138</span>                 : PRINT ARG=proj.* FILE=colvar</span>
+<span id="L139"><span class="lineNum">     139</span>                 : ```</span>
+<span id="L140"><span class="lineNum">     140</span>                 : </span>
+<span id="L141"><span class="lineNum">     141</span>                 : For ths input there are 42 landmark points and dissimilarities are computed by computing the RMSD distance between the 13 atoms in</span>
+<span id="L142"><span class="lineNum">     142</span>                 : each of landmark coordinates and the instantaneous positions of those 13 atoms.</span>
+<span id="L143"><span class="lineNum">     143</span>                 : </span>
+<span id="L144"><span class="lineNum">     144</span>                 : ## Using transformed distances</span>
+<span id="L145"><span class="lineNum">     145</span>                 : </span>
+<span id="L146"><span class="lineNum">     146</span>                 : In [SKETCHMAP](SKETCHMAP.md) the stress function that is minimised is not the one given above.  Instead of seeking to generate a projection,</span>
+<span id="L147"><span class="lineNum">     147</span>                 : $y_\textrm{min}$, which is at a point where the distances between it and each projection the landmarks is the same as the dissimilarities between</span>
+<span id="L148"><span class="lineNum">     148</span>                 : the high-dimensional coordinate of the point and the high-dimensional landmarks, the dissimilarities and distances are transformed by functions as illustrated below:</span>
+<span id="L149"><span class="lineNum">     149</span>                 : </span>
+<span id="L150"><span class="lineNum">     150</span>                 : $$</span>
+<span id="L151"><span class="lineNum">     151</span>                 : \chi(y) = \sum_{i=1}^N w_i [ F[D(X_i, Y)] - f[d(x_i,y)] ]^2</span>
+<span id="L152"><span class="lineNum">     152</span>                 : $$</span>
+<span id="L153"><span class="lineNum">     153</span>                 : </span>
+<span id="L154"><span class="lineNum">     154</span>                 : The two functions $F$ and $f$ in this expression are usually different as you can see in the input below:</span>
+<span id="L155"><span class="lineNum">     155</span>                 : </span>
+<span id="L156"><span class="lineNum">     156</span>                 : ```plumed</span>
+<span id="L157"><span class="lineNum">     157</span>                 : # The coordinates of the landmarks in the high dimensional space</span>
+<span id="L158"><span class="lineNum">     158</span>                 : d1_ref: CONSTANT VALUES=1.0,2.0,1.5,2.1</span>
+<span id="L159"><span class="lineNum">     159</span>                 : d2_ref: CONSTANT VALUES=0.5,0.7,0.2,1.3</span>
+<span id="L160"><span class="lineNum">     160</span>                 : d3_ref: CONSTANT VALUES=3.1,2.0,1.5,0.5</span>
+<span id="L161"><span class="lineNum">     161</span>                 : </span>
+<span id="L162"><span class="lineNum">     162</span>                 : # The weights of the landmark</span>
+<span id="L163"><span class="lineNum">     163</span>                 : weights: CONSTANT VALUES=1,1,1,1</span>
+<span id="L164"><span class="lineNum">     164</span>                 : </span>
+<span id="L165"><span class="lineNum">     165</span>                 : # The projections of the landmarks in the low dimensional space</span>
+<span id="L166"><span class="lineNum">     166</span>                 : proj1_ref: CONSTANT VALUES=0.5,0.8,0.2,0.4</span>
+<span id="L167"><span class="lineNum">     167</span>                 : proj2_ref: CONSTANT VALUES=0.2,0.9,0.3,0.7</span>
+<span id="L168"><span class="lineNum">     168</span>                 : </span>
+<span id="L169"><span class="lineNum">     169</span>                 : # Calculate the instantaneous values of the distances</span>
+<span id="L170"><span class="lineNum">     170</span>                 : d1: DISTANCE ATOMS1=1,2 ATOMS2=7,8   ATOMS3=13,14 ATOMS4=19,20</span>
+<span id="L171"><span class="lineNum">     171</span>                 : d2: DISTANCE ATOMS1=3,4 ATOMS2=9,10  ATOMS3=15,16 ATOMS4=21,22</span>
+<span id="L172"><span class="lineNum">     172</span>                 : d3: DISTANCE ATOMS1=5,6 ATOMS2=11,12 ATOMS3=17,18 ATOMS4=23,24</span>
+<span id="L173"><span class="lineNum">     173</span>                 : </span>
+<span id="L174"><span class="lineNum">     174</span>                 : # Calculate the distances between the instananeous points and the current positions</span>
+<span id="L175"><span class="lineNum">     175</span>                 : ed: EUCLIDEAN_DISTANCE SQUARED ARG1=d1,d2,d3 ARG2=d1_ref,d2_ref,d3_ref</span>
+<span id="L176"><span class="lineNum">     176</span>                 : </span>
+<span id="L177"><span class="lineNum">     177</span>                 : # Transform the dissimilarities by applying the function F</span>
+<span id="L178"><span class="lineNum">     178</span>                 : fed: MORE_THAN ARG=ed SQUARED SWITCH={SMAP R_0=4 A=3 B=2}</span>
+<span id="L179"><span class="lineNum">     179</span>                 : </span>
+<span id="L180"><span class="lineNum">     180</span>                 : # And generate the projection</span>
+<span id="L181"><span class="lineNum">     181</span>                 : proj: PROJECT_POINTS ARG=proj1_ref,proj2_ref TARGET1=fed FUNC1={SMAP R_0=4 A=1 B=2} WEIGHTS1=weights</span>
+<span id="L182"><span class="lineNum">     182</span>                 : </span>
+<span id="L183"><span class="lineNum">     183</span>                 : # And output the projection to a file</span>
+<span id="L184"><span class="lineNum">     184</span>                 : PRINT ARG=proj.* FILE=colvar</span>
+<span id="L185"><span class="lineNum">     185</span>                 : ```</span>
+<span id="L186"><span class="lineNum">     186</span>                 : </span>
+<span id="L187"><span class="lineNum">     187</span>                 : In the input above the function, $F$, that is applied on the dissimilarities is implemented using a [MORE_THAN](MORE_THAN.md) action. The function, $f$,</span>
+<span id="L188"><span class="lineNum">     188</span>                 : that is applied on the distances in the low-dimensional space is specified using the `FUNC` keyword that is input to PROJECT_POINTS.</span>
+<span id="L189"><span class="lineNum">     189</span>                 : </span>
+<span id="L190"><span class="lineNum">     190</span>                 : ## Using multiple targets</span>
+<span id="L191"><span class="lineNum">     191</span>                 : </span>
+<span id="L192"><span class="lineNum">     192</span>                 : At its most complex this action allows you to minimise a stress function such as the one below:</span>
+<span id="L193"><span class="lineNum">     193</span>                 : </span>
+<span id="L194"><span class="lineNum">     194</span>                 : $$</span>
+<span id="L195"><span class="lineNum">     195</span>                 : \chi(y) = \sum_{i=1}^N \sum_{j=1}^M w_{ij} [ F_j[D(X_i, Y)] - f_j[d(x_i,y)] ]^2</span>
+<span id="L196"><span class="lineNum">     196</span>                 : $$</span>
+<span id="L197"><span class="lineNum">     197</span>                 : </span>
+<span id="L198"><span class="lineNum">     198</span>                 : The input below shows how this can be implemented within PLUMED:</span>
+<span id="L199"><span class="lineNum">     199</span>                 : </span>
+<span id="L200"><span class="lineNum">     200</span>                 : ```plumed</span>
+<span id="L201"><span class="lineNum">     201</span>                 : # The coordinates of the landmarks in the high dimensional space</span>
+<span id="L202"><span class="lineNum">     202</span>                 : d1_ref: CONSTANT VALUES=1.0,2.0,1.5,2.1</span>
+<span id="L203"><span class="lineNum">     203</span>                 : d2_ref: CONSTANT VALUES=0.5,0.7,0.2,1.3</span>
+<span id="L204"><span class="lineNum">     204</span>                 : d3_ref: CONSTANT VALUES=3.1,2.0,1.5,0.5</span>
+<span id="L205"><span class="lineNum">     205</span>                 : </span>
+<span id="L206"><span class="lineNum">     206</span>                 : # The weights of the landmark</span>
+<span id="L207"><span class="lineNum">     207</span>                 : weights: CONSTANT VALUES=1,1,1,1</span>
+<span id="L208"><span class="lineNum">     208</span>                 : w1: CUSTOM ARG=weights FUNC=0.3*x PERIODIC=NO</span>
+<span id="L209"><span class="lineNum">     209</span>                 : w2: CUSTOM ARG=weights FUNC=(1-0.3)*x PERIODIC=NO</span>
+<span id="L210"><span class="lineNum">     210</span>                 : </span>
+<span id="L211"><span class="lineNum">     211</span>                 : # The projections of the landmarks in the low dimensional space</span>
+<span id="L212"><span class="lineNum">     212</span>                 : proj1_ref: CONSTANT VALUES=0.5,0.8,0.2,0.4</span>
+<span id="L213"><span class="lineNum">     213</span>                 : proj2_ref: CONSTANT VALUES=0.2,0.9,0.3,0.7</span>
+<span id="L214"><span class="lineNum">     214</span>                 : </span>
+<span id="L215"><span class="lineNum">     215</span>                 : # Calculate the instantaneous values of the distances</span>
+<span id="L216"><span class="lineNum">     216</span>                 : d1: DISTANCE ATOMS1=1,2 ATOMS2=7,8   ATOMS3=13,14 ATOMS4=19,20</span>
+<span id="L217"><span class="lineNum">     217</span>                 : d2: DISTANCE ATOMS1=3,4 ATOMS2=9,10  ATOMS3=15,16 ATOMS4=21,22</span>
+<span id="L218"><span class="lineNum">     218</span>                 : d3: DISTANCE ATOMS1=5,6 ATOMS2=11,12 ATOMS3=17,18 ATOMS4=23,24</span>
+<span id="L219"><span class="lineNum">     219</span>                 : </span>
+<span id="L220"><span class="lineNum">     220</span>                 : # Calculate the distances between the instananeous points and the current positions</span>
+<span id="L221"><span class="lineNum">     221</span>                 : ed: EUCLIDEAN_DISTANCE SQUARED ARG1=d1,d2,d3 ARG2=d1_ref,d2_ref,d3_ref</span>
+<span id="L222"><span class="lineNum">     222</span>                 : # Transform the dissimilarities by applying the function F</span>
+<span id="L223"><span class="lineNum">     223</span>                 : fed: MORE_THAN ARG=ed SQUARED SWITCH={SMAP R_0=4 A=3 B=2}</span>
+<span id="L224"><span class="lineNum">     224</span>                 : </span>
+<span id="L225"><span class="lineNum">     225</span>                 : # And generate the projection</span>
+<span id="L226"><span class="lineNum">     226</span>                 : proj: PROJECT_POINTS ...</span>
+<span id="L227"><span class="lineNum">     227</span>                 :   ARG=proj1_ref,proj2_ref</span>
+<span id="L228"><span class="lineNum">     228</span>                 :   TARGET1=ed WEIGHTS1=w1 FUNC1={CUSTOM FUNC=1-sqrt(x2) R_0=1.0}</span>
+<span id="L229"><span class="lineNum">     229</span>                 :   TARGET2=fed WEIGHTS2=w2 FUNC2={SMAP R_0=4 A=1 B=2}</span>
+<span id="L230"><span class="lineNum">     230</span>                 : ...</span>
+<span id="L231"><span class="lineNum">     231</span>                 : </span>
+<span id="L232"><span class="lineNum">     232</span>                 : # And output the projection to a file</span>
+<span id="L233"><span class="lineNum">     233</span>                 : PRINT ARG=proj.* FILE=colvar</span>
+<span id="L234"><span class="lineNum">     234</span>                 : ```</span>
+<span id="L235"><span class="lineNum">     235</span>                 : </span>
+<span id="L236"><span class="lineNum">     236</span>                 : Here the sum over $M$ in the expression above has two terms. In the first of these terms $F_1$ is the identity so the</span>
+<span id="L237"><span class="lineNum">     237</span>                 : input for `TARGET1` is the output from [EUCLIDEAN_DISTANCE](EUCLIDEAN_DISTANCE.md). $f_1$ is similarly the identity.  To</span>
+<span id="L238"><span class="lineNum">     238</span>                 : implement the identity here we use the input to `FUNC1` shown above.  The input to this function is the input for one of</span>
+<span id="L239"><span class="lineNum">     239</span>                 : the switching functions described in the documentation for [LESS_THAN](LESS_THAN.md). What we compute for the transformed</span>
+<span id="L240"><span class="lineNum">     240</span>                 : distance is $1-s(d)$ where $s(d)$ is the switching function that is specified in input.  Consequently, applying the</span>
+<span id="L241"><span class="lineNum">     241</span>                 : function `1-sqrt(x2)` returns the distance.</span>
+<span id="L242"><span class="lineNum">     242</span>                 : </span>
+<span id="L243"><span class="lineNum">     243</span>                 : The second term in our sum over $M$ in the input above has the dissimilarities and distances transformed by the functions that</span>
+<span id="L244"><span class="lineNum">     244</span>                 : we introduced in the previous section.</span>
+<span id="L245"><span class="lineNum">     245</span>                 : </span>
+<span id="L246"><span class="lineNum">     246</span>                 : */</span>
+<span id="L247"><span class="lineNum">     247</span>                 : //+ENDPLUMEDOC</span>
+<span id="L248"><span class="lineNum">     248</span>                 : </span>
+<span id="L249"><span class="lineNum">     249</span>                 : class ProjectPoints;</span>
+<span id="L250"><span class="lineNum">     250</span>                 : </span>
+<span id="L251"><span class="lineNum">     251</span>                 : class ProjectPointsInput {</span>
+<span id="L252"><span class="lineNum">     252</span>                 : public:</span>
+<span id="L253"><span class="lineNum">     253</span>                 :   double cgtol;</span>
+<span id="L254"><span class="lineNum">     254</span>                 :   ProjectPoints* action;</span>
+<span id="L255"><span class="lineNum">     255</span>                 : };</span>
+<span id="L256"><span class="lineNum">     256</span>                 : </span>
+<span id="L257"><span class="lineNum">     257</span>                 : class ProjectPoints : public ActionWithVector {</span>
+<span id="L258"><span class="lineNum">     258</span>                 : public:</span>
+<span id="L259"><span class="lineNum">     259</span>                 :   using input_type = ProjectPointsInput;</span>
+<span id="L260"><span class="lineNum">     260</span>                 :   using PTM = ParallelTaskManager&lt;ProjectPoints&gt;;</span>
+<span id="L261"><span class="lineNum">     261</span>                 :   typedef typename PTM::ParallelActionsInput ParallelActionsInput;</span>
+<span id="L262"><span class="lineNum">     262</span>                 :   typedef typename PTM::ParallelActionsOutput ParallelActionsOutput;</span>
+<span id="L263"><span class="lineNum">     263</span>                 : private:</span>
+<span id="L264"><span class="lineNum">     264</span>                 :   unsigned dimout;</span>
+<span id="L265"><span class="lineNum">     265</span>                 :   mutable std::vector&lt;unsigned&gt; rowstart;</span>
+<span id="L266"><span class="lineNum">     266</span>                 :   std::vector&lt;SwitchingFunction&gt; switchingFunction;</span>
+<span id="L267"><span class="lineNum">     267</span>                 :   ConjugateGradient&lt;ProjectPoints&gt; myminimiser;</span>
+<span id="L268"><span class="lineNum">     268</span>                 :   PTM taskmanager;</span>
+<span id="L269"><span class="lineNum">     269</span>                 : public:</span>
+<span id="L270"><span class="lineNum">     270</span>                 :   static void registerKeywords( Keywords&amp; keys );</span>
+<span id="L271"><span class="lineNum">     271</span>                 :   ProjectPoints( const ActionOptions&amp; );</span>
+<span id="L272"><span class="lineNum">     272</span> <a href="#L306" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :   unsigned getNumberOfDerivatives() override {</span></span>
+<span id="L273"><span class="lineNum">     273</span> <span class="tlaUNC">              0 :     return 0;</span></span>
+<span id="L274"><span class="lineNum">     274</span>                 :   }</span>
+<span id="L275"><span class="lineNum">     275</span>                 :   void prepare() override ;</span>
+<span id="L276"><span class="lineNum">     276</span>                 :   static void performTask( std::size_t task_index, const ProjectPointsInput&amp; actiondata, ParallelActionsInput&amp; input, ParallelActionsOutput&amp; output );</span>
+<span id="L277"><span class="lineNum">     277</span>                 :   double calculateStress( const std::vector&lt;double&gt;&amp; pp, std::vector&lt;double&gt;&amp; der );</span>
+<span id="L278"><span class="lineNum">     278</span>                 :   void calculate() override ;</span>
+<span id="L279"><span class="lineNum">     279</span> <a href="#L309" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         168 :   void apply() override {}</span></span>
+<span id="L280"><span class="lineNum">     280</span>                 : };</span>
+<span id="L281"><span class="lineNum">     281</span>                 : </span>
+<span id="L282"><span class="lineNum">     282</span>                 : PLUMED_REGISTER_ACTION(ProjectPoints,&quot;PROJECT_POINTS&quot;)</span>
+<span id="L283"><span class="lineNum">     283</span>                 : </span>
+<span id="L284"><span class="lineNum">     284</span> <span class="tlaGNC">             25 : void ProjectPoints::registerKeywords( Keywords&amp; keys ) {</span></span>
+<span id="L285"><span class="lineNum">     285</span> <span class="tlaGNC">             25 :   ActionWithVector::registerKeywords( keys );</span></span>
+<span id="L286"><span class="lineNum">     286</span> <span class="tlaGNC">             50 :   keys.addInputKeyword(&quot;compulsory&quot;,&quot;ARG&quot;,&quot;vector&quot;,&quot;the projections of the landmark points&quot;);</span></span>
+<span id="L287"><span class="lineNum">     287</span> <span class="tlaGNC">             50 :   keys.addInputKeyword(&quot;numbered&quot;,&quot;TARGET&quot;,&quot;vector/matrix&quot;,&quot;the matrix of target quantities that you would like to match&quot;);</span></span>
+<span id="L288"><span class="lineNum">     288</span> <span class="tlaGNC">             25 :   keys.add(&quot;numbered&quot;,&quot;FUNC&quot;,&quot;a function that is applied on the distances between the points in the low dimensional space&quot;);</span></span>
+<span id="L289"><span class="lineNum">     289</span> <span class="tlaGNC">             50 :   keys.addInputKeyword(&quot;numbered&quot;,&quot;WEIGHTS&quot;,&quot;vector&quot;,&quot;the matrix with the weights of the target quantities&quot;);</span></span>
+<span id="L290"><span class="lineNum">     290</span> <span class="tlaGNC">             25 :   keys.add(&quot;compulsory&quot;,&quot;CGTOL&quot;,&quot;1E-6&quot;,&quot;the tolerance for the conjugate gradient minimization&quot;);</span></span>
+<span id="L291"><span class="lineNum">     291</span> <span class="tlaGNC">             50 :   keys.addOutputComponent(&quot;coord&quot;,&quot;default&quot;,&quot;scalar/vector&quot;,&quot;the coordinates of the points in the low dimensional space&quot;);</span></span>
+<span id="L292"><span class="lineNum">     292</span> <span class="tlaGNC">             25 :   PTM::registerKeywords( keys );</span></span>
+<span id="L293"><span class="lineNum">     293</span> <span class="tlaGNC">             25 : }</span></span>
+<span id="L294"><span class="lineNum">     294</span>                 : </span>
+<span id="L295"><span class="lineNum">     295</span>                 : </span>
+<span id="L296"><span class="lineNum">     296</span> <span class="tlaGNC">              2 : ProjectPoints::ProjectPoints( const ActionOptions&amp; ao ) :</span></span>
+<span id="L297"><span class="lineNum">     297</span>                 :   Action(ao),</span>
+<span id="L298"><span class="lineNum">     298</span>                 :   ActionWithVector(ao),</span>
+<span id="L299"><span class="lineNum">     299</span> <span class="tlaGNC">              2 :   rowstart(OpenMP::getNumThreads()),</span></span>
+<span id="L300"><span class="lineNum">     300</span>                 :   myminimiser(this),</span>
+<span id="L301"><span class="lineNum">     301</span> <span class="tlaGNC">              4 :   taskmanager(this) {</span></span>
+<span id="L302"><span class="lineNum">     302</span> <span class="tlaGNC">              2 :   dimout = getNumberOfArguments();</span></span>
+<span id="L303"><span class="lineNum">     303</span> <span class="tlaGNC">              2 :   unsigned nvals=getPntrToArgument(0)-&gt;getNumberOfValues();</span></span>
+<span id="L304"><span class="lineNum">     304</span> <span class="tlaGNC">              6 :   for(unsigned i=0; i&lt;getNumberOfArguments(); ++i) {</span></span>
+<span id="L305"><span class="lineNum">     305</span> <span class="tlaGNC">              4 :     if( nvals!=getPntrToArgument(i)-&gt;getNumberOfValues() ) {</span></span>
+<span id="L306"><span class="lineNum">     306</span> <a href="#L321" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       error(&quot;mismatch between numbers of projections&quot;);</span></span>
+<span id="L307"><span class="lineNum">     307</span>                 :     }</span>
+<span id="L308"><span class="lineNum">     308</span>                 :   }</span>
+<span id="L309"><span class="lineNum">     309</span> <a href="#L323" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           2 :   std::vector&lt;Value*&gt; args( getArguments() ), target, weights;</span></span>
+<span id="L310"><span class="lineNum">     310</span>                 :   std::string sfd, errors;</span>
+<span id="L311"><span class="lineNum">     311</span>                 :   unsigned ntoproj=0;</span>
+<span id="L312"><span class="lineNum">     312</span>                 :   // Read in target &quot;distances&quot; and target weights</span>
+<span id="L313"><span class="lineNum">     313</span> <span class="tlaGNC">              2 :   for(unsigned i=1;; ++i) {</span></span>
+<span id="L314"><span class="lineNum">     314</span> <span class="tlaGNC">              4 :     target.resize(0);</span></span>
+<span id="L315"><span class="lineNum">     315</span> <span class="tlaGNC">              8 :     if( !parseArgumentList(&quot;TARGET&quot;,i,target) ) {</span></span>
+<span id="L316"><span class="lineNum">     316</span>                 :       break;</span>
+<span id="L317"><span class="lineNum">     317</span>                 :     }</span>
+<span id="L318"><span class="lineNum">     318</span>                 :     std::string inum;</span>
+<span id="L319"><span class="lineNum">     319</span> <span class="tlaGNC">              2 :     Tools::convert( i, inum );</span></span>
+<span id="L320"><span class="lineNum">     320</span> <span class="tlaGNC">              2 :     if( target.size()!=1 ) {</span></span>
+<span id="L321"><span class="lineNum">     321</span> <a href="#L324" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       error(&quot;should only be one value in input to TARGET&quot; + inum );</span></span>
+<span id="L322"><span class="lineNum">     322</span>                 :     }</span>
+<span id="L323"><span class="lineNum">     323</span> <a href="#L326" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           2 :     if( (target[0]-&gt;getRank()!=1 &amp;&amp; target[0]-&gt;getRank()!=2) || target[0]-&gt;hasDerivatives() ) {</span></span>
+<span id="L324"><span class="lineNum">     324</span> <a href="#L327" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       error(&quot;input to TARGET&quot; + inum + &quot; keyword should be a vector/matrix&quot;);</span></span>
+<span id="L325"><span class="lineNum">     325</span>                 :     }</span>
+<span id="L326"><span class="lineNum">     326</span> <a href="#L329" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           2 :     if( target[0]-&gt;getShape()[0]!=nvals ) {</span></span>
+<span id="L327"><span class="lineNum">     327</span> <a href="#L332" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       error(&quot;number of rows in target matrix should match number of input coordinates&quot;);</span></span>
+<span id="L328"><span class="lineNum">     328</span>                 :     }</span>
+<span id="L329"><span class="lineNum">     329</span> <a href="#L333" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           2 :     if( i==1 &amp;&amp; target[0]-&gt;getRank()==1 ) {</span></span>
+<span id="L330"><span class="lineNum">     330</span>                 :       ntoproj = 1;</span>
+<span id="L331"><span class="lineNum">     331</span> <span class="tlaGNC">              1 :     } else if( ntoproj==1 &amp;&amp; target[0]-&gt;getRank()!=1 ) {</span></span>
+<span id="L332"><span class="lineNum">     332</span> <a href="#L335" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       error(&quot;mismatch between numbers of target distances&quot;);</span></span>
+<span id="L333"><span class="lineNum">     333</span> <a href="#L338" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           1 :     } else if( i==1 ) {</span></span>
+<span id="L334"><span class="lineNum">     334</span> <span class="tlaGNC">              1 :       ntoproj = target[0]-&gt;getShape()[1];</span></span>
+<span id="L335"><span class="lineNum">     335</span> <a href="#L339" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     } else if( target[0]-&gt;getRank()&gt;1 &amp;&amp; ntoproj!=target[0]-&gt;getShape()[1] ) {</span></span>
+<span id="L336"><span class="lineNum">     336</span> <span class="tlaUNC">              0 :       error(&quot;mismatch between numbers of target distances&quot;);</span></span>
+<span id="L337"><span class="lineNum">     337</span>                 :     }</span>
+<span id="L338"><span class="lineNum">     338</span> <a href="#L341" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           4 :     if( !parseArgumentList(&quot;WEIGHTS&quot;,i,weights) ) {</span></span>
+<span id="L339"><span class="lineNum">     339</span> <a href="#L342" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       error(&quot;missing WEIGHTS&quot; + inum + &quot; keyword in input&quot;);</span></span>
+<span id="L340"><span class="lineNum">     340</span>                 :     }</span>
+<span id="L341"><span class="lineNum">     341</span> <a href="#L344" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           2 :     if( weights.size()!=1 ) {</span></span>
+<span id="L342"><span class="lineNum">     342</span> <a href="#L345" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       error(&quot;should only be one value in input to WEIGHTS&quot; + inum );</span></span>
+<span id="L343"><span class="lineNum">     343</span>                 :     }</span>
+<span id="L344"><span class="lineNum">     344</span> <a href="#L347" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           2 :     if( weights[0]-&gt;getRank()!=1 || weights[0]-&gt;hasDerivatives() ) {</span></span>
+<span id="L345"><span class="lineNum">     345</span> <a href="#L348" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       error(&quot;input to WEIGHTS&quot; + inum + &quot; keyword should be a vector&quot;);</span></span>
+<span id="L346"><span class="lineNum">     346</span>                 :     }</span>
+<span id="L347"><span class="lineNum">     347</span> <a href="#L350" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           2 :     if( weights[0]-&gt;getShape()[0]!=nvals ) {</span></span>
+<span id="L348"><span class="lineNum">     348</span> <a href="#L355" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       error(&quot;number of weights should match number of input coordinates&quot;);</span></span>
+<span id="L349"><span class="lineNum">     349</span>                 :     }</span>
+<span id="L350"><span class="lineNum">     350</span> <a href="#L357" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           2 :     args.push_back( target[0] );</span></span>
+<span id="L351"><span class="lineNum">     351</span> <span class="tlaGNC">              2 :     args.push_back( weights[0] );</span></span>
+<span id="L352"><span class="lineNum">     352</span> <span class="tlaGNC">              2 :     bool has_sf = parseNumbered(&quot;FUNC&quot;,i,sfd);</span></span>
+<span id="L353"><span class="lineNum">     353</span> <span class="tlaGNC">              4 :     switchingFunction.push_back( SwitchingFunction() );</span></span>
+<span id="L354"><span class="lineNum">     354</span> <span class="tlaGNC">              2 :     if( !has_sf ) {</span></span>
+<span id="L355"><span class="lineNum">     355</span> <a href="#L359" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       switchingFunction[i-1].set( &quot;CUSTOM FUNC=1-sqrt(x2) R_0=1.0&quot;, errors );</span></span>
+<span id="L356"><span class="lineNum">     356</span>                 :     } else {</span>
+<span id="L357"><span class="lineNum">     357</span> <a href="#L362" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           2 :       switchingFunction[i-1].set( sfd, errors );</span></span>
+<span id="L358"><span class="lineNum">     358</span> <span class="tlaGNC">              2 :       if( errors.length()!=0 ) {</span></span>
+<span id="L359"><span class="lineNum">     359</span> <a href="#L475" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :         error(&quot;problem reading switching function description &quot; + errors);</span></span>
+<span id="L360"><span class="lineNum">     360</span>                 :       }</span>
+<span id="L361"><span class="lineNum">     361</span>                 :     }</span>
+<span id="L362"><span class="lineNum">     362</span> <a href="#L477" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           2 :     log.printf(&quot;  %sth term seeks to match transformed distances with those in matrix %s \n&quot;, inum.c_str(), target[0]-&gt;getName().c_str() );</span></span>
+<span id="L363"><span class="lineNum">     363</span> <span class="tlaGNC">              2 :     log.printf(&quot;  in %sth term distances are transformed by 1-switching function with r_0=%s \n&quot;, inum.c_str(), switchingFunction[i-1].description().c_str() );</span></span>
+<span id="L364"><span class="lineNum">     364</span> <span class="tlaGNC">              2 :     log.printf(&quot;  in %sth term weights of matrix elements in stress function are given by %s \n&quot;, inum.c_str(), weights[0]-&gt;getName().c_str() );</span></span>
+<span id="L365"><span class="lineNum">     365</span> <span class="tlaGNC">              2 :   }</span></span>
+<span id="L366"><span class="lineNum">     366</span> <span class="tlaGNC">              2 :   std::vector&lt;std::size_t&gt; shape(1);</span></span>
+<span id="L367"><span class="lineNum">     367</span> <span class="tlaGNC">              2 :   shape[0]=ntoproj;</span></span>
+<span id="L368"><span class="lineNum">     368</span> <span class="tlaGNC">              2 :   if( ntoproj==1 ) {</span></span>
+<span id="L369"><span class="lineNum">     369</span> <span class="tlaGNC">              1 :     shape.resize(0);</span></span>
+<span id="L370"><span class="lineNum">     370</span>                 :   }</span>
+<span id="L371"><span class="lineNum">     371</span> <span class="tlaGNC">              6 :   for(unsigned i=0; i&lt;dimout; ++i) {</span></span>
+<span id="L372"><span class="lineNum">     372</span>                 :     std::string num;</span>
+<span id="L373"><span class="lineNum">     373</span> <span class="tlaGNC">              4 :     Tools::convert( i+1, num );</span></span>
+<span id="L374"><span class="lineNum">     374</span> <span class="tlaGNC">              4 :     addComponent( &quot;coord-&quot; + num, shape );</span></span>
+<span id="L375"><span class="lineNum">     375</span> <span class="tlaGNC">              8 :     componentIsNotPeriodic( &quot;coord-&quot; + num );</span></span>
+<span id="L376"><span class="lineNum">     376</span>                 :   }</span>
+<span id="L377"><span class="lineNum">     377</span>                 :   // Create a list of tasks to perform</span>
+<span id="L378"><span class="lineNum">     378</span>                 :   double cgtol;</span>
+<span id="L379"><span class="lineNum">     379</span> <span class="tlaGNC">              2 :   parse(&quot;CGTOL&quot;,cgtol);</span></span>
+<span id="L380"><span class="lineNum">     380</span> <span class="tlaGNC">              2 :   log.printf(&quot;  tolerance for conjugate gradient algorithm equals %f \n&quot;,cgtol);</span></span>
+<span id="L381"><span class="lineNum">     381</span> <span class="tlaGNC">              2 :   requestArguments( args );</span></span>
+<span id="L382"><span class="lineNum">     382</span> <span class="tlaGNC">              2 :   checkRead();</span></span>
+<span id="L383"><span class="lineNum">     383</span>                 : </span>
+<span id="L384"><span class="lineNum">     384</span>                 :   // Setup parallel task manager</span>
+<span id="L385"><span class="lineNum">     385</span>                 :   ProjectPointsInput input;</span>
+<span id="L386"><span class="lineNum">     386</span> <span class="tlaGNC">              2 :   input.cgtol=cgtol;</span></span>
+<span id="L387"><span class="lineNum">     387</span> <span class="tlaGNC">              2 :   input.action=this;</span></span>
+<span id="L388"><span class="lineNum">     388</span> <span class="tlaGNC">              2 :   if( ntoproj!=1 ) {</span></span>
+<span id="L389"><span class="lineNum">     389</span> <span class="tlaGNC">              1 :     taskmanager.setupParallelTaskManager( 0, 0 );</span></span>
+<span id="L390"><span class="lineNum">     390</span>                 :   }</span>
+<span id="L391"><span class="lineNum">     391</span> <span class="tlaGNC">              2 :   taskmanager.setActionInput( input );</span></span>
+<span id="L392"><span class="lineNum">     392</span> <span class="tlaGNC">              4 : }</span></span>
+<span id="L393"><span class="lineNum">     393</span>                 : </span>
+<span id="L394"><span class="lineNum">     394</span> <span class="tlaGNC">            170 : void ProjectPoints::prepare() {</span></span>
+<span id="L395"><span class="lineNum">     395</span> <span class="tlaGNC">            170 :   if( getPntrToComponent(0)-&gt;getRank()==0 ) {</span></span>
+<span id="L396"><span class="lineNum">     396</span> <span class="tlaGNC">            168 :     return;</span></span>
+<span id="L397"><span class="lineNum">     397</span>                 :   }</span>
+<span id="L398"><span class="lineNum">     398</span>                 : </span>
+<span id="L399"><span class="lineNum">     399</span> <span class="tlaGNC">              2 :   std::vector&lt;std::size_t&gt; shape(1);</span></span>
+<span id="L400"><span class="lineNum">     400</span> <span class="tlaGNC">              2 :   shape[0] = getPntrToArgument(dimout)-&gt;getShape()[0];</span></span>
+<span id="L401"><span class="lineNum">     401</span> <span class="tlaGNC">              6 :   for(unsigned i=0; i&lt;dimout; ++i) {</span></span>
+<span id="L402"><span class="lineNum">     402</span> <span class="tlaGNC">              4 :     if( getPntrToComponent(i)-&gt;getShape()[0]!=shape[0] ) {</span></span>
+<span id="L403"><span class="lineNum">     403</span> <span class="tlaGNC">              2 :       getPntrToComponent(i)-&gt;setShape(shape);</span></span>
+<span id="L404"><span class="lineNum">     404</span>                 :     }</span>
+<span id="L405"><span class="lineNum">     405</span>                 :   }</span>
+<span id="L406"><span class="lineNum">     406</span> <span class="tlaGNC">              2 : }</span></span>
+<span id="L407"><span class="lineNum">     407</span>                 : </span>
+<span id="L408"><span class="lineNum">     408</span> <span class="tlaGNC">          24526 : double ProjectPoints::calculateStress( const std::vector&lt;double&gt;&amp; pp, std::vector&lt;double&gt;&amp; der ) {</span></span>
+<span id="L409"><span class="lineNum">     409</span> <span class="tlaGNC">          24526 :   unsigned nmatrices = ( getNumberOfArguments() - dimout ) / 2;</span></span>
+<span id="L410"><span class="lineNum">     410</span>                 :   double stress=0;</span>
+<span id="L411"><span class="lineNum">     411</span>                 : </span>
+<span id="L412"><span class="lineNum">     412</span> <span class="tlaGNC">          24526 :   unsigned t=OpenMP::getThreadNum();</span></span>
+<span id="L413"><span class="lineNum">     413</span> <span class="tlaGNC">          24526 :   std::vector&lt;double&gt; dtmp( pp.size() );</span></span>
+<span id="L414"><span class="lineNum">     414</span> <span class="tlaGNC">          24526 :   unsigned nland = getPntrToArgument(0)-&gt;getShape()[0];</span></span>
+<span id="L415"><span class="lineNum">     415</span> <span class="tlaGNC">        4902228 :   for(unsigned i=0; i&lt;nland; ++i) {</span></span>
+<span id="L416"><span class="lineNum">     416</span>                 :     // Calculate distance in low dimensional space</span>
+<span id="L417"><span class="lineNum">     417</span>                 :     double dd2 = 0;</span>
+<span id="L418"><span class="lineNum">     418</span> <span class="tlaGNC">       14633106 :     for(unsigned k=0; k&lt;pp.size(); ++k) {</span></span>
+<span id="L419"><span class="lineNum">     419</span> <span class="tlaGNC">        9755404 :       dtmp[k] = pp[k] - getPntrToArgument(k)-&gt;get(i);</span></span>
+<span id="L420"><span class="lineNum">     420</span> <span class="tlaGNC">        9755404 :       dd2 += dtmp[k]*dtmp[k];</span></span>
+<span id="L421"><span class="lineNum">     421</span>                 :     }</span>
+<span id="L422"><span class="lineNum">     422</span>                 : </span>
+<span id="L423"><span class="lineNum">     423</span> <span class="tlaGNC">        9755404 :     for(unsigned k=0; k&lt;nmatrices; ++k ) {</span></span>
+<span id="L424"><span class="lineNum">     424</span>                 :       // Now do transformations and calculate differences</span>
+<span id="L425"><span class="lineNum">     425</span> <span class="tlaGNC">        4877702 :       double df, fd = 1. - switchingFunction[k].calculateSqr( dd2, df );</span></span>
+<span id="L426"><span class="lineNum">     426</span>                 :       // Get the weight for this connection</span>
+<span id="L427"><span class="lineNum">     427</span> <span class="tlaGNC">        4877702 :       double weight = getPntrToArgument( dimout + 2*k + 1 )-&gt;get( i );</span></span>
+<span id="L428"><span class="lineNum">     428</span>                 :       // Get the difference for the connection</span>
+<span id="L429"><span class="lineNum">     429</span> <span class="tlaGNC">        4877702 :       double fdiff = fd - getPntrToArgument( dimout + 2*k )-&gt;get( rowstart[t]+i );</span></span>
+<span id="L430"><span class="lineNum">     430</span>                 :       // Calculate derivatives</span>
+<span id="L431"><span class="lineNum">     431</span> <span class="tlaGNC">        4877702 :       double pref = -2.*weight*fdiff*df;</span></span>
+<span id="L432"><span class="lineNum">     432</span> <span class="tlaGNC">       14633106 :       for(unsigned n=0; n&lt;pp.size(); ++n) {</span></span>
+<span id="L433"><span class="lineNum">     433</span> <span class="tlaGNC">        9755404 :         der[n]+=pref*dtmp[n];</span></span>
+<span id="L434"><span class="lineNum">     434</span>                 :       }</span>
+<span id="L435"><span class="lineNum">     435</span>                 :       // Accumulate the total stress</span>
+<span id="L436"><span class="lineNum">     436</span> <span class="tlaGNC">        4877702 :       stress += weight*fdiff*fdiff;</span></span>
+<span id="L437"><span class="lineNum">     437</span>                 :     }</span>
+<span id="L438"><span class="lineNum">     438</span>                 :   }</span>
+<span id="L439"><span class="lineNum">     439</span> <span class="tlaGNC">          24526 :   return stress;</span></span>
+<span id="L440"><span class="lineNum">     440</span>                 : }</span>
+<span id="L441"><span class="lineNum">     441</span>                 : </span>
+<span id="L442"><span class="lineNum">     442</span> <span class="tlaGNC">            668 : void ProjectPoints::performTask( std::size_t task_index, const ProjectPointsInput&amp; actiondata, ParallelActionsInput&amp; input, ParallelActionsOutput&amp; output ) {</span></span>
+<span id="L443"><span class="lineNum">     443</span>                 :   // I doubt we are ever going to implement this on the GPU so I think we can leave this declaration here</span>
+<span id="L444"><span class="lineNum">     444</span> <span class="tlaGNC">            668 :   std::vector&lt;double&gt; point( input.ncomponents );</span></span>
+<span id="L445"><span class="lineNum">     445</span> <span class="tlaGNC">            668 :   std::size_t nland = input.shapedata[0];</span></span>
+<span id="L446"><span class="lineNum">     446</span>                 :   std::size_t base = task_index;</span>
+<span id="L447"><span class="lineNum">     447</span> <span class="tlaGNC">            668 :   if( input.ranks[input.ncomponents]==2 ) {</span></span>
+<span id="L448"><span class="lineNum">     448</span> <span class="tlaGNC">            500 :     auto myargh = ArgumentBookeepingHolder::create( input.ncomponents, input );</span></span>
+<span id="L449"><span class="lineNum">     449</span> <span class="tlaGNC">            500 :     base = task_index*myargh.shape[1];</span></span>
+<span id="L450"><span class="lineNum">     450</span>                 :   }</span>
+<span id="L451"><span class="lineNum">     451</span>                 :   unsigned closest=0;</span>
+<span id="L452"><span class="lineNum">     452</span> <span class="tlaGNC">            668 :   double mindist = input.inputdata[input.argstarts[input.ncomponents] + base];</span></span>
+<span id="L453"><span class="lineNum">     453</span> <span class="tlaGNC">         139112 :   for(unsigned i=1; i&lt;nland; ++i) {</span></span>
+<span id="L454"><span class="lineNum">     454</span> <span class="tlaGNC">         138444 :     double dist = input.inputdata[input.argstarts[input.ncomponents] + base+i];</span></span>
+<span id="L455"><span class="lineNum">     455</span> <span class="tlaGNC">         138444 :     if( dist&lt;mindist ) {</span></span>
+<span id="L456"><span class="lineNum">     456</span>                 :       mindist=dist;</span>
+<span id="L457"><span class="lineNum">     457</span>                 :       closest=i;</span>
+<span id="L458"><span class="lineNum">     458</span>                 :     }</span>
+<span id="L459"><span class="lineNum">     459</span>                 :   }</span>
+<span id="L460"><span class="lineNum">     460</span>                 :   // Put the initial guess near to the closest landmark  -- may wish to use grid here again Sandip??</span>
+<span id="L461"><span class="lineNum">     461</span> <span class="tlaGNC">            668 :   Random random;</span></span>
+<span id="L462"><span class="lineNum">     462</span> <span class="tlaGNC">            668 :   random.setSeed(-1234);</span></span>
+<span id="L463"><span class="lineNum">     463</span> <span class="tlaGNC">           2004 :   for(unsigned j=0; j&lt;input.ncomponents; ++j) {</span></span>
+<span id="L464"><span class="lineNum">     464</span> <span class="tlaGNC">           1336 :     point[j] = input.inputdata[input.argstarts[j] + closest] + (random.RandU01() - 0.5)*0.01;</span></span>
+<span id="L465"><span class="lineNum">     465</span>                 :   }</span>
+<span id="L466"><span class="lineNum">     466</span>                 :   // And do the optimisation</span>
+<span id="L467"><span class="lineNum">     467</span> <span class="tlaGNC">            668 :   actiondata.action-&gt;rowstart[OpenMP::getThreadNum()]=task_index;</span></span>
+<span id="L468"><span class="lineNum">     468</span> <span class="tlaGNC">            668 :   if( input.ranks[input.ncomponents]==2 ) {</span></span>
+<span id="L469"><span class="lineNum">     469</span> <span class="tlaGNC">            500 :     auto myargh=ArgumentBookeepingHolder::create( input.ncomponents, input );</span></span>
+<span id="L470"><span class="lineNum">     470</span> <span class="tlaGNC">            500 :     actiondata.action-&gt;rowstart[OpenMP::getThreadNum()] = task_index*myargh.shape[1];</span></span>
+<span id="L471"><span class="lineNum">     471</span>                 :   }</span>
+<span id="L472"><span class="lineNum">     472</span>                 : </span>
+<span id="L473"><span class="lineNum">     473</span> <span class="tlaGNC">            668 :   int code = actiondata.action-&gt;myminimiser.minimise( actiondata.cgtol, point, &amp;ProjectPoints::calculateStress );</span></span>
+<span id="L474"><span class="lineNum">     474</span> <span class="tlaGNC">            668 :   if( code&gt;0 ) {</span></span>
+<span id="L475"><span class="lineNum">     475</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     plumed_merror(&quot;failure in conjugate gradient minimisation&quot;);</span></span>
+<span id="L476"><span class="lineNum">     476</span>                 :   }</span>
+<span id="L477"><span class="lineNum">     477</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">        2004 :   for(unsigned i=0; i&lt;input.ncomponents; ++i) {</span></span>
+<span id="L478"><span class="lineNum">     478</span> <span class="tlaGNC">           1336 :     output.values[i] = point[i];</span></span>
+<span id="L479"><span class="lineNum">     479</span>                 :   }</span>
+<span id="L480"><span class="lineNum">     480</span> <span class="tlaGNC">            668 : }</span></span>
+<span id="L481"><span class="lineNum">     481</span>                 : </span>
+<span id="L482"><span class="lineNum">     482</span> <span class="tlaGNC">            169 : void ProjectPoints::calculate() {</span></span>
+<span id="L483"><span class="lineNum">     483</span> <span class="tlaGNC">            169 :   if( getPntrToComponent(0)-&gt;getRank()==0 ) {</span></span>
+<span id="L484"><span class="lineNum">     484</span>                 :     auto myinput =ParallelActionsInput::create( getPbc() );</span>
+<span id="L485"><span class="lineNum">     485</span> <span class="tlaGNC">            168 :     myinput.noderiv = true;</span></span>
+<span id="L486"><span class="lineNum">     486</span> <span class="tlaGNC">            168 :     myinput.ncomponents = getNumberOfComponents();</span></span>
+<span id="L487"><span class="lineNum">     487</span> <span class="tlaGNC">            168 :     std::vector&lt;double&gt; input_buffer;</span></span>
+<span id="L488"><span class="lineNum">     488</span> <span class="tlaGNC">            168 :     getArgumentInputData( input_buffer );</span></span>
+<span id="L489"><span class="lineNum">     489</span> <span class="tlaGNC">            168 :     myinput.dataSize = input_buffer.size();</span></span>
+<span id="L490"><span class="lineNum">     490</span> <span class="tlaGNC">            168 :     myinput.inputdata = input_buffer.data();</span></span>
+<span id="L491"><span class="lineNum">     491</span> <span class="tlaGNC">            168 :     ArgumentsBookkeeping abk;</span></span>
+<span id="L492"><span class="lineNum">     492</span> <span class="tlaGNC">            168 :     copyArgumentBookeeping( abk );</span></span>
+<span id="L493"><span class="lineNum">     493</span> <span class="tlaGNC">            168 :     myinput.setupArguments( abk );</span></span>
+<span id="L494"><span class="lineNum">     494</span> <span class="tlaGNC">            168 :     std::vector&lt;double&gt; buffer;</span></span>
+<span id="L495"><span class="lineNum">     495</span> <span class="tlaGNC">            168 :     std::vector&lt;double&gt; derivatives, point( getNumberOfComponents() );</span></span>
+<span id="L496"><span class="lineNum">     496</span> <span class="tlaGNC">            168 :     auto output = ParallelActionsOutput::create( myinput.ncomponents, point.data(), 0, derivatives.data(), 0, buffer.data() );</span></span>
+<span id="L497"><span class="lineNum">     497</span> <span class="tlaGNC">            168 :     performTask( 0, taskmanager.getActionInput(), myinput, output );</span></span>
+<span id="L498"><span class="lineNum">     498</span> <span class="tlaGNC">            504 :     for(unsigned i=0; i&lt;point.size(); ++i) {</span></span>
+<span id="L499"><span class="lineNum">     499</span> <span class="tlaGNC">            336 :       getPntrToComponent(i)-&gt;set(point[i]);</span></span>
+<span id="L500"><span class="lineNum">     500</span>                 :     }</span>
+<span id="L501"><span class="lineNum">     501</span> <span class="tlaGNC">            168 :   } else {</span></span>
+<span id="L502"><span class="lineNum">     502</span> <span class="tlaGNC">              1 :     taskmanager.runAllTasks();</span></span>
+<span id="L503"><span class="lineNum">     503</span>                 :   }</span>
+<span id="L504"><span class="lineNum">     504</span> <span class="tlaGNC">            169 : }</span></span>
+<span id="L505"><span class="lineNum">     505</span>                 : </span>
+<span id="L506"><span class="lineNum">     506</span>                 : }</span>
+<span id="L507"><span class="lineNum">     507</span>                 : }</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

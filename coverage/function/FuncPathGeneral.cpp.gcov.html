@@ -1,0 +1,492 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - function/FuncPathGeneral.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory function">function</a> - FuncPathGeneral.cpp<span style="font-size: 80%;"> (source / <a href="FuncPathGeneral.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">98.2&nbsp;%</td>
+            <td class="headerCovTableEntry">164</td>
+            <td class="headerCovTableEntry"><a href="#L120" title="goto first Hit line">161</a></td>
+            <td class="headerCovTableEntry"><a href="#L263" title="goto first Missed line">3</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">5</td>
+            <td class="headerCovTableEntry">5</td>
+            <td class="headerCovTableEntry"></td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2020-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : </span>
+<span id="L23"><span class="lineNum">      23</span>                 : #include &quot;Function.h&quot;</span>
+<span id="L24"><span class="lineNum">      24</span>                 : #include &quot;core/ActionRegister.h&quot;</span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &quot;tools/IFile.h&quot;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : #include &lt;algorithm&gt;</span>
+<span id="L27"><span class="lineNum">      27</span>                 : #include &lt;limits&gt;</span>
+<span id="L28"><span class="lineNum">      28</span>                 : #include &lt;string&gt;</span>
+<span id="L29"><span class="lineNum">      29</span>                 : </span>
+<span id="L30"><span class="lineNum">      30</span>                 : namespace PLMD {</span>
+<span id="L31"><span class="lineNum">      31</span>                 : namespace function {</span>
+<span id="L32"><span class="lineNum">      32</span>                 : </span>
+<span id="L33"><span class="lineNum">      33</span>                 : //+PLUMEDOC FUNCTION FUNCPATHGENERAL</span>
+<span id="L34"><span class="lineNum">      34</span>                 : /*</span>
+<span id="L35"><span class="lineNum">      35</span>                 : This function calculates path collective variables (PCVs) using an arbitrary combination of collective variables.</span>
+<span id="L36"><span class="lineNum">      36</span>                 : </span>
+<span id="L37"><span class="lineNum">      37</span>                 : The method used to calculate the PCVs that is used in this method is described in the paper from the bibliography below.</span>
+<span id="L38"><span class="lineNum">      38</span>                 : </span>
+<span id="L39"><span class="lineNum">      39</span>                 : This variable computes the progress along a given set of frames that is provided in an input file (&quot;s&quot; component) and the distance from them (&quot;z&quot; component).</span>
+<span id="L40"><span class="lineNum">      40</span>                 : The input file could be a colvar file generated with plumed driver on a trajectory containing the frames.</span>
+<span id="L41"><span class="lineNum">      41</span>                 : </span>
+<span id="L42"><span class="lineNum">      42</span>                 : The metric for the path collective variables takes the following form:</span>
+<span id="L43"><span class="lineNum">      43</span>                 : </span>
+<span id="L44"><span class="lineNum">      44</span>                 : $$</span>
+<span id="L45"><span class="lineNum">      45</span>                 : R[X - X_i] = \sum_{j=1}^M c_j^2 (x_j - x_{i,j})^2\,.</span>
+<span id="L46"><span class="lineNum">      46</span>                 : $$</span>
+<span id="L47"><span class="lineNum">      47</span>                 : </span>
+<span id="L48"><span class="lineNum">      48</span>                 : Here, the coefficients $c_j$ determine the relative weights of the collective variables $c_j$ in the metric.</span>
+<span id="L49"><span class="lineNum">      49</span>                 : A value for the lambda coefficient also needs to be provided, typically chosen in such a way that it ensures a smooth variation of the &quot;s&quot; component.</span>
+<span id="L50"><span class="lineNum">      50</span>                 : </span>
+<span id="L51"><span class="lineNum">      51</span>                 : ## Examples</span>
+<span id="L52"><span class="lineNum">      52</span>                 : </span>
+<span id="L53"><span class="lineNum">      53</span>                 : This command calculates the PCVs using the values from the file COLVAR_TRAJ and the provided values for the lambda and the coefficients.</span>
+<span id="L54"><span class="lineNum">      54</span>                 : Since the columns in the file were not specified, the first one will be ignored (assumed to correspond to the time) and the rest used.</span>
+<span id="L55"><span class="lineNum">      55</span>                 : </span>
+<span id="L56"><span class="lineNum">      56</span>                 : ```plumed</span>
+<span id="L57"><span class="lineNum">      57</span>                 : FUNCPATHGENERAL ...</span>
+<span id="L58"><span class="lineNum">      58</span>                 : LABEL=path</span>
+<span id="L59"><span class="lineNum">      59</span>                 : LAMBDA=12.2</span>
+<span id="L60"><span class="lineNum">      60</span>                 : REFERENCE=COLVAR_TRAJ</span>
+<span id="L61"><span class="lineNum">      61</span>                 : COEFFICIENTS=0.3536,0.3536,0.3536,0.3536,0.7071</span>
+<span id="L62"><span class="lineNum">      62</span>                 : ARG=d1,d2,d,t,drmsd</span>
+<span id="L63"><span class="lineNum">      63</span>                 : ... FUNCPATHGENERAL</span>
+<span id="L64"><span class="lineNum">      64</span>                 : ```</span>
+<span id="L65"><span class="lineNum">      65</span>                 : </span>
+<span id="L66"><span class="lineNum">      66</span>                 : The command below is a variation of the previous one, specifying a subset of the collective variables and using a neighbor list.</span>
+<span id="L67"><span class="lineNum">      67</span>                 : The columns are zero-indexed.</span>
+<span id="L68"><span class="lineNum">      68</span>                 : The neighbor list will include the 10 closest frames and will be recalculated every 20 steps.</span>
+<span id="L69"><span class="lineNum">      69</span>                 : </span>
+<span id="L70"><span class="lineNum">      70</span>                 : ```plumed</span>
+<span id="L71"><span class="lineNum">      71</span>                 : FUNCPATHGENERAL ...</span>
+<span id="L72"><span class="lineNum">      72</span>                 : LABEL=path</span>
+<span id="L73"><span class="lineNum">      73</span>                 : LAMBDA=5.0</span>
+<span id="L74"><span class="lineNum">      74</span>                 : REFERENCE=COLVAR_TRAJ</span>
+<span id="L75"><span class="lineNum">      75</span>                 : COLUMNS=2,3,4</span>
+<span id="L76"><span class="lineNum">      76</span>                 : COEFFICIENTS=0.3536,0.3536,0.3536</span>
+<span id="L77"><span class="lineNum">      77</span>                 : ARG=d2,d,t</span>
+<span id="L78"><span class="lineNum">      78</span>                 : NEIGH_SIZE=10</span>
+<span id="L79"><span class="lineNum">      79</span>                 : NEIGH_STRIDE=20</span>
+<span id="L80"><span class="lineNum">      80</span>                 : ... FUNCPATHGENERAL</span>
+<span id="L81"><span class="lineNum">      81</span>                 : ```</span>
+<span id="L82"><span class="lineNum">      82</span>                 : </span>
+<span id="L83"><span class="lineNum">      83</span>                 : */</span>
+<span id="L84"><span class="lineNum">      84</span>                 : //+ENDPLUMEDOC</span>
+<span id="L85"><span class="lineNum">      85</span>                 : </span>
+<span id="L86"><span class="lineNum">      86</span>                 : class FuncPathGeneral : public Function {</span>
+<span id="L87"><span class="lineNum">      87</span>                 :   long long preparedStep_=-1;</span>
+<span id="L88"><span class="lineNum">      88</span>                 :   std::uint64_t preparedEvaluation_=0;</span>
+<span id="L89"><span class="lineNum">      89</span>                 :   bool preparedAuxiliary_=false;</span>
+<span id="L90"><span class="lineNum">      90</span>                 :   bool trialGeometry_=false;</span>
+<span id="L91"><span class="lineNum">      91</span>                 :   double lambda;</span>
+<span id="L92"><span class="lineNum">      92</span>                 :   int neigh_size;</span>
+<span id="L93"><span class="lineNum">      93</span>                 :   double neigh_stride;</span>
+<span id="L94"><span class="lineNum">      94</span>                 : </span>
+<span id="L95"><span class="lineNum">      95</span>                 :   std::vector&lt;double&gt; coefficients;</span>
+<span id="L96"><span class="lineNum">      96</span>                 :   std::vector&lt; std::vector&lt;double&gt; &gt; path_cv_values;</span>
+<span id="L97"><span class="lineNum">      97</span>                 : </span>
+<span id="L98"><span class="lineNum">      98</span>                 :   // For faster calculation</span>
+<span id="L99"><span class="lineNum">      99</span>                 :   std::vector&lt;double&gt; expdists;</span>
+<span id="L100"><span class="lineNum">     100</span>                 : </span>
+<span id="L101"><span class="lineNum">     101</span>                 :   // For calculating derivatives</span>
+<span id="L102"><span class="lineNum">     102</span>                 :   std::vector&lt; std::vector&lt;double&gt; &gt; numerators;</span>
+<span id="L103"><span class="lineNum">     103</span>                 :   std::vector&lt;double&gt; s_path_ders;</span>
+<span id="L104"><span class="lineNum">     104</span>                 :   std::vector&lt;double&gt; z_path_ders;</span>
+<span id="L105"><span class="lineNum">     105</span>                 : </span>
+<span id="L106"><span class="lineNum">     106</span>                 :   // For handling periodicity</span>
+<span id="L107"><span class="lineNum">     107</span>                 :   std::vector&lt;double&gt; domains;</span>
+<span id="L108"><span class="lineNum">     108</span>                 : </span>
+<span id="L109"><span class="lineNum">     109</span>                 :   std::string reference;</span>
+<span id="L110"><span class="lineNum">     110</span>                 :   std::vector&lt;int&gt; columns;</span>
+<span id="L111"><span class="lineNum">     111</span>                 : </span>
+<span id="L112"><span class="lineNum">     112</span>                 :   std::vector&lt; std::pair&lt;int,double&gt; &gt; neighpair;</span>
+<span id="L113"><span class="lineNum">     113</span>                 :   std::vector &lt;Value*&gt; allArguments;</span>
+<span id="L114"><span class="lineNum">     114</span>                 : </span>
+<span id="L115"><span class="lineNum">     115</span>                 :   // Methods</span>
+<span id="L116"><span class="lineNum">     116</span>                 :   void loadReference();</span>
+<span id="L117"><span class="lineNum">     117</span>                 : </span>
+<span id="L118"><span class="lineNum">     118</span>                 :   struct pairordering {</span>
+<span id="L119"><span class="lineNum">     119</span>                 :     bool operator ()(std::pair&lt;int, double&gt; const&amp; a, std::pair&lt;int, double&gt; const&amp; b) {</span>
+<span id="L120"><span class="lineNum">     120</span> <a href="#L266" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         147 :       return (a).second &lt; (b).second;</span></span>
+<span id="L121"><span class="lineNum">     121</span>                 :     }</span>
+<span id="L122"><span class="lineNum">     122</span>                 :   };</span>
+<span id="L123"><span class="lineNum">     123</span>                 : </span>
+<span id="L124"><span class="lineNum">     124</span>                 : public:</span>
+<span id="L125"><span class="lineNum">     125</span>                 :   explicit FuncPathGeneral(const ActionOptions&amp;);</span>
+<span id="L126"><span class="lineNum">     126</span>                 : // Active methods:</span>
+<span id="L127"><span class="lineNum">     127</span>                 :   virtual void calculate();</span>
+<span id="L128"><span class="lineNum">     128</span>                 :   virtual void prepare();</span>
+<span id="L129"><span class="lineNum">     129</span>                 :   static void registerKeywords(Keywords&amp; keys);</span>
+<span id="L130"><span class="lineNum">     130</span>                 : };</span>
+<span id="L131"><span class="lineNum">     131</span>                 : </span>
+<span id="L132"><span class="lineNum">     132</span>                 : PLUMED_REGISTER_ACTION(FuncPathGeneral, &quot;FUNCPATHGENERAL&quot;)</span>
+<span id="L133"><span class="lineNum">     133</span>                 : </span>
+<span id="L134"><span class="lineNum">     134</span> <span class="tlaGNC">             19 : void FuncPathGeneral::loadReference() {</span></span>
+<span id="L135"><span class="lineNum">     135</span> <span class="tlaGNC">             19 :   IFile input;</span></span>
+<span id="L136"><span class="lineNum">     136</span> <span class="tlaGNC">             19 :   input.open(reference);</span></span>
+<span id="L137"><span class="lineNum">     137</span> <span class="tlaGNC">             97 :   while (input) {</span></span>
+<span id="L138"><span class="lineNum">     138</span> <span class="tlaGNC">             80 :     std::vector&lt;std::string&gt; strings;</span></span>
+<span id="L139"><span class="lineNum">     139</span> <span class="tlaGNC">             80 :     Tools::getParsedLine(input, strings);</span></span>
+<span id="L140"><span class="lineNum">     140</span> <span class="tlaGNC">             80 :     if (strings.empty()) {</span></span>
+<span id="L141"><span class="lineNum">     141</span>                 :       continue;</span>
+<span id="L142"><span class="lineNum">     142</span>                 :     }</span>
+<span id="L143"><span class="lineNum">     143</span> <span class="tlaGNC">             63 :     std::vector&lt;double&gt; colvarLine;</span></span>
+<span id="L144"><span class="lineNum">     144</span>                 :     double value;</span>
+<span id="L145"><span class="lineNum">     145</span> <span class="tlaGNC">             63 :     int max = columns.empty() ? strings.size() : columns.size();</span></span>
+<span id="L146"><span class="lineNum">     146</span> <span class="tlaGNC">            278 :     for (int i = 0; i &lt; max; ++i) {</span></span>
+<span id="L147"><span class="lineNum">     147</span> <span class="tlaGNC">            216 :       int col = columns.empty() ? i : columns[i];</span></span>
+<span id="L148"><span class="lineNum">     148</span>                 :       // If no columns have been entered, ignore the first (time) and take the rest</span>
+<span id="L149"><span class="lineNum">     149</span> <span class="tlaGNC">            216 :       if (columns.empty() &amp;&amp; i == 0) {</span></span>
+<span id="L150"><span class="lineNum">     150</span> <span class="tlaGNC">             62 :         continue;</span></span>
+<span id="L151"><span class="lineNum">     151</span>                 :       }</span>
+<span id="L152"><span class="lineNum">     152</span>                 : </span>
+<span id="L153"><span class="lineNum">     153</span> <span class="tlaGNC">            154 :       if( col&lt;0 || col&gt;=static_cast&lt;int&gt;(strings.size()) ) {</span></span>
+<span id="L154"><span class="lineNum">     154</span> <span class="tlaGNC">              2 :         error(&quot;column &quot; + std::to_string(col) + &quot; not found in line of reference file &quot; + reference);</span></span>
+<span id="L155"><span class="lineNum">     155</span>                 :       }</span>
+<span id="L156"><span class="lineNum">     156</span> <span class="tlaGNC">            153 :       Tools::convert(strings[col], value);</span></span>
+<span id="L157"><span class="lineNum">     157</span> <span class="tlaGNC">            153 :       colvarLine.push_back(value);</span></span>
+<span id="L158"><span class="lineNum">     158</span>                 :     }</span>
+<span id="L159"><span class="lineNum">     159</span> <span class="tlaGNC">             62 :     path_cv_values.push_back(colvarLine);</span></span>
+<span id="L160"><span class="lineNum">     160</span> <span class="tlaGNC">             81 :   }</span></span>
+<span id="L161"><span class="lineNum">     161</span> <span class="tlaGNC">             19 : }</span></span>
+<span id="L162"><span class="lineNum">     162</span>                 : </span>
+<span id="L163"><span class="lineNum">     163</span> <span class="tlaGNC">             44 : void FuncPathGeneral::registerKeywords(Keywords&amp; keys) {</span></span>
+<span id="L164"><span class="lineNum">     164</span> <span class="tlaGNC">             44 :   Function::registerKeywords(keys);</span></span>
+<span id="L165"><span class="lineNum">     165</span> <span class="tlaGNC">             44 :   keys.add(&quot;compulsory&quot;, &quot;LAMBDA&quot;, &quot;Lambda parameter required for smoothing&quot;);</span></span>
+<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">             44 :   keys.add(&quot;compulsory&quot;, &quot;COEFFICIENTS&quot;, &quot;Coefficients to be assigned to the CVs&quot;);</span></span>
+<span id="L167"><span class="lineNum">     167</span> <span class="tlaGNC">             44 :   keys.add(&quot;compulsory&quot;, &quot;REFERENCE&quot;, &quot;Colvar file needed to provide the CV milestones&quot;);</span></span>
+<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">             44 :   keys.add(&quot;optional&quot;, &quot;COLUMNS&quot;, &quot;List of columns in the reference colvar file specifying the CVs&quot;);</span></span>
+<span id="L169"><span class="lineNum">     169</span> <span class="tlaGNC">             44 :   keys.add(&quot;optional&quot;, &quot;NEIGH_SIZE&quot;, &quot;Size of the neighbor list&quot;);</span></span>
+<span id="L170"><span class="lineNum">     170</span> <span class="tlaGNC">             44 :   keys.add(&quot;optional&quot;, &quot;NEIGH_STRIDE&quot;, &quot;How often the neighbor list needs to be calculated in time units&quot;);</span></span>
+<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">             88 :   keys.addOutputComponent(&quot;s&quot;, &quot;default&quot;, &quot;scalar&quot;,&quot;Position on the path&quot;);</span></span>
+<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">             88 :   keys.addOutputComponent(&quot;z&quot;, &quot;default&quot;, &quot;scalar&quot;,&quot;Distance from the path&quot;);</span></span>
+<span id="L173"><span class="lineNum">     173</span> <span class="tlaGNC">             44 :   keys.addDOI(&quot;10.1021/acs.jctc.8b00563&quot;);</span></span>
+<span id="L174"><span class="lineNum">     174</span> <span class="tlaGNC">             44 : }</span></span>
+<span id="L175"><span class="lineNum">     175</span>                 : </span>
+<span id="L176"><span class="lineNum">     176</span> <span class="tlaGNC">             23 : FuncPathGeneral::FuncPathGeneral(const ActionOptions&amp;ao):</span></span>
+<span id="L177"><span class="lineNum">     177</span>                 :   Action(ao),</span>
+<span id="L178"><span class="lineNum">     178</span>                 :   Function(ao),</span>
+<span id="L179"><span class="lineNum">     179</span> <span class="tlaGNC">             23 :   neigh_size(-1),</span></span>
+<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">             23 :   neigh_stride(-1.) {</span></span>
+<span id="L181"><span class="lineNum">     181</span> <span class="tlaGNC">             23 :   parse(&quot;LAMBDA&quot;, lambda);</span></span>
+<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">             23 :   parse(&quot;NEIGH_SIZE&quot;, neigh_size);</span></span>
+<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">             23 :   parse(&quot;NEIGH_STRIDE&quot;, neigh_stride);</span></span>
+<span id="L184"><span class="lineNum">     184</span> <span class="tlaGNC">             23 :   parse(&quot;REFERENCE&quot;, reference);</span></span>
+<span id="L185"><span class="lineNum">     185</span> <span class="tlaGNC">             23 :   parseVector(&quot;COEFFICIENTS&quot;, coefficients);</span></span>
+<span id="L186"><span class="lineNum">     186</span> <span class="tlaGNC">             23 :   parseVector(&quot;COLUMNS&quot;, columns);</span></span>
+<span id="L187"><span class="lineNum">     187</span> <span class="tlaGNC">             23 :   checkRead();</span></span>
+<span id="L188"><span class="lineNum">     188</span> <span class="tlaGNC">             23 :   log.printf(&quot;  lambda is %f\n&quot;, lambda);</span></span>
+<span id="L189"><span class="lineNum">     189</span> <span class="tlaGNC">             23 :   if (getNumberOfArguments() != coefficients.size()) {</span></span>
+<span id="L190"><span class="lineNum">     190</span> <span class="tlaGNC">              1 :     error(&quot;the numbers of COEFFICIENTS and of arguments are different&quot;);</span></span>
+<span id="L191"><span class="lineNum">     191</span>                 :   }</span>
+<span id="L192"><span class="lineNum">     192</span> <span class="tlaGNC">             22 :   if (!columns.empty()) {</span></span>
+<span id="L193"><span class="lineNum">     193</span> <span class="tlaGNC">              2 :     if (columns.size() != coefficients.size()) {</span></span>
+<span id="L194"><span class="lineNum">     194</span> <span class="tlaGNC">              1 :       error(&quot;the numbers of COEFFICIENTS and of COLUMNS are different&quot;);</span></span>
+<span id="L195"><span class="lineNum">     195</span>                 :     }</span>
+<span id="L196"><span class="lineNum">     196</span>                 :   }</span>
+<span id="L197"><span class="lineNum">     197</span> <span class="tlaGNC">             21 :   log.printf(&quot;  Consistency check completed! Your path cvs look good!\n&quot;);</span></span>
+<span id="L198"><span class="lineNum">     198</span> <span class="tlaGNC">             21 :   if( !(lambda&gt;0) ) {</span></span>
+<span id="L199"><span class="lineNum">     199</span> <span class="tlaGNC">              1 :     error(&quot;LAMBDA should be positive&quot;);</span></span>
+<span id="L200"><span class="lineNum">     200</span>                 :   }</span>
+<span id="L201"><span class="lineNum">     201</span> <span class="tlaGNC">             20 :   if( neigh_size&gt;0 &amp;&amp; !(neigh_stride&gt;0) ) {</span></span>
+<span id="L202"><span class="lineNum">     202</span> <span class="tlaGNC">              1 :     error(&quot;with NEIGH_SIZE you should also give a positive NEIGH_STRIDE&quot;);</span></span>
+<span id="L203"><span class="lineNum">     203</span>                 :   }</span>
+<span id="L204"><span class="lineNum">     204</span>                 : </span>
+<span id="L205"><span class="lineNum">     205</span>                 :   // Load the reference colvar file</span>
+<span id="L206"><span class="lineNum">     206</span> <span class="tlaGNC">             19 :   loadReference();</span></span>
+<span id="L207"><span class="lineNum">     207</span> <span class="tlaGNC">             17 :   if( path_cv_values.empty() ) {</span></span>
+<span id="L208"><span class="lineNum">     208</span> <span class="tlaGNC">              1 :     error(&quot;no frames found in reference file &quot; + reference);</span></span>
+<span id="L209"><span class="lineNum">     209</span>                 :   }</span>
+<span id="L210"><span class="lineNum">     210</span> <span class="tlaGNC">             76 :   for(const auto &amp; frame : path_cv_values) {</span></span>
+<span id="L211"><span class="lineNum">     211</span> <span class="tlaGNC">             61 :     if( frame.size()&lt;getNumberOfArguments() ) {</span></span>
+<span id="L212"><span class="lineNum">     212</span> <span class="tlaGNC">              2 :       error(&quot;each line of the reference file should contain at least one value for each argument&quot;);</span></span>
+<span id="L213"><span class="lineNum">     213</span>                 :     }</span>
+<span id="L214"><span class="lineNum">     214</span>                 :   }</span>
+<span id="L215"><span class="lineNum">     215</span>                 : </span>
+<span id="L216"><span class="lineNum">     216</span>                 :   // Do some neighbour printout</span>
+<span id="L217"><span class="lineNum">     217</span> <span class="tlaGNC">             15 :   if (neigh_size &gt; 0) {</span></span>
+<span id="L218"><span class="lineNum">     218</span> <span class="tlaGNC">              7 :     if (static_cast&lt;unsigned&gt;(neigh_size) &gt; path_cv_values.size()) {</span></span>
+<span id="L219"><span class="lineNum">     219</span> <span class="tlaGNC">              1 :       log.printf(&quot; List size required ( %d ) is too large: resizing to the maximum number of arg required: %d  \n&quot;, neigh_size, getNumberOfArguments());</span></span>
+<span id="L220"><span class="lineNum">     220</span> <span class="tlaGNC">              1 :       neigh_size = path_cv_values.size();</span></span>
+<span id="L221"><span class="lineNum">     221</span>                 :     }</span>
+<span id="L222"><span class="lineNum">     222</span> <span class="tlaGNC">              7 :     log.printf(&quot;  Neighbour list enabled: \n&quot;);</span></span>
+<span id="L223"><span class="lineNum">     223</span> <span class="tlaGNC">              7 :     log.printf(&quot;                 size   :  %d elements\n&quot;, neigh_size);</span></span>
+<span id="L224"><span class="lineNum">     224</span> <span class="tlaGNC">              7 :     log.printf(&quot;                 stride :  %f time \n&quot;, neigh_stride);</span></span>
+<span id="L225"><span class="lineNum">     225</span>                 :   } else {</span>
+<span id="L226"><span class="lineNum">     226</span> <span class="tlaGNC">              8 :     log.printf(&quot;  Neighbour list NOT enabled \n&quot;);</span></span>
+<span id="L227"><span class="lineNum">     227</span>                 :   }</span>
+<span id="L228"><span class="lineNum">     228</span>                 : </span>
+<span id="L229"><span class="lineNum">     229</span> <span class="tlaGNC">             30 :   addComponentWithDerivatives(&quot;s&quot;);</span></span>
+<span id="L230"><span class="lineNum">     230</span> <span class="tlaGNC">             30 :   componentIsNotPeriodic(&quot;s&quot;);</span></span>
+<span id="L231"><span class="lineNum">     231</span> <span class="tlaGNC">             30 :   addComponentWithDerivatives(&quot;z&quot;);</span></span>
+<span id="L232"><span class="lineNum">     232</span> <span class="tlaGNC">             30 :   componentIsNotPeriodic(&quot;z&quot;);</span></span>
+<span id="L233"><span class="lineNum">     233</span>                 : </span>
+<span id="L234"><span class="lineNum">     234</span>                 :   // Initialise vectors</span>
+<span id="L235"><span class="lineNum">     235</span> <span class="tlaGNC">             23 :   std::vector&lt;double&gt; temp (coefficients.size());</span></span>
+<span id="L236"><span class="lineNum">     236</span> <span class="tlaGNC">             75 :   for (unsigned i = 0; i &lt; path_cv_values.size(); ++i) {</span></span>
+<span id="L237"><span class="lineNum">     237</span> <span class="tlaGNC">             60 :     numerators.push_back(temp);</span></span>
+<span id="L238"><span class="lineNum">     238</span> <span class="tlaGNC">             60 :     expdists.push_back(0.);</span></span>
+<span id="L239"><span class="lineNum">     239</span> <span class="tlaGNC">             60 :     s_path_ders.push_back(0.);</span></span>
+<span id="L240"><span class="lineNum">     240</span> <span class="tlaGNC">             60 :     z_path_ders.push_back(0.);</span></span>
+<span id="L241"><span class="lineNum">     241</span>                 :   }</span>
+<span id="L242"><span class="lineNum">     242</span>                 : </span>
+<span id="L243"><span class="lineNum">     243</span>                 :   // Store the arguments</span>
+<span id="L244"><span class="lineNum">     244</span> <span class="tlaGNC">             37 :   for (unsigned i=0; i&lt;getNumberOfArguments(); i++) {</span></span>
+<span id="L245"><span class="lineNum">     245</span> <span class="tlaGNC">             22 :     allArguments.push_back(getPntrToArgument(i));</span></span>
+<span id="L246"><span class="lineNum">     246</span>                 :   }</span>
+<span id="L247"><span class="lineNum">     247</span>                 : </span>
+<span id="L248"><span class="lineNum">     248</span>                 :   // Get periodic domains, negative for not periodic, stores half the domain length (maximum difference)</span>
+<span id="L249"><span class="lineNum">     249</span> <span class="tlaGNC">             37 :   for (unsigned i = 0; i &lt; allArguments.size(); ++i) {</span></span>
+<span id="L250"><span class="lineNum">     250</span> <span class="tlaGNC">             22 :     if (allArguments[i]-&gt;isPeriodic()) {</span></span>
+<span id="L251"><span class="lineNum">     251</span>                 :       double min_lim, max_lim;</span>
+<span id="L252"><span class="lineNum">     252</span> <span class="tlaGNC">              1 :       allArguments[i]-&gt;getDomain(min_lim, max_lim);</span></span>
+<span id="L253"><span class="lineNum">     253</span> <span class="tlaGNC">              1 :       domains.push_back((max_lim - min_lim) / 2);</span></span>
+<span id="L254"><span class="lineNum">     254</span>                 :     } else {</span>
+<span id="L255"><span class="lineNum">     255</span> <span class="tlaGNC">             21 :       domains.push_back(-1.);</span></span>
+<span id="L256"><span class="lineNum">     256</span>                 :     }</span>
+<span id="L257"><span class="lineNum">     257</span>                 :   }</span>
+<span id="L258"><span class="lineNum">     258</span> <span class="tlaGNC">            111 : }</span></span>
+<span id="L259"><span class="lineNum">     259</span>                 : </span>
+<span id="L260"><span class="lineNum">     260</span>                 : // Calculator</span>
+<span id="L261"><span class="lineNum">     261</span> <span class="tlaGNC">          17604 : void FuncPathGeneral::calculate() {</span></span>
+<span id="L262"><span class="lineNum">     262</span> <span class="tlaGNC">          17604 :   if(isGeometryTrial() &amp;&amp; neigh_size&gt;0 &amp;&amp;</span></span>
+<span id="L263"><span class="lineNum">     263</span> <a href="#L327" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       static_cast&lt;unsigned&gt;(neigh_size)&lt;path_cv_values.size()) {</span></span>
+<span id="L264"><span class="lineNum">     264</span> <span class="tlaUNC">              0 :     error(&quot;Auxiliary path evaluations require the full frame list; disable NEIGH_SIZE&quot;);</span></span>
+<span id="L265"><span class="lineNum">     265</span>                 :   }</span>
+<span id="L266"><span class="lineNum">     266</span> <a href="#L331" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">       17604 :   if(isGeometryTrial() || trialGeometry_) {</span></span>
+<span id="L267"><span class="lineNum">     267</span> <span class="tlaGNC">              6 :     neighpair.resize(path_cv_values.size());</span></span>
+<span id="L268"><span class="lineNum">     268</span> <span class="tlaGNC">             24 :     for(unsigned i=0; i&lt;neighpair.size(); ++i) {</span></span>
+<span id="L269"><span class="lineNum">     269</span> <span class="tlaGNC">             18 :       neighpair[i].first=i;</span></span>
+<span id="L270"><span class="lineNum">     270</span>                 :     }</span>
+<span id="L271"><span class="lineNum">     271</span>                 :   }</span>
+<span id="L272"><span class="lineNum">     272</span> <span class="tlaGNC">          17604 :   trialGeometry_=isGeometryTrial();</span></span>
+<span id="L273"><span class="lineNum">     273</span>                 :   double s_path = 0.;</span>
+<span id="L274"><span class="lineNum">     274</span>                 :   double partition = 0.;</span>
+<span id="L275"><span class="lineNum">     275</span>                 :   double tmp, value, diff, expdist, s_der, z_der;</span>
+<span id="L276"><span class="lineNum">     276</span>                 :   int ii;</span>
+<span id="L277"><span class="lineNum">     277</span>                 : </span>
+<span id="L278"><span class="lineNum">     278</span>                 :   typedef std::vector&lt; std::pair&lt; int,double&gt; &gt;::iterator pairiter;</span>
+<span id="L279"><span class="lineNum">     279</span>                 : </span>
+<span id="L280"><span class="lineNum">     280</span> <span class="tlaGNC">         297909 :   for (pairiter it = neighpair.begin(); it != neighpair.end(); ++it) {</span></span>
+<span id="L281"><span class="lineNum">     281</span> <span class="tlaGNC">         280305 :     (*it).second = 0.;</span></span>
+<span id="L282"><span class="lineNum">     282</span>                 :   }</span>
+<span id="L283"><span class="lineNum">     283</span>                 : </span>
+<span id="L284"><span class="lineNum">     284</span> <span class="tlaGNC">          17604 :   if (neighpair.empty()) {</span></span>
+<span id="L285"><span class="lineNum">     285</span>                 :     // Resize at the first step</span>
+<span id="L286"><span class="lineNum">     286</span> <span class="tlaGNC">              8 :     neighpair.resize(path_cv_values.size());</span></span>
+<span id="L287"><span class="lineNum">     287</span> <span class="tlaGNC">             46 :     for (unsigned i = 0; i &lt; path_cv_values.size(); ++i) {</span></span>
+<span id="L288"><span class="lineNum">     288</span> <span class="tlaGNC">             38 :       neighpair[i].first = i;</span></span>
+<span id="L289"><span class="lineNum">     289</span>                 :     }</span>
+<span id="L290"><span class="lineNum">     290</span>                 :   }</span>
+<span id="L291"><span class="lineNum">     291</span>                 : </span>
+<span id="L292"><span class="lineNum">     292</span> <span class="tlaGNC">          17604 :   Value* val_s_path=getPntrToComponent(&quot;s&quot;);</span></span>
+<span id="L293"><span class="lineNum">     293</span> <span class="tlaGNC">          17604 :   Value* val_z_path=getPntrToComponent(&quot;z&quot;);</span></span>
+<span id="L294"><span class="lineNum">     294</span>                 : </span>
+<span id="L295"><span class="lineNum">     295</span> <span class="tlaGNC">         122753 :   for(unsigned j = 0; j &lt; allArguments.size(); ++j) {</span></span>
+<span id="L296"><span class="lineNum">     296</span> <span class="tlaGNC">         105149 :     value = allArguments[j]-&gt;get();</span></span>
+<span id="L297"><span class="lineNum">     297</span> <span class="tlaGNC">        1785732 :     for (pairiter it = neighpair.begin(); it != neighpair.end(); ++it) {</span></span>
+<span id="L298"><span class="lineNum">     298</span> <span class="tlaGNC">        1680583 :       diff = (value - path_cv_values[(*it).first][j]);</span></span>
+<span id="L299"><span class="lineNum">     299</span> <span class="tlaGNC">        1680583 :       if (domains[j] &gt; 0) {</span></span>
+<span id="L300"><span class="lineNum">     300</span> <span class="tlaGNC">             80 :         if (diff &gt; domains[j]) {</span></span>
+<span id="L301"><span class="lineNum">     301</span> <span class="tlaGNC">             16 :           diff -= 2 * domains[j];</span></span>
+<span id="L302"><span class="lineNum">     302</span>                 :         }</span>
+<span id="L303"><span class="lineNum">     303</span> <span class="tlaGNC">             80 :         if (diff &lt; -domains[j]) {</span></span>
+<span id="L304"><span class="lineNum">     304</span> <span class="tlaGNC">             24 :           diff += 2 * domains[j];</span></span>
+<span id="L305"><span class="lineNum">     305</span>                 :         }</span>
+<span id="L306"><span class="lineNum">     306</span>                 :       }</span>
+<span id="L307"><span class="lineNum">     307</span> <span class="tlaGNC">        3361166 :       (*it).second += Tools::fastpow(coefficients[j] * diff, 2);</span></span>
+<span id="L308"><span class="lineNum">     308</span> <span class="tlaGNC">        3361166 :       numerators[(*it).first][j] = 2 * Tools::fastpow(coefficients[j], 2) * diff;</span></span>
+<span id="L309"><span class="lineNum">     309</span>                 :     }</span>
+<span id="L310"><span class="lineNum">     310</span>                 :   }</span>
+<span id="L311"><span class="lineNum">     311</span>                 : </span>
+<span id="L312"><span class="lineNum">     312</span>                 :   // The weights are computed relative to the closest frame, exp(-lambda*(d_i-d_min)),</span>
+<span id="L313"><span class="lineNum">     313</span>                 :   // so that they do not all underflow to zero far from the path.</span>
+<span id="L314"><span class="lineNum">     314</span> <span class="tlaGNC">          17604 :   double dmin = neighpair[0].second;</span></span>
+<span id="L315"><span class="lineNum">     315</span> <span class="tlaGNC">         297947 :   for (pairiter it = neighpair.begin(); it != neighpair.end(); ++it) {</span></span>
+<span id="L316"><span class="lineNum">     316</span> <span class="tlaGNC">         376180 :     dmin = std::min(dmin, (*it).second);</span></span>
+<span id="L317"><span class="lineNum">     317</span>                 :   }</span>
+<span id="L318"><span class="lineNum">     318</span> <span class="tlaGNC">         297947 :   for (pairiter it = neighpair.begin(); it != neighpair.end(); ++it) {</span></span>
+<span id="L319"><span class="lineNum">     319</span> <span class="tlaGNC">         280343 :     expdist = std::exp(-lambda * ((*it).second - dmin));</span></span>
+<span id="L320"><span class="lineNum">     320</span> <span class="tlaGNC">         280343 :     expdists[(*it).first] = expdist;</span></span>
+<span id="L321"><span class="lineNum">     321</span> <span class="tlaGNC">         280343 :     s_path += ((*it).first + 1) * expdist;</span></span>
+<span id="L322"><span class="lineNum">     322</span> <span class="tlaGNC">         280343 :     partition += expdist;</span></span>
+<span id="L323"><span class="lineNum">     323</span>                 :   }</span>
+<span id="L324"><span class="lineNum">     324</span>                 :   // the closest frame has weight one, so partition&gt;=1; the check makes this explicit</span>
+<span id="L325"><span class="lineNum">     325</span>                 :   // (and keeps static analysis from flagging the logarithm below)</span>
+<span id="L326"><span class="lineNum">     326</span> <span class="tlaGNC">          17604 :   if (!(partition &gt;= 1.0)) {</span></span>
+<span id="L327"><span class="lineNum">     327</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     error(&quot;the weights of the frames of the path are not finite: check LAMBDA and the arguments&quot;);</span></span>
+<span id="L328"><span class="lineNum">     328</span>                 :     return;</span>
+<span id="L329"><span class="lineNum">     329</span>                 :   }</span>
+<span id="L330"><span class="lineNum">     330</span>                 : </span>
+<span id="L331"><span class="lineNum">     331</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">       17604 :   s_path /= partition;</span></span>
+<span id="L332"><span class="lineNum">     332</span>                 :   val_s_path-&gt;set(s_path);</span>
+<span id="L333"><span class="lineNum">     333</span> <span class="tlaGNC">          17604 :   val_z_path-&gt;set(dmin - (1. / lambda) * std::log(partition));</span></span>
+<span id="L334"><span class="lineNum">     334</span>                 : </span>
+<span id="L335"><span class="lineNum">     335</span>                 :   // Derivatives</span>
+<span id="L336"><span class="lineNum">     336</span> <span class="tlaGNC">         297947 :   for (pairiter it = neighpair.begin(); it != neighpair.end(); ++it) {</span></span>
+<span id="L337"><span class="lineNum">     337</span> <span class="tlaGNC">         280343 :     ii = (*it).first;</span></span>
+<span id="L338"><span class="lineNum">     338</span> <span class="tlaGNC">         280343 :     tmp = lambda * expdists[ii] * (s_path - (ii + 1)) / partition;</span></span>
+<span id="L339"><span class="lineNum">     339</span> <span class="tlaGNC">         280343 :     s_path_ders[ii] = tmp;</span></span>
+<span id="L340"><span class="lineNum">     340</span> <span class="tlaGNC">         280343 :     z_path_ders[ii] = expdists[ii] / partition;</span></span>
+<span id="L341"><span class="lineNum">     341</span>                 :   }</span>
+<span id="L342"><span class="lineNum">     342</span> <span class="tlaGNC">         122753 :   for (unsigned i = 0; i &lt; coefficients.size(); ++i) {</span></span>
+<span id="L343"><span class="lineNum">     343</span>                 :     s_der = 0.;</span>
+<span id="L344"><span class="lineNum">     344</span>                 :     z_der = 0.;</span>
+<span id="L345"><span class="lineNum">     345</span> <span class="tlaGNC">        1785732 :     for (pairiter it = neighpair.begin(); it != neighpair.end(); ++it) {</span></span>
+<span id="L346"><span class="lineNum">     346</span> <span class="tlaGNC">        1680583 :       ii = (*it).first;</span></span>
+<span id="L347"><span class="lineNum">     347</span> <span class="tlaGNC">        1680583 :       s_der += s_path_ders[ii] * numerators[ii][i];</span></span>
+<span id="L348"><span class="lineNum">     348</span> <span class="tlaGNC">        1680583 :       z_der += z_path_ders[ii] * numerators[ii][i];</span></span>
+<span id="L349"><span class="lineNum">     349</span>                 :     }</span>
+<span id="L350"><span class="lineNum">     350</span>                 :     setDerivative(val_s_path, i, s_der);</span>
+<span id="L351"><span class="lineNum">     351</span>                 :     setDerivative(val_z_path, i, z_der);</span>
+<span id="L352"><span class="lineNum">     352</span>                 :   }</span>
+<span id="L353"><span class="lineNum">     353</span>                 : }</span>
+<span id="L354"><span class="lineNum">     354</span>                 : </span>
+<span id="L355"><span class="lineNum">     355</span>                 : // Prepare the required arguments</span>
+<span id="L356"><span class="lineNum">     356</span> <span class="tlaGNC">          17615 : void FuncPathGeneral::prepare() {</span></span>
+<span id="L357"><span class="lineNum">     357</span> <span class="tlaGNC">          17615 :   if(isGeometryTrial() &amp;&amp; neigh_size&gt;0 &amp;&amp;</span></span>
+<span id="L358"><span class="lineNum">     358</span> <span class="tlaGNC">              1 :       static_cast&lt;unsigned&gt;(neigh_size)&lt;path_cv_values.size()) {</span></span>
+<span id="L359"><span class="lineNum">     359</span> <span class="tlaGNC">              1 :     error(&quot;Auxiliary evaluation with a reduced path frame list is unsupported; disable NEIGH_SIZE&quot;);</span></span>
+<span id="L360"><span class="lineNum">     360</span>                 :   }</span>
+<span id="L361"><span class="lineNum">     361</span> <span class="tlaGNC">          17614 :   if(isCalculationOnly() &amp;&amp; !isGeometryTrial() &amp;&amp; !trialGeometry_ &amp;&amp; preparedStep_==getStep()) {</span></span>
+<span id="L362"><span class="lineNum">     362</span>                 :     // Repeated local calls use the already selected frames at this MD step.</span>
+<span id="L363"><span class="lineNum">     363</span>                 :     return;</span>
+<span id="L364"><span class="lineNum">     364</span>                 :   }</span>
+<span id="L365"><span class="lineNum">     365</span> <span class="tlaGNC">          17622 :   if(preparedStep_==getStep() &amp;&amp; preparedEvaluation_==getEvaluationId() &amp;&amp;</span></span>
+<span id="L366"><span class="lineNum">     366</span> <span class="tlaGNC">             10 :       preparedAuxiliary_==isGeometryTrial()) {</span></span>
+<span id="L367"><span class="lineNum">     367</span>                 :     return;</span>
+<span id="L368"><span class="lineNum">     368</span>                 :   }</span>
+<span id="L369"><span class="lineNum">     369</span> <span class="tlaGNC">          17602 :   preparedStep_=getStep();</span></span>
+<span id="L370"><span class="lineNum">     370</span> <span class="tlaGNC">          17602 :   preparedEvaluation_=getEvaluationId();</span></span>
+<span id="L371"><span class="lineNum">     371</span> <span class="tlaGNC">          17602 :   preparedAuxiliary_=isGeometryTrial();</span></span>
+<span id="L372"><span class="lineNum">     372</span> <span class="tlaGNC">          17602 :   if(isGeometryTrial() || trialGeometry_) {</span></span>
+<span id="L373"><span class="lineNum">     373</span> <span class="tlaGNC">              6 :     neighpair.resize(path_cv_values.size());</span></span>
+<span id="L374"><span class="lineNum">     374</span> <span class="tlaGNC">             24 :     for(unsigned i=0; i&lt;neighpair.size(); ++i) {</span></span>
+<span id="L375"><span class="lineNum">     375</span> <span class="tlaGNC">             18 :       neighpair[i].first=i;</span></span>
+<span id="L376"><span class="lineNum">     376</span>                 :     }</span>
+<span id="L377"><span class="lineNum">     377</span>                 :     return;</span>
+<span id="L378"><span class="lineNum">     378</span>                 :   }</span>
+<span id="L379"><span class="lineNum">     379</span>                 :   // Neighbour list: rank and activate the chain for the next step</span>
+<span id="L380"><span class="lineNum">     380</span>                 : </span>
+<span id="L381"><span class="lineNum">     381</span>                 :   // Neighbour list: if neigh_size &lt; 0 never sort and keep the full vector</span>
+<span id="L382"><span class="lineNum">     382</span>                 :   // Neighbour list: if neigh_size &gt; 0</span>
+<span id="L383"><span class="lineNum">     383</span>                 :   //                 if the size is full -&gt; sort the vector and decide the dependencies for next step</span>
+<span id="L384"><span class="lineNum">     384</span>                 :   //                 if the size is not full -&gt; check if next step will need the full dependency otherwise keep these dependencies</span>
+<span id="L385"><span class="lineNum">     385</span>                 : </span>
+<span id="L386"><span class="lineNum">     386</span> <span class="tlaGNC">          17596 :   if (neigh_size &gt; 0) {</span></span>
+<span id="L387"><span class="lineNum">     387</span> <span class="tlaGNC">             48 :     if (neighpair.size() == path_cv_values.size()) {</span></span>
+<span id="L388"><span class="lineNum">     388</span>                 :       // The complete round has been done: need to sort, shorten and give it a go</span>
+<span id="L389"><span class="lineNum">     389</span>                 :       // Sort the values</span>
+<span id="L390"><span class="lineNum">     390</span> <span class="tlaGNC">             30 :       std::sort(neighpair.begin(), neighpair.end(), pairordering());</span></span>
+<span id="L391"><span class="lineNum">     391</span>                 :       // Resize the effective list</span>
+<span id="L392"><span class="lineNum">     392</span> <span class="tlaGNC">             30 :       neighpair.resize(neigh_size);</span></span>
+<span id="L393"><span class="lineNum">     393</span> <span class="tlaGNC">             30 :       log.printf(&quot;  NEIGHBOUR LIST NOW INCLUDES INDICES: &quot;);</span></span>
+<span id="L394"><span class="lineNum">     394</span> <span class="tlaGNC">            117 :       for (int i = 0; i &lt; neigh_size; ++i) {</span></span>
+<span id="L395"><span class="lineNum">     395</span> <span class="tlaGNC">             87 :         log.printf(&quot; %i &quot;,neighpair[i].first);</span></span>
+<span id="L396"><span class="lineNum">     396</span>                 :       }</span>
+<span id="L397"><span class="lineNum">     397</span> <span class="tlaGNC">             30 :       log.printf(&quot; \n&quot;);</span></span>
+<span id="L398"><span class="lineNum">     398</span>                 :     } else {</span>
+<span id="L399"><span class="lineNum">     399</span> <span class="tlaGNC">             18 :       const long long nstride = std::max(1LL, static_cast&lt;long long&gt;(neigh_stride / getTimeStep()));</span></span>
+<span id="L400"><span class="lineNum">     400</span> <span class="tlaGNC">             18 :       if (getStep() % nstride == 0) {</span></span>
+<span id="L401"><span class="lineNum">     401</span> <span class="tlaGNC">             18 :         log.printf(&quot; Time %f : recalculating full neighbour list \n&quot;, getStep() * getTimeStep());</span></span>
+<span id="L402"><span class="lineNum">     402</span> <span class="tlaGNC">             18 :         neighpair.resize(path_cv_values.size());</span></span>
+<span id="L403"><span class="lineNum">     403</span> <span class="tlaGNC">             73 :         for (unsigned i = 0; i &lt; path_cv_values.size(); ++i) {</span></span>
+<span id="L404"><span class="lineNum">     404</span> <span class="tlaGNC">             55 :           neighpair[i].first = i;</span></span>
+<span id="L405"><span class="lineNum">     405</span>                 :         }</span>
+<span id="L406"><span class="lineNum">     406</span>                 :       }</span>
+<span id="L407"><span class="lineNum">     407</span>                 :     }</span>
+<span id="L408"><span class="lineNum">     408</span>                 :   }</span>
+<span id="L409"><span class="lineNum">     409</span>                 :   // all the arguments are always needed, so the argument list never changes</span>
+<span id="L410"><span class="lineNum">     410</span>                 : }</span>
+<span id="L411"><span class="lineNum">     411</span>                 : </span>
+<span id="L412"><span class="lineNum">     412</span>                 : }</span>
+<span id="L413"><span class="lineNum">     413</span>                 : }</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

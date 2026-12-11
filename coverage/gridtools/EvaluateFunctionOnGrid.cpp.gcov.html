@@ -1,0 +1,269 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - gridtools/EvaluateFunctionOnGrid.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory gridtools">gridtools</a> - EvaluateFunctionOnGrid.cpp<span style="font-size: 80%;"> (source / <a href="EvaluateFunctionOnGrid.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryMed">89.7&nbsp;%</td>
+            <td class="headerCovTableEntry">39</td>
+            <td class="headerCovTableEntry"><a href="#L133" title="goto first Hit line">35</a></td>
+            <td class="headerCovTableEntry"><a href="#L159" title="goto first Missed line">4</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">2</td>
+            <td class="headerCovTableEntry">2</td>
+            <td class="headerCovTableEntry"></td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2016-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #include &quot;core/ActionRegister.h&quot;</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #include &quot;function/FunctionShortcut.h&quot;</span>
+<span id="L24"><span class="lineNum">      24</span>                 : #include &quot;function/FunctionOfScalar.h&quot;</span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &quot;function/FunctionOfVector.h&quot;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : #include &quot;EvaluateGridFunction.h&quot;</span>
+<span id="L27"><span class="lineNum">      27</span>                 : #include &quot;core/ActionWithGrid.h&quot;</span>
+<span id="L28"><span class="lineNum">      28</span>                 : </span>
+<span id="L29"><span class="lineNum">      29</span>                 : //+PLUMEDOC GRIDANALYSIS EVALUATE_FUNCTION_FROM_GRID</span>
+<span id="L30"><span class="lineNum">      30</span>                 : /*</span>
+<span id="L31"><span class="lineNum">      31</span>                 : Calculate the function stored on the input grid at an arbitrary point</span>
+<span id="L32"><span class="lineNum">      32</span>                 : </span>
+<span id="L33"><span class="lineNum">      33</span>                 : This action can be used to evaluate a function that is stored on a grid at an arbitrary point in space via interpolation. For example, the</span>
+<span id="L34"><span class="lineNum">      34</span>                 : following input illustrates how you can use this action to evaulate the square of the distance between atom 1 and atom 2</span>
+<span id="L35"><span class="lineNum">      35</span>                 : </span>
+<span id="L36"><span class="lineNum">      36</span>                 : ```plumed</span>
+<span id="L37"><span class="lineNum">      37</span>                 : d2: REFERENCE_GRID GRID_MIN=0 GRID_MAX=10 GRID_BIN=20 FUNC=d1*d1 VAR=d1 PERIODIC=NO</span>
+<span id="L38"><span class="lineNum">      38</span>                 : d1: DISTANCE ATOMS=1,2</span>
+<span id="L39"><span class="lineNum">      39</span>                 : ff: EVALUATE_FUNCTION_FROM_GRID GRID=d2</span>
+<span id="L40"><span class="lineNum">      40</span>                 : PRINT ARG=d1,ff FILE=colvar</span>
+<span id="L41"><span class="lineNum">      41</span>                 : ```</span>
+<span id="L42"><span class="lineNum">      42</span>                 : </span>
+<span id="L43"><span class="lineNum">      43</span>                 : You can perform the same calculation using [CUSTOM](CUSTOM.md), which will do the calculation exactly and not perform any interpolation. However,</span>
+<span id="L44"><span class="lineNum">      44</span>                 : if for some reason you only have the values of the function at a grid of point EVALUATE_FUNCTION_FROM_GRID may be a useful alternative as you can</span>
+<span id="L45"><span class="lineNum">      45</span>                 : use [REFERENCE_GRID](REFERENCE_GRID.md) to read in the values of the function at your grid of point from a file as shown below:</span>
+<span id="L46"><span class="lineNum">      46</span>                 : </span>
+<span id="L47"><span class="lineNum">      47</span>                 : ```plumed</span>
+<span id="L48"><span class="lineNum">      48</span>                 : #SETTINGS INPUTFILES=regtest/gridtools/rt-weights-integral/kde.grid</span>
+<span id="L49"><span class="lineNum">      49</span>                 : </span>
+<span id="L50"><span class="lineNum">      50</span>                 : ff: REFERENCE_GRID FILE=regtest/gridtools/rt-weights-integral/kde.grid VALUE=h</span>
+<span id="L51"><span class="lineNum">      51</span>                 : aa: ANGLE ATOMS=1,2,3</span>
+<span id="L52"><span class="lineNum">      52</span>                 : tt: TORSION ATOMS=1,2,3,4</span>
+<span id="L53"><span class="lineNum">      53</span>                 : val: EVALUATE_FUNCTION_FROM_GRID ...</span>
+<span id="L54"><span class="lineNum">      54</span>                 :   GRID=ff INTERPOLATION_TYPE=spline</span>
+<span id="L55"><span class="lineNum">      55</span>                 :   ZERO_OUTSIDE_GRID_RANGE</span>
+<span id="L56"><span class="lineNum">      56</span>                 : ...</span>
+<span id="L57"><span class="lineNum">      57</span>                 : PRINT ARG=aa,tt,val FILE=colvar</span>
+<span id="L58"><span class="lineNum">      58</span>                 : ```</span>
+<span id="L59"><span class="lineNum">      59</span>                 : </span>
+<span id="L60"><span class="lineNum">      60</span>                 : Notice that the ARG command does not need to be used with the EVALUATE_FUNCTION_FROM_GRID command to specify the labels of the input arguments at which you</span>
+<span id="L61"><span class="lineNum">      61</span>                 : would like the function to be evaluated.  Instead, you only specify the GRID that is being used as input for the interpolation.  The reason that it is not</span>
+<span id="L62"><span class="lineNum">      62</span>                 : necessary to specify the arguments is that PLUMED stores labels for each coordinate axis of a grid.  These labels appear at the top of the</span>
+<span id="L63"><span class="lineNum">      63</span>                 : columns that contain the grid points when you output grids using [DUMPGRID](DUMPGRID.md). Furthermore, in the first of the inputs above the labels of these</span>
+<span id="L64"><span class="lineNum">      64</span>                 : input arguments are specified using the VAR option for [REFERENCE_GRID](REFERENCE_GRID.md). Meanwhile, for the second  the titles of the columsn are</span>
+<span id="L65"><span class="lineNum">      65</span>                 : read in from the input file.  Consequently, PLUMED searches for a value named `d1` when evaluating `ff` in the first input.  For the second input it searches</span>
+<span id="L66"><span class="lineNum">      66</span>                 : for values labelled `aa` and `tt` and evaluates `val` from them.  You can, however, also use an ARG keyword in the input file as illustrated below if this helps</span>
+<span id="L67"><span class="lineNum">      67</span>                 : you to remember what precisely is being evluated:</span>
+<span id="L68"><span class="lineNum">      68</span>                 : </span>
+<span id="L69"><span class="lineNum">      69</span>                 : ```plumed</span>
+<span id="L70"><span class="lineNum">      70</span>                 : d2: REFERENCE_GRID GRID_MIN=0 GRID_MAX=10 GRID_BIN=20 FUNC=d1*d1 VAR=d1 PERIODIC=NO</span>
+<span id="L71"><span class="lineNum">      71</span>                 : d1: DISTANCE ATOMS=1,2</span>
+<span id="L72"><span class="lineNum">      72</span>                 : ff: EVALUATE_FUNCTION_FROM_GRID GRID=d2 ARG=d1</span>
+<span id="L73"><span class="lineNum">      73</span>                 : PRINT ARG=d1,ff FILE=colvar</span>
+<span id="L74"><span class="lineNum">      74</span>                 : ```</span>
+<span id="L75"><span class="lineNum">      75</span>                 : </span>
+<span id="L76"><span class="lineNum">      76</span>                 : Notice that input the inputs above the input values are scalars.  The output from EVALUATE_FUNCTION_FROM_GRID is thus also a scalar.  If, however, one uses an</span>
+<span id="L77"><span class="lineNum">      77</span>                 : input such as the one shown below:</span>
+<span id="L78"><span class="lineNum">      78</span>                 : </span>
+<span id="L79"><span class="lineNum">      79</span>                 : ```plumed</span>
+<span id="L80"><span class="lineNum">      80</span>                 : #SETTINGS INPUTFILES=regtest/gridtools/rt-weights-integral/kde.grid</span>
+<span id="L81"><span class="lineNum">      81</span>                 : </span>
+<span id="L82"><span class="lineNum">      82</span>                 : ff: REFERENCE_GRID FILE=regtest/gridtools/rt-weights-integral/kde.grid VALUE=h</span>
+<span id="L83"><span class="lineNum">      83</span>                 : aa: ANGLE ATOMS1=1,2,3 ATOMS2=4,5,6 ATOMS3=7,8,9</span>
+<span id="L84"><span class="lineNum">      84</span>                 : tt: TORSION ATOMS1=1,2,3,4 ATOMS2=5,6,7,8 ATOMS3=9,10,11,12</span>
+<span id="L85"><span class="lineNum">      85</span>                 : val: EVALUATE_FUNCTION_FROM_GRID GRID=ff</span>
+<span id="L86"><span class="lineNum">      86</span>                 : PRINT ARG=aa,tt,val FILE=colvar</span>
+<span id="L87"><span class="lineNum">      87</span>                 : ```</span>
+<span id="L88"><span class="lineNum">      88</span>                 : </span>
+<span id="L89"><span class="lineNum">      89</span>                 : The value, `val`, that is output by the EVALUATE_FUNCTION_FROM_GRID action will be a vector.  In other words, in the same way you can use scalars, vectors, matrices and even</span>
+<span id="L90"><span class="lineNum">      90</span>                 : functions on grids in the input to the [CUSTOM](CUSTOM.md) command you can also use scalars, vectors, matrices and functions on grid in the input to the EVALUATE_FUNCTION_FROM_GRID</span>
+<span id="L91"><span class="lineNum">      91</span>                 : command.</span>
+<span id="L92"><span class="lineNum">      92</span>                 : </span>
+<span id="L93"><span class="lineNum">      93</span>                 : ## The MASK keyword</span>
+<span id="L94"><span class="lineNum">      94</span>                 : </span>
+<span id="L95"><span class="lineNum">      95</span>                 : If the input to this action is a vector you can use the MASK keyword as illustrated below:</span>
+<span id="L96"><span class="lineNum">      96</span>                 : </span>
+<span id="L97"><span class="lineNum">      97</span>                 : ```plumed</span>
+<span id="L98"><span class="lineNum">      98</span>                 : #SETTINGS INPUTFILES=regtest/gridtools/rt-weights-integral/kde.grid</span>
+<span id="L99"><span class="lineNum">      99</span>                 : </span>
+<span id="L100"><span class="lineNum">     100</span>                 : ff: REFERENCE_GRID FILE=regtest/gridtools/rt-weights-integral/kde.grid VALUE=h</span>
+<span id="L101"><span class="lineNum">     101</span>                 : d: DISTANCE ATOMS1=1,2 ATOMS2=4,5 ATOMS3=7,8</span>
+<span id="L102"><span class="lineNum">     102</span>                 : m: LESS_THAN ARG=d SWITCH={CUSTOM R_0=1 FUNC=step(0.1-x)}</span>
+<span id="L103"><span class="lineNum">     103</span>                 : aa: ANGLE ATOMS1=1,2,3 ATOMS2=4,5,6 ATOMS3=7,8,9</span>
+<span id="L104"><span class="lineNum">     104</span>                 : tt: TORSION ATOMS1=1,2,3,4 ATOMS2=5,6,7,8 ATOMS3=9,10,11,12</span>
+<span id="L105"><span class="lineNum">     105</span>                 : val: EVALUATE_FUNCTION_FROM_GRID GRID=ff MASK=m</span>
+<span id="L106"><span class="lineNum">     106</span>                 : prod: CUSTOM ARG=m,val FUNC=x*y PERIODIC=NO</span>
+<span id="L107"><span class="lineNum">     107</span>                 : sum: SUM ARG=prod PERIODIC=NO</span>
+<span id="L108"><span class="lineNum">     108</span>                 : PRINT ARG=sum FILE=colvar</span>
+<span id="L109"><span class="lineNum">     109</span>                 : ```</span>
+<span id="L110"><span class="lineNum">     110</span>                 : </span>
+<span id="L111"><span class="lineNum">     111</span>                 : This input calculates the function of the angles and torsions that is provided in the input grid file for the three pairs of input angles and torsions.  The sum of these quantities</span>
+<span id="L112"><span class="lineNum">     112</span>                 : is then computed.  Importantly, however, each of the evaluated values of the function is only added to the final sum if the corresponding distance that is calculated by the [DISTANCE](DISTANCE.md)</span>
+<span id="L113"><span class="lineNum">     113</span>                 : action with label `d` is less than 0.1 nm.</span>
+<span id="L114"><span class="lineNum">     114</span>                 : </span>
+<span id="L115"><span class="lineNum">     115</span>                 : */</span>
+<span id="L116"><span class="lineNum">     116</span>                 : //+ENDPLUMEDOC</span>
+<span id="L117"><span class="lineNum">     117</span>                 : </span>
+<span id="L118"><span class="lineNum">     118</span>                 : namespace PLMD {</span>
+<span id="L119"><span class="lineNum">     119</span>                 : namespace gridtools {</span>
+<span id="L120"><span class="lineNum">     120</span>                 : </span>
+<span id="L121"><span class="lineNum">     121</span>                 : class EvaluateFunctionOnGrid : public ActionShortcut {</span>
+<span id="L122"><span class="lineNum">     122</span>                 : public:</span>
+<span id="L123"><span class="lineNum">     123</span>                 :   static void registerKeywords(Keywords&amp;);</span>
+<span id="L124"><span class="lineNum">     124</span>                 :   explicit EvaluateFunctionOnGrid(const ActionOptions&amp;);</span>
+<span id="L125"><span class="lineNum">     125</span>                 : };</span>
+<span id="L126"><span class="lineNum">     126</span>                 : </span>
+<span id="L127"><span class="lineNum">     127</span>                 : PLUMED_REGISTER_ACTION(EvaluateFunctionOnGrid,&quot;EVALUATE_FUNCTION_FROM_GRID&quot;)</span>
+<span id="L128"><span class="lineNum">     128</span>                 : typedef function::FunctionOfScalar&lt;EvaluateGridFunction&gt; ScalarEvalGrid;</span>
+<span id="L129"><span class="lineNum">     129</span>                 : PLUMED_REGISTER_ACTION(ScalarEvalGrid,&quot;EVALUATE_FUNCTION_FROM_GRID_SCALAR&quot;)</span>
+<span id="L130"><span class="lineNum">     130</span>                 : typedef function::FunctionOfVector&lt;EvaluateGridFunction&gt; VectorEvalGrid;</span>
+<span id="L131"><span class="lineNum">     131</span>                 : PLUMED_REGISTER_ACTION(VectorEvalGrid,&quot;EVALUATE_FUNCTION_FROM_GRID_VECTOR&quot;)</span>
+<span id="L132"><span class="lineNum">     132</span>                 : </span>
+<span id="L133"><span class="lineNum">     133</span> <a href="#L161" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          31 : void EvaluateFunctionOnGrid::registerKeywords(Keywords&amp; keys ) {</span></span>
+<span id="L134"><span class="lineNum">     134</span> <span class="tlaGNC">             31 :   ActionShortcut::registerKeywords( keys );</span></span>
+<span id="L135"><span class="lineNum">     135</span> <span class="tlaGNC">             62 :   keys.addInputKeyword(&quot;compulsory&quot;,&quot;GRID&quot;,&quot;grid&quot;,&quot;the name of the grid that we are using to evaluate the function&quot;);</span></span>
+<span id="L136"><span class="lineNum">     136</span> <span class="tlaGNC">             62 :   keys.addInputKeyword(&quot;optional&quot;,&quot;ARG&quot;,&quot;scalar/vector&quot;,&quot;the arguments that you would like to use when evaluating the function.  If not specified these are determined from the names of the grid dimensions&quot;);</span></span>
+<span id="L137"><span class="lineNum">     137</span> <span class="tlaGNC">             31 :   keys.reserve(&quot;compulsory&quot;,&quot;PERIODIC&quot;,&quot;if the output of your function is periodic then you should specify the periodicity of the function.  If the output is not periodic you must state this using PERIODIC=NO&quot;);</span></span>
+<span id="L138"><span class="lineNum">     138</span> <span class="tlaGNC">             62 :   keys.addInputKeyword(&quot;optional&quot;,&quot;MASK&quot;,&quot;vector/matrix&quot;,&quot;the label for a sparse vector/matrix that should be used to determine which elements of the vector/matrix should be computed&quot;);</span></span>
+<span id="L139"><span class="lineNum">     139</span>                 :   EvaluateGridFunction ii;</span>
+<span id="L140"><span class="lineNum">     140</span> <span class="tlaGNC">             31 :   ii.registerKeywords( keys );</span></span>
+<span id="L141"><span class="lineNum">     141</span> <span class="tlaGNC">             31 :   keys.addActionNameSuffix(&quot;_SCALAR&quot;);</span></span>
+<span id="L142"><span class="lineNum">     142</span> <span class="tlaGNC">             62 :   keys.addActionNameSuffix(&quot;_VECTOR&quot;);</span></span>
+<span id="L143"><span class="lineNum">     143</span> <span class="tlaGNC">             31 : }</span></span>
+<span id="L144"><span class="lineNum">     144</span>                 : </span>
+<span id="L145"><span class="lineNum">     145</span> <span class="tlaGNC">             10 : EvaluateFunctionOnGrid::EvaluateFunctionOnGrid(const ActionOptions&amp;ao):</span></span>
+<span id="L146"><span class="lineNum">     146</span>                 :   Action(ao),</span>
+<span id="L147"><span class="lineNum">     147</span> <span class="tlaGNC">             10 :   ActionShortcut(ao) {</span></span>
+<span id="L148"><span class="lineNum">     148</span>                 :   // Get the grid that we are evaluating here</span>
+<span id="L149"><span class="lineNum">     149</span> <span class="tlaGNC">             10 :   std::vector&lt;std::string&gt; gridn(1);</span></span>
+<span id="L150"><span class="lineNum">     150</span> <span class="tlaGNC">             10 :   parse(&quot;GRID&quot;,gridn[0]);</span></span>
+<span id="L151"><span class="lineNum">     151</span> <span class="tlaGNC">             10 :   std::vector&lt;Value*&gt; gridv;</span></span>
+<span id="L152"><span class="lineNum">     152</span> <span class="tlaGNC">             10 :   ActionWithArguments::interpretArgumentList( gridn, plumed.getActionSet(), this, gridv );</span></span>
+<span id="L153"><span class="lineNum">     153</span>                 :   // Read the input arguments from the input file</span>
+<span id="L154"><span class="lineNum">     154</span> <span class="tlaGNC">             10 :   std::vector&lt;std::string&gt; argn;</span></span>
+<span id="L155"><span class="lineNum">     155</span> <span class="tlaGNC">             20 :   parseVector(&quot;ARG&quot;,argn);</span></span>
+<span id="L156"><span class="lineNum">     156</span>                 :   // Now get the arguments</span>
+<span id="L157"><span class="lineNum">     157</span> <span class="tlaGNC">             10 :   ActionWithGrid* ag = dynamic_cast&lt;ActionWithGrid*&gt;( gridv[0]-&gt;getPntrToAction() );</span></span>
+<span id="L158"><span class="lineNum">     158</span> <span class="tlaGNC">             10 :   if( !ag ) {</span></span>
+<span id="L159"><span class="lineNum">     159</span> <a href="#L169" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     error(&quot;argument to GRID argument is not a grid&quot;);</span></span>
+<span id="L160"><span class="lineNum">     160</span>                 :   }</span>
+<span id="L161"><span class="lineNum">     161</span> <a href="#L172" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          10 :   if( argn.size()==0 ) {</span></span>
+<span id="L162"><span class="lineNum">     162</span> <span class="tlaGNC">              3 :     std::vector&lt;std::string&gt; argn2( ag-&gt;getGridCoordinateNames() );</span></span>
+<span id="L163"><span class="lineNum">     163</span> <span class="tlaGNC">              3 :     argn.resize( argn2.size() );</span></span>
+<span id="L164"><span class="lineNum">     164</span> <span class="tlaGNC">              7 :     for(unsigned i=0; i&lt;argn2.size(); ++i) {</span></span>
+<span id="L165"><span class="lineNum">     165</span>                 :       argn[i]=argn2[i];</span>
+<span id="L166"><span class="lineNum">     166</span>                 :     }</span>
+<span id="L167"><span class="lineNum">     167</span> <span class="tlaGNC">              3 :   }</span></span>
+<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">             10 :   if( argn.size()!=gridv[0]-&gt;getRank() ) {</span></span>
+<span id="L169"><span class="lineNum">     169</span> <a href="#L173" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     error(&quot;found wrong number of arguments in Evaluate function on grid&quot;);</span></span>
+<span id="L170"><span class="lineNum">     170</span>                 :   }</span>
+<span id="L171"><span class="lineNum">     171</span>                 :   // Now use this information to create a gridobject</span>
+<span id="L172"><span class="lineNum">     172</span> <a href="#L176" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          10 :   if( ag-&gt;getGridCoordinatesObject().getGridType()==&quot;fibonacci&quot; ) {</span></span>
+<span id="L173"><span class="lineNum">     173</span> <a href="#L179" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     error(&quot;cannot interpolate on fibonacci sphere&quot;);</span></span>
+<span id="L174"><span class="lineNum">     174</span>                 :   }</span>
+<span id="L175"><span class="lineNum">     175</span>                 :   // Now get the actual values we are using</span>
+<span id="L176"><span class="lineNum">     176</span> <a href="#L181" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          10 :   std::vector&lt;Value*&gt; vals;</span></span>
+<span id="L177"><span class="lineNum">     177</span> <span class="tlaGNC">             10 :   ActionWithArguments::interpretArgumentList( argn, plumed.getActionSet(), this, vals );</span></span>
+<span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">             10 :   if( vals.size()==0 ) {</span></span>
+<span id="L179"><span class="lineNum">     179</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     error(&quot;found no input arguments to function&quot;);</span></span>
+<span id="L180"><span class="lineNum">     180</span>                 :   }</span>
+<span id="L181"><span class="lineNum">     181</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          10 :   std::string allargs = gridn[0];</span></span>
+<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">             26 :   for(unsigned i=0; i&lt;argn.size(); ++i) {</span></span>
+<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">             32 :     allargs += &quot;,&quot; + argn[i];</span></span>
+<span id="L184"><span class="lineNum">     184</span>                 :   }</span>
+<span id="L185"><span class="lineNum">     185</span> <span class="tlaGNC">             10 :   function::FunctionShortcut&lt;int&gt;::createAction( this, vals, allargs );</span></span>
+<span id="L186"><span class="lineNum">     186</span> <span class="tlaGNC">             20 : }</span></span>
+<span id="L187"><span class="lineNum">     187</span>                 : </span>
+<span id="L188"><span class="lineNum">     188</span>                 : </span>
+<span id="L189"><span class="lineNum">     189</span>                 : }</span>
+<span id="L190"><span class="lineNum">     190</span>                 : }</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

@@ -1,0 +1,581 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - volumes/VolumeTetrapore.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory volumes">volumes</a> - VolumeTetrapore.cpp<span style="font-size: 80%;"> (source / <a href="VolumeTetrapore.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">93.0&nbsp;%</td>
+            <td class="headerCovTableEntry">227</td>
+            <td class="headerCovTableEntry"><a href="#L150" title="goto first Hit line">211</a></td>
+            <td class="headerCovTableEntry"><a href="#L194" title="goto first Missed line">16</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">7</td>
+            <td class="headerCovTableEntry">7</td>
+            <td class="headerCovTableEntry"></td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2015-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #include &quot;core/ActionRegister.h&quot;</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #include &quot;core/PlumedMain.h&quot;</span>
+<span id="L24"><span class="lineNum">      24</span>                 : #include &quot;tools/Units.h&quot;</span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &quot;tools/Pbc.h&quot;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : #include &quot;ActionVolume.h&quot;</span>
+<span id="L27"><span class="lineNum">      27</span>                 : #include &quot;VolumeShortcut.h&quot;</span>
+<span id="L28"><span class="lineNum">      28</span>                 : #include &quot;tools/HistogramBead.h&quot;</span>
+<span id="L29"><span class="lineNum">      29</span>                 : </span>
+<span id="L30"><span class="lineNum">      30</span>                 : //+PLUMEDOC VOLUMES TETRAHEDRALPORE</span>
+<span id="L31"><span class="lineNum">      31</span>                 : /*</span>
+<span id="L32"><span class="lineNum">      32</span>                 : This quantity can be used to calculate functions of the distribution of collective variables for the atoms lie that lie in a box defined by the positions of four atoms at the corners of a tetrahedron.</span>
+<span id="L33"><span class="lineNum">      33</span>                 : </span>
+<span id="L34"><span class="lineNum">      34</span>                 : This action can be used similarly to the way [AROUND](AROUND.md) is used.  Like [AROUND](AROUND.md) this action returns a vector</span>
+<span id="L35"><span class="lineNum">      35</span>                 : with elements that tell you whether an input atom is within a part of the box that is of particular interest or not. However, for this action</span>
+<span id="L36"><span class="lineNum">      36</span>                 : the elements of this vector are calculated using:</span>
+<span id="L37"><span class="lineNum">      37</span>                 : </span>
+<span id="L38"><span class="lineNum">      38</span>                 : $$</span>
+<span id="L39"><span class="lineNum">      39</span>                 : w(u_i,v_i,w_i) = \int_{0}^{u'} \int_{0}^{v'} \int_{0}^{w'} \textrm{d}u\textrm{d}v\textrm{d}w</span>
+<span id="L40"><span class="lineNum">      40</span>                 :    K\left( \frac{u - u_i}{\sigma} \right)K\left( \frac{v - v_i}{\sigma} \right)K\left( \frac{w - w_i}{\sigma} \right)</span>
+<span id="L41"><span class="lineNum">      41</span>                 : $$</span>
+<span id="L42"><span class="lineNum">      42</span>                 : </span>
+<span id="L43"><span class="lineNum">      43</span>                 : with $u_i,v_i,w_i$ being calculated from the positon of the $i$th atom, $(x_i,y_i,z_i)$, by performing the following transformation.</span>
+<span id="L44"><span class="lineNum">      44</span>                 : </span>
+<span id="L45"><span class="lineNum">      45</span>                 : $$</span>
+<span id="L46"><span class="lineNum">      46</span>                 : \left(</span>
+<span id="L47"><span class="lineNum">      47</span>                 : \begin{matrix}</span>
+<span id="L48"><span class="lineNum">      48</span>                 :  u_i \\</span>
+<span id="L49"><span class="lineNum">      49</span>                 :  v_i \\</span>
+<span id="L50"><span class="lineNum">      50</span>                 :  w_i</span>
+<span id="L51"><span class="lineNum">      51</span>                 : \end{matrix}</span>
+<span id="L52"><span class="lineNum">      52</span>                 : \right) = R</span>
+<span id="L53"><span class="lineNum">      53</span>                 : \left(</span>
+<span id="L54"><span class="lineNum">      54</span>                 : \begin{matrix}</span>
+<span id="L55"><span class="lineNum">      55</span>                 :  x_i - x_o \\</span>
+<span id="L56"><span class="lineNum">      56</span>                 :  y_i - y_o \\</span>
+<span id="L57"><span class="lineNum">      57</span>                 :  z_i - z_o</span>
+<span id="L58"><span class="lineNum">      58</span>                 : \end{matrix}</span>
+<span id="L59"><span class="lineNum">      59</span>                 : \right)</span>
+<span id="L60"><span class="lineNum">      60</span>                 : $$</span>
+<span id="L61"><span class="lineNum">      61</span>                 : </span>
+<span id="L62"><span class="lineNum">      62</span>                 : where $\mathbf{R}$ is a rotation matrix that is calculated by constructing a set of three orthonormal vectors from the</span>
+<span id="L63"><span class="lineNum">      63</span>                 : reference positions specified by the user.  Initially unit vectors are found by calculating the bisector, $\mathbf{b}$, and</span>
+<span id="L64"><span class="lineNum">      64</span>                 : cross product, $\mathbf{c}$, of the vectors connecting the first and second and first and third of the atoms that were specified</span>
+<span id="L65"><span class="lineNum">      65</span>                 : using the `BOX` keyword.  A third unit vector, $\mathbf{p}$ is then found by taking the cross</span>
+<span id="L66"><span class="lineNum">      66</span>                 : product between the cross product calculated during the first step, $\mathbf{c}$ and the bisector, $\mathbf{b}$.  From this</span>
+<span id="L67"><span class="lineNum">      67</span>                 : second cross product $\mathbf{p}$ and the bisector $\mathbf{b}$ two new vectors are calculated using:</span>
+<span id="L68"><span class="lineNum">      68</span>                 : </span>
+<span id="L69"><span class="lineNum">      69</span>                 : $$</span>
+<span id="L70"><span class="lineNum">      70</span>                 : v_1 = \cos\left(\frac{\pi}{4}\right)\mathbf{b} + \sin\left(\frac{\pi}{4}\right)\mathbf{p} \qquad \textrm{and} \qquad</span>
+<span id="L71"><span class="lineNum">      71</span>                 : v_2 = \cos\left(\frac{\pi}{4}\right)\mathbf{b} - \sin\left(\frac{\pi}{4}\right)\mathbf{p}</span>
+<span id="L72"><span class="lineNum">      72</span>                 : $$</span>
+<span id="L73"><span class="lineNum">      73</span>                 : </span>
+<span id="L74"><span class="lineNum">      74</span>                 : In the first expression above $K$ is one of the kernel functions described in the documentation for the action [BETWEEN](BETWEEN.md)</span>
+<span id="L75"><span class="lineNum">      75</span>                 : and $\sigma$ is a bandwidth parameter.  Furthermore, The vector connecting atom first and fourth atoms that were specified using the `BOX` keyword is used to define the extent of the box in</span>
+<span id="L76"><span class="lineNum">      76</span>                 : each of the $u$, $v$ and $w$ directions.  This vector connecting atom 1 to atom 4 is projected onto the three unit vectors</span>
+<span id="L77"><span class="lineNum">      77</span>                 : described above and the resulting projections determine the $u'$, $v'$ and $w'$ parameters in the above expression.</span>
+<span id="L78"><span class="lineNum">      78</span>                 : </span>
+<span id="L79"><span class="lineNum">      79</span>                 : The following commands illustrate how this works in practise.  We are using PLUMED here to calculate the number of atoms from the group specified using the ATOMS keyword below are</span>
+<span id="L80"><span class="lineNum">      80</span>                 : in a tetrahedral pore.  The extent of the pore is calculated from the positions of atoms 1, 4, 5 and 11.</span>
+<span id="L81"><span class="lineNum">      81</span>                 : </span>
+<span id="L82"><span class="lineNum">      82</span>                 : ```plumed</span>
+<span id="L83"><span class="lineNum">      83</span>                 : cav: TETRAHEDRALPORE ...</span>
+<span id="L84"><span class="lineNum">      84</span>                 :    ATOMS=20-500 BOX=1,4,5,11</span>
+<span id="L85"><span class="lineNum">      85</span>                 :    SIGMA=0.1 KERNEL=gaussian</span>
+<span id="L86"><span class="lineNum">      86</span>                 : ...</span>
+<span id="L87"><span class="lineNum">      87</span>                 : s: SUM ARG=cav PERIODIC=NO</span>
+<span id="L88"><span class="lineNum">      88</span>                 : PRINT ARG=s FILE=colvar</span>
+<span id="L89"><span class="lineNum">      89</span>                 : ```</span>
+<span id="L90"><span class="lineNum">      90</span>                 : </span>
+<span id="L91"><span class="lineNum">      91</span>                 : If you want to calculate the number of atoms that are not in the pore you can use the `OUTSIDE` flag as shown below:</span>
+<span id="L92"><span class="lineNum">      92</span>                 : </span>
+<span id="L93"><span class="lineNum">      93</span>                 : ```plumed</span>
+<span id="L94"><span class="lineNum">      94</span>                 : cav: TETRAHEDRALPORE ...</span>
+<span id="L95"><span class="lineNum">      95</span>                 :    ATOMS=20-500 BOX=1,4,5,11</span>
+<span id="L96"><span class="lineNum">      96</span>                 :    SIGMA=0.1 KERNEL=gaussian</span>
+<span id="L97"><span class="lineNum">      97</span>                 :    OUTSIDE</span>
+<span id="L98"><span class="lineNum">      98</span>                 : ...</span>
+<span id="L99"><span class="lineNum">      99</span>                 : s: SUM ARG=cav PERIODIC=NO</span>
+<span id="L100"><span class="lineNum">     100</span>                 : PRINT ARG=s FILE=colvar</span>
+<span id="L101"><span class="lineNum">     101</span>                 : ```</span>
+<span id="L102"><span class="lineNum">     102</span>                 : </span>
+<span id="L103"><span class="lineNum">     103</span>                 : By contrst the following command tells plumed to calculate the coordination numbers for the atoms</span>
+<span id="L104"><span class="lineNum">     104</span>                 : in the pre described above. The average coordination number and the number of coordination</span>
+<span id="L105"><span class="lineNum">     105</span>                 : numbers more than 4 is then calculated for those molecules that are in the region of interest.</span>
+<span id="L106"><span class="lineNum">     106</span>                 : </span>
+<span id="L107"><span class="lineNum">     107</span>                 : ```plumed</span>
+<span id="L108"><span class="lineNum">     108</span>                 : # Calculate the atoms that are in the pore</span>
+<span id="L109"><span class="lineNum">     109</span>                 : cav: TETRAHEDRALPORE ATOMS=20-500 BOX=1,4,5,11 SIGMA=0.1</span>
+<span id="L110"><span class="lineNum">     110</span>                 : # Calculate the coordination numbers of all the atoms</span>
+<span id="L111"><span class="lineNum">     111</span>                 : d1: COORDINATIONNUMBER SPECIES=20-500 SWITCH={RATIONAL R_0=0.1}</span>
+<span id="L112"><span class="lineNum">     112</span>                 : # Do atoms have a coordination number that is greater than 4</span>
+<span id="L113"><span class="lineNum">     113</span>                 : fd1: MORE_THAN ARG=d1 SWITCH={RATIONAL R_0=4}</span>
+<span id="L114"><span class="lineNum">     114</span>                 : # Calculate the mean coordination number in the pore</span>
+<span id="L115"><span class="lineNum">     115</span>                 : nnn: CUSTOM ARG=cav,d1 FUNC=x*y PERIODIC=NO</span>
+<span id="L116"><span class="lineNum">     116</span>                 : numer: SUM ARG=nnn PERIODIC=NO</span>
+<span id="L117"><span class="lineNum">     117</span>                 : denom: SUM ARG=cav PERIODIC=NO</span>
+<span id="L118"><span class="lineNum">     118</span>                 : mean: CUSTOM ARG=numer,denom FUNC=x/y PERIODIC=NO</span>
+<span id="L119"><span class="lineNum">     119</span>                 : # Calculate the number of atoms that are in the pore and that have a coordination number that is greater than 4</span>
+<span id="L120"><span class="lineNum">     120</span>                 : sss: CUSTOM ARG=fd1,cav FUNC=x*y PERIODIC=NO</span>
+<span id="L121"><span class="lineNum">     121</span>                 : mt: SUM ARG=sss PERIODIC=NO</span>
+<span id="L122"><span class="lineNum">     122</span>                 : # And print these two quantities to a file</span>
+<span id="L123"><span class="lineNum">     123</span>                 : PRINT ARG=mean,mt FILE=colvar</span>
+<span id="L124"><span class="lineNum">     124</span>                 : ```</span>
+<span id="L125"><span class="lineNum">     125</span>                 : </span>
+<span id="L126"><span class="lineNum">     126</span>                 : !!! note &quot;&quot;</span>
+<span id="L127"><span class="lineNum">     127</span>                 : </span>
+<span id="L128"><span class="lineNum">     128</span>                 :     As with [AROUND](AROUND.md) earlier version of PLUMED used a different syntax for doing these types of calculations, which can</span>
+<span id="L129"><span class="lineNum">     129</span>                 :     still be used with this new version of the command.  We strongly recommend using the newer syntax but if you are interested in the</span>
+<span id="L130"><span class="lineNum">     130</span>                 :     old syntax you can find more information in the old syntax section of the documentation for [AROUND](AROUND.md).</span>
+<span id="L131"><span class="lineNum">     131</span>                 : </span>
+<span id="L132"><span class="lineNum">     132</span>                 : */</span>
+<span id="L133"><span class="lineNum">     133</span>                 : //+ENDPLUMEDOC</span>
+<span id="L134"><span class="lineNum">     134</span>                 : </span>
+<span id="L135"><span class="lineNum">     135</span>                 : namespace PLMD {</span>
+<span id="L136"><span class="lineNum">     136</span>                 : namespace volumes {</span>
+<span id="L137"><span class="lineNum">     137</span>                 : </span>
+<span id="L138"><span class="lineNum">     138</span>                 : class VolumeTetrapore {</span>
+<span id="L139"><span class="lineNum">     139</span>                 : public:</span>
+<span id="L140"><span class="lineNum">     140</span>                 :   using precision=double;</span>
+<span id="L141"><span class="lineNum">     141</span>                 :   typedef VolumeIn&lt;precision&gt; VolumeInput;</span>
+<span id="L142"><span class="lineNum">     142</span>                 :   typedef VolumeOut&lt;precision&gt; VolumeOutput;</span>
+<span id="L143"><span class="lineNum">     143</span>                 :   double jacob_det{0.0};</span>
+<span id="L144"><span class="lineNum">     144</span>                 :   double len_bi{0.0}, len_cross{0.0}, len_perp{0.0}, sigma{0.0};</span>
+<span id="L145"><span class="lineNum">     145</span>                 :   Vector bi, cross, perp;</span>
+<span id="L146"><span class="lineNum">     146</span>                 :   HistogramBead::KernelType kerneltype{HistogramBead::KernelType::gaussian};</span>
+<span id="L147"><span class="lineNum">     147</span>                 :   std::vector&lt;Vector&gt; dlbi, dlcross, dlperp;</span>
+<span id="L148"><span class="lineNum">     148</span>                 :   std::vector&lt;Tensor&gt; dbi, dcross, dperp;</span>
+<span id="L149"><span class="lineNum">     149</span>                 :   static void registerKeywords( Keywords&amp; keys );</span>
+<span id="L150"><span class="lineNum">     150</span> <a href="#L197" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           2 :   VolumeTetrapore() : dlbi(4), dlcross(4), dlperp(4), dbi(3), dcross(3), dperp(3) {}</span></span>
+<span id="L151"><span class="lineNum">     151</span>                 :   void setupRegions( ActionVolume&lt;VolumeTetrapore&gt;* action,</span>
+<span id="L152"><span class="lineNum">     152</span>                 :                      const Pbc&amp; pbc,</span>
+<span id="L153"><span class="lineNum">     153</span>                 :                      const std::vector&lt;Vector&gt;&amp; positions );</span>
+<span id="L154"><span class="lineNum">     154</span>                 :   void parseInput( ActionVolume&lt;VolumeTetrapore&gt;* action );</span>
+<span id="L155"><span class="lineNum">     155</span>                 :   static void parseAtoms( ActionVolume&lt;VolumeTetrapore&gt;* action,</span>
+<span id="L156"><span class="lineNum">     156</span>                 :                           std::vector&lt;AtomNumber&gt;&amp; atoms );</span>
+<span id="L157"><span class="lineNum">     157</span>                 :   // the assignment is customized (see below): copy construction is the default one</span>
+<span id="L158"><span class="lineNum">     158</span>                 :   VolumeTetrapore(const VolumeTetrapore&amp;) = default;</span>
+<span id="L159"><span class="lineNum">     159</span> <span class="tlaGNC">              1 :   VolumeTetrapore&amp; operator=( const VolumeTetrapore&amp; m ) {</span></span>
+<span id="L160"><span class="lineNum">     160</span> <span class="tlaGNC">              1 :     jacob_det=m.jacob_det;</span></span>
+<span id="L161"><span class="lineNum">     161</span> <span class="tlaGNC">              1 :     len_bi=m.len_bi;</span></span>
+<span id="L162"><span class="lineNum">     162</span> <span class="tlaGNC">              1 :     len_cross=m.len_cross;</span></span>
+<span id="L163"><span class="lineNum">     163</span> <span class="tlaGNC">              1 :     len_perp=m.len_perp;</span></span>
+<span id="L164"><span class="lineNum">     164</span> <span class="tlaGNC">              1 :     sigma=m.sigma;</span></span>
+<span id="L165"><span class="lineNum">     165</span> <span class="tlaGNC">              1 :     dlbi.resize(4);</span></span>
+<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">              1 :     dlcross.resize(4);</span></span>
+<span id="L167"><span class="lineNum">     167</span> <span class="tlaGNC">              1 :     dlperp.resize(4);</span></span>
+<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">              1 :     dbi.resize(3);</span></span>
+<span id="L169"><span class="lineNum">     169</span> <span class="tlaGNC">              1 :     dcross.resize(3);</span></span>
+<span id="L170"><span class="lineNum">     170</span> <span class="tlaGNC">              1 :     dperp.resize(3);</span></span>
+<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">              1 :     kerneltype=m.kerneltype;</span></span>
+<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">              1 :     return *this;</span></span>
+<span id="L173"><span class="lineNum">     173</span>                 :   }</span>
+<span id="L174"><span class="lineNum">     174</span>                 :   static void calculateNumberInside( const VolumeInput&amp; input, const VolumeTetrapore&amp; actioninput, VolumeOutput&amp; output );</span>
+<span id="L175"><span class="lineNum">     175</span>                 : };</span>
+<span id="L176"><span class="lineNum">     176</span>                 : </span>
+<span id="L177"><span class="lineNum">     177</span> <span class="tlaGNC">             45 : void VolumeTetrapore::registerKeywords( Keywords&amp; keys ) {</span></span>
+<span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">             90 :   keys.setDisplayName(&quot;TETRAHEDRALPORE&quot;);</span></span>
+<span id="L179"><span class="lineNum">     179</span> <span class="tlaGNC">             45 :   keys.add(&quot;compulsory&quot;,&quot;SIGMA&quot;,&quot;the width of the function to be used for kernel density estimation&quot;);</span></span>
+<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">             45 :   keys.add(&quot;compulsory&quot;,&quot;KERNEL&quot;,&quot;gaussian&quot;,&quot;the type of kernel function to be used&quot;);</span></span>
+<span id="L181"><span class="lineNum">     181</span> <span class="tlaGNC">             45 :   keys.add(&quot;atoms&quot;,&quot;BOX&quot;,&quot;the positions of four atoms that define spatial extent of the cavity&quot;);</span></span>
+<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">             45 : }</span></span>
+<span id="L183"><span class="lineNum">     183</span>                 : </span>
+<span id="L184"><span class="lineNum">     184</span> <span class="tlaGNC">              1 : void VolumeTetrapore::parseInput( ActionVolume&lt;VolumeTetrapore&gt;* action ) {</span></span>
+<span id="L185"><span class="lineNum">     185</span> <span class="tlaGNC">              2 :   action-&gt;parse(&quot;SIGMA&quot;,sigma);</span></span>
+<span id="L186"><span class="lineNum">     186</span>                 :   std::string mykerneltype;</span>
+<span id="L187"><span class="lineNum">     187</span> <span class="tlaGNC">              1 :   action-&gt;parse(&quot;KERNEL&quot;,mykerneltype);</span></span>
+<span id="L188"><span class="lineNum">     188</span> <span class="tlaGNC">              1 :   kerneltype=HistogramBead::getKernelType(mykerneltype);</span></span>
+<span id="L189"><span class="lineNum">     189</span> <span class="tlaGNC">              1 : }</span></span>
+<span id="L190"><span class="lineNum">     190</span>                 : </span>
+<span id="L191"><span class="lineNum">     191</span> <span class="tlaGNC">              1 : void VolumeTetrapore::parseAtoms( ActionVolume&lt;VolumeTetrapore&gt;* action, std::vector&lt;AtomNumber&gt;&amp; atoms ) {</span></span>
+<span id="L192"><span class="lineNum">     192</span> <span class="tlaGNC">              2 :   action-&gt;parseAtomList(&quot;BOX&quot;,atoms);</span></span>
+<span id="L193"><span class="lineNum">     193</span> <span class="tlaGNC">              1 :   if( atoms.size()!=4 ) {</span></span>
+<span id="L194"><span class="lineNum">     194</span> <a href="#L253" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     action-&gt;error(&quot;number of atoms should be equal to four&quot;);</span></span>
+<span id="L195"><span class="lineNum">     195</span>                 :   }</span>
+<span id="L196"><span class="lineNum">     196</span>                 : </span>
+<span id="L197"><span class="lineNum">     197</span> <a href="#L256" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           1 :   action-&gt;log.printf(&quot;  boundaries for region are calculated based on positions of atoms : &quot;);</span></span>
+<span id="L198"><span class="lineNum">     198</span> <span class="tlaGNC">              5 :   for(unsigned i=0; i&lt;atoms.size(); ++i) {</span></span>
+<span id="L199"><span class="lineNum">     199</span> <span class="tlaGNC">              4 :     action-&gt;log.printf(&quot;%d &quot;,atoms[i].serial() );</span></span>
+<span id="L200"><span class="lineNum">     200</span>                 :   }</span>
+<span id="L201"><span class="lineNum">     201</span> <span class="tlaGNC">              1 :   action-&gt;log.printf(&quot;\n&quot;);</span></span>
+<span id="L202"><span class="lineNum">     202</span> <span class="tlaGNC">              1 : }</span></span>
+<span id="L203"><span class="lineNum">     203</span>                 : </span>
+<span id="L204"><span class="lineNum">     204</span>                 : typedef ActionVolume&lt;VolumeTetrapore&gt; VolTet;</span>
+<span id="L205"><span class="lineNum">     205</span>                 : PLUMED_REGISTER_ACTION(VolTet,&quot;TETRAHEDRALPORE_CALC&quot;)</span>
+<span id="L206"><span class="lineNum">     206</span>                 : char glob_tetrapore[] = &quot;TETRAHEDRALPORE&quot;;</span>
+<span id="L207"><span class="lineNum">     207</span>                 : typedef VolumeShortcut&lt;glob_tetrapore&gt; VolumeTetraporeShortcut;</span>
+<span id="L208"><span class="lineNum">     208</span>                 : PLUMED_REGISTER_ACTION(VolumeTetraporeShortcut,&quot;TETRAHEDRALPORE&quot;)</span>
+<span id="L209"><span class="lineNum">     209</span>                 : </span>
+<span id="L210"><span class="lineNum">     210</span> <span class="tlaGNC">           1560 : void VolumeTetrapore::setupRegions( ActionVolume&lt;VolumeTetrapore&gt;* action, const Pbc&amp; pbc, const std::vector&lt;Vector&gt;&amp; positions ) {</span></span>
+<span id="L211"><span class="lineNum">     211</span>                 :   // Make some space for things</span>
+<span id="L212"><span class="lineNum">     212</span> <span class="tlaGNC">           1560 :   Vector d1, d2, d3;</span></span>
+<span id="L213"><span class="lineNum">     213</span>                 : </span>
+<span id="L214"><span class="lineNum">     214</span>                 :   // Set the position of the origin</span>
+<span id="L215"><span class="lineNum">     215</span> <span class="tlaGNC">           1560 :   Vector origin=positions[0];</span></span>
+<span id="L216"><span class="lineNum">     216</span>                 : </span>
+<span id="L217"><span class="lineNum">     217</span>                 :   // Get two vectors</span>
+<span id="L218"><span class="lineNum">     218</span> <span class="tlaGNC">           1560 :   d1 = pbc.distance(origin,positions[1]);</span></span>
+<span id="L219"><span class="lineNum">     219</span> <span class="tlaGNC">           1560 :   d2 = pbc.distance(origin,positions[2]);</span></span>
+<span id="L220"><span class="lineNum">     220</span>                 : </span>
+<span id="L221"><span class="lineNum">     221</span>                 :   // Find the vector connecting the origin to the top corner of</span>
+<span id="L222"><span class="lineNum">     222</span>                 :   // the subregion</span>
+<span id="L223"><span class="lineNum">     223</span> <span class="tlaGNC">           1560 :   d3 = pbc.distance(origin,positions[3]);</span></span>
+<span id="L224"><span class="lineNum">     224</span>                 : </span>
+<span id="L225"><span class="lineNum">     225</span>                 :   // Create a set of unit vectors</span>
+<span id="L226"><span class="lineNum">     226</span>                 :   Vector bisector = d1 + d2;</span>
+<span id="L227"><span class="lineNum">     227</span> <span class="tlaGNC">           1560 :   double bmod=bisector.modulo();</span></span>
+<span id="L228"><span class="lineNum">     228</span> <span class="tlaGNC">           1560 :   bisector=bisector/bmod;</span></span>
+<span id="L229"><span class="lineNum">     229</span>                 : </span>
+<span id="L230"><span class="lineNum">     230</span>                 :   // bi = d1 / d1l; len_bi=dotProduct( d3, bi );</span>
+<span id="L231"><span class="lineNum">     231</span> <span class="tlaGNC">           1560 :   cross = crossProduct( d1, d2 );</span></span>
+<span id="L232"><span class="lineNum">     232</span> <span class="tlaGNC">           1560 :   double crossmod=cross.modulo();</span></span>
+<span id="L233"><span class="lineNum">     233</span> <span class="tlaGNC">           1560 :   cross = cross / crossmod;</span></span>
+<span id="L234"><span class="lineNum">     234</span> <span class="tlaGNC">           1560 :   len_cross=dotProduct( d3, cross );</span></span>
+<span id="L235"><span class="lineNum">     235</span> <span class="tlaGNC">           1560 :   Vector truep = crossProduct( cross, bisector );</span></span>
+<span id="L236"><span class="lineNum">     236</span>                 : </span>
+<span id="L237"><span class="lineNum">     237</span>                 :   // These are our true vectors 45 degrees from bisector</span>
+<span id="L238"><span class="lineNum">     238</span> <span class="tlaGNC">           1560 :   bi = cos(pi/4.0)*bisector + sin(pi/4.0)*truep;</span></span>
+<span id="L239"><span class="lineNum">     239</span> <span class="tlaGNC">           1560 :   perp = cos(pi/4.0)*bisector - sin(pi/4.0)*truep;</span></span>
+<span id="L240"><span class="lineNum">     240</span>                 : </span>
+<span id="L241"><span class="lineNum">     241</span>                 :   // And the lengths of the various parts average distance to opposite corners of tetetrahedron</span>
+<span id="L242"><span class="lineNum">     242</span> <span class="tlaGNC">           1560 :   len_bi = dotProduct( d1, bi );</span></span>
+<span id="L243"><span class="lineNum">     243</span>                 :   double len_bi2 = dotProduct( d2, bi );</span>
+<span id="L244"><span class="lineNum">     244</span>                 :   unsigned lbi=1;</span>
+<span id="L245"><span class="lineNum">     245</span> <span class="tlaGNC">           1560 :   if( len_bi2&gt;len_bi ) {</span></span>
+<span id="L246"><span class="lineNum">     246</span> <span class="tlaGNC">           1560 :     len_bi=len_bi2;</span></span>
+<span id="L247"><span class="lineNum">     247</span>                 :     lbi=2;</span>
+<span id="L248"><span class="lineNum">     248</span>                 :   }</span>
+<span id="L249"><span class="lineNum">     249</span> <span class="tlaGNC">           1560 :   len_perp = dotProduct( d1, perp );</span></span>
+<span id="L250"><span class="lineNum">     250</span>                 :   double len_perp2 = dotProduct( d2, perp );</span>
+<span id="L251"><span class="lineNum">     251</span>                 :   unsigned lpi=1;</span>
+<span id="L252"><span class="lineNum">     252</span> <span class="tlaGNC">           1560 :   if( len_perp2&gt;len_perp ) {</span></span>
+<span id="L253"><span class="lineNum">     253</span> <a href="#L354" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     len_perp=len_perp2;</span></span>
+<span id="L254"><span class="lineNum">     254</span>                 :     lpi=2;</span>
+<span id="L255"><span class="lineNum">     255</span>                 :   }</span>
+<span id="L256"><span class="lineNum">     256</span> <a href="#L360" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">        1560 :   plumed_assert( lbi!=lpi );</span></span>
+<span id="L257"><span class="lineNum">     257</span>                 : </span>
+<span id="L258"><span class="lineNum">     258</span> <span class="tlaGNC">           1560 :   Tensor tcderiv;</span></span>
+<span id="L259"><span class="lineNum">     259</span> <span class="tlaGNC">           1560 :   double cmod3=crossmod*crossmod*crossmod;</span></span>
+<span id="L260"><span class="lineNum">     260</span>                 :   Vector ucross=crossmod*cross;</span>
+<span id="L261"><span class="lineNum">     261</span> <span class="tlaGNC">           3120 :   tcderiv.setCol( 0, crossProduct( d1, Vector(-1.0,0.0,0.0) ) + crossProduct( Vector(-1.0,0.0,0.0), d2 ) );</span></span>
+<span id="L262"><span class="lineNum">     262</span> <span class="tlaGNC">           3120 :   tcderiv.setCol( 1, crossProduct( d1, Vector(0.0,-1.0,0.0) ) + crossProduct( Vector(0.0,-1.0,0.0), d2 ) );</span></span>
+<span id="L263"><span class="lineNum">     263</span> <span class="tlaGNC">           1560 :   tcderiv.setCol( 2, crossProduct( d1, Vector(0.0,0.0,-1.0) ) + crossProduct( Vector(0.0,0.0,-1.0), d2 ) );</span></span>
+<span id="L264"><span class="lineNum">     264</span> <span class="tlaGNC">           1560 :   dcross[0](0,0)=( tcderiv(0,0)/crossmod - ucross[0]*(ucross[0]*tcderiv(0,0) + ucross[1]*tcderiv(1,0) + ucross[2]*tcderiv(2,0))/cmod3 );    // dx/dx</span></span>
+<span id="L265"><span class="lineNum">     265</span> <span class="tlaGNC">           1560 :   dcross[0](0,1)=( tcderiv(0,1)/crossmod - ucross[0]*(ucross[0]*tcderiv(0,1) + ucross[1]*tcderiv(1,1) + ucross[2]*tcderiv(2,1))/cmod3 );    // dx/dy</span></span>
+<span id="L266"><span class="lineNum">     266</span> <span class="tlaGNC">           1560 :   dcross[0](0,2)=( tcderiv(0,2)/crossmod - ucross[0]*(ucross[0]*tcderiv(0,2) + ucross[1]*tcderiv(1,2) + ucross[2]*tcderiv(2,2))/cmod3 );    // dx/dz</span></span>
+<span id="L267"><span class="lineNum">     267</span> <span class="tlaGNC">           1560 :   dcross[0](1,0)=( tcderiv(1,0)/crossmod - ucross[1]*(ucross[0]*tcderiv(0,0) + ucross[1]*tcderiv(1,0) + ucross[2]*tcderiv(2,0))/cmod3 );    // dy/dx</span></span>
+<span id="L268"><span class="lineNum">     268</span> <span class="tlaGNC">           1560 :   dcross[0](1,1)=( tcderiv(1,1)/crossmod - ucross[1]*(ucross[0]*tcderiv(0,1) + ucross[1]*tcderiv(1,1) + ucross[2]*tcderiv(2,1))/cmod3 );    // dy/dy</span></span>
+<span id="L269"><span class="lineNum">     269</span> <span class="tlaGNC">           1560 :   dcross[0](1,2)=( tcderiv(1,2)/crossmod - ucross[1]*(ucross[0]*tcderiv(0,2) + ucross[1]*tcderiv(1,2) + ucross[2]*tcderiv(2,2))/cmod3 );    // dy/dz</span></span>
+<span id="L270"><span class="lineNum">     270</span> <span class="tlaGNC">           1560 :   dcross[0](2,0)=( tcderiv(2,0)/crossmod - ucross[2]*(ucross[0]*tcderiv(0,0) + ucross[1]*tcderiv(1,0) + ucross[2]*tcderiv(2,0))/cmod3 );    // dz/dx</span></span>
+<span id="L271"><span class="lineNum">     271</span> <span class="tlaGNC">           1560 :   dcross[0](2,1)=( tcderiv(2,1)/crossmod - ucross[2]*(ucross[0]*tcderiv(0,1) + ucross[1]*tcderiv(1,1) + ucross[2]*tcderiv(2,1))/cmod3 );    // dz/dy</span></span>
+<span id="L272"><span class="lineNum">     272</span> <span class="tlaGNC">           1560 :   dcross[0](2,2)=( tcderiv(2,2)/crossmod - ucross[2]*(ucross[0]*tcderiv(0,2) + ucross[1]*tcderiv(1,2) + ucross[2]*tcderiv(2,2))/cmod3 );    // dz/dz</span></span>
+<span id="L273"><span class="lineNum">     273</span>                 : </span>
+<span id="L274"><span class="lineNum">     274</span> <span class="tlaGNC">           3120 :   tcderiv.setCol( 0, crossProduct( Vector(1.0,0.0,0.0), d2 ) );</span></span>
+<span id="L275"><span class="lineNum">     275</span> <span class="tlaGNC">           3120 :   tcderiv.setCol( 1, crossProduct( Vector(0.0,1.0,0.0), d2 ) );</span></span>
+<span id="L276"><span class="lineNum">     276</span> <span class="tlaGNC">           1560 :   tcderiv.setCol( 2, crossProduct( Vector(0.0,0.0,1.0), d2 ) );</span></span>
+<span id="L277"><span class="lineNum">     277</span> <span class="tlaGNC">           1560 :   dcross[1](0,0)=( tcderiv(0,0)/crossmod - ucross[0]*(ucross[0]*tcderiv(0,0) + ucross[1]*tcderiv(1,0) + ucross[2]*tcderiv(2,0))/cmod3 );    // dx/dx</span></span>
+<span id="L278"><span class="lineNum">     278</span> <span class="tlaGNC">           1560 :   dcross[1](0,1)=( tcderiv(0,1)/crossmod - ucross[0]*(ucross[0]*tcderiv(0,1) + ucross[1]*tcderiv(1,1) + ucross[2]*tcderiv(2,1))/cmod3 );    // dx/dy</span></span>
+<span id="L279"><span class="lineNum">     279</span> <span class="tlaGNC">           1560 :   dcross[1](0,2)=( tcderiv(0,2)/crossmod - ucross[0]*(ucross[0]*tcderiv(0,2) + ucross[1]*tcderiv(1,2) + ucross[2]*tcderiv(2,2))/cmod3 );    // dx/dz</span></span>
+<span id="L280"><span class="lineNum">     280</span> <span class="tlaGNC">           1560 :   dcross[1](1,0)=( tcderiv(1,0)/crossmod - ucross[1]*(ucross[0]*tcderiv(0,0) + ucross[1]*tcderiv(1,0) + ucross[2]*tcderiv(2,0))/cmod3 );    // dy/dx</span></span>
+<span id="L281"><span class="lineNum">     281</span> <span class="tlaGNC">           1560 :   dcross[1](1,1)=( tcderiv(1,1)/crossmod - ucross[1]*(ucross[0]*tcderiv(0,1) + ucross[1]*tcderiv(1,1) + ucross[2]*tcderiv(2,1))/cmod3 );    // dy/dy</span></span>
+<span id="L282"><span class="lineNum">     282</span> <span class="tlaGNC">           1560 :   dcross[1](1,2)=( tcderiv(1,2)/crossmod - ucross[1]*(ucross[0]*tcderiv(0,2) + ucross[1]*tcderiv(1,2) + ucross[2]*tcderiv(2,2))/cmod3 );    // dy/dz</span></span>
+<span id="L283"><span class="lineNum">     283</span> <span class="tlaGNC">           1560 :   dcross[1](2,0)=( tcderiv(2,0)/crossmod - ucross[2]*(ucross[0]*tcderiv(0,0) + ucross[1]*tcderiv(1,0) + ucross[2]*tcderiv(2,0))/cmod3 );    // dz/dx</span></span>
+<span id="L284"><span class="lineNum">     284</span> <span class="tlaGNC">           1560 :   dcross[1](2,1)=( tcderiv(2,1)/crossmod - ucross[2]*(ucross[0]*tcderiv(0,1) + ucross[1]*tcderiv(1,1) + ucross[2]*tcderiv(2,1))/cmod3 );    // dz/dy</span></span>
+<span id="L285"><span class="lineNum">     285</span> <span class="tlaGNC">           1560 :   dcross[1](2,2)=( tcderiv(2,2)/crossmod - ucross[2]*(ucross[0]*tcderiv(0,2) + ucross[1]*tcderiv(1,2) + ucross[2]*tcderiv(2,2))/cmod3 );    // dz/dz</span></span>
+<span id="L286"><span class="lineNum">     286</span>                 : </span>
+<span id="L287"><span class="lineNum">     287</span> <span class="tlaGNC">           3120 :   tcderiv.setCol( 0, crossProduct( d1, Vector(1.0,0.0,0.0) ) );</span></span>
+<span id="L288"><span class="lineNum">     288</span> <span class="tlaGNC">           3120 :   tcderiv.setCol( 1, crossProduct( d1, Vector(0.0,1.0,0.0) ) );</span></span>
+<span id="L289"><span class="lineNum">     289</span> <span class="tlaGNC">           1560 :   tcderiv.setCol( 2, crossProduct( d1, Vector(0.0,0.0,1.0) ) );</span></span>
+<span id="L290"><span class="lineNum">     290</span> <span class="tlaGNC">           1560 :   dcross[2](0,0)=( tcderiv(0,0)/crossmod - ucross[0]*(ucross[0]*tcderiv(0,0) + ucross[1]*tcderiv(1,0) + ucross[2]*tcderiv(2,0))/cmod3 );    // dx/dx</span></span>
+<span id="L291"><span class="lineNum">     291</span> <span class="tlaGNC">           1560 :   dcross[2](0,1)=( tcderiv(0,1)/crossmod - ucross[0]*(ucross[0]*tcderiv(0,1) + ucross[1]*tcderiv(1,1) + ucross[2]*tcderiv(2,1))/cmod3 );    // dx/dy</span></span>
+<span id="L292"><span class="lineNum">     292</span> <span class="tlaGNC">           1560 :   dcross[2](0,2)=( tcderiv(0,2)/crossmod - ucross[0]*(ucross[0]*tcderiv(0,2) + ucross[1]*tcderiv(1,2) + ucross[2]*tcderiv(2,2))/cmod3 );    // dx/dz</span></span>
+<span id="L293"><span class="lineNum">     293</span> <span class="tlaGNC">           1560 :   dcross[2](1,0)=( tcderiv(1,0)/crossmod - ucross[1]*(ucross[0]*tcderiv(0,0) + ucross[1]*tcderiv(1,0) + ucross[2]*tcderiv(2,0))/cmod3 );    // dy/dx</span></span>
+<span id="L294"><span class="lineNum">     294</span> <span class="tlaGNC">           1560 :   dcross[2](1,1)=( tcderiv(1,1)/crossmod - ucross[1]*(ucross[0]*tcderiv(0,1) + ucross[1]*tcderiv(1,1) + ucross[2]*tcderiv(2,1))/cmod3 );    // dy/dy</span></span>
+<span id="L295"><span class="lineNum">     295</span> <span class="tlaGNC">           1560 :   dcross[2](1,2)=( tcderiv(1,2)/crossmod - ucross[1]*(ucross[0]*tcderiv(0,2) + ucross[1]*tcderiv(1,2) + ucross[2]*tcderiv(2,2))/cmod3 );    // dy/dz</span></span>
+<span id="L296"><span class="lineNum">     296</span> <span class="tlaGNC">           1560 :   dcross[2](2,0)=( tcderiv(2,0)/crossmod - ucross[2]*(ucross[0]*tcderiv(0,0) + ucross[1]*tcderiv(1,0) + ucross[2]*tcderiv(2,0))/cmod3 );    // dz/dx</span></span>
+<span id="L297"><span class="lineNum">     297</span> <span class="tlaGNC">           1560 :   dcross[2](2,1)=( tcderiv(2,1)/crossmod - ucross[2]*(ucross[0]*tcderiv(0,1) + ucross[1]*tcderiv(1,1) + ucross[2]*tcderiv(2,1))/cmod3 );    // dz/dy</span></span>
+<span id="L298"><span class="lineNum">     298</span> <span class="tlaGNC">           1560 :   dcross[2](2,2)=( tcderiv(2,2)/crossmod - ucross[2]*(ucross[0]*tcderiv(0,2) + ucross[1]*tcderiv(1,2) + ucross[2]*tcderiv(2,2))/cmod3 );    // dz/dz</span></span>
+<span id="L299"><span class="lineNum">     299</span>                 : </span>
+<span id="L300"><span class="lineNum">     300</span> <span class="tlaGNC">           1560 :   std::vector&lt;Tensor&gt; dbisector(3);</span></span>
+<span id="L301"><span class="lineNum">     301</span> <span class="tlaGNC">           1560 :   double bmod3=bmod*bmod*bmod;</span></span>
+<span id="L302"><span class="lineNum">     302</span>                 :   Vector ubisector=bmod*bisector;</span>
+<span id="L303"><span class="lineNum">     303</span> <span class="tlaGNC">           1560 :   dbisector[0](0,0)= -2.0/bmod + 2*ubisector[0]*ubisector[0]/bmod3;</span></span>
+<span id="L304"><span class="lineNum">     304</span> <span class="tlaGNC">           1560 :   dbisector[0](0,1)= 2*ubisector[0]*ubisector[1]/bmod3;</span></span>
+<span id="L305"><span class="lineNum">     305</span> <span class="tlaGNC">           1560 :   dbisector[0](0,2)= 2*ubisector[0]*ubisector[2]/bmod3;</span></span>
+<span id="L306"><span class="lineNum">     306</span> <span class="tlaGNC">           1560 :   dbisector[0](1,0)= 2*ubisector[1]*ubisector[0]/bmod3;</span></span>
+<span id="L307"><span class="lineNum">     307</span> <span class="tlaGNC">           1560 :   dbisector[0](1,1)= -2.0/bmod + 2*ubisector[1]*ubisector[1]/bmod3;</span></span>
+<span id="L308"><span class="lineNum">     308</span> <span class="tlaGNC">           1560 :   dbisector[0](1,2)= 2*ubisector[1]*ubisector[2]/bmod3;</span></span>
+<span id="L309"><span class="lineNum">     309</span> <span class="tlaGNC">           1560 :   dbisector[0](2,0)= 2*ubisector[2]*ubisector[0]/bmod3;</span></span>
+<span id="L310"><span class="lineNum">     310</span> <span class="tlaGNC">           1560 :   dbisector[0](2,1)= 2*ubisector[2]*ubisector[1]/bmod3;</span></span>
+<span id="L311"><span class="lineNum">     311</span> <span class="tlaGNC">           1560 :   dbisector[0](2,2)= -2.0/bmod + 2*ubisector[2]*ubisector[2]/bmod3;</span></span>
+<span id="L312"><span class="lineNum">     312</span>                 : </span>
+<span id="L313"><span class="lineNum">     313</span> <span class="tlaGNC">           1560 :   dbisector[1](0,0)= 1.0/bmod - ubisector[0]*ubisector[0]/bmod3;</span></span>
+<span id="L314"><span class="lineNum">     314</span> <span class="tlaGNC">           1560 :   dbisector[1](0,1)= -ubisector[0]*ubisector[1]/bmod3;</span></span>
+<span id="L315"><span class="lineNum">     315</span> <span class="tlaGNC">           1560 :   dbisector[1](0,2)= -ubisector[0]*ubisector[2]/bmod3;</span></span>
+<span id="L316"><span class="lineNum">     316</span> <span class="tlaGNC">           1560 :   dbisector[1](1,0)= -ubisector[1]*ubisector[0]/bmod3;</span></span>
+<span id="L317"><span class="lineNum">     317</span> <span class="tlaGNC">           1560 :   dbisector[1](1,1)= 1.0/bmod - ubisector[1]*ubisector[1]/bmod3;</span></span>
+<span id="L318"><span class="lineNum">     318</span> <span class="tlaGNC">           1560 :   dbisector[1](1,2)= -ubisector[1]*ubisector[2]/bmod3;</span></span>
+<span id="L319"><span class="lineNum">     319</span> <span class="tlaGNC">           1560 :   dbisector[1](2,0)= -ubisector[2]*ubisector[0]/bmod3;</span></span>
+<span id="L320"><span class="lineNum">     320</span> <span class="tlaGNC">           1560 :   dbisector[1](2,1)= -ubisector[2]*ubisector[1]/bmod3;</span></span>
+<span id="L321"><span class="lineNum">     321</span> <span class="tlaGNC">           1560 :   dbisector[1](2,2)=1.0/bmod - ubisector[2]*ubisector[2]/bmod3;</span></span>
+<span id="L322"><span class="lineNum">     322</span>                 : </span>
+<span id="L323"><span class="lineNum">     323</span> <span class="tlaGNC">           1560 :   dbisector[2](0,0)=1.0/bmod - ubisector[0]*ubisector[0]/bmod3;</span></span>
+<span id="L324"><span class="lineNum">     324</span> <span class="tlaGNC">           1560 :   dbisector[2](0,1)= -ubisector[0]*ubisector[1]/bmod3;</span></span>
+<span id="L325"><span class="lineNum">     325</span> <span class="tlaGNC">           1560 :   dbisector[2](0,2)= -ubisector[0]*ubisector[2]/bmod3;</span></span>
+<span id="L326"><span class="lineNum">     326</span> <span class="tlaGNC">           1560 :   dbisector[2](1,0)= -ubisector[1]*ubisector[0]/bmod3;</span></span>
+<span id="L327"><span class="lineNum">     327</span> <span class="tlaGNC">           1560 :   dbisector[2](1,1)=1.0/bmod - ubisector[1]*ubisector[1]/bmod3;</span></span>
+<span id="L328"><span class="lineNum">     328</span> <span class="tlaGNC">           1560 :   dbisector[2](1,2)= -ubisector[1]*ubisector[2]/bmod3;</span></span>
+<span id="L329"><span class="lineNum">     329</span> <span class="tlaGNC">           1560 :   dbisector[2](2,0)= -ubisector[2]*ubisector[0]/bmod3;</span></span>
+<span id="L330"><span class="lineNum">     330</span> <span class="tlaGNC">           1560 :   dbisector[2](2,1)= -ubisector[2]*ubisector[1]/bmod3;</span></span>
+<span id="L331"><span class="lineNum">     331</span> <span class="tlaGNC">           1560 :   dbisector[2](2,2)=1.0/bmod - ubisector[2]*ubisector[2]/bmod3;</span></span>
+<span id="L332"><span class="lineNum">     332</span>                 : </span>
+<span id="L333"><span class="lineNum">     333</span> <span class="tlaGNC">           1560 :   std::vector&lt;Tensor&gt; dtruep(3);</span></span>
+<span id="L334"><span class="lineNum">     334</span> <span class="tlaGNC">           4680 :   dtruep[0].setCol( 0, ( crossProduct( dcross[0].getCol(0), bisector ) + crossProduct( cross, dbisector[0].getCol(0) ) ) );</span></span>
+<span id="L335"><span class="lineNum">     335</span> <span class="tlaGNC">           4680 :   dtruep[0].setCol( 1, ( crossProduct( dcross[0].getCol(1), bisector ) + crossProduct( cross, dbisector[0].getCol(1) ) ) );</span></span>
+<span id="L336"><span class="lineNum">     336</span> <span class="tlaGNC">           4680 :   dtruep[0].setCol( 2, ( crossProduct( dcross[0].getCol(2), bisector ) + crossProduct( cross, dbisector[0].getCol(2) ) ) );</span></span>
+<span id="L337"><span class="lineNum">     337</span>                 : </span>
+<span id="L338"><span class="lineNum">     338</span> <span class="tlaGNC">           4680 :   dtruep[1].setCol( 0, ( crossProduct( dcross[1].getCol(0), bisector ) + crossProduct( cross, dbisector[1].getCol(0) ) ) );</span></span>
+<span id="L339"><span class="lineNum">     339</span> <span class="tlaGNC">           4680 :   dtruep[1].setCol( 1, ( crossProduct( dcross[1].getCol(1), bisector ) + crossProduct( cross, dbisector[1].getCol(1) ) ) );</span></span>
+<span id="L340"><span class="lineNum">     340</span> <span class="tlaGNC">           4680 :   dtruep[1].setCol( 2, ( crossProduct( dcross[1].getCol(2), bisector ) + crossProduct( cross, dbisector[1].getCol(2) ) ) );</span></span>
+<span id="L341"><span class="lineNum">     341</span>                 : </span>
+<span id="L342"><span class="lineNum">     342</span> <span class="tlaGNC">           4680 :   dtruep[2].setCol( 0, ( crossProduct( dcross[2].getCol(0), bisector ) + crossProduct( cross, dbisector[2].getCol(0) ) ) );</span></span>
+<span id="L343"><span class="lineNum">     343</span> <span class="tlaGNC">           4680 :   dtruep[2].setCol( 1, ( crossProduct( dcross[2].getCol(1), bisector ) + crossProduct( cross, dbisector[2].getCol(1) ) ) );</span></span>
+<span id="L344"><span class="lineNum">     344</span> <span class="tlaGNC">           3120 :   dtruep[2].setCol( 2, ( crossProduct( dcross[2].getCol(2), bisector ) + crossProduct( cross, dbisector[2].getCol(2) ) ) );</span></span>
+<span id="L345"><span class="lineNum">     345</span>                 : </span>
+<span id="L346"><span class="lineNum">     346</span>                 :   // Now convert these to the derivatives of the true axis</span>
+<span id="L347"><span class="lineNum">     347</span> <span class="tlaGNC">           6240 :   for(unsigned i=0; i&lt;3; ++i) {</span></span>
+<span id="L348"><span class="lineNum">     348</span> <span class="tlaGNC">           9360 :     dbi[i] = cos(pi/4.0)*dbisector[i] + sin(pi/4.0)*dtruep[i];</span></span>
+<span id="L349"><span class="lineNum">     349</span> <span class="tlaGNC">           4680 :     dperp[i] = cos(pi/4.0)*dbisector[i] - sin(pi/4.0)*dtruep[i];</span></span>
+<span id="L350"><span class="lineNum">     350</span>                 :   }</span>
+<span id="L351"><span class="lineNum">     351</span>                 : </span>
+<span id="L352"><span class="lineNum">     352</span>                 :   // Ensure that all lengths are positive</span>
+<span id="L353"><span class="lineNum">     353</span> <span class="tlaGNC">           1560 :   if( len_bi&lt;0 ) {</span></span>
+<span id="L354"><span class="lineNum">     354</span> <a href="#L361" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     bi=-bi;</span></span>
+<span id="L355"><span class="lineNum">     355</span> <span class="tlaUNC">              0 :     len_bi=-len_bi;</span></span>
+<span id="L356"><span class="lineNum">     356</span> <span class="tlaUNC">              0 :     for(unsigned i=0; i&lt;3; ++i) {</span></span>
+<span id="L357"><span class="lineNum">     357</span> <span class="tlaUNC">              0 :       dbi[i]*=-1.0;</span></span>
+<span id="L358"><span class="lineNum">     358</span>                 :     }</span>
+<span id="L359"><span class="lineNum">     359</span>                 :   }</span>
+<span id="L360"><span class="lineNum">     360</span> <a href="#L367" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">        1560 :   if( len_cross&lt;0 ) {</span></span>
+<span id="L361"><span class="lineNum">     361</span> <a href="#L368" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     cross=-cross;</span></span>
+<span id="L362"><span class="lineNum">     362</span> <span class="tlaUNC">              0 :     len_cross=-len_cross;</span></span>
+<span id="L363"><span class="lineNum">     363</span> <span class="tlaUNC">              0 :     for(unsigned i=0; i&lt;3; ++i) {</span></span>
+<span id="L364"><span class="lineNum">     364</span> <span class="tlaUNC">              0 :       dcross[i]*=-1.0;</span></span>
+<span id="L365"><span class="lineNum">     365</span>                 :     }</span>
+<span id="L366"><span class="lineNum">     366</span>                 :   }</span>
+<span id="L367"><span class="lineNum">     367</span> <a href="#L374" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">        1560 :   if( len_perp&lt;0 ) {</span></span>
+<span id="L368"><span class="lineNum">     368</span> <a href="#L375" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     perp=-perp;</span></span>
+<span id="L369"><span class="lineNum">     369</span> <span class="tlaUNC">              0 :     len_perp=-len_perp;</span></span>
+<span id="L370"><span class="lineNum">     370</span> <span class="tlaUNC">              0 :     for(unsigned i=0; i&lt;3; ++i) {</span></span>
+<span id="L371"><span class="lineNum">     371</span> <span class="tlaUNC">              0 :       dperp[i]*=-1.0;</span></span>
+<span id="L372"><span class="lineNum">     372</span>                 :     }</span>
+<span id="L373"><span class="lineNum">     373</span>                 :   }</span>
+<span id="L374"><span class="lineNum">     374</span> <a href="#L379" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">        1560 :   if( len_bi&lt;=0 || len_cross&lt;=0 || len_bi&lt;=0 ) {</span></span>
+<span id="L375"><span class="lineNum">     375</span> <a href="#L397" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     plumed_merror(&quot;Invalid box coordinates&quot;);</span></span>
+<span id="L376"><span class="lineNum">     376</span>                 :   }</span>
+<span id="L377"><span class="lineNum">     377</span>                 : </span>
+<span id="L378"><span class="lineNum">     378</span>                 :   // Now derivatives of lengths</span>
+<span id="L379"><span class="lineNum">     379</span> <a href="#L402" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">        1560 :   Tensor dd3( Tensor::identity() );</span></span>
+<span id="L380"><span class="lineNum">     380</span> <span class="tlaGNC">           1560 :   Vector ddb2=d1;</span></span>
+<span id="L381"><span class="lineNum">     381</span> <span class="tlaGNC">           1560 :   if( lbi==2 ) {</span></span>
+<span id="L382"><span class="lineNum">     382</span> <span class="tlaGNC">           1560 :     ddb2=d2;</span></span>
+<span id="L383"><span class="lineNum">     383</span>                 :   }</span>
+<span id="L384"><span class="lineNum">     384</span>                 :   dlbi[1].zero();</span>
+<span id="L385"><span class="lineNum">     385</span>                 :   dlbi[2].zero();</span>
+<span id="L386"><span class="lineNum">     386</span>                 :   dlbi[3].zero();</span>
+<span id="L387"><span class="lineNum">     387</span> <span class="tlaGNC">           1560 :   dlbi[0] = matmul(ddb2,dbi[0]) - matmul(bi,dd3);</span></span>
+<span id="L388"><span class="lineNum">     388</span> <span class="tlaGNC">           1560 :   dlbi[lbi] = matmul(ddb2,dbi[lbi]) + matmul(bi,dd3);  // Derivative wrt d1</span></span>
+<span id="L389"><span class="lineNum">     389</span>                 : </span>
+<span id="L390"><span class="lineNum">     390</span> <span class="tlaGNC">           1560 :   dlcross[0] = matmul(d3,dcross[0]) - matmul(cross,dd3);</span></span>
+<span id="L391"><span class="lineNum">     391</span> <span class="tlaGNC">           1560 :   dlcross[1] = matmul(d3,dcross[1]);</span></span>
+<span id="L392"><span class="lineNum">     392</span> <span class="tlaGNC">           1560 :   dlcross[2] = matmul(d3,dcross[2]);</span></span>
+<span id="L393"><span class="lineNum">     393</span> <span class="tlaGNC">           1560 :   dlcross[3] = matmul(cross,dd3);</span></span>
+<span id="L394"><span class="lineNum">     394</span>                 : </span>
+<span id="L395"><span class="lineNum">     395</span> <span class="tlaGNC">           1560 :   ddb2=d1;</span></span>
+<span id="L396"><span class="lineNum">     396</span> <span class="tlaGNC">           1560 :   if( lpi==2 ) {</span></span>
+<span id="L397"><span class="lineNum">     397</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     ddb2=d2;</span></span>
+<span id="L398"><span class="lineNum">     398</span>                 :   }</span>
+<span id="L399"><span class="lineNum">     399</span>                 :   dlperp[1].zero();</span>
+<span id="L400"><span class="lineNum">     400</span>                 :   dlperp[2].zero();</span>
+<span id="L401"><span class="lineNum">     401</span>                 :   dlperp[3].zero();</span>
+<span id="L402"><span class="lineNum">     402</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">        1560 :   dlperp[0] = matmul(ddb2,dperp[0]) - matmul( perp, dd3 );</span></span>
+<span id="L403"><span class="lineNum">     403</span> <span class="tlaGNC">           1560 :   dlperp[lpi] = matmul(ddb2,dperp[lpi]) + matmul(perp, dd3);</span></span>
+<span id="L404"><span class="lineNum">     404</span>                 : </span>
+<span id="L405"><span class="lineNum">     405</span>                 :   // Need to calculate the jacobian</span>
+<span id="L406"><span class="lineNum">     406</span>                 :   Tensor jacob;</span>
+<span id="L407"><span class="lineNum">     407</span> <span class="tlaGNC">           1560 :   jacob(0,0)=bi[0];</span></span>
+<span id="L408"><span class="lineNum">     408</span> <span class="tlaGNC">           1560 :   jacob(1,0)=bi[1];</span></span>
+<span id="L409"><span class="lineNum">     409</span> <span class="tlaGNC">           1560 :   jacob(2,0)=bi[2];</span></span>
+<span id="L410"><span class="lineNum">     410</span> <span class="tlaGNC">           1560 :   jacob(0,1)=cross[0];</span></span>
+<span id="L411"><span class="lineNum">     411</span> <span class="tlaGNC">           1560 :   jacob(1,1)=cross[1];</span></span>
+<span id="L412"><span class="lineNum">     412</span> <span class="tlaGNC">           1560 :   jacob(2,1)=cross[2];</span></span>
+<span id="L413"><span class="lineNum">     413</span> <span class="tlaGNC">           1560 :   jacob(0,2)=perp[0];</span></span>
+<span id="L414"><span class="lineNum">     414</span> <span class="tlaGNC">           1560 :   jacob(1,2)=perp[1];</span></span>
+<span id="L415"><span class="lineNum">     415</span> <span class="tlaGNC">           1560 :   jacob(2,2)=perp[2];</span></span>
+<span id="L416"><span class="lineNum">     416</span> <span class="tlaGNC">           1560 :   jacob_det = fabs( jacob.determinant() );</span></span>
+<span id="L417"><span class="lineNum">     417</span> <span class="tlaGNC">           1560 : }</span></span>
+<span id="L418"><span class="lineNum">     418</span>                 : </span>
+<span id="L419"><span class="lineNum">     419</span> <span class="tlaGNC">           1560 : void VolumeTetrapore::calculateNumberInside( const VolumeInput&amp; input,</span></span>
+<span id="L420"><span class="lineNum">     420</span>                 :     const VolumeTetrapore&amp; actioninput,</span>
+<span id="L421"><span class="lineNum">     421</span>                 :     VolumeOutput&amp; output ) {</span>
+<span id="L422"><span class="lineNum">     422</span>                 :   // Calculate distance of atom from origin of new coordinate frame</span>
+<span id="L423"><span class="lineNum">     423</span> <span class="tlaGNC">           1560 :   Vector datom=input.pbc.distance(</span></span>
+<span id="L424"><span class="lineNum">     424</span> <span class="tlaGNC">           1560 :                  Vector(input.refpos[0][0],input.refpos[0][1],input.refpos[0][2]),</span></span>
+<span id="L425"><span class="lineNum">     425</span> <span class="tlaGNC">           1560 :                  Vector(input.cpos[0],input.cpos[1],input.cpos[2]) );</span></span>
+<span id="L426"><span class="lineNum">     426</span>                 :   double ucontr, uder, vcontr, vder, wcontr, wder;</span>
+<span id="L427"><span class="lineNum">     427</span>                 : </span>
+<span id="L428"><span class="lineNum">     428</span>                 :   // Calculate contribution from integral along bi</span>
+<span id="L429"><span class="lineNum">     429</span>                 :   // Setup the histogram bead</span>
+<span id="L430"><span class="lineNum">     430</span> <span class="tlaGNC">           1560 :   HistogramBead bead( actioninput.kerneltype,</span></span>
+<span id="L431"><span class="lineNum">     431</span> <span class="tlaGNC">           1560 :                       0, actioninput.len_bi, actioninput.sigma );</span></span>
+<span id="L432"><span class="lineNum">     432</span>                 :   double upos=dotProduct( datom, actioninput.bi );</span>
+<span id="L433"><span class="lineNum">     433</span> <span class="tlaGNC">           1560 :   ucontr=bead.calculate( upos, uder );</span></span>
+<span id="L434"><span class="lineNum">     434</span> <span class="tlaGNC">           1560 :   double udlen=bead.uboundDerivative( upos );</span></span>
+<span id="L435"><span class="lineNum">     435</span> <span class="tlaGNC">           1560 :   double uder2 = bead.lboundDerivative( upos ) - udlen;</span></span>
+<span id="L436"><span class="lineNum">     436</span>                 : </span>
+<span id="L437"><span class="lineNum">     437</span>                 :   // Calculate contribution from integral along cross</span>
+<span id="L438"><span class="lineNum">     438</span> <span class="tlaGNC">           1560 :   bead.set( 0, actioninput.len_cross, actioninput.sigma );</span></span>
+<span id="L439"><span class="lineNum">     439</span>                 :   double vpos=dotProduct( datom, actioninput.cross );</span>
+<span id="L440"><span class="lineNum">     440</span> <span class="tlaGNC">           1560 :   vcontr=bead.calculate( vpos, vder );</span></span>
+<span id="L441"><span class="lineNum">     441</span> <span class="tlaGNC">           1560 :   double vdlen=bead.uboundDerivative( vpos );</span></span>
+<span id="L442"><span class="lineNum">     442</span> <span class="tlaGNC">           1560 :   double vder2 = bead.lboundDerivative( vpos ) - vdlen;</span></span>
+<span id="L443"><span class="lineNum">     443</span>                 : </span>
+<span id="L444"><span class="lineNum">     444</span>                 :   // Calculate contribution from integral along perp</span>
+<span id="L445"><span class="lineNum">     445</span> <span class="tlaGNC">           1560 :   bead.set( 0, actioninput.len_perp, actioninput.sigma );</span></span>
+<span id="L446"><span class="lineNum">     446</span>                 :   double wpos=dotProduct( datom, actioninput.perp );</span>
+<span id="L447"><span class="lineNum">     447</span> <span class="tlaGNC">           1560 :   wcontr=bead.calculate( wpos, wder );</span></span>
+<span id="L448"><span class="lineNum">     448</span> <span class="tlaGNC">           1560 :   double wdlen=bead.uboundDerivative( wpos );</span></span>
+<span id="L449"><span class="lineNum">     449</span> <span class="tlaGNC">           1560 :   double wder2 = bead.lboundDerivative( wpos ) - wdlen;</span></span>
+<span id="L450"><span class="lineNum">     450</span>                 : </span>
+<span id="L451"><span class="lineNum">     451</span>                 :   Vector dfd;</span>
+<span id="L452"><span class="lineNum">     452</span> <span class="tlaGNC">           1560 :   dfd[0]=uder*vcontr*wcontr;</span></span>
+<span id="L453"><span class="lineNum">     453</span> <span class="tlaGNC">           1560 :   dfd[1]=ucontr*vder*wcontr;</span></span>
+<span id="L454"><span class="lineNum">     454</span> <span class="tlaGNC">           1560 :   dfd[2]=ucontr*vcontr*wder;</span></span>
+<span id="L455"><span class="lineNum">     455</span> <span class="tlaGNC">           1560 :   output.derivatives[0] = (dfd[0]*actioninput.bi[0]+dfd[1]*actioninput.cross[0]+dfd[2]*actioninput.perp[0]);</span></span>
+<span id="L456"><span class="lineNum">     456</span> <span class="tlaGNC">           1560 :   output.derivatives[1] = (dfd[0]*actioninput.bi[1]+dfd[1]*actioninput.cross[1]+dfd[2]*actioninput.perp[1]);</span></span>
+<span id="L457"><span class="lineNum">     457</span> <span class="tlaGNC">           1560 :   output.derivatives[2] = (dfd[0]*actioninput.bi[2]+dfd[1]*actioninput.cross[2]+dfd[2]*actioninput.perp[2]);</span></span>
+<span id="L458"><span class="lineNum">     458</span> <span class="tlaGNC">           1560 :   output.values[0] = ucontr*vcontr*wcontr*actioninput.jacob_det;</span></span>
+<span id="L459"><span class="lineNum">     459</span>                 : </span>
+<span id="L460"><span class="lineNum">     460</span>                 :   // Add reference atom derivatives</span>
+<span id="L461"><span class="lineNum">     461</span> <span class="tlaGNC">           1560 :   dfd[0]=uder2*vcontr*wcontr;</span></span>
+<span id="L462"><span class="lineNum">     462</span> <span class="tlaGNC">           1560 :   dfd[1]=ucontr*vder2*wcontr;</span></span>
+<span id="L463"><span class="lineNum">     463</span> <span class="tlaGNC">           1560 :   dfd[2]=ucontr*vcontr*wder2;</span></span>
+<span id="L464"><span class="lineNum">     464</span>                 :   Vector dfld;</span>
+<span id="L465"><span class="lineNum">     465</span> <span class="tlaGNC">           1560 :   dfld[0]=udlen*vcontr*wcontr;</span></span>
+<span id="L466"><span class="lineNum">     466</span> <span class="tlaGNC">           1560 :   dfld[1]=ucontr*vdlen*wcontr;</span></span>
+<span id="L467"><span class="lineNum">     467</span> <span class="tlaGNC">           1560 :   dfld[2]=ucontr*vcontr*wdlen;</span></span>
+<span id="L468"><span class="lineNum">     468</span> <span class="tlaGNC">           1560 :   output.refders[0] = dfd[0]*matmul(datom,actioninput.dbi[0])</span></span>
+<span id="L469"><span class="lineNum">     469</span> <span class="tlaGNC">           1560 :                       + dfd[1]*matmul(datom,actioninput.dcross[0])</span></span>
+<span id="L470"><span class="lineNum">     470</span> <span class="tlaGNC">           1560 :                       + dfd[2]*matmul(datom,actioninput.dperp[0])</span></span>
+<span id="L471"><span class="lineNum">     471</span>                 :                       + dfld[0]*actioninput.dlbi[0]</span>
+<span id="L472"><span class="lineNum">     472</span>                 :                       + dfld[1]*actioninput.dlcross[0]</span>
+<span id="L473"><span class="lineNum">     473</span>                 :                       + dfld[2]*actioninput.dlperp[0]</span>
+<span id="L474"><span class="lineNum">     474</span> <span class="tlaGNC">           1560 :                       - Vector(output.derivatives[0],output.derivatives[1],output.derivatives[2]);</span></span>
+<span id="L475"><span class="lineNum">     475</span> <span class="tlaGNC">           1560 :   output.refders[1] = dfd[0]*matmul(datom,actioninput.dbi[1])</span></span>
+<span id="L476"><span class="lineNum">     476</span> <span class="tlaGNC">           1560 :                       + dfd[1]*matmul(datom,actioninput.dcross[1])</span></span>
+<span id="L477"><span class="lineNum">     477</span> <span class="tlaGNC">           1560 :                       + dfd[2]*matmul(datom,actioninput.dperp[1])</span></span>
+<span id="L478"><span class="lineNum">     478</span>                 :                       + dfld[0]*actioninput.dlbi[1]</span>
+<span id="L479"><span class="lineNum">     479</span>                 :                       + dfld[1]*actioninput.dlcross[1]</span>
+<span id="L480"><span class="lineNum">     480</span>                 :                       + dfld[2]*actioninput.dlperp[1];</span>
+<span id="L481"><span class="lineNum">     481</span> <span class="tlaGNC">           1560 :   output.refders[2] = dfd[0]*matmul(datom,actioninput.dbi[2])</span></span>
+<span id="L482"><span class="lineNum">     482</span> <span class="tlaGNC">           1560 :                       + dfd[1]*matmul(datom,actioninput.dcross[2])</span></span>
+<span id="L483"><span class="lineNum">     483</span> <span class="tlaGNC">           1560 :                       + dfd[2]*matmul(datom,actioninput.dperp[2])</span></span>
+<span id="L484"><span class="lineNum">     484</span>                 :                       + dfld[0]*actioninput.dlbi[2]</span>
+<span id="L485"><span class="lineNum">     485</span>                 :                       + dfld[1]*actioninput.dlcross[2]</span>
+<span id="L486"><span class="lineNum">     486</span>                 :                       + dfld[2]*actioninput.dlperp[2];</span>
+<span id="L487"><span class="lineNum">     487</span>                 :   output.refders[3] = dfld[0]*actioninput.dlbi[3]</span>
+<span id="L488"><span class="lineNum">     488</span>                 :                       + dfld[1]*actioninput.dlcross[3]</span>
+<span id="L489"><span class="lineNum">     489</span>                 :                       + dfld[2]*actioninput.dlperp[3];</span>
+<span id="L490"><span class="lineNum">     490</span>                 : </span>
+<span id="L491"><span class="lineNum">     491</span>                 :   Tensor vir;</span>
+<span id="L492"><span class="lineNum">     492</span> <span class="tlaGNC">           1560 :   vir=-Tensor( Vector(input.cpos[0],input.cpos[1],input.cpos[2]),</span></span>
+<span id="L493"><span class="lineNum">     493</span> <span class="tlaGNC">           1560 :                Vector(output.derivatives[0],output.derivatives[1],output.derivatives[2]) );</span></span>
+<span id="L494"><span class="lineNum">     494</span> <span class="tlaGNC">           7800 :   for(unsigned i=0; i&lt;4; ++i) {</span></span>
+<span id="L495"><span class="lineNum">     495</span> <span class="tlaGNC">           6240 :     vir -= Tensor( Vector(input.refpos[i][0],input.refpos[i][1],input.refpos[i][2]),</span></span>
+<span id="L496"><span class="lineNum">     496</span> <span class="tlaGNC">          12480 :                    Vector(output.refders[i][0],output.refders[i][1],output.refders[i][2]) );</span></span>
+<span id="L497"><span class="lineNum">     497</span>                 :   }</span>
+<span id="L498"><span class="lineNum">     498</span> <span class="tlaGNC">           1560 :   output.virial.set( 0, vir );</span></span>
+<span id="L499"><span class="lineNum">     499</span> <span class="tlaGNC">           1560 : }</span></span>
+<span id="L500"><span class="lineNum">     500</span>                 : </span>
+<span id="L501"><span class="lineNum">     501</span>                 : }</span>
+<span id="L502"><span class="lineNum">     502</span>                 : }</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

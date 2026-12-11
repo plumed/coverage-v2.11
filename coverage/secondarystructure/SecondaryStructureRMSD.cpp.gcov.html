@@ -1,0 +1,246 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - secondarystructure/SecondaryStructureRMSD.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory secondarystructure">secondarystructure</a> - SecondaryStructureRMSD.cpp<span style="font-size: 80%;"> (source / <a href="SecondaryStructureRMSD.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">95.2&nbsp;%</td>
+            <td class="headerCovTableEntry">21</td>
+            <td class="headerCovTableEntry"><a href="#L128" title="goto first Hit line">20</a></td>
+            <td class="headerCovTableEntry"><a href="#L130" title="goto first Missed line">1</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">2</td>
+            <td class="headerCovTableEntry">2</td>
+            <td class="headerCovTableEntry"></td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2017-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #include &quot;SecondaryStructureRMSD.h&quot;</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #include &quot;core/ActionRegister.h&quot;</span>
+<span id="L24"><span class="lineNum">      24</span>                 : </span>
+<span id="L25"><span class="lineNum">      25</span>                 : //+PLUMEDOC MCOLVAR SECONDARY_STRUCTURE_RMSD</span>
+<span id="L26"><span class="lineNum">      26</span>                 : /*</span>
+<span id="L27"><span class="lineNum">      27</span>                 : Calculate the RMSD between segments of a protein and a reference structure of interest</span>
+<span id="L28"><span class="lineNum">      28</span>                 : </span>
+<span id="L29"><span class="lineNum">      29</span>                 : This action is used in the shortcuts [ALPHARMSD](ALPHARMSD.md), [ANTIBETARMSD](ANTIBETARMSD.md) and [PARABETARMSD](PARABETARMSD.md).  It calculates a</span>
+<span id="L30"><span class="lineNum">      30</span>                 : vector of [RMSD](RMSD.md) values between one or more reference configurations and the instantaneous</span>
+<span id="L31"><span class="lineNum">      31</span>                 : positions of various groups of atoms.  For example, in the following input we define a single reference</span>
+<span id="L32"><span class="lineNum">      32</span>                 : set of coordinates for 3 atoms.</span>
+<span id="L33"><span class="lineNum">      33</span>                 : </span>
+<span id="L34"><span class="lineNum">      34</span>                 : ```plumed</span>
+<span id="L35"><span class="lineNum">      35</span>                 : c1: SECONDARY_STRUCTURE_RMSD ...</span>
+<span id="L36"><span class="lineNum">      36</span>                 :     ATOMS=13-24</span>
+<span id="L37"><span class="lineNum">      37</span>                 :     STRUCTURE1=1,0,0,0,1,0,0,0,1</span>
+<span id="L38"><span class="lineNum">      38</span>                 :     SEGMENT1=0,1,2 SEGMENT2=3,4,5</span>
+<span id="L39"><span class="lineNum">      39</span>                 :     SEGMENT3=6,7,8 SEGMENT4=9,10,11</span>
+<span id="L40"><span class="lineNum">      40</span>                 :     TYPE=OPTIMAL</span>
+<span id="L41"><span class="lineNum">      41</span>                 : ...</span>
+<span id="L42"><span class="lineNum">      42</span>                 : PRINT ARG=c1 FILE=colvar</span>
+<span id="L43"><span class="lineNum">      43</span>                 : ```</span>
+<span id="L44"><span class="lineNum">      44</span>                 : </span>
+<span id="L45"><span class="lineNum">      45</span>                 : A four dimensional vector is then returned that contains the RMSD distances between the 4 sets of 3 atoms that were specified using the `SEGMENT` keywords</span>
+<span id="L46"><span class="lineNum">      46</span>                 : and the reference coordinates.  Notice that you can use multiple instances of the `STRUCTURE` keyword.  In general the number of vectors output</span>
+<span id="L47"><span class="lineNum">      47</span>                 : is equal to the number of times the `STRUCTURE` keyword is used: if there is more than one, the vectors are the components `struct-1`, `struct-2`, ...</span>
+<span id="L48"><span class="lineNum">      48</span>                 : Further note that the indices specified to the SEGMENT keywords give the indices in the list</span>
+<span id="L49"><span class="lineNum">      49</span>                 : of atoms specified by the ATOMS keyword.  `SEGMENT1=0,1,2` in the above input is measuring the distance between the instantaneous positions of atoms 13, 14 and 15</span>
+<span id="L50"><span class="lineNum">      50</span>                 : and the reference structure. All the segments must contain the same number of atoms, which must be between 2 and 30.</span>
+<span id="L51"><span class="lineNum">      51</span>                 : The coordinates in STRUCTURE are in Angstrom. TYPE selects the alignment that is used to compute the [RMSD](RMSD.md): OPTIMAL, OPTIMAL-FAST or SIMPLE.</span>
+<span id="L52"><span class="lineNum">      52</span>                 : </span>
+<span id="L53"><span class="lineNum">      53</span>                 : ## Periodic boundary conditions</span>
+<span id="L54"><span class="lineNum">      54</span>                 : </span>
+<span id="L55"><span class="lineNum">      55</span>                 : Unless the NOPBC flag is used, each segment is made whole before computing its distance from the reference: the atoms are taken in the order given</span>
+<span id="L56"><span class="lineNum">      56</span>                 : with SEGMENT, and each atom is moved to the periodic image that is closest to the previous one, as is done by [WHOLEMOLECULES](WHOLEMOLECULES.md).</span>
+<span id="L57"><span class="lineNum">      57</span>                 : </span>
+<span id="L58"><span class="lineNum">      58</span>                 : If the `ALIGN_STRANDS` flag is used the segments must contain 30 atoms, which are the two strands of a beta sheet of 15 atoms each</span>
+<span id="L59"><span class="lineNum">      59</span>                 : (the atoms N, CA, CB, C and O of three residues).  The two strands are made whole separately, as the last atom of the first strand</span>
+<span id="L60"><span class="lineNum">      60</span>                 : is not bonded to the first atom of the second strand. The second strand is then moved to the periodic image where its 7th atom</span>
+<span id="L61"><span class="lineNum">      61</span>                 : (the 22nd of the segment, which is the CA of its central residue) is closest to the 7th atom of the first strand. In other words the 22nd atom is moved to</span>
+<span id="L62"><span class="lineNum">      62</span>                 : </span>
+<span id="L63"><span class="lineNum">      63</span>                 : $$</span>
+<span id="L64"><span class="lineNum">      64</span>                 : \mathbf{x}_{22} = \mathbf{x}_7 + d_{\textrm{pbc}}( \mathbf{x}_{22} - \mathbf{x}_7 )</span>
+<span id="L65"><span class="lineNum">      65</span>                 : $$</span>
+<span id="L66"><span class="lineNum">      66</span>                 : </span>
+<span id="L67"><span class="lineNum">      67</span>                 : where $d_{\textrm{pbc}}$ is the distance evaluated with the minimum image convention, and the atoms from the 16th to the 30th are translated by the same vector.</span>
+<span id="L68"><span class="lineNum">      68</span>                 : This treatment is designed for making sure that the two strands of the [ANTIBETARMSD](ANTIBETARMSD.md) and [PARABETARMSD](PARABETARMSD.md)</span>
+<span id="L69"><span class="lineNum">      69</span>                 : sheets are not broken by the periodic boundaries.</span>
+<span id="L70"><span class="lineNum">      70</span>                 : </span>
+<span id="L71"><span class="lineNum">      71</span>                 : The periodic boundary conditions are not used at all if you use the NOPBC flag as shown below:</span>
+<span id="L72"><span class="lineNum">      72</span>                 : </span>
+<span id="L73"><span class="lineNum">      73</span>                 : ```plumed</span>
+<span id="L74"><span class="lineNum">      74</span>                 : c1: SECONDARY_STRUCTURE_RMSD ...</span>
+<span id="L75"><span class="lineNum">      75</span>                 :     ATOMS=13-24 NOPBC</span>
+<span id="L76"><span class="lineNum">      76</span>                 :     STRUCTURE1=1,0,0,0,1,0,0,0,1</span>
+<span id="L77"><span class="lineNum">      77</span>                 :     SEGMENT1=0,1,2 SEGMENT2=3,4,5</span>
+<span id="L78"><span class="lineNum">      78</span>                 :     SEGMENT3=6,7,8 SEGMENT4=9,10,11</span>
+<span id="L79"><span class="lineNum">      79</span>                 :     TYPE=SIMPLE</span>
+<span id="L80"><span class="lineNum">      80</span>                 : ...</span>
+<span id="L81"><span class="lineNum">      81</span>                 : PRINT ARG=c1 FILE=colvar</span>
+<span id="L82"><span class="lineNum">      82</span>                 : ```</span>
+<span id="L83"><span class="lineNum">      83</span>                 : </span>
+<span id="L84"><span class="lineNum">      84</span>                 : ## Working with beta sheet like structures</span>
+<span id="L85"><span class="lineNum">      85</span>                 : </span>
+<span id="L86"><span class="lineNum">      86</span>                 : As discussed in the documentation for [ANTIBETARMSD](ANTIBETARMSD.md) and [PARABETARMSD](PARABETARMSD.md) the STRANDS_CUTOFF keyword (1 nm by default) speeds up the calculation</span>
+<span id="L87"><span class="lineNum">      87</span>                 : dramatically.  The reason it gives such dramatic speed ups is illustrated by the example input, which is the one that these shortcuts used before</span>
+<span id="L88"><span class="lineNum">      88</span>                 : the number of segments was computed by a single action (the vectors below are still in the expanded input, and are computed if they are used):</span>
+<span id="L89"><span class="lineNum">      89</span>                 : </span>
+<span id="L90"><span class="lineNum">      90</span>                 : ```plumed</span>
+<span id="L91"><span class="lineNum">      91</span>                 : ab_cut_dists: DISTANCE ...</span>
+<span id="L92"><span class="lineNum">      92</span>                 :   ATOMS1=19,69 ATOMS2=19,79</span>
+<span id="L93"><span class="lineNum">      93</span>                 :   ATOMS3=19,89 ATOMS4=19,99</span>
+<span id="L94"><span class="lineNum">      94</span>                 :   ATOMS5=19,109</span>
+<span id="L95"><span class="lineNum">      95</span>                 : ...</span>
+<span id="L96"><span class="lineNum">      96</span>                 : ab_cut: CUSTOM ARG=ab_cut_dists FUNC=step(1-x) PERIODIC=NO</span>
+<span id="L97"><span class="lineNum">      97</span>                 : ab_rmsd: SECONDARY_STRUCTURE_RMSD ...</span>
+<span id="L98"><span class="lineNum">      98</span>                 :    TYPE=OPTIMAL ALIGN_STRANDS MASK=ab_cut</span>
+<span id="L99"><span class="lineNum">      99</span>                 :    ATOMS=7,9,11,15,16,17,19,21,25,26,27,29,31,35,36,37,39,41,45,46,47,49,51,55,56,57,59,61,65,66,67,69,71,75,76,77,79,81,85,86,87,89,91,95,96,97,99,101,105,106,107,109,111,115,116,117,119,121,125,126</span>
+<span id="L100"><span class="lineNum">     100</span>                 :    SEGMENT1=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39</span>
+<span id="L101"><span class="lineNum">     101</span>                 :    SEGMENT2=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44</span>
+<span id="L102"><span class="lineNum">     102</span>                 :    SEGMENT3=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49</span>
+<span id="L103"><span class="lineNum">     103</span>                 :    SEGMENT4=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54</span>
+<span id="L104"><span class="lineNum">     104</span>                 :    SEGMENT5=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59</span>
+<span id="L105"><span class="lineNum">     105</span>                 :    STRUCTURE1=2.263,-3.795,1.722,2.493,-2.426,2.263,3.847,-1.838,1.761,1.301,-1.517,1.921,0.852,-1.504,0.739,0.818,-0.738,2.917,-0.299,0.243,2.748,-1.421,-0.076,3.757,0.273,1.68,2.854,0.902,1.993,3.888,0.119,2.532,1.813,0.683,3.916,1.68,1.58,3.94,0.395,-0.394,5.011,1.63,-1.459,4.814,0.982,-2.962,3.559,-1.359,-2.439,2.526,-2.287,-1.189,3.006,-3.087,-2.081,1.231,-1.52,-1.524,1.324,-0.409,-2.326,0.037,-2.095,-1.858,-1.269,-1.554,-3.053,-2.199,-1.291,-0.869,-1.949,-2.512,-1.255,-2.07,-3.71,0.326,-2.363,-2.072,1.405,-2.992,-2.872,2.699,-2.129,-2.917,1.745,-4.399,-2.33,1.899,-4.545,-1.102</span>
+<span id="L106"><span class="lineNum">     106</span>                 : ...</span>
+<span id="L107"><span class="lineNum">     107</span>                 : ab_ltu: LESS_THAN ARG=ab_rmsd SWITCH={RATIONAL R_0=0.1 D_0=0.0 NN=8 MM=12 D_MAX=1.77828} MASK=ab_cut</span>
+<span id="L108"><span class="lineNum">     108</span>                 : ab_lt: CUSTOM ARG=ab_ltu,ab_cut FUNC=x*y PERIODIC=NO</span>
+<span id="L109"><span class="lineNum">     109</span>                 : ab: SUM ARG=ab_lt PERIODIC=NO</span>
+<span id="L110"><span class="lineNum">     110</span>                 : PRINT ARG=ab FILE=colvar</span>
+<span id="L111"><span class="lineNum">     111</span>                 : ```</span>
+<span id="L112"><span class="lineNum">     112</span>                 : </span>
+<span id="L113"><span class="lineNum">     113</span>                 : The input above illustrates the input that is used by the shortcut that computes the [ANTIBETARMSD](ANTIBETARMSD.md). You can see that the distances between the atoms on the two strands of the</span>
+<span id="L114"><span class="lineNum">     114</span>                 : beta sheet are computed in a [DISTANCE](DISTANCE.md) action before we computed the SECONDARY_STRUCTURE_RMSD values.  These distances are then transformed by a Heaviside function that is 1 if</span>
+<span id="L115"><span class="lineNum">     115</span>                 : the distance is less than 1 nm and zero otherwise.  This vector of ones and zeros is then fed into the SECONDARY_STRUCTURE_RMSD action as a mask.  By doing this we ensure that SECONDARY_STRUCTURE_RMSD</span>
+<span id="L116"><span class="lineNum">     116</span>                 : values are only computed for parts of the strand that are close together; the elements of the vector that are not computed are zero. This avoids performing unnecessarily expensive calculations and is also a reasonable thing to do as if the two strands are more than</span>
+<span id="L117"><span class="lineNum">     117</span>                 : 1 nm apart the residues in question are not at all similar to a beta sheet structure.</span>
+<span id="L118"><span class="lineNum">     118</span>                 : </span>
+<span id="L119"><span class="lineNum">     119</span>                 : */</span>
+<span id="L120"><span class="lineNum">     120</span>                 : //+ENDPLUMEDOC</span>
+<span id="L121"><span class="lineNum">     121</span>                 : </span>
+<span id="L122"><span class="lineNum">     122</span>                 : namespace PLMD {</span>
+<span id="L123"><span class="lineNum">     123</span>                 : namespace secondarystructure {</span>
+<span id="L124"><span class="lineNum">     124</span>                 : </span>
+<span id="L125"><span class="lineNum">     125</span>                 : typedef SecondaryStructureBase&lt;SecondaryStructureRMSDInput&gt; colv;</span>
+<span id="L126"><span class="lineNum">     126</span>                 : PLUMED_REGISTER_ACTION(colv,&quot;SECONDARY_STRUCTURE_RMSD&quot;)</span>
+<span id="L127"><span class="lineNum">     127</span>                 : </span>
+<span id="L128"><span class="lineNum">     128</span> <a href="#L133" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         298 : void SecondaryStructureRMSDInput::setReferenceStructure( const std::string&amp; type, double bondlength, std::vector&lt;Vector&gt;&amp; structure ) {</span></span>
+<span id="L129"><span class="lineNum">     129</span> <span class="tlaGNC">            298 :   if( !myrmsd.empty() &amp;&amp; structure.size()!=natoms ) {</span></span>
+<span id="L130"><span class="lineNum">     130</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     plumed_merror(&quot;input structures have a different number of atoms&quot;);</span></span>
+<span id="L131"><span class="lineNum">     131</span>                 :   }</span>
+<span id="L132"><span class="lineNum">     132</span>                 :   // RMSD::set puts the center of the reference in the origin</span>
+<span id="L133"><span class="lineNum">     133</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         298 :   std::vector&lt;double&gt; align( structure.size(), 1.0 ), displace( structure.size(), 1.0 );</span></span>
+<span id="L134"><span class="lineNum">     134</span> <span class="tlaGNC">            298 :   RMSD newrmsd;</span></span>
+<span id="L135"><span class="lineNum">     135</span> <span class="tlaGNC">            298 :   newrmsd.clear();</span></span>
+<span id="L136"><span class="lineNum">     136</span> <span class="tlaGNC">            298 :   newrmsd.set(align,displace,structure,type,true,true);</span></span>
+<span id="L137"><span class="lineNum">     137</span> <span class="tlaGNC">            298 :   myrmsd.push_back( newrmsd );</span></span>
+<span id="L138"><span class="lineNum">     138</span> <span class="tlaGNC">            298 :   nstructures=myrmsd.size();</span></span>
+<span id="L139"><span class="lineNum">     139</span> <span class="tlaGNC">            298 :   natoms=structure.size();</span></span>
+<span id="L140"><span class="lineNum">     140</span> <span class="tlaGNC">            596 : }</span></span>
+<span id="L141"><span class="lineNum">     141</span>                 : </span>
+<span id="L142"><span class="lineNum">     142</span> <span class="tlaGNC">         152567 : void SecondaryStructureRMSDInput::calculateDistance( unsigned n,</span></span>
+<span id="L143"><span class="lineNum">     143</span>                 :     bool noderiv,</span>
+<span id="L144"><span class="lineNum">     144</span>                 :     const SecondaryStructureRMSDInput&amp; actiondata,</span>
+<span id="L145"><span class="lineNum">     145</span>                 :     const View&lt;Vector&gt; pos,</span>
+<span id="L146"><span class="lineNum">     146</span>                 :     ColvarOutput&lt;double&gt;&amp; output ) {</span>
+<span id="L147"><span class="lineNum">     147</span>                 :   // The constructor enforces maxAtomsInSegment=30: six residues (one helix or</span>
+<span id="L148"><span class="lineNum">     148</span>                 :   // two three-residue beta strands) x five atoms (N, CA, CB, C, O). This 720-byte</span>
+<span id="L149"><span class="lineNum">     149</span>                 :   // stack buffer is private to each call and avoids heap allocation and TLS.</span>
+<span id="L150"><span class="lineNum">     150</span> <span class="tlaGNC">         152567 :   std::array&lt;Vector,maxAtomsInSegment&gt; myderivs;</span></span>
+<span id="L151"><span class="lineNum">     151</span> <span class="tlaGNC">         152567 :   output.values[n] = actiondata.myrmsd[n].calculate(</span></span>
+<span id="L152"><span class="lineNum">     152</span> <span class="tlaGNC">         152567 :                        pos, View&lt;Vector&gt;(myderivs.data(),actiondata.natoms), false );</span></span>
+<span id="L153"><span class="lineNum">     153</span>                 : </span>
+<span id="L154"><span class="lineNum">     154</span> <span class="tlaGNC">         152567 :   if( noderiv ) {</span></span>
+<span id="L155"><span class="lineNum">     155</span> <span class="tlaGNC">          81964 :     return;</span></span>
+<span id="L156"><span class="lineNum">     156</span>                 :   }</span>
+<span id="L157"><span class="lineNum">     157</span> <span class="tlaGNC">          70603 :   Tensor v;</span></span>
+<span id="L158"><span class="lineNum">     158</span>                 :   v.zero();</span>
+<span id="L159"><span class="lineNum">     159</span> <span class="tlaGNC">        2158445 :   for(unsigned j=0; j&lt;pos.size(); ++j) {</span></span>
+<span id="L160"><span class="lineNum">     160</span>                 :     output.derivs[n][j] = myderivs[j];</span>
+<span id="L161"><span class="lineNum">     161</span> <span class="tlaGNC">        4175684 :     v -= Tensor( pos[j], myderivs[j] );</span></span>
+<span id="L162"><span class="lineNum">     162</span>                 :   }</span>
+<span id="L163"><span class="lineNum">     163</span> <span class="tlaGNC">          70603 :   output.virial.set( n, v );</span></span>
+<span id="L164"><span class="lineNum">     164</span>                 : }</span>
+<span id="L165"><span class="lineNum">     165</span>                 : </span>
+<span id="L166"><span class="lineNum">     166</span>                 : }</span>
+<span id="L167"><span class="lineNum">     167</span>                 : }</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

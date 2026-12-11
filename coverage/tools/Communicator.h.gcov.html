@@ -1,0 +1,448 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - tools/Communicator.h</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory tools">tools</a> - Communicator.h<span style="font-size: 80%;"> (source / <a href="Communicator.h.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">95.1&nbsp;%</td>
+            <td class="headerCovTableEntry">82</td>
+            <td class="headerCovTableEntry"><a href="#L88" title="goto first Hit line">78</a></td>
+            <td class="headerCovTableEntry"><a href="#L126" title="goto first Missed line">4</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">98.6&nbsp;%</td>
+            <td class="headerCovTableEntry">71</td>
+            <td class="headerCovTableEntry">70</td>
+            <td class="headerCovTableEntry">1</td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2011-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #ifndef __PLUMED_tools_Communicator_h</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #define __PLUMED_tools_Communicator_h</span>
+<span id="L24"><span class="lineNum">      24</span>                 : #if defined(__PLUMED_HAS_MPI) || defined(__PLUMED_MPIWRAP)</span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &quot;../mpiwrap/mpi-types.h&quot;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : #endif</span>
+<span id="L27"><span class="lineNum">      27</span>                 : #include &lt;cstdlib&gt;</span>
+<span id="L28"><span class="lineNum">      28</span>                 : #include &lt;functional&gt;</span>
+<span id="L29"><span class="lineNum">      29</span>                 : #include &quot;Exception.h&quot;</span>
+<span id="L30"><span class="lineNum">      30</span>                 : #include &quot;TypesafePtr.h&quot;</span>
+<span id="L31"><span class="lineNum">      31</span>                 : #include &lt;vector&gt;</span>
+<span id="L32"><span class="lineNum">      32</span>                 : #include &lt;string&gt;</span>
+<span id="L33"><span class="lineNum">      33</span>                 : #include &quot;Vector.h&quot;</span>
+<span id="L34"><span class="lineNum">      34</span>                 : #include &quot;Tensor.h&quot;</span>
+<span id="L35"><span class="lineNum">      35</span>                 : #include &quot;Matrix.h&quot;</span>
+<span id="L36"><span class="lineNum">      36</span>                 : </span>
+<span id="L37"><span class="lineNum">      37</span>                 : namespace PLMD {</span>
+<span id="L38"><span class="lineNum">      38</span>                 : </span>
+<span id="L39"><span class="lineNum">      39</span>                 : #if !defined(__PLUMED_HAS_MPI) &amp;&amp; !defined(__PLUMED_MPIWRAP)</span>
+<span id="L40"><span class="lineNum">      40</span>                 : /// Surrogate of MPI_Comm when MPI library is not available</span>
+<span id="L41"><span class="lineNum">      41</span>                 : class MPI_Comm {};</span>
+<span id="L42"><span class="lineNum">      42</span>                 : /// Surrogate of MPI_Datatype when MPI library is not available</span>
+<span id="L43"><span class="lineNum">      43</span>                 : class MPI_Datatype {};</span>
+<span id="L44"><span class="lineNum">      44</span>                 : /// Surrogate of MPI_Status when MPI library is not available</span>
+<span id="L45"><span class="lineNum">      45</span>                 : class MPI_Status {};</span>
+<span id="L46"><span class="lineNum">      46</span>                 : /// Surrogate of MPI_Request when MPI library is not available</span>
+<span id="L47"><span class="lineNum">      47</span>                 : class MPI_Request {};</span>
+<span id="L48"><span class="lineNum">      48</span>                 : #endif</span>
+<span id="L49"><span class="lineNum">      49</span>                 : </span>
+<span id="L50"><span class="lineNum">      50</span>                 : /// \ingroup TOOLBOX</span>
+<span id="L51"><span class="lineNum">      51</span>                 : /// Class containing wrappers to MPI.</span>
+<span id="L52"><span class="lineNum">      52</span>                 : /// All the MPI related stuff is relegated here.</span>
+<span id="L53"><span class="lineNum">      53</span>                 : class Communicator {</span>
+<span id="L54"><span class="lineNum">      54</span>                 : /// Communicator</span>
+<span id="L55"><span class="lineNum">      55</span>                 :   mutable MPI_Comm communicator{};</span>
+<span id="L56"><span class="lineNum">      56</span>                 : /// Whether communicator contains an actual native handle, rather than deferred SELF.</span>
+<span id="L57"><span class="lineNum">      57</span>                 :   mutable bool communicatorResolved=false;</span>
+<span id="L58"><span class="lineNum">      58</span>                 : /// Resolve default SELF after provider selection and MPI initialization.</span>
+<span id="L59"><span class="lineNum">      59</span>                 :   void resolveCommunicator()const;</span>
+<span id="L60"><span class="lineNum">      60</span>                 : /// True if this process holds the communicator only as a stand-in.</span>
+<span id="L61"><span class="lineNum">      61</span>                 : /// See setStandIn().</span>
+<span id="L62"><span class="lineNum">      62</span>                 :   bool standIn=false;</span>
+<span id="L63"><span class="lineNum">      63</span>                 : /// Optional owner policy, copied to derived communicators. Metadata queries remain allowed.</span>
+<span id="L64"><span class="lineNum">      64</span>                 :   std::function&lt;void()&gt; communicationCheck_;</span>
+<span id="L65"><span class="lineNum">      65</span>                 :   void checkCommunication()const;</span>
+<span id="L66"><span class="lineNum">      66</span>                 : /// In debug builds, raise an error if this communicator is a stand-in.</span>
+<span id="L67"><span class="lineNum">      67</span>                 :   void checkNotStandIn()const;</span>
+<span id="L68"><span class="lineNum">      68</span>                 : /// Function returning the MPI type.</span>
+<span id="L69"><span class="lineNum">      69</span>                 : /// You can use it to access to the MPI type of a C++ type, e.g.</span>
+<span id="L70"><span class="lineNum">      70</span>                 : /// `MPI_Datatype type=getMPIType&lt;double&gt;();`</span>
+<span id="L71"><span class="lineNum">      71</span>                 : /// Unsupported types have no specialization and fail at link time. In particular,</span>
+<span id="L72"><span class="lineNum">      72</span>                 : /// use unsigned long buffers rather than unsigned long long: the latter datatype</span>
+<span id="L73"><span class="lineNum">      73</span>                 : /// is optional in host thread-MPI implementations.</span>
+<span id="L74"><span class="lineNum">      74</span>                 :   template &lt;class T&gt;</span>
+<span id="L75"><span class="lineNum">      75</span>                 :   static MPI_Datatype getMPIType();</span>
+<span id="L76"><span class="lineNum">      76</span>                 : /// Structure defining a buffer for MPI.</span>
+<span id="L77"><span class="lineNum">      77</span>                 : /// It contains info on the pointed data and its type and size. It is useful to</span>
+<span id="L78"><span class="lineNum">      78</span>                 : /// allow wrapper of MPI functions where the triplet (buffer,type,size)</span>
+<span id="L79"><span class="lineNum">      79</span>                 : /// is grouped into a single object. It can be built starting from</span>
+<span id="L80"><span class="lineNum">      80</span>                 : /// different kinds of data. To implement compatibility of MPI wrappers</span>
+<span id="L81"><span class="lineNum">      81</span>                 : /// with e.g. vectors, add constructors here.</span>
+<span id="L82"><span class="lineNum">      82</span>                 :   struct Data {</span>
+<span id="L83"><span class="lineNum">      83</span>                 :     void*pointer;</span>
+<span id="L84"><span class="lineNum">      84</span>                 :     int size;</span>
+<span id="L85"><span class="lineNum">      85</span>                 :     int nbytes=0;</span>
+<span id="L86"><span class="lineNum">      86</span>                 :     MPI_Datatype type;</span>
+<span id="L87"><span class="lineNum">      87</span>                 : /// Init from pointer and size</span>
+<span id="L88"><span class="lineNum">      88</span> <a href="#L129" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">     3096676 :     template &lt;typename T&gt; Data(T*p,int s): pointer(p), size(s), nbytes(sizeof(T)), type(getMPIType&lt;T&gt;()) {}</span></span>
+<span id="L89"><span class="lineNum">      89</span>                 : /// Init from reference</span>
+<span id="L90"><span class="lineNum">      90</span> <span class="tlaGNC">        4419154 :     template &lt;typename T&gt; explicit Data(T&amp;p): pointer(&amp;p), size(1), nbytes(sizeof(T)), type(getMPIType&lt;T&gt;()) {}</span></span>
+<span id="L91"><span class="lineNum">      91</span>                 : /// Init from pointer to VectorGeneric</span>
+<span id="L92"><span class="lineNum">      92</span> <span class="tlaGNC">          11187 :     template &lt;typename T, unsigned n&gt; explicit Data(VectorTyped&lt;T,n&gt; *p,int s): pointer(p), size(n*s), nbytes(sizeof(T)), type(getMPIType&lt;T&gt;()) {}</span></span>
+<span id="L93"><span class="lineNum">      93</span>                 : /// Init from reference to VectorGeneric</span>
+<span id="L94"><span class="lineNum">      94</span>                 :     template &lt;typename T, unsigned n&gt; explicit Data(VectorTyped&lt;T,n&gt; &amp;p): pointer(&amp;p), size(n), nbytes(sizeof(T)), type(getMPIType&lt;T&gt;()) {}</span>
+<span id="L95"><span class="lineNum">      95</span>                 : /// Init from pointer to TensorTyped</span>
+<span id="L96"><span class="lineNum">      96</span> <span class="tlaGNC">             16 :     template &lt;typename T, unsigned n,unsigned m&gt; explicit Data(TensorTyped&lt;T,n,m&gt; *p,int s): pointer(p), size(n*m*s), nbytes(sizeof(T)), type(getMPIType&lt;T&gt;()) {}</span></span>
+<span id="L97"><span class="lineNum">      97</span>                 : /// Init from reference to TensorTyped</span>
+<span id="L98"><span class="lineNum">      98</span> <span class="tlaGNC">          27536 :     template &lt;typename T, unsigned n,unsigned m&gt; explicit Data(TensorTyped&lt;T,n,m&gt; &amp;p): pointer(&amp;p), size(n*m), nbytes(sizeof(T)), type(getMPIType&lt;T&gt;()) {}</span></span>
+<span id="L99"><span class="lineNum">      99</span>                 : /// Init from reference to std::vector</span>
+<span id="L100"><span class="lineNum">     100</span> <span class="tlaGNC">        2819956 :     template &lt;typename T&gt; explicit Data(std::vector&lt;T&gt;&amp;v) {</span></span>
+<span id="L101"><span class="lineNum">     101</span> <span class="tlaGNC">        2810096 :       Data d(v.data(),v.size());</span></span>
+<span id="L102"><span class="lineNum">     102</span> <span class="tlaGNC">        2821299 :       pointer=d.pointer;</span></span>
+<span id="L103"><span class="lineNum">     103</span> <span class="tlaGNC">        2821299 :       size=d.size;</span></span>
+<span id="L104"><span class="lineNum">     104</span> <span class="tlaGNC">        2821299 :       type=d.type;</span></span>
+<span id="L105"><span class="lineNum">     105</span> <span class="tlaGNC">        2819945 :     }</span></span>
+<span id="L106"><span class="lineNum">     106</span>                 : /// Init from reference to PLMD::Matrix</span>
+<span id="L107"><span class="lineNum">     107</span>                 :     template &lt;typename T&gt; explicit Data(Matrix&lt;T&gt;&amp;m ) {</span>
+<span id="L108"><span class="lineNum">     108</span>                 :       if(m.nrows()*m.ncols()&gt;0) {</span>
+<span id="L109"><span class="lineNum">     109</span>                 :         Data d(&amp;m(0,0),m.nrows()*m.ncols());</span>
+<span id="L110"><span class="lineNum">     110</span>                 :         pointer=d.pointer;</span>
+<span id="L111"><span class="lineNum">     111</span>                 :         size=d.size;</span>
+<span id="L112"><span class="lineNum">     112</span>                 :         type=d.type;</span>
+<span id="L113"><span class="lineNum">     113</span>                 :       } else {</span>
+<span id="L114"><span class="lineNum">     114</span>                 :         pointer=NULL;</span>
+<span id="L115"><span class="lineNum">     115</span>                 :         size=0;</span>
+<span id="L116"><span class="lineNum">     116</span>                 :       }</span>
+<span id="L117"><span class="lineNum">     117</span>                 :     }</span>
+<span id="L118"><span class="lineNum">     118</span>                 : /// Init from reference to std::string</span>
+<span id="L119"><span class="lineNum">     119</span> <span class="tlaGNC">            356 :     explicit Data(std::string&amp;s) {</span></span>
+<span id="L120"><span class="lineNum">     120</span> <span class="tlaGNC">            356 :       if(s.size()&gt;0) {</span></span>
+<span id="L121"><span class="lineNum">     121</span> <span class="tlaGNC">            356 :         Data d(&amp;s[0],s.size());</span></span>
+<span id="L122"><span class="lineNum">     122</span> <span class="tlaGNC">            356 :         pointer=d.pointer;</span></span>
+<span id="L123"><span class="lineNum">     123</span> <span class="tlaGNC">            356 :         size=d.size;</span></span>
+<span id="L124"><span class="lineNum">     124</span> <span class="tlaGNC">            356 :         type=d.type;</span></span>
+<span id="L125"><span class="lineNum">     125</span>                 :       } else {</span>
+<span id="L126"><span class="lineNum">     126</span> <a href="#L168" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :         pointer=NULL;</span></span>
+<span id="L127"><span class="lineNum">     127</span> <span class="tlaUNC">              0 :         size=0;</span></span>
+<span id="L128"><span class="lineNum">     128</span>                 :       }</span>
+<span id="L129"><span class="lineNum">     129</span> <a href="#L171" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         356 :     }</span></span>
+<span id="L130"><span class="lineNum">     130</span>                 :   };</span>
+<span id="L131"><span class="lineNum">     131</span>                 : /// Const version of Communicator::Data</span>
+<span id="L132"><span class="lineNum">     132</span>                 : /// See Communicator::Data documentation</span>
+<span id="L133"><span class="lineNum">     133</span>                 :   struct ConstData {</span>
+<span id="L134"><span class="lineNum">     134</span>                 :     const void*pointer;</span>
+<span id="L135"><span class="lineNum">     135</span>                 :     int size;</span>
+<span id="L136"><span class="lineNum">     136</span>                 :     int nbytes=0;</span>
+<span id="L137"><span class="lineNum">     137</span>                 :     MPI_Datatype type;</span>
+<span id="L138"><span class="lineNum">     138</span> <span class="tlaGNC">          16424 :     template &lt;typename T&gt; explicit ConstData(const T*p,int s): pointer(p), size(s), nbytes(sizeof(T)), type(getMPIType&lt;T&gt;()) {}</span></span>
+<span id="L139"><span class="lineNum">     139</span> <span class="tlaGNC">           8000 :     template &lt;typename T&gt; explicit ConstData(const T&amp;p): pointer(&amp;p), size(1), nbytes(sizeof(T)), type(getMPIType&lt;T&gt;()) {}</span></span>
+<span id="L140"><span class="lineNum">     140</span>                 :     template &lt;typename T,unsigned n&gt; explicit ConstData(const VectorTyped&lt;T,n&gt; *p,int s): pointer(p), size(n*s), nbytes(sizeof(T)), type(getMPIType&lt;T&gt;()) {}</span>
+<span id="L141"><span class="lineNum">     141</span>                 :     template &lt;typename T,unsigned n&gt; explicit ConstData(const VectorTyped&lt;T,n&gt; &amp;p): pointer(&amp;p), size(n), nbytes(sizeof(T)), type(getMPIType&lt;T&gt;()) {}</span>
+<span id="L142"><span class="lineNum">     142</span>                 :     template &lt;typename T, unsigned n,unsigned m&gt; explicit ConstData(const TensorTyped&lt;T,n,m&gt; *p,int s): pointer(p), size(n*m*s), nbytes(sizeof(T)), type(getMPIType&lt;T&gt;()) {}</span>
+<span id="L143"><span class="lineNum">     143</span>                 :     template &lt;typename T, unsigned n,unsigned m&gt; explicit ConstData(const TensorTyped&lt;T,n,m&gt; &amp;p): pointer(&amp;p), size(n*m), nbytes(sizeof(T)), type(getMPIType&lt;T&gt;()) {}</span>
+<span id="L144"><span class="lineNum">     144</span> <span class="tlaGNC">           5814 :     template &lt;typename T&gt; explicit ConstData(const std::vector&lt;T&gt;&amp;v) {</span></span>
+<span id="L145"><span class="lineNum">     145</span> <span class="tlaGNC">           5814 :       ConstData d(v.data(),v.size());</span></span>
+<span id="L146"><span class="lineNum">     146</span> <span class="tlaGNC">           5814 :       pointer=d.pointer;</span></span>
+<span id="L147"><span class="lineNum">     147</span> <span class="tlaGNC">           5814 :       size=d.size;</span></span>
+<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC">           5814 :       type=d.type;</span></span>
+<span id="L149"><span class="lineNum">     149</span> <span class="tlaGNC">           5814 :     }</span></span>
+<span id="L150"><span class="lineNum">     150</span>                 :     template &lt;typename T&gt; explicit ConstData(const Matrix&lt;T&gt;&amp;m ) {</span>
+<span id="L151"><span class="lineNum">     151</span>                 :       if(m.nrows()*m.ncols()&gt;0) {</span>
+<span id="L152"><span class="lineNum">     152</span>                 :         ConstData d(&amp;m(0,0),m.nrows()*m.ncols());</span>
+<span id="L153"><span class="lineNum">     153</span>                 :         pointer=d.pointer;</span>
+<span id="L154"><span class="lineNum">     154</span>                 :         size=d.size;</span>
+<span id="L155"><span class="lineNum">     155</span>                 :         type=d.type;</span>
+<span id="L156"><span class="lineNum">     156</span>                 :       } else {</span>
+<span id="L157"><span class="lineNum">     157</span>                 :         pointer=NULL;</span>
+<span id="L158"><span class="lineNum">     158</span>                 :         size=0;</span>
+<span id="L159"><span class="lineNum">     159</span>                 :       }</span>
+<span id="L160"><span class="lineNum">     160</span>                 :     }</span>
+<span id="L161"><span class="lineNum">     161</span> <span class="tlaGNC">            641 :     explicit ConstData(const std::string&amp;s) {</span></span>
+<span id="L162"><span class="lineNum">     162</span> <span class="tlaGNC">            641 :       if(s.size()&gt;0) {</span></span>
+<span id="L163"><span class="lineNum">     163</span> <span class="tlaGNC">            641 :         ConstData d(&amp;s[0],s.size());</span></span>
+<span id="L164"><span class="lineNum">     164</span> <span class="tlaGNC">            641 :         pointer=d.pointer;</span></span>
+<span id="L165"><span class="lineNum">     165</span> <span class="tlaGNC">            641 :         size=d.size;</span></span>
+<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">            641 :         type=d.type;</span></span>
+<span id="L167"><span class="lineNum">     167</span>                 :       } else {</span>
+<span id="L168"><span class="lineNum">     168</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :         pointer=NULL;</span></span>
+<span id="L169"><span class="lineNum">     169</span> <span class="tlaUNC">              0 :         size=0;</span></span>
+<span id="L170"><span class="lineNum">     170</span>                 :       }</span>
+<span id="L171"><span class="lineNum">     171</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         641 :     }</span></span>
+<span id="L172"><span class="lineNum">     172</span>                 :   };</span>
+<span id="L173"><span class="lineNum">     173</span>                 : public:</span>
+<span id="L174"><span class="lineNum">     174</span>                 :   ///Runtime acces to the __PLUMED_HAS_MPI definition</span>
+<span id="L175"><span class="lineNum">     175</span>                 :   static bool plumedHasMPI();</span>
+<span id="L176"><span class="lineNum">     176</span>                 : </span>
+<span id="L177"><span class="lineNum">     177</span>                 : /// Wrapper class for MPI_Status</span>
+<span id="L178"><span class="lineNum">     178</span>                 :   class Status {</span>
+<span id="L179"><span class="lineNum">     179</span>                 :     int Get_count(MPI_Datatype)const;</span>
+<span id="L180"><span class="lineNum">     180</span>                 :   public:</span>
+<span id="L181"><span class="lineNum">     181</span>                 :     MPI_Status s;</span>
+<span id="L182"><span class="lineNum">     182</span>                 :     template &lt;class T&gt;</span>
+<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">          13813 :     int Get_count()const {</span></span>
+<span id="L184"><span class="lineNum">     184</span> <span class="tlaGNC">          13813 :       return Get_count(getMPIType&lt;T&gt;());</span></span>
+<span id="L185"><span class="lineNum">     185</span>                 :     }</span>
+<span id="L186"><span class="lineNum">     186</span>                 :   };</span>
+<span id="L187"><span class="lineNum">     187</span>                 : /// Special status used when status should be ignored.</span>
+<span id="L188"><span class="lineNum">     188</span>                 : /// E.g. `Recv(a,0,1,Communicator::StatusIgnore);`</span>
+<span id="L189"><span class="lineNum">     189</span>                 : /// Notice that this is the default for Recv, so this is equivalent to</span>
+<span id="L190"><span class="lineNum">     190</span>                 : /// `Recv(a,0,1);`</span>
+<span id="L191"><span class="lineNum">     191</span>                 :   static Status StatusIgnore;</span>
+<span id="L192"><span class="lineNum">     192</span>                 : /// Wrapper class for MPI_Request</span>
+<span id="L193"><span class="lineNum">     193</span>                 :   class Request {</span>
+<span id="L194"><span class="lineNum">     194</span>                 :   public:</span>
+<span id="L195"><span class="lineNum">     195</span>                 :     MPI_Request r;</span>
+<span id="L196"><span class="lineNum">     196</span>                 :     void wait(Status&amp;s=StatusIgnore);</span>
+<span id="L197"><span class="lineNum">     197</span>                 :   };</span>
+<span id="L198"><span class="lineNum">     198</span>                 : /// Set an owner policy checked before communication, including copied/split handles.</span>
+<span id="L199"><span class="lineNum">     199</span>                 : /// Native MPI calls made through Get_comm() are outside this policy.</span>
+<span id="L200"><span class="lineNum">     200</span>                 :   void setCommunicationCheck(std::function&lt;void()&gt; check);</span>
+<span id="L201"><span class="lineNum">     201</span>                 : /// Default constructor</span>
+<span id="L202"><span class="lineNum">     202</span>                 :   Communicator();</span>
+<span id="L203"><span class="lineNum">     203</span>                 : /// Copy constructor.</span>
+<span id="L204"><span class="lineNum">     204</span>                 : /// It effectively &quot;clones&quot; the communicator, providing a new one acting on the same group</span>
+<span id="L205"><span class="lineNum">     205</span>                 :   Communicator(const Communicator&amp;);</span>
+<span id="L206"><span class="lineNum">     206</span>                 : /// Assignment operator.</span>
+<span id="L207"><span class="lineNum">     207</span>                 : /// It effectively &quot;clones&quot; the communicator, providing a new one acting on the same group</span>
+<span id="L208"><span class="lineNum">     208</span>                 :   Communicator&amp; operator=(const Communicator&amp;);</span>
+<span id="L209"><span class="lineNum">     209</span>                 : /// Destructor</span>
+<span id="L210"><span class="lineNum">     210</span>                 :   virtual ~Communicator();</span>
+<span id="L211"><span class="lineNum">     211</span>                 : /// Obtain the rank of the present process</span>
+<span id="L212"><span class="lineNum">     212</span>                 :   int Get_rank()const;</span>
+<span id="L213"><span class="lineNum">     213</span>                 : /// Obtain the number of processes</span>
+<span id="L214"><span class="lineNum">     214</span>                 :   int Get_size()const;</span>
+<span id="L215"><span class="lineNum">     215</span>                 : /// Set from a real MPI communicator.</span>
+<span id="L216"><span class="lineNum">     216</span>                 : /// \param comm MPI communicator</span>
+<span id="L217"><span class="lineNum">     217</span>                 :   void Set_comm(MPI_Comm comm);</span>
+<span id="L218"><span class="lineNum">     218</span>                 : /// Reference to MPI communicator</span>
+<span id="L219"><span class="lineNum">     219</span>                 :   MPI_Comm &amp; Get_comm();</span>
+<span id="L220"><span class="lineNum">     220</span>                 : /// Mark this communicator as a stand-in on this process.</span>
+<span id="L221"><span class="lineNum">     221</span>                 : /// A stand-in is a communicator that other processes were given but this</span>
+<span id="L222"><span class="lineNum">     222</span>                 : /// process was not, so it does not connect this process to the processes it</span>
+<span id="L223"><span class="lineNum">     223</span>                 : /// is meant to connect. This is the case of PLMD::Action::multi_sim_comm on</span>
+<span id="L224"><span class="lineNum">     224</span>                 : /// all the processes of a replica except the first one.</span>
+<span id="L225"><span class="lineNum">     225</span>                 : /// In debug builds, using a stand-in (asking its rank or size, or</span>
+<span id="L226"><span class="lineNum">     226</span>                 : /// communicating over it) raises an error. Set_comm() clears the mark.</span>
+<span id="L227"><span class="lineNum">     227</span>                 :   void setStandIn(bool s);</span>
+<span id="L228"><span class="lineNum">     228</span>                 : /// True if this communicator has been marked as a stand-in with setStandIn().</span>
+<span id="L229"><span class="lineNum">     229</span>                 :   bool isStandIn()const;</span>
+<span id="L230"><span class="lineNum">     230</span>                 : /// Set from a pointer to a real MPI communicator (C).</span>
+<span id="L231"><span class="lineNum">     231</span>                 : /// \param comm Pointer to a C MPI communicator</span>
+<span id="L232"><span class="lineNum">     232</span>                 :   void Set_comm(const TypesafePtr &amp; comm);</span>
+<span id="L233"><span class="lineNum">     233</span>                 : /// Set from a pointer to a real MPI communicator (FORTRAN).</span>
+<span id="L234"><span class="lineNum">     234</span>                 : /// \param comm Pointer to a FORTRAN MPI communicator (INTEGER)</span>
+<span id="L235"><span class="lineNum">     235</span>                 :   void Set_fcomm(const TypesafePtr &amp; comm);</span>
+<span id="L236"><span class="lineNum">     236</span>                 : /// Wrapper to MPI_Abort.</span>
+<span id="L237"><span class="lineNum">     237</span>                 : /// \param code Error code</span>
+<span id="L238"><span class="lineNum">     238</span>                 :   void Abort(int code);</span>
+<span id="L239"><span class="lineNum">     239</span>                 : /// Wrapper to MPI_Barrier</span>
+<span id="L240"><span class="lineNum">     240</span>                 :   void Barrier()const;</span>
+<span id="L241"><span class="lineNum">     241</span>                 : /// Tests if MPI library is initialized</span>
+<span id="L242"><span class="lineNum">     242</span>                 :   static bool initialized();</span>
+<span id="L243"><span class="lineNum">     243</span>                 : /// Tests if MPI library has been finalized (false without MPI)</span>
+<span id="L244"><span class="lineNum">     244</span>                 :   static bool finalized();</span>
+<span id="L245"><span class="lineNum">     245</span>                 : /// Wrapper for MPI_Allreduce with MPI_SUM (data struct)</span>
+<span id="L246"><span class="lineNum">     246</span>                 :   void Sum(const Data&amp;);</span>
+<span id="L247"><span class="lineNum">     247</span>                 : /// Wrapper for MPI_Allreduce with MPI_SUM (pointer)</span>
+<span id="L248"><span class="lineNum">     248</span> <span class="tlaGNC">         106424 :   template &lt;class T&gt; void Sum(T*buf,int count) {</span></span>
+<span id="L249"><span class="lineNum">     249</span> <span class="tlaGNC">         106424 :     Sum(Data(buf,count));</span></span>
+<span id="L250"><span class="lineNum">     250</span> <span class="tlaGNC">         106424 :   }</span></span>
+<span id="L251"><span class="lineNum">     251</span>                 : /// Wrapper for MPI_Allreduce with MPI_SUM (reference)</span>
+<span id="L252"><span class="lineNum">     252</span> <span class="tlaGNC">        4656176 :   template &lt;class T&gt; void Sum(T&amp;buf) {</span></span>
+<span id="L253"><span class="lineNum">     253</span> <span class="tlaGNC">        4656176 :     Sum(Data(buf));</span></span>
+<span id="L254"><span class="lineNum">     254</span> <span class="tlaGNC">        4656176 :   }</span></span>
+<span id="L255"><span class="lineNum">     255</span>                 : /// Wrapper for MPI_Allreduce with MPI_PROD (data struct)</span>
+<span id="L256"><span class="lineNum">     256</span>                 :   void Prod(const Data&amp;);</span>
+<span id="L257"><span class="lineNum">     257</span>                 : /// Wrapper for MPI_Allreduce with MPI_PROD (pointer)</span>
+<span id="L258"><span class="lineNum">     258</span>                 :   template &lt;class T&gt; void Prod(T*buf,int count) {</span>
+<span id="L259"><span class="lineNum">     259</span>                 :     Prod(Data(buf,count));</span>
+<span id="L260"><span class="lineNum">     260</span>                 :   }</span>
+<span id="L261"><span class="lineNum">     261</span>                 : /// Wrapper for MPI_Allreduce with MPI_PROD (reference)</span>
+<span id="L262"><span class="lineNum">     262</span>                 :   template &lt;class T&gt; void Prod(T&amp;buf) {</span>
+<span id="L263"><span class="lineNum">     263</span>                 :     Prod(Data(buf));</span>
+<span id="L264"><span class="lineNum">     264</span>                 :   }</span>
+<span id="L265"><span class="lineNum">     265</span>                 : /// Wrapper for MPI_Allreduce with MPI_MAX (data struct)</span>
+<span id="L266"><span class="lineNum">     266</span>                 :   void Max(const Data&amp;);</span>
+<span id="L267"><span class="lineNum">     267</span>                 : /// Wrapper for MPI_Allreduce with MPI_MAX (pointer)</span>
+<span id="L268"><span class="lineNum">     268</span> <span class="tlaGNC">             47 :   template &lt;class T&gt; void Max(T*buf,int count) {</span></span>
+<span id="L269"><span class="lineNum">     269</span> <span class="tlaGNC">             47 :     Max(Data(buf,count));</span></span>
+<span id="L270"><span class="lineNum">     270</span> <span class="tlaGNC">             47 :   }</span></span>
+<span id="L271"><span class="lineNum">     271</span>                 : /// Wrapper for MPI_Allreduce with MPI_MAX (reference)</span>
+<span id="L272"><span class="lineNum">     272</span> <span class="tlaGNC">          13436 :   template &lt;class T&gt; void Max(T&amp;buf) {</span></span>
+<span id="L273"><span class="lineNum">     273</span> <span class="tlaGNC">          13436 :     Max(Data(buf));</span></span>
+<span id="L274"><span class="lineNum">     274</span> <span class="tlaGNC">          13436 :   }</span></span>
+<span id="L275"><span class="lineNum">     275</span>                 : /// Wrapper for MPI_Allreduce with MPI_MIN (data struct)</span>
+<span id="L276"><span class="lineNum">     276</span>                 :   void Min(const Data&amp;);</span>
+<span id="L277"><span class="lineNum">     277</span>                 : /// Wrapper for MPI_Allreduce with MPI_MIN (pointer)</span>
+<span id="L278"><span class="lineNum">     278</span>                 :   template &lt;class T&gt; void Min(T*buf,int count) {</span>
+<span id="L279"><span class="lineNum">     279</span>                 :     Min(Data(buf,count));</span>
+<span id="L280"><span class="lineNum">     280</span>                 :   }</span>
+<span id="L281"><span class="lineNum">     281</span>                 : /// Wrapper for MPI_Allreduce with MPI_MIN (reference)</span>
+<span id="L282"><span class="lineNum">     282</span> <span class="tlaGNC">            247 :   template &lt;class T&gt; void Min(T&amp;buf) {</span></span>
+<span id="L283"><span class="lineNum">     283</span> <span class="tlaGNC">            247 :     Min(Data(buf));</span></span>
+<span id="L284"><span class="lineNum">     284</span> <span class="tlaGNC">            247 :   }</span></span>
+<span id="L285"><span class="lineNum">     285</span>                 : </span>
+<span id="L286"><span class="lineNum">     286</span>                 : /// Wrapper for MPI_Bcast (data struct)</span>
+<span id="L287"><span class="lineNum">     287</span>                 :   void Bcast(const Data&amp;,int);</span>
+<span id="L288"><span class="lineNum">     288</span>                 : /// Wrapper for MPI_Bcast (pointer)</span>
+<span id="L289"><span class="lineNum">     289</span> <span class="tlaGNC">             40 :   template &lt;class T&gt; void Bcast(T*buf,int count,int root) {</span></span>
+<span id="L290"><span class="lineNum">     290</span> <span class="tlaGNC">             40 :     Bcast(Data(buf,count),root);</span></span>
+<span id="L291"><span class="lineNum">     291</span> <span class="tlaGNC">             40 :   }</span></span>
+<span id="L292"><span class="lineNum">     292</span>                 : /// Wrapper for MPI_Bcast (reference)</span>
+<span id="L293"><span class="lineNum">     293</span> <span class="tlaGNC">         361968 :   template &lt;class T&gt; void Bcast(T&amp;buf,int root) {</span></span>
+<span id="L294"><span class="lineNum">     294</span> <span class="tlaGNC">         361968 :     Bcast(Data(buf),root);</span></span>
+<span id="L295"><span class="lineNum">     295</span> <span class="tlaGNC">         361968 :   }</span></span>
+<span id="L296"><span class="lineNum">     296</span>                 : </span>
+<span id="L297"><span class="lineNum">     297</span>                 : /// Wrapper for MPI_Scatter (data struct)</span>
+<span id="L298"><span class="lineNum">     298</span>                 :   void Scatter(const ConstData&amp; sendbuf,int sendcount,const Data&amp; recvbuf,int recvcount,int root);</span>
+<span id="L299"><span class="lineNum">     299</span>                 : /// Wrapper for MPI_Scatter (pointer)</span>
+<span id="L300"><span class="lineNum">     300</span>                 :   template &lt;class T,class S&gt; void Scatter(const T*sendbuf,int sendcount,S*recvbuf,int recvcount,int root) {</span>
+<span id="L301"><span class="lineNum">     301</span>                 :     Scatter(ConstData(sendbuf,sendcount*Get_size()),sendcount,Data(recvbuf,recvcount),recvcount,root);</span>
+<span id="L302"><span class="lineNum">     302</span>                 :   }</span>
+<span id="L303"><span class="lineNum">     303</span>                 : /// Wrapper for MPI_Scatter (reference)</span>
+<span id="L304"><span class="lineNum">     304</span>                 :   template &lt;class T,class S&gt; void Scatter(const T&amp;sendbuf,int sendcount,S&amp;recvbuf,int recvcount,int root) {</span>
+<span id="L305"><span class="lineNum">     305</span>                 :     Scatter(ConstData(sendbuf),sendcount,Data(recvbuf),recvcount,root);</span>
+<span id="L306"><span class="lineNum">     306</span>                 :   }</span>
+<span id="L307"><span class="lineNum">     307</span>                 : </span>
+<span id="L308"><span class="lineNum">     308</span>                 : /// Wrapper for MPI_Gather (data struct)</span>
+<span id="L309"><span class="lineNum">     309</span>                 :   void Gather(const ConstData&amp; sendbuf,int sendcount,const Data&amp; recvbuf,int recvcount,int root);</span>
+<span id="L310"><span class="lineNum">     310</span>                 : /// Wrapper for MPI_Gather (pointer)</span>
+<span id="L311"><span class="lineNum">     311</span>                 :   template &lt;class T,class S&gt; void Gather(const T*sendbuf,int sendcount,S*recvbuf,int recvcount,int root) {</span>
+<span id="L312"><span class="lineNum">     312</span>                 :     Gather(ConstData(sendbuf,sendcount),sendcount,Data(recvbuf,recvcount*Get_size()),recvcount,root);</span>
+<span id="L313"><span class="lineNum">     313</span>                 :   }</span>
+<span id="L314"><span class="lineNum">     314</span>                 : /// Wrapper for MPI_Gather (reference)</span>
+<span id="L315"><span class="lineNum">     315</span>                 :   template &lt;class T,class S&gt; void Gather(const T&amp;sendbuf,int sendcount,S&amp;recvbuf,int recvcount,int root) {</span>
+<span id="L316"><span class="lineNum">     316</span>                 :     Gather(ConstData(sendbuf),sendcount,Data(recvbuf),recvcount,root);</span>
+<span id="L317"><span class="lineNum">     317</span>                 :   }</span>
+<span id="L318"><span class="lineNum">     318</span>                 : </span>
+<span id="L319"><span class="lineNum">     319</span>                 : /// Wrapper for MPI_Isend (data struct)</span>
+<span id="L320"><span class="lineNum">     320</span>                 :   Request Isend(const ConstData&amp;,int,int);</span>
+<span id="L321"><span class="lineNum">     321</span>                 : /// Wrapper for MPI_Isend (pointer)</span>
+<span id="L322"><span class="lineNum">     322</span> <span class="tlaGNC">          27626 :   template &lt;class T&gt; Request Isend(const T*buf,int count,int source,int tag) {</span></span>
+<span id="L323"><span class="lineNum">     323</span> <span class="tlaGNC">          27626 :     return Isend(ConstData(buf,count),source,tag);</span></span>
+<span id="L324"><span class="lineNum">     324</span>                 :   }</span>
+<span id="L325"><span class="lineNum">     325</span>                 : /// Wrapper for MPI_Isend (reference)</span>
+<span id="L326"><span class="lineNum">     326</span> <span class="tlaGNC">           1923 :   template &lt;class T&gt; Request Isend(const T&amp;buf,int source,int tag) {</span></span>
+<span id="L327"><span class="lineNum">     327</span> <span class="tlaGNC">           1923 :     return Isend(ConstData(buf),source,tag);</span></span>
+<span id="L328"><span class="lineNum">     328</span>                 :   }</span>
+<span id="L329"><span class="lineNum">     329</span>                 : </span>
+<span id="L330"><span class="lineNum">     330</span>                 : /// Wrapper for MPI_Allgatherv (data struct)</span>
+<span id="L331"><span class="lineNum">     331</span>                 :   void Allgatherv(const ConstData&amp; in,const Data&amp; out,const int*,const int*);</span>
+<span id="L332"><span class="lineNum">     332</span>                 : /// Wrapper for MPI_Allgatherv (pointer)</span>
+<span id="L333"><span class="lineNum">     333</span> <span class="tlaGNC">           4821 :   template &lt;class T,class S&gt; void Allgatherv(const T*sendbuf,int sendcount,S*recvbuf,const int*recvcounts,const int*displs) {</span></span>
+<span id="L334"><span class="lineNum">     334</span> <span class="tlaGNC">           4821 :     Allgatherv(ConstData(sendbuf,sendcount),Data(recvbuf,0),recvcounts,displs);</span></span>
+<span id="L335"><span class="lineNum">     335</span> <span class="tlaGNC">           4821 :   }</span></span>
+<span id="L336"><span class="lineNum">     336</span>                 : /// Wrapper for MPI_Allgatherv (reference)</span>
+<span id="L337"><span class="lineNum">     337</span> <span class="tlaGNC">           1110 :   template &lt;class T,class S&gt; void Allgatherv(const T&amp;sendbuf,S&amp;recvbuf,const int*recvcounts,const int*displs) {</span></span>
+<span id="L338"><span class="lineNum">     338</span> <span class="tlaGNC">           1110 :     Allgatherv(ConstData(sendbuf),Data(recvbuf),recvcounts,displs);</span></span>
+<span id="L339"><span class="lineNum">     339</span> <span class="tlaGNC">           1110 :   }</span></span>
+<span id="L340"><span class="lineNum">     340</span>                 : </span>
+<span id="L341"><span class="lineNum">     341</span>                 : /// Wrapper for MPI_Allgather (data struct)</span>
+<span id="L342"><span class="lineNum">     342</span>                 :   void Allgather(const ConstData&amp; in,const Data&amp; out);</span>
+<span id="L343"><span class="lineNum">     343</span>                 : /// Wrapper for MPI_Allgatherv (pointer)</span>
+<span id="L344"><span class="lineNum">     344</span> <span class="tlaGNC">           5148 :   template &lt;class T,class S&gt; void Allgather(const T*sendbuf,int sendcount,S*recvbuf,int recvcount) {</span></span>
+<span id="L345"><span class="lineNum">     345</span> <span class="tlaGNC">          10296 :     Allgather(ConstData(sendbuf,sendcount),Data(recvbuf,recvcount*Get_size()));</span></span>
+<span id="L346"><span class="lineNum">     346</span> <span class="tlaGNC">           5148 :   }</span></span>
+<span id="L347"><span class="lineNum">     347</span>                 : /// Wrapper for MPI_Allgatherv (reference)</span>
+<span id="L348"><span class="lineNum">     348</span> <span class="tlaGNC">          10140 :   template &lt;class T,class S&gt; void Allgather(const T&amp;sendbuf,S&amp;recvbuf) {</span></span>
+<span id="L349"><span class="lineNum">     349</span> <span class="tlaGNC">          15576 :     Allgather(ConstData(sendbuf),Data(recvbuf));</span></span>
+<span id="L350"><span class="lineNum">     350</span> <span class="tlaGNC">          10140 :   }</span></span>
+<span id="L351"><span class="lineNum">     351</span>                 : </span>
+<span id="L352"><span class="lineNum">     352</span>                 : /// Wrapper for MPI_Recv (data struct)</span>
+<span id="L353"><span class="lineNum">     353</span>                 :   void Recv(const Data&amp;,int,int,Status&amp;s=StatusIgnore);</span>
+<span id="L354"><span class="lineNum">     354</span>                 : /// Wrapper for MPI_Recv (pointer)</span>
+<span id="L355"><span class="lineNum">     355</span> <span class="tlaGNC">          27626 :   template &lt;class T&gt; void Recv(T*buf,int count,int source,int tag,Status&amp;s=StatusIgnore) {</span></span>
+<span id="L356"><span class="lineNum">     356</span> <span class="tlaGNC">          27626 :     Recv(Data(buf,count),source,tag,s);</span></span>
+<span id="L357"><span class="lineNum">     357</span> <span class="tlaGNC">          27626 :   }</span></span>
+<span id="L358"><span class="lineNum">     358</span>                 : /// Wrapper for MPI_Recv (reference)</span>
+<span id="L359"><span class="lineNum">     359</span> <span class="tlaGNC">           1923 :   template &lt;class T&gt; void Recv(T&amp;buf,int source,int tag,Status&amp;s=StatusIgnore) {</span></span>
+<span id="L360"><span class="lineNum">     360</span> <span class="tlaGNC">           1923 :     Recv(Data(buf),source,tag,s);</span></span>
+<span id="L361"><span class="lineNum">     361</span> <span class="tlaGNC">           1923 :   }</span></span>
+<span id="L362"><span class="lineNum">     362</span>                 : </span>
+<span id="L363"><span class="lineNum">     363</span>                 : /// Wrapper to MPI_Comm_split</span>
+<span id="L364"><span class="lineNum">     364</span>                 :   void Split(int,int,Communicator&amp;)const;</span>
+<span id="L365"><span class="lineNum">     365</span>                 : };</span>
+<span id="L366"><span class="lineNum">     366</span>                 : </span>
+<span id="L367"><span class="lineNum">     367</span>                 : }</span>
+<span id="L368"><span class="lineNum">     368</span>                 : </span>
+<span id="L369"><span class="lineNum">     369</span>                 : #endif</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - generic/Include.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory generic">generic</a> - Include.cpp<span style="font-size: 80%;"> (source / <a href="Include.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryMed">83.3&nbsp;%</td>
+            <td class="headerCovTableEntry">12</td>
+            <td class="headerCovTableEntry"><a href="#L138" title="goto first Hit line">10</a></td>
+            <td class="headerCovTableEntry"><a href="#L132" title="goto first Missed line">2</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryLo">50.0&nbsp;%</td>
+            <td class="headerCovTableEntry">4</td>
+            <td class="headerCovTableEntry">2</td>
+            <td class="headerCovTableEntry">2</td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2012-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #include &quot;core/Action.h&quot;</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #include &quot;core/ActionAnyorder.h&quot;</span>
+<span id="L24"><span class="lineNum">      24</span>                 : #include &quot;core/ActionRegister.h&quot;</span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &quot;core/PlumedMain.h&quot;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : #include &quot;tools/Exception.h&quot;</span>
+<span id="L27"><span class="lineNum">      27</span>                 : </span>
+<span id="L28"><span class="lineNum">      28</span>                 : namespace PLMD {</span>
+<span id="L29"><span class="lineNum">      29</span>                 : namespace generic {</span>
+<span id="L30"><span class="lineNum">      30</span>                 : </span>
+<span id="L31"><span class="lineNum">      31</span>                 : //+PLUMEDOC GENERIC INCLUDE</span>
+<span id="L32"><span class="lineNum">      32</span>                 : /*</span>
+<span id="L33"><span class="lineNum">      33</span>                 : Includes an external input file, similar to #include in C preprocessor.</span>
+<span id="L34"><span class="lineNum">      34</span>                 : </span>
+<span id="L35"><span class="lineNum">      35</span>                 : The INCLUDE command is Useful when you want to split very large plumed.dat files.</span>
+<span id="L36"><span class="lineNum">      36</span>                 : </span>
+<span id="L37"><span class="lineNum">      37</span>                 : In PLUMED 2.4 this action was now allowed to appear before the initial setup part of the file</span>
+<span id="L38"><span class="lineNum">      38</span>                 : (e.g. in the part that conained any [UNITS](UNITS.md) and [MOLINFO](MOLINFO.md) commands).</span>
+<span id="L39"><span class="lineNum">      39</span>                 : However, from PLUMED 2.5 onwards, INCLUDE commands can be used in any position of the file.</span>
+<span id="L40"><span class="lineNum">      40</span>                 : </span>
+<span id="L41"><span class="lineNum">      41</span>                 : ## Basic example</span>
+<span id="L42"><span class="lineNum">      42</span>                 : </span>
+<span id="L43"><span class="lineNum">      43</span>                 : This input:</span>
+<span id="L44"><span class="lineNum">      44</span>                 : </span>
+<span id="L45"><span class="lineNum">      45</span>                 : ```plumed</span>
+<span id="L46"><span class="lineNum">      46</span>                 : c1: COM ATOMS=1-100</span>
+<span id="L47"><span class="lineNum">      47</span>                 : c2: COM ATOMS=101-202</span>
+<span id="L48"><span class="lineNum">      48</span>                 : d: DISTANCE ATOMS=c1,c2</span>
+<span id="L49"><span class="lineNum">      49</span>                 : PRINT ARG=d</span>
+<span id="L50"><span class="lineNum">      50</span>                 : ```</span>
+<span id="L51"><span class="lineNum">      51</span>                 : </span>
+<span id="L52"><span class="lineNum">      52</span>                 : can be replaced with this input:</span>
+<span id="L53"><span class="lineNum">      53</span>                 : </span>
+<span id="L54"><span class="lineNum">      54</span>                 : ```plumed</span>
+<span id="L55"><span class="lineNum">      55</span>                 : INCLUDE FILE=extras/pippo.dat</span>
+<span id="L56"><span class="lineNum">      56</span>                 : d: DISTANCE ATOMS=c1,c2</span>
+<span id="L57"><span class="lineNum">      57</span>                 : PRINT ARG=d</span>
+<span id="L58"><span class="lineNum">      58</span>                 : ```</span>
+<span id="L59"><span class="lineNum">      59</span>                 : </span>
+<span id="L60"><span class="lineNum">      60</span>                 : Notice that you can see the contents of pippo.dat by clicking on the name of the file</span>
+<span id="L61"><span class="lineNum">      61</span>                 : </span>
+<span id="L62"><span class="lineNum">      62</span>                 : ## Using INCLUDE to define groups</span>
+<span id="L63"><span class="lineNum">      63</span>                 : </span>
+<span id="L64"><span class="lineNum">      64</span>                 : Using INCLUDE for the input in the previous section is rather pointless as the included file is rather short.</span>
+<span id="L65"><span class="lineNum">      65</span>                 : In a case like the one shown below the INCLUDE command is much more useful:</span>
+<span id="L66"><span class="lineNum">      66</span>                 : </span>
+<span id="L67"><span class="lineNum">      67</span>                 : ```plumed</span>
+<span id="L68"><span class="lineNum">      68</span>                 : INCLUDE FILE=extras/groups.dat</span>
+<span id="L69"><span class="lineNum">      69</span>                 : c: COORDINATION GROUPA=groupa GROUPB=groupb R_0=0.5</span>
+<span id="L70"><span class="lineNum">      70</span>                 : METAD ARG=c HEIGHT=0.2 PACE=100 SIGMA=0.2 BIASFACTOR=5</span>
+<span id="L71"><span class="lineNum">      71</span>                 : ```</span>
+<span id="L72"><span class="lineNum">      72</span>                 : </span>
+<span id="L73"><span class="lineNum">      73</span>                 : Although the `groups.dat` file here is short again it could be much larger if the groups</span>
+<span id="L74"><span class="lineNum">      74</span>                 : contained very lage numbers of atoms.</span>
+<span id="L75"><span class="lineNum">      75</span>                 : </span>
+<span id="L76"><span class="lineNum">      76</span>                 : ## INCLUDE and multiple replicas</span>
+<span id="L77"><span class="lineNum">      77</span>                 : </span>
+<span id="L78"><span class="lineNum">      78</span>                 : Another case where INCLUDE can be useful is when running multi-replica simulations.</span>
+<span id="L79"><span class="lineNum">      79</span>                 : Here different replicas might have different input files, but perhaps a large part of the</span>
+<span id="L80"><span class="lineNum">      80</span>                 : input is shared. This part can be put in a common included file. For instance you could use</span>
+<span id="L81"><span class="lineNum">      81</span>                 : a `common.dat` to share part of the input across the input for the two replica simulation</span>
+<span id="L82"><span class="lineNum">      82</span>                 : which has the following `plumed.0.dat` input file:</span>
+<span id="L83"><span class="lineNum">      83</span>                 : </span>
+<span id="L84"><span class="lineNum">      84</span>                 : ```plumed</span>
+<span id="L85"><span class="lineNum">      85</span>                 : # this is plumed.0.dat</span>
+<span id="L86"><span class="lineNum">      86</span>                 : INCLUDE FILE=extras/common.dat</span>
+<span id="L87"><span class="lineNum">      87</span>                 : RESTRAINT ARG=t AT=1.0 KAPPA=10</span>
+<span id="L88"><span class="lineNum">      88</span>                 : ```</span>
+<span id="L89"><span class="lineNum">      89</span>                 : </span>
+<span id="L90"><span class="lineNum">      90</span>                 : and the following `plumed.1.dat` input file</span>
+<span id="L91"><span class="lineNum">      91</span>                 : </span>
+<span id="L92"><span class="lineNum">      92</span>                 : ```plumed</span>
+<span id="L93"><span class="lineNum">      93</span>                 : # this is plumed.1.dat</span>
+<span id="L94"><span class="lineNum">      94</span>                 : INCLUDE FILE=extras/common.dat</span>
+<span id="L95"><span class="lineNum">      95</span>                 : RESTRAINT ARG=t AT=1.2 KAPPA=10</span>
+<span id="L96"><span class="lineNum">      96</span>                 : ```</span>
+<span id="L97"><span class="lineNum">      97</span>                 : </span>
+<span id="L98"><span class="lineNum">      98</span>                 : When you run calculations in this way it is important to reember that PLUMED will always try to open</span>
+<span id="L99"><span class="lineNum">      99</span>                 : files for reading with a replica suffix first.  This is also even for files opened by INCLUDE!</span>
+<span id="L100"><span class="lineNum">     100</span>                 : We can thus implement the calculation above using the following common input for the two replicas:</span>
+<span id="L101"><span class="lineNum">     101</span>                 : </span>
+<span id="L102"><span class="lineNum">     102</span>                 : ```plumed</span>
+<span id="L103"><span class="lineNum">     103</span>                 : #SETTINGS NREPLICAS=2</span>
+<span id="L104"><span class="lineNum">     104</span>                 : t: TORSION ATOMS=1,2,3,4</span>
+<span id="L105"><span class="lineNum">     105</span>                 : INCLUDE FILE=extras/other.inc</span>
+<span id="L106"><span class="lineNum">     106</span>                 : ```</span>
+<span id="L107"><span class="lineNum">     107</span>                 : </span>
+<span id="L108"><span class="lineNum">     108</span>                 : We would then have an other.0.inc file that contains the defintion of the RESTRAINT command with AT=1.0</span>
+<span id="L109"><span class="lineNum">     109</span>                 : and an other.1.inc file that contains the defintion of the RESTRAINT command with AT=1.2.</span>
+<span id="L110"><span class="lineNum">     110</span>                 : </span>
+<span id="L111"><span class="lineNum">     111</span>                 : In practice, however, we recommend using the special replica syntax that is discussed on [this page](parsing.md)</span>
+<span id="L112"><span class="lineNum">     112</span>                 : in place of the INCLUDE file approach that has been described above.  If you are using this syntax the input</span>
+<span id="L113"><span class="lineNum">     113</span>                 : for the calculation above is as follows:</span>
+<span id="L114"><span class="lineNum">     114</span>                 : </span>
+<span id="L115"><span class="lineNum">     115</span>                 : ```plumed</span>
+<span id="L116"><span class="lineNum">     116</span>                 : #SETTINGS NREPLICAS=2</span>
+<span id="L117"><span class="lineNum">     117</span>                 : t: TORSION ATOMS=1,2,3,4</span>
+<span id="L118"><span class="lineNum">     118</span>                 : RESTRAINT ARG=t AT=@replicas:1.0,1.2 KAPPA=10</span>
+<span id="L119"><span class="lineNum">     119</span>                 : ```</span>
+<span id="L120"><span class="lineNum">     120</span>                 : </span>
+<span id="L121"><span class="lineNum">     121</span>                 : The version of this input that uses INCLUDE files is an older syntax that was used in older versions of PLUMED</span>
+<span id="L122"><span class="lineNum">     122</span>                 : before the special replica syntax was made available.</span>
+<span id="L123"><span class="lineNum">     123</span>                 : </span>
+<span id="L124"><span class="lineNum">     124</span>                 : */</span>
+<span id="L125"><span class="lineNum">     125</span>                 : //+ENDPLUMEDOC</span>
+<span id="L126"><span class="lineNum">     126</span>                 : </span>
+<span id="L127"><span class="lineNum">     127</span>                 : class Include :</span>
+<span id="L128"><span class="lineNum">     128</span>                 :   public ActionAnyorder {</span>
+<span id="L129"><span class="lineNum">     129</span>                 : public:</span>
+<span id="L130"><span class="lineNum">     130</span>                 :   static void registerKeywords( Keywords&amp; keys );</span>
+<span id="L131"><span class="lineNum">     131</span>                 :   explicit Include(const ActionOptions&amp;ao);</span>
+<span id="L132"><span class="lineNum">     132</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :   void calculate() override {}</span></span>
+<span id="L133"><span class="lineNum">     133</span> <span class="tlaUNC">              0 :   void apply() override {}</span></span>
+<span id="L134"><span class="lineNum">     134</span>                 : };</span>
+<span id="L135"><span class="lineNum">     135</span>                 : </span>
+<span id="L136"><span class="lineNum">     136</span>                 : PLUMED_REGISTER_ACTION(Include,&quot;INCLUDE&quot;)</span>
+<span id="L137"><span class="lineNum">     137</span>                 : </span>
+<span id="L138"><span class="lineNum">     138</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          52 : void Include::registerKeywords( Keywords&amp; keys ) {</span></span>
+<span id="L139"><span class="lineNum">     139</span> <span class="tlaGNC">             52 :   Action::registerKeywords(keys);</span></span>
+<span id="L140"><span class="lineNum">     140</span> <span class="tlaGNC">             52 :   keys.add(&quot;compulsory&quot;,&quot;FILE&quot;,&quot;file to be included&quot;);</span></span>
+<span id="L141"><span class="lineNum">     141</span> <span class="tlaGNC">             52 : }</span></span>
+<span id="L142"><span class="lineNum">     142</span>                 : </span>
+<span id="L143"><span class="lineNum">     143</span> <span class="tlaGNC">             31 : Include::Include(const ActionOptions&amp;ao):</span></span>
+<span id="L144"><span class="lineNum">     144</span>                 :   Action(ao),</span>
+<span id="L145"><span class="lineNum">     145</span> <span class="tlaGNC">             31 :   ActionAnyorder(ao) {</span></span>
+<span id="L146"><span class="lineNum">     146</span>                 :   std::string f;</span>
+<span id="L147"><span class="lineNum">     147</span> <span class="tlaGNC">             32 :   parse(&quot;FILE&quot;,f);</span></span>
+<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC">             31 :   checkRead();</span></span>
+<span id="L149"><span class="lineNum">     149</span> <span class="tlaGNC">             31 :   plumed.readInputFile(f);</span></span>
+<span id="L150"><span class="lineNum">     150</span> <span class="tlaGNC">             31 : }</span></span>
+<span id="L151"><span class="lineNum">     151</span>                 : </span>
+<span id="L152"><span class="lineNum">     152</span>                 : }</span>
+<span id="L153"><span class="lineNum">     153</span>                 : }</span>
+<span id="L154"><span class="lineNum">     154</span>                 : </span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

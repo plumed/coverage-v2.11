@@ -1,0 +1,374 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - isdb/MetainferenceBase.h</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory isdb">isdb</a> - MetainferenceBase.h<span style="font-size: 80%;"> (source / <a href="MetainferenceBase.h.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">97.8&nbsp;%</td>
+            <td class="headerCovTableEntry">90</td>
+            <td class="headerCovTableEntry"><a href="#L69" title="goto first Hit line">88</a></td>
+            <td class="headerCovTableEntry"><a href="#L166" title="goto first Missed line">2</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">13</td>
+            <td class="headerCovTableEntry">13</td>
+            <td class="headerCovTableEntry"></td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2017-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #ifndef __PLUMED_isdb_MetainferenceBase_h</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #define __PLUMED_isdb_MetainferenceBase_h</span>
+<span id="L24"><span class="lineNum">      24</span>                 : </span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &quot;core/ActionWithValue.h&quot;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : #include &quot;core/ActionAtomistic.h&quot;</span>
+<span id="L27"><span class="lineNum">      27</span>                 : #include &quot;core/ActionWithArguments.h&quot;</span>
+<span id="L28"><span class="lineNum">      28</span>                 : #include &quot;MetainferenceCore.h&quot;</span>
+<span id="L29"><span class="lineNum">      29</span>                 : #include &quot;core/PlumedMain.h&quot;</span>
+<span id="L30"><span class="lineNum">      30</span>                 : #include &quot;tools/Communicator.h&quot;</span>
+<span id="L31"><span class="lineNum">      31</span>                 : #include &quot;tools/OpenMP.h&quot;</span>
+<span id="L32"><span class="lineNum">      32</span>                 : #include &lt;memory&gt;</span>
+<span id="L33"><span class="lineNum">      33</span>                 : </span>
+<span id="L34"><span class="lineNum">      34</span>                 : #define PLUMED_METAINF_INIT(ao) Action(ao),MetainferenceBase(ao)</span>
+<span id="L35"><span class="lineNum">      35</span>                 : </span>
+<span id="L36"><span class="lineNum">      36</span>                 : namespace PLMD {</span>
+<span id="L37"><span class="lineNum">      37</span>                 : namespace isdb {</span>
+<span id="L38"><span class="lineNum">      38</span>                 : </span>
+<span id="L39"><span class="lineNum">      39</span>                 : /**</span>
+<span id="L40"><span class="lineNum">      40</span>                 : \ingroup INHERIT</span>
+<span id="L41"><span class="lineNum">      41</span>                 : This is the abstract base class to use for implementing new ISDB Metainference actions, within it there is</span>
+<span id="L42"><span class="lineNum">      42</span>                 : information as to how to go about implementing a new Metainference action.</span>
+<span id="L43"><span class="lineNum">      43</span>                 : */</span>
+<span id="L44"><span class="lineNum">      44</span>                 : </span>
+<span id="L45"><span class="lineNum">      45</span>                 : class MetainferenceBase :</span>
+<span id="L46"><span class="lineNum">      46</span>                 :   public ActionAtomistic,</span>
+<span id="L47"><span class="lineNum">      47</span>                 :   public ActionWithArguments,</span>
+<span id="L48"><span class="lineNum">      48</span>                 :   public ActionWithValue {</span>
+<span id="L49"><span class="lineNum">      49</span>                 : private:</span>
+<span id="L50"><span class="lineNum">      50</span>                 :   std::vector&lt;double&gt; forces;</span>
+<span id="L51"><span class="lineNum">      51</span>                 :   std::vector&lt;double&gt; forcesToApply;</span>
+<span id="L52"><span class="lineNum">      52</span>                 : </span>
+<span id="L53"><span class="lineNum">      53</span>                 :   // activate metainference</span>
+<span id="L54"><span class="lineNum">      54</span>                 :   bool doscore_;</span>
+<span id="L55"><span class="lineNum">      55</span>                 :   // number of experimental data</span>
+<span id="L56"><span class="lineNum">      56</span>                 :   unsigned narg;</span>
+<span id="L57"><span class="lineNum">      57</span>                 :   // experimental data</span>
+<span id="L58"><span class="lineNum">      58</span>                 :   std::vector&lt;double&gt; parameters;</span>
+<span id="L59"><span class="lineNum">      59</span>                 :   // the Metainference algorithm</span>
+<span id="L60"><span class="lineNum">      60</span>                 :   std::unique_ptr&lt;MetainferenceCore&gt; core_;</span>
+<span id="L61"><span class="lineNum">      61</span>                 :   // output</span>
+<span id="L62"><span class="lineNum">      62</span>                 :   Value*   valueScore;</span>
+<span id="L63"><span class="lineNum">      63</span>                 :   // selector</span>
+<span id="L64"><span class="lineNum">      64</span>                 :   unsigned iselect;</span>
+<span id="L65"><span class="lineNum">      65</span>                 : </span>
+<span id="L66"><span class="lineNum">      66</span>                 : public:</span>
+<span id="L67"><span class="lineNum">      67</span>                 :   static void registerKeywords( Keywords&amp; keys );</span>
+<span id="L68"><span class="lineNum">      68</span>                 : /// The Monte Carlo state, the averages and the values of the components are stored in the checkpoint</span>
+<span id="L69"><span class="lineNum">      69</span> <a href="#L170" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          25 :   bool hasCheckpointState() const override {</span></span>
+<span id="L70"><span class="lineNum">      70</span> <span class="tlaGNC">             25 :     return doscore_;</span></span>
+<span id="L71"><span class="lineNum">      71</span>                 :   }</span>
+<span id="L72"><span class="lineNum">      72</span>                 :   void writeCheckpoint(CheckpointWriter&amp; w) override;</span>
+<span id="L73"><span class="lineNum">      73</span>                 :   void readCheckpoint(CheckpointReader&amp; r) override;</span>
+<span id="L74"><span class="lineNum">      74</span>                 :   explicit MetainferenceBase(const ActionOptions&amp;);</span>
+<span id="L75"><span class="lineNum">      75</span>                 :   ~MetainferenceBase();</span>
+<span id="L76"><span class="lineNum">      76</span>                 :   void Initialise(const unsigned input);</span>
+<span id="L77"><span class="lineNum">      77</span>                 :   void Selector();</span>
+<span id="L78"><span class="lineNum">      78</span>                 :   unsigned getNarg();</span>
+<span id="L79"><span class="lineNum">      79</span>                 :   void setNarg(const unsigned input);</span>
+<span id="L80"><span class="lineNum">      80</span>                 :   void setParameters(const std::vector&lt;double&gt;&amp; input);</span>
+<span id="L81"><span class="lineNum">      81</span>                 :   void setParameter(const double input);</span>
+<span id="L82"><span class="lineNum">      82</span>                 :   void setCalcData(const unsigned index, const double datum);</span>
+<span id="L83"><span class="lineNum">      83</span>                 :   void setCalcData(const std::vector&lt;double&gt;&amp; data);</span>
+<span id="L84"><span class="lineNum">      84</span>                 :   bool getDoScore();</span>
+<span id="L85"><span class="lineNum">      85</span>                 :   unsigned getWstride();</span>
+<span id="L86"><span class="lineNum">      86</span>                 :   double getScore();</span>
+<span id="L87"><span class="lineNum">      87</span>                 :   void setScore(const double score);</span>
+<span id="L88"><span class="lineNum">      88</span>                 :   void setDerivatives();</span>
+<span id="L89"><span class="lineNum">      89</span>                 :   double getMetaDer(const unsigned index);</span>
+<span id="L90"><span class="lineNum">      90</span>                 :   void writeStatus();</span>
+<span id="L91"><span class="lineNum">      91</span>                 :   void update() override;</span>
+<span id="L92"><span class="lineNum">      92</span>                 :   void turnOnDerivatives() override;</span>
+<span id="L93"><span class="lineNum">      93</span>                 :   unsigned getNumberOfDerivatives() override;</span>
+<span id="L94"><span class="lineNum">      94</span>                 :   void lockRequests() override;</span>
+<span id="L95"><span class="lineNum">      95</span>                 :   void unlockRequests() override;</span>
+<span id="L96"><span class="lineNum">      96</span>                 :   void calculateNumericalDerivatives( ActionWithValue* a ) override;</span>
+<span id="L97"><span class="lineNum">      97</span>                 :   void apply() override;</span>
+<span id="L98"><span class="lineNum">      98</span>                 :   void setArgDerivatives(Value *v, const double &amp;d);</span>
+<span id="L99"><span class="lineNum">      99</span>                 :   void setAtomsDerivatives(Value*v, const unsigned i, const Vector&amp;d);</span>
+<span id="L100"><span class="lineNum">     100</span>                 :   void setBoxDerivatives(Value*v, const Tensor&amp;d);</span>
+<span id="L101"><span class="lineNum">     101</span>                 : };</span>
+<span id="L102"><span class="lineNum">     102</span>                 : </span>
+<span id="L103"><span class="lineNum">     103</span>                 : inline</span>
+<span id="L104"><span class="lineNum">     104</span>                 : void MetainferenceBase::setNarg(const unsigned input) {</span>
+<span id="L105"><span class="lineNum">     105</span> <span class="tlaGNC">             91 :   narg = input;</span></span>
+<span id="L106"><span class="lineNum">     106</span>                 : }</span>
+<span id="L107"><span class="lineNum">     107</span>                 : </span>
+<span id="L108"><span class="lineNum">     108</span>                 : inline</span>
+<span id="L109"><span class="lineNum">     109</span>                 : bool MetainferenceBase::getDoScore() {</span>
+<span id="L110"><span class="lineNum">     110</span> <span class="tlaGNC">          47728 :   return doscore_;</span></span>
+<span id="L111"><span class="lineNum">     111</span>                 : }</span>
+<span id="L112"><span class="lineNum">     112</span>                 : </span>
+<span id="L113"><span class="lineNum">     113</span>                 : inline</span>
+<span id="L114"><span class="lineNum">     114</span>                 : unsigned MetainferenceBase::getWstride() {</span>
+<span id="L115"><span class="lineNum">     115</span>                 :   return core_-&gt;getWriteStride();</span>
+<span id="L116"><span class="lineNum">     116</span>                 : }</span>
+<span id="L117"><span class="lineNum">     117</span>                 : </span>
+<span id="L118"><span class="lineNum">     118</span>                 : inline</span>
+<span id="L119"><span class="lineNum">     119</span>                 : unsigned MetainferenceBase::getNarg() {</span>
+<span id="L120"><span class="lineNum">     120</span>                 :   return narg;</span>
+<span id="L121"><span class="lineNum">     121</span>                 : }</span>
+<span id="L122"><span class="lineNum">     122</span>                 : </span>
+<span id="L123"><span class="lineNum">     123</span>                 : inline</span>
+<span id="L124"><span class="lineNum">     124</span>                 : double MetainferenceBase::getMetaDer(const unsigned index) {</span>
+<span id="L125"><span class="lineNum">     125</span>                 :   return core_-&gt;getMetaDer(index);</span>
+<span id="L126"><span class="lineNum">     126</span>                 : }</span>
+<span id="L127"><span class="lineNum">     127</span>                 : </span>
+<span id="L128"><span class="lineNum">     128</span>                 : inline</span>
+<span id="L129"><span class="lineNum">     129</span>                 : void MetainferenceBase::setCalcData(const unsigned index, const double datum) {</span>
+<span id="L130"><span class="lineNum">     130</span> <span class="tlaGNC">          15020 :   core_-&gt;data()[index] = datum;</span></span>
+<span id="L131"><span class="lineNum">     131</span> <span class="tlaGNC">          15020 : }</span></span>
+<span id="L132"><span class="lineNum">     132</span>                 : </span>
+<span id="L133"><span class="lineNum">     133</span>                 : inline</span>
+<span id="L134"><span class="lineNum">     134</span>                 : void MetainferenceBase::setCalcData(const std::vector&lt;double&gt;&amp; data) {</span>
+<span id="L135"><span class="lineNum">     135</span>                 :   std::vector&lt;double&gt;&amp; calc_data=core_-&gt;data();</span>
+<span id="L136"><span class="lineNum">     136</span>                 :   for(unsigned i=0; i&lt;data.size(); i++) {</span>
+<span id="L137"><span class="lineNum">     137</span>                 :     calc_data[i] = data[i];</span>
+<span id="L138"><span class="lineNum">     138</span>                 :   }</span>
+<span id="L139"><span class="lineNum">     139</span>                 : }</span>
+<span id="L140"><span class="lineNum">     140</span>                 : </span>
+<span id="L141"><span class="lineNum">     141</span>                 : inline</span>
+<span id="L142"><span class="lineNum">     142</span> <span class="tlaGNC">             87 : void MetainferenceBase::setParameters(const std::vector&lt;double&gt;&amp; input) {</span></span>
+<span id="L143"><span class="lineNum">     143</span> <span class="tlaGNC">            681 :   for(unsigned i=0; i&lt;input.size(); i++) {</span></span>
+<span id="L144"><span class="lineNum">     144</span> <span class="tlaGNC">            594 :     parameters.push_back(input[i]);</span></span>
+<span id="L145"><span class="lineNum">     145</span>                 :   }</span>
+<span id="L146"><span class="lineNum">     146</span> <span class="tlaGNC">             87 : }</span></span>
+<span id="L147"><span class="lineNum">     147</span>                 : </span>
+<span id="L148"><span class="lineNum">     148</span>                 : inline</span>
+<span id="L149"><span class="lineNum">     149</span>                 : void MetainferenceBase::setParameter(const double input) {</span>
+<span id="L150"><span class="lineNum">     150</span> <span class="tlaGNC">           2356 :   parameters.push_back(input);</span></span>
+<span id="L151"><span class="lineNum">     151</span> <span class="tlaGNC">           2356 : }</span></span>
+<span id="L152"><span class="lineNum">     152</span>                 : </span>
+<span id="L153"><span class="lineNum">     153</span>                 : inline</span>
+<span id="L154"><span class="lineNum">     154</span> <span class="tlaGNC">           3153 : void MetainferenceBase::setScore(const double score) {</span></span>
+<span id="L155"><span class="lineNum">     155</span> <span class="tlaGNC">           3153 :   valueScore-&gt;set(score);</span></span>
+<span id="L156"><span class="lineNum">     156</span> <span class="tlaGNC">           3153 : }</span></span>
+<span id="L157"><span class="lineNum">     157</span>                 : </span>
+<span id="L158"><span class="lineNum">     158</span>                 : inline</span>
+<span id="L159"><span class="lineNum">     159</span> <span class="tlaGNC">            372 : void MetainferenceBase::setDerivatives() {</span></span>
+<span id="L160"><span class="lineNum">     160</span>                 :   // Get appropriate number of derivatives</span>
+<span id="L161"><span class="lineNum">     161</span>                 :   // Derivatives are first for arguments and then for atoms</span>
+<span id="L162"><span class="lineNum">     162</span>                 :   unsigned nder;</span>
+<span id="L163"><span class="lineNum">     163</span> <span class="tlaGNC">            372 :   if( getNumberOfAtoms()&gt;0 ) {</span></span>
+<span id="L164"><span class="lineNum">     164</span> <span class="tlaGNC">            372 :     nder = 3*getNumberOfAtoms() + 9 + getNumberOfArguments();</span></span>
+<span id="L165"><span class="lineNum">     165</span>                 :   } else {</span>
+<span id="L166"><span class="lineNum">     166</span> <a href="#L187" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     nder = getNumberOfArguments();</span></span>
+<span id="L167"><span class="lineNum">     167</span>                 :   }</span>
+<span id="L168"><span class="lineNum">     168</span>                 : </span>
+<span id="L169"><span class="lineNum">     169</span>                 :   // Resize all derivative arrays</span>
+<span id="L170"><span class="lineNum">     170</span> <a href="#L191" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         372 :   forces.resize( nder );</span></span>
+<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">            372 :   forcesToApply.resize( nder );</span></span>
+<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">          24921 :   for(unsigned i=0; i&lt;getNumberOfComponents(); ++i) {</span></span>
+<span id="L173"><span class="lineNum">     173</span> <span class="tlaGNC">          24549 :     getPntrToComponent(i)-&gt;resizeDerivatives(nder);</span></span>
+<span id="L174"><span class="lineNum">     174</span>                 :   }</span>
+<span id="L175"><span class="lineNum">     175</span> <span class="tlaGNC">            372 : }</span></span>
+<span id="L176"><span class="lineNum">     176</span>                 : </span>
+<span id="L177"><span class="lineNum">     177</span>                 : inline</span>
+<span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">           3541 : void MetainferenceBase::turnOnDerivatives() {</span></span>
+<span id="L179"><span class="lineNum">     179</span> <span class="tlaGNC">           3541 :   ActionWithValue::turnOnDerivatives();</span></span>
+<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">           3541 : }</span></span>
+<span id="L181"><span class="lineNum">     181</span>                 : </span>
+<span id="L182"><span class="lineNum">     182</span>                 : inline</span>
+<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">        2840877 : unsigned MetainferenceBase::getNumberOfDerivatives() {</span></span>
+<span id="L184"><span class="lineNum">     184</span> <span class="tlaGNC">        2840877 :   if( getNumberOfAtoms()&gt;0 ) {</span></span>
+<span id="L185"><span class="lineNum">     185</span> <span class="tlaGNC">        2840877 :     return 3*getNumberOfAtoms() + 9 + getNumberOfArguments();</span></span>
+<span id="L186"><span class="lineNum">     186</span>                 :   }</span>
+<span id="L187"><span class="lineNum">     187</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :   return getNumberOfArguments();</span></span>
+<span id="L188"><span class="lineNum">     188</span>                 : }</span>
+<span id="L189"><span class="lineNum">     189</span>                 : </span>
+<span id="L190"><span class="lineNum">     190</span>                 : inline</span>
+<span id="L191"><span class="lineNum">     191</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">        1895 : void MetainferenceBase::lockRequests() {</span></span>
+<span id="L192"><span class="lineNum">     192</span>                 :   ActionAtomistic::lockRequests();</span>
+<span id="L193"><span class="lineNum">     193</span>                 :   ActionWithArguments::lockRequests();</span>
+<span id="L194"><span class="lineNum">     194</span> <span class="tlaGNC">           1895 : }</span></span>
+<span id="L195"><span class="lineNum">     195</span>                 : </span>
+<span id="L196"><span class="lineNum">     196</span>                 : inline</span>
+<span id="L197"><span class="lineNum">     197</span> <span class="tlaGNC">           1895 : void MetainferenceBase::unlockRequests() {</span></span>
+<span id="L198"><span class="lineNum">     198</span>                 :   ActionAtomistic::unlockRequests();</span>
+<span id="L199"><span class="lineNum">     199</span>                 :   ActionWithArguments::unlockRequests();</span>
+<span id="L200"><span class="lineNum">     200</span> <span class="tlaGNC">           1895 : }</span></span>
+<span id="L201"><span class="lineNum">     201</span>                 : </span>
+<span id="L202"><span class="lineNum">     202</span>                 : inline</span>
+<span id="L203"><span class="lineNum">     203</span> <span class="tlaGNC">            100 : void MetainferenceBase::calculateNumericalDerivatives( ActionWithValue* a=NULL ) {</span></span>
+<span id="L204"><span class="lineNum">     204</span> <span class="tlaGNC">            100 :   if( getNumberOfArguments()&gt;0 ) {</span></span>
+<span id="L205"><span class="lineNum">     205</span> <span class="tlaGNC">             48 :     ActionWithArguments::calculateNumericalDerivatives( a );</span></span>
+<span id="L206"><span class="lineNum">     206</span>                 :   }</span>
+<span id="L207"><span class="lineNum">     207</span> <span class="tlaGNC">            100 :   if( getNumberOfAtoms()&gt;0 ) {</span></span>
+<span id="L208"><span class="lineNum">     208</span> <span class="tlaGNC">            100 :     Matrix&lt;double&gt; save_derivatives( getNumberOfComponents(), getNumberOfArguments() );</span></span>
+<span id="L209"><span class="lineNum">     209</span> <span class="tlaGNC">           1558 :     for(unsigned j=0; j&lt;getNumberOfComponents(); ++j) {</span></span>
+<span id="L210"><span class="lineNum">     210</span> <span class="tlaGNC">           2562 :       for(unsigned i=0; i&lt;getNumberOfArguments(); ++i) {</span></span>
+<span id="L211"><span class="lineNum">     211</span> <span class="tlaGNC">           1104 :         if(getPntrToComponent(j)-&gt;hasDerivatives()) {</span></span>
+<span id="L212"><span class="lineNum">     212</span> <span class="tlaGNC">             48 :           save_derivatives(j,i)=getPntrToComponent(j)-&gt;getDerivative(i);</span></span>
+<span id="L213"><span class="lineNum">     213</span>                 :         }</span>
+<span id="L214"><span class="lineNum">     214</span>                 :       }</span>
+<span id="L215"><span class="lineNum">     215</span>                 :     }</span>
+<span id="L216"><span class="lineNum">     216</span> <span class="tlaGNC">            100 :     calculateAtomicNumericalDerivatives( a, getNumberOfArguments() );</span></span>
+<span id="L217"><span class="lineNum">     217</span> <span class="tlaGNC">           1558 :     for(unsigned j=0; j&lt;getNumberOfComponents(); ++j) {</span></span>
+<span id="L218"><span class="lineNum">     218</span> <span class="tlaGNC">           2562 :       for(unsigned i=0; i&lt;getNumberOfArguments(); ++i) {</span></span>
+<span id="L219"><span class="lineNum">     219</span> <span class="tlaGNC">           1104 :         if(getPntrToComponent(j)-&gt;hasDerivatives()) {</span></span>
+<span id="L220"><span class="lineNum">     220</span> <span class="tlaGNC">             48 :           getPntrToComponent(j)-&gt;addDerivative( i, save_derivatives(j,i) );</span></span>
+<span id="L221"><span class="lineNum">     221</span>                 :         }</span>
+<span id="L222"><span class="lineNum">     222</span>                 :       }</span>
+<span id="L223"><span class="lineNum">     223</span>                 :     }</span>
+<span id="L224"><span class="lineNum">     224</span>                 :   }</span>
+<span id="L225"><span class="lineNum">     225</span> <span class="tlaGNC">            100 : }</span></span>
+<span id="L226"><span class="lineNum">     226</span>                 : </span>
+<span id="L227"><span class="lineNum">     227</span>                 : inline</span>
+<span id="L228"><span class="lineNum">     228</span> <span class="tlaGNC">           1823 : void MetainferenceBase::apply() {</span></span>
+<span id="L229"><span class="lineNum">     229</span>                 :   // the components with a force (e.g. the many intensities of SAXS used by a bias):</span>
+<span id="L230"><span class="lineNum">     230</span>                 :   // the forces are summed over the components for each derivative, the derivatives</span>
+<span id="L231"><span class="lineNum">     231</span>                 :   // are split over the threads</span>
+<span id="L232"><span class="lineNum">     232</span> <span class="tlaGNC">           1823 :   std::vector&lt;const Value*&gt; forced;</span></span>
+<span id="L233"><span class="lineNum">     233</span> <span class="tlaGNC">           1823 :   std::vector&lt;double&gt; f;</span></span>
+<span id="L234"><span class="lineNum">     234</span> <span class="tlaGNC">           1823 :   forced.reserve(getNumberOfComponents());</span></span>
+<span id="L235"><span class="lineNum">     235</span> <span class="tlaGNC">           1823 :   f.reserve(getNumberOfComponents());</span></span>
+<span id="L236"><span class="lineNum">     236</span> <span class="tlaGNC">          46975 :   for(unsigned i=0; i&lt;getNumberOfComponents(); ++i) {</span></span>
+<span id="L237"><span class="lineNum">     237</span> <span class="tlaGNC">          45152 :     const Value* v=getPntrToComponent(i);</span></span>
+<span id="L238"><span class="lineNum">     238</span> <span class="tlaGNC">          45152 :     if(v-&gt;getForce()!=0.) {</span></span>
+<span id="L239"><span class="lineNum">     239</span> <span class="tlaGNC">           8487 :       forced.push_back(v);</span></span>
+<span id="L240"><span class="lineNum">     240</span> <span class="tlaGNC">           8487 :       f.push_back(v-&gt;getForce());</span></span>
+<span id="L241"><span class="lineNum">     241</span>                 :     }</span>
+<span id="L242"><span class="lineNum">     242</span>                 :   }</span>
+<span id="L243"><span class="lineNum">     243</span> <span class="tlaGNC">           1823 :   forcesToApply.assign(forcesToApply.size(),0.0);</span></span>
+<span id="L244"><span class="lineNum">     244</span> <span class="tlaGNC">           1823 :   if(forced.empty()) {</span></span>
+<span id="L245"><span class="lineNum">     245</span>                 :     return;</span>
+<span id="L246"><span class="lineNum">     246</span>                 :   }</span>
+<span id="L247"><span class="lineNum">     247</span>                 :   const unsigned nder=forces.size();</span>
+<span id="L248"><span class="lineNum">     248</span> <span class="tlaGNC">            943 :   OpenMP::parallelFor(nder,OpenMP::getGoodNumThreads(forcesToApply),[&amp;](unsigned ii) {</span></span>
+<span id="L249"><span class="lineNum">     249</span>                 :     double sum=0.;</span>
+<span id="L250"><span class="lineNum">     250</span> <span class="tlaGNC">       42992750 :     for(unsigned c=0; c&lt;forced.size(); ++c) {</span></span>
+<span id="L251"><span class="lineNum">     251</span> <span class="tlaGNC">       42632029 :       sum+=f[c]*forced[c]-&gt;getDerivative(ii);</span></span>
+<span id="L252"><span class="lineNum">     252</span>                 :     }</span>
+<span id="L253"><span class="lineNum">     253</span> <span class="tlaGNC">         360721 :     forcesToApply[ii]=sum;</span></span>
+<span id="L254"><span class="lineNum">     254</span> <span class="tlaGNC">         360721 :   });</span></span>
+<span id="L255"><span class="lineNum">     255</span> <span class="tlaGNC">            943 :   unsigned ind=0;</span></span>
+<span id="L256"><span class="lineNum">     256</span> <span class="tlaGNC">            943 :   addForcesOnArguments( 0, forcesToApply, ind );</span></span>
+<span id="L257"><span class="lineNum">     257</span> <span class="tlaGNC">            943 :   if( getNumberOfAtoms()&gt;0 ) {</span></span>
+<span id="L258"><span class="lineNum">     258</span> <span class="tlaGNC">            943 :     setForcesOnAtoms( forcesToApply, ind );</span></span>
+<span id="L259"><span class="lineNum">     259</span>                 :   }</span>
+<span id="L260"><span class="lineNum">     260</span> <span class="tlaGNC">           1823 : }</span></span>
+<span id="L261"><span class="lineNum">     261</span>                 : </span>
+<span id="L262"><span class="lineNum">     262</span>                 : inline</span>
+<span id="L263"><span class="lineNum">     263</span>                 : void MetainferenceBase::setArgDerivatives(Value *v, const double &amp;d) {</span>
+<span id="L264"><span class="lineNum">     264</span>                 :   v-&gt;addDerivative(0,d);</span>
+<span id="L265"><span class="lineNum">     265</span>                 : }</span>
+<span id="L266"><span class="lineNum">     266</span>                 : </span>
+<span id="L267"><span class="lineNum">     267</span>                 : inline</span>
+<span id="L268"><span class="lineNum">     268</span> <span class="tlaGNC">        3471074 : void MetainferenceBase::setAtomsDerivatives(Value*v, const unsigned i, const Vector&amp;d) {</span></span>
+<span id="L269"><span class="lineNum">     269</span> <span class="tlaGNC">        3471074 :   const unsigned noa=getNumberOfArguments();</span></span>
+<span id="L270"><span class="lineNum">     270</span> <span class="tlaGNC">        3471074 :   v-&gt;addDerivative(noa+3*i+0,d[0]);</span></span>
+<span id="L271"><span class="lineNum">     271</span> <span class="tlaGNC">        3471074 :   v-&gt;addDerivative(noa+3*i+1,d[1]);</span></span>
+<span id="L272"><span class="lineNum">     272</span> <span class="tlaGNC">        3471074 :   v-&gt;addDerivative(noa+3*i+2,d[2]);</span></span>
+<span id="L273"><span class="lineNum">     273</span> <span class="tlaGNC">        3471074 : }</span></span>
+<span id="L274"><span class="lineNum">     274</span>                 : </span>
+<span id="L275"><span class="lineNum">     275</span>                 : inline</span>
+<span id="L276"><span class="lineNum">     276</span> <span class="tlaGNC">          15763 : void MetainferenceBase::setBoxDerivatives(Value* v,const Tensor&amp;d) {</span></span>
+<span id="L277"><span class="lineNum">     277</span> <span class="tlaGNC">          15763 :   const unsigned noa=getNumberOfArguments();</span></span>
+<span id="L278"><span class="lineNum">     278</span>                 :   const unsigned nat=getNumberOfAtoms();</span>
+<span id="L279"><span class="lineNum">     279</span> <span class="tlaGNC">          15763 :   v-&gt;addDerivative(noa+3*nat+0,d(0,0));</span></span>
+<span id="L280"><span class="lineNum">     280</span> <span class="tlaGNC">          15763 :   v-&gt;addDerivative(noa+3*nat+1,d(0,1));</span></span>
+<span id="L281"><span class="lineNum">     281</span> <span class="tlaGNC">          15763 :   v-&gt;addDerivative(noa+3*nat+2,d(0,2));</span></span>
+<span id="L282"><span class="lineNum">     282</span> <span class="tlaGNC">          15763 :   v-&gt;addDerivative(noa+3*nat+3,d(1,0));</span></span>
+<span id="L283"><span class="lineNum">     283</span> <span class="tlaGNC">          15763 :   v-&gt;addDerivative(noa+3*nat+4,d(1,1));</span></span>
+<span id="L284"><span class="lineNum">     284</span> <span class="tlaGNC">          15763 :   v-&gt;addDerivative(noa+3*nat+5,d(1,2));</span></span>
+<span id="L285"><span class="lineNum">     285</span> <span class="tlaGNC">          15763 :   v-&gt;addDerivative(noa+3*nat+6,d(2,0));</span></span>
+<span id="L286"><span class="lineNum">     286</span> <span class="tlaGNC">          15763 :   v-&gt;addDerivative(noa+3*nat+7,d(2,1));</span></span>
+<span id="L287"><span class="lineNum">     287</span> <span class="tlaGNC">          15763 :   v-&gt;addDerivative(noa+3*nat+8,d(2,2));</span></span>
+<span id="L288"><span class="lineNum">     288</span> <span class="tlaGNC">          15763 : }</span></span>
+<span id="L289"><span class="lineNum">     289</span>                 : </span>
+<span id="L290"><span class="lineNum">     290</span>                 : </span>
+<span id="L291"><span class="lineNum">     291</span>                 : }</span>
+<span id="L292"><span class="lineNum">     292</span>                 : }</span>
+<span id="L293"><span class="lineNum">     293</span>                 : </span>
+<span id="L294"><span class="lineNum">     294</span>                 : #endif</span>
+<span id="L295"><span class="lineNum">     295</span>                 : </span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

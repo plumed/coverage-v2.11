@@ -1,0 +1,463 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - core/ActionShortcut.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory core">core</a> - ActionShortcut.cpp<span style="font-size: 80%;"> (source / <a href="ActionShortcut.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">90.0&nbsp;%</td>
+            <td class="headerCovTableEntry">200</td>
+            <td class="headerCovTableEntry"><a href="#L33" title="goto first Hit line">180</a></td>
+            <td class="headerCovTableEntry"><a href="#L88" title="goto first Missed line">20</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">93.3&nbsp;%</td>
+            <td class="headerCovTableEntry">15</td>
+            <td class="headerCovTableEntry">14</td>
+            <td class="headerCovTableEntry">1</td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2018-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #include &quot;ActionShortcut.h&quot;</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #include &quot;PlumedMain.h&quot;</span>
+<span id="L24"><span class="lineNum">      24</span>                 : #include &quot;ActionWithValue.h&quot;</span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &quot;ActionSet.h&quot;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : #include &quot;ActionAtomistic.h&quot;</span>
+<span id="L27"><span class="lineNum">      27</span>                 : #include &quot;tools/AtomNumber.h&quot;</span>
+<span id="L28"><span class="lineNum">      28</span>                 : #include &lt;cctype&gt;</span>
+<span id="L29"><span class="lineNum">      29</span>                 : #include &lt;unordered_map&gt;</span>
+<span id="L30"><span class="lineNum">      30</span>                 : </span>
+<span id="L31"><span class="lineNum">      31</span>                 : namespace PLMD {</span>
+<span id="L32"><span class="lineNum">      32</span>                 : </span>
+<span id="L33"><span class="lineNum">      33</span> <a href="#L91" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">       26884 : void ActionShortcut::registerKeywords( Keywords&amp; keys ) {</span></span>
+<span id="L34"><span class="lineNum">      34</span> <span class="tlaGNC">          26884 :   Action::registerKeywords( keys );</span></span>
+<span id="L35"><span class="lineNum">      35</span> <span class="tlaGNC">          26884 :   keys.add(&quot;hidden&quot;,&quot;IS_SHORTCUT&quot;,&quot;hidden keyword to tell if actions are shortcuts so that example generator can provide expansions of shortcuts&quot;);</span></span>
+<span id="L36"><span class="lineNum">      36</span> <span class="tlaGNC">          26884 :   keys.add(&quot;hidden&quot;,&quot;HAS_VALUES&quot;,&quot;this is used in json output to determine those actions that have values&quot;);</span></span>
+<span id="L37"><span class="lineNum">      37</span> <span class="tlaGNC">          26884 : }</span></span>
+<span id="L38"><span class="lineNum">      38</span>                 : </span>
+<span id="L39"><span class="lineNum">      39</span> <span class="tlaGNC">            756 : void ActionShortcut::parseAtomList(const std::string&amp; key, std::vector&lt;std::string&gt;&amp; atoms) {</span></span>
+<span id="L40"><span class="lineNum">      40</span> <span class="tlaGNC">            756 :   std::vector&lt;std::string&gt; input;</span></span>
+<span id="L41"><span class="lineNum">      41</span> <span class="tlaGNC">            756 :   parseVector(key,input);</span></span>
+<span id="L42"><span class="lineNum">      42</span> <span class="tlaGNC">            756 :   expandAtomList(key,input,atoms);</span></span>
+<span id="L43"><span class="lineNum">      43</span> <span class="tlaGNC">            756 : }</span></span>
+<span id="L44"><span class="lineNum">      44</span>                 : </span>
+<span id="L45"><span class="lineNum">      45</span> <span class="tlaGNC">            769 : void ActionShortcut::expandAtomList(const std::string&amp; key, const std::vector&lt;std::string&gt;&amp; input,</span></span>
+<span id="L46"><span class="lineNum">      46</span>                 :                                     std::vector&lt;std::string&gt;&amp; atoms) {</span>
+<span id="L47"><span class="lineNum">      47</span> <span class="tlaGNC">            769 :   if(input.empty()) {</span></span>
+<span id="L48"><span class="lineNum">      48</span> <span class="tlaGNC">            490 :     return;</span></span>
+<span id="L49"><span class="lineNum">      49</span>                 :   }</span>
+<span id="L50"><span class="lineNum">      50</span>                 :   // Use the same resolver as atomistic actions, without creating an auxiliary action.</span>
+<span id="L51"><span class="lineNum">      51</span> <span class="tlaGNC">            279 :   std::vector&lt;Value*&gt; xpos, ypos, zpos, masses, charges;</span></span>
+<span id="L52"><span class="lineNum">      52</span> <span class="tlaGNC">            279 :   ActionAtomistic::getAtomValuesFromPlumedObject(plumed,xpos,ypos,zpos,masses,charges);</span></span>
+<span id="L53"><span class="lineNum">      53</span> <span class="tlaGNC">            279 :   std::vector&lt;std::string&gt; selection(input);</span></span>
+<span id="L54"><span class="lineNum">      54</span> <span class="tlaGNC">            279 :   std::vector&lt;AtomNumber&gt; numbers;</span></span>
+<span id="L55"><span class="lineNum">      55</span> <span class="tlaGNC">            279 :   ActionAtomistic::interpretAtomList(selection,xpos,this,numbers);</span></span>
+<span id="L56"><span class="lineNum">      56</span> <span class="tlaGNC">            279 :   const auto expanded = ActionAtomistic::getAtomIdentifiers(numbers,xpos);</span></span>
+<span id="L57"><span class="lineNum">      57</span> <span class="tlaGNC">            279 :   if(expanded.empty()) {</span></span>
+<span id="L58"><span class="lineNum">      58</span> <span class="tlaGNC">              2 :     error(&quot;the selection in &quot; + key + &quot; contains no atoms&quot;);</span></span>
+<span id="L59"><span class="lineNum">      59</span>                 :   }</span>
+<span id="L60"><span class="lineNum">      60</span> <span class="tlaGNC">            278 :   atoms.insert(atoms.end(),expanded.begin(),expanded.end());</span></span>
+<span id="L61"><span class="lineNum">      61</span> <span class="tlaGNC">            286 : }</span></span>
+<span id="L62"><span class="lineNum">      62</span>                 : </span>
+<span id="L63"><span class="lineNum">      63</span> <span class="tlaGNC">            650 : void ActionShortcut::readShortcutKeywords( const Keywords&amp; keys, std::map&lt;std::string,std::string&gt;&amp; keymap ) {</span></span>
+<span id="L64"><span class="lineNum">      64</span> <span class="tlaGNC">           7700 :   for (auto&amp; keyname:keys.getKeys()) {</span></span>
+<span id="L65"><span class="lineNum">      65</span>                 :     std::string t;</span>
+<span id="L66"><span class="lineNum">      66</span>                 :     bool def;</span>
+<span id="L67"><span class="lineNum">      67</span> <span class="tlaGNC">           7050 :     if( keys.getLogicalDefault(keyname,def) ) {</span></span>
+<span id="L68"><span class="lineNum">      68</span> <span class="tlaGNC">           2560 :       bool found=false;</span></span>
+<span id="L69"><span class="lineNum">      69</span> <span class="tlaGNC">           2560 :       parseFlag(keyname,found);</span></span>
+<span id="L70"><span class="lineNum">      70</span> <span class="tlaGNC">           2560 :       if( found ) {</span></span>
+<span id="L71"><span class="lineNum">      71</span> <span class="tlaGNC">            442 :         keymap.insert(std::pair&lt;std::string,std::string&gt;(keyname,&quot;&quot;));</span></span>
+<span id="L72"><span class="lineNum">      72</span>                 :       }</span>
+<span id="L73"><span class="lineNum">      73</span> <span class="tlaGNC">          13470 :     } else if( keys.style( keyname, &quot;optional&quot;) || keys.style( keyname, &quot;compulsory&quot;) || keys.style( keyname, &quot;deprecated&quot;) ) {</span></span>
+<span id="L74"><span class="lineNum">      74</span> <span class="tlaGNC">           4490 :       parse(keyname,t);</span></span>
+<span id="L75"><span class="lineNum">      75</span> <span class="tlaGNC">           4490 :       if( t.length()&gt;0 ) {</span></span>
+<span id="L76"><span class="lineNum">      76</span> <span class="tlaGNC">            136 :         keymap.insert(std::pair&lt;std::string,std::string&gt;(keyname,t));</span></span>
+<span id="L77"><span class="lineNum">      77</span> <span class="tlaGNC">           4422 :       } else if( keys.numbered( keyname ) ) {</span></span>
+<span id="L78"><span class="lineNum">      78</span> <span class="tlaGNC">           1898 :         for(unsigned i=1;; ++i) {</span></span>
+<span id="L79"><span class="lineNum">      79</span>                 :           std::string istr;</span>
+<span id="L80"><span class="lineNum">      80</span> <span class="tlaGNC">           1922 :           Tools::convert( i, istr );</span></span>
+<span id="L81"><span class="lineNum">      81</span> <span class="tlaGNC">           1922 :           if( !parseNumbered(keyname,i,t) ) {</span></span>
+<span id="L82"><span class="lineNum">      82</span>                 :             break ;</span>
+<span id="L83"><span class="lineNum">      83</span>                 :           }</span>
+<span id="L84"><span class="lineNum">      84</span> <span class="tlaGNC">             48 :           keymap.insert(std::pair&lt;std::string,std::string&gt;(keyname + istr,t));</span></span>
+<span id="L85"><span class="lineNum">      85</span> <span class="tlaGNC">             24 :         }</span></span>
+<span id="L86"><span class="lineNum">      86</span>                 :       }</span>
+<span id="L87"><span class="lineNum">      87</span>                 :     } else {</span>
+<span id="L88"><span class="lineNum">      88</span> <a href="#L100" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       plumed_merror(&quot;shortcut keywords should be optional, compulsory or flags&quot;);</span></span>
+<span id="L89"><span class="lineNum">      89</span>                 :     }</span>
+<span id="L90"><span class="lineNum">      90</span>                 :   }</span>
+<span id="L91"><span class="lineNum">      91</span> <a href="#L103" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         650 : }</span></span>
+<span id="L92"><span class="lineNum">      92</span>                 : </span>
+<span id="L93"><span class="lineNum">      93</span> <span class="tlaGNC">          24368 : ActionShortcut::ActionShortcut(const ActionOptions&amp;ao):</span></span>
+<span id="L94"><span class="lineNum">      94</span>                 :   Action(ao),</span>
+<span id="L95"><span class="lineNum">      95</span> <span class="tlaGNC">          24368 :   shortcutlabel(actionLabel) {</span></span>
+<span id="L96"><span class="lineNum">      96</span>                 :   std::string s;</span>
+<span id="L97"><span class="lineNum">      97</span> <span class="tlaGNC">          24368 :   Tools::convert(plumed.getActionSet().size(),s);</span></span>
+<span id="L98"><span class="lineNum">      98</span> <span class="tlaGNC">          24368 :   if( shortcutlabel==(&quot;@&quot; + s) ) {</span></span>
+<span id="L99"><span class="lineNum">      99</span>                 :     std::string t;</span>
+<span id="L100"><span class="lineNum">     100</span> <a href="#L123" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     Tools::convert(plumed.getActionSet().size(),t);</span></span>
+<span id="L101"><span class="lineNum">     101</span> <span class="tlaUNC">              0 :     shortcutlabel=&quot;@&quot; + t;</span></span>
+<span id="L102"><span class="lineNum">     102</span>                 :   } else {</span>
+<span id="L103"><span class="lineNum">     103</span> <a href="#L130" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">       48736 :     actionLabel = (&quot;@s&quot; + s);</span></span>
+<span id="L104"><span class="lineNum">     104</span>                 :   }</span>
+<span id="L105"><span class="lineNum">     105</span> <span class="tlaGNC">          24368 : }</span></span>
+<span id="L106"><span class="lineNum">     106</span>                 : </span>
+<span id="L107"><span class="lineNum">     107</span> <span class="tlaGNC">          32672 : void ActionShortcut::readInputLine( const std::string&amp; input, bool saveline ) {</span></span>
+<span id="L108"><span class="lineNum">     108</span> <span class="tlaGNC">          32672 :   std::vector&lt;std::string&gt; words=Tools::getWords(input);</span></span>
+<span id="L109"><span class="lineNum">     109</span> <span class="tlaGNC">          32672 :   Tools::interpretLabel(words);</span></span>
+<span id="L110"><span class="lineNum">     110</span>                 :   // Check if this action name has been registered</span>
+<span id="L111"><span class="lineNum">     111</span>                 :   bool founds=false;</span>
+<span id="L112"><span class="lineNum">     112</span> <span class="tlaGNC">          32672 :   bool found = keywords.isActionNeeded(words[0]);</span></span>
+<span id="L113"><span class="lineNum">     113</span>                 :   // Check if we are just calling something like SUM_VECTOR using just SUM.</span>
+<span id="L114"><span class="lineNum">     114</span> <span class="tlaGNC">          32672 :   if( !found &amp;&amp; words[0].find(getName())!=std::string::npos ) {</span></span>
+<span id="L115"><span class="lineNum">     115</span> <span class="tlaGNC">          22510 :     found =keywords.isActionSuffixed(words[0],getName());</span></span>
+<span id="L116"><span class="lineNum">     116</span>                 :     founds=true;</span>
+<span id="L117"><span class="lineNum">     117</span>                 :   }</span>
+<span id="L118"><span class="lineNum">     118</span> <span class="tlaGNC">          32672 :   if( found ) {</span></span>
+<span id="L119"><span class="lineNum">     119</span> <span class="tlaGNC">          32672 :     if( !founds &amp;&amp; saveline ) {</span></span>
+<span id="L120"><span class="lineNum">     120</span> <span class="tlaGNC">          10162 :       addToSavedInputLines( input );</span></span>
+<span id="L121"><span class="lineNum">     121</span>                 :     }</span>
+<span id="L122"><span class="lineNum">     122</span> <span class="tlaGNC">          32672 :     if( keywords.exists(&quot;RESTART&quot;) ) {</span></span>
+<span id="L123"><span class="lineNum">     123</span> <a href="#L143" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       if( restart ) {</span></span>
+<span id="L124"><span class="lineNum">     124</span> <span class="tlaUNC">              0 :         words.push_back(&quot;RESTART=YES&quot;);</span></span>
+<span id="L125"><span class="lineNum">     125</span>                 :       }</span>
+<span id="L126"><span class="lineNum">     126</span> <span class="tlaUNC">              0 :       if( !restart ) {</span></span>
+<span id="L127"><span class="lineNum">     127</span> <span class="tlaUNC">              0 :         words.push_back(&quot;RESTART=NO&quot;);</span></span>
+<span id="L128"><span class="lineNum">     128</span>                 :       }</span>
+<span id="L129"><span class="lineNum">     129</span>                 :     }</span>
+<span id="L130"><span class="lineNum">     130</span> <a href="#L144" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">       32672 :     plumed.readInputWords( words, false);</span></span>
+<span id="L131"><span class="lineNum">     131</span> <span class="tlaGNC">          32572 :     if( !founds ) {</span></span>
+<span id="L132"><span class="lineNum">     132</span>                 :       ActionWithValue* av=NULL;</span>
+<span id="L133"><span class="lineNum">     133</span> <span class="tlaGNC">          17463 :       for(auto pp=plumed.getActionSet().rbegin(); pp!=plumed.getActionSet().rend(); ++pp) {</span></span>
+<span id="L134"><span class="lineNum">     134</span> <span class="tlaGNC">          17463 :         av = pp-&gt;get()-&gt;castToActionWithValue();</span></span>
+<span id="L135"><span class="lineNum">     135</span> <span class="tlaGNC">          17463 :         if( !av ) {</span></span>
+<span id="L136"><span class="lineNum">     136</span>                 :           continue ;</span>
+<span id="L137"><span class="lineNum">     137</span>                 :         }</span>
+<span id="L138"><span class="lineNum">     138</span> <span class="tlaGNC">          10154 :         if( std::find(savedOutputs.begin(), savedOutputs.end(), av-&gt;getLabel() )!=savedOutputs.end() ) {</span></span>
+<span id="L139"><span class="lineNum">     139</span>                 :           av=NULL;</span>
+<span id="L140"><span class="lineNum">     140</span>                 :         }</span>
+<span id="L141"><span class="lineNum">     141</span>                 :         break;</span>
+<span id="L142"><span class="lineNum">     142</span>                 :       }</span>
+<span id="L143"><span class="lineNum">     143</span> <a href="#L174" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       if( av ) {</span></span>
+<span id="L144"><span class="lineNum">     144</span> <a href="#L176" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">       10148 :         std::string av_label = av-&gt;getLabel();</span></span>
+<span id="L145"><span class="lineNum">     145</span> <span class="tlaGNC">          10148 :         if( av_label == getShortcutLabel() &amp;&amp; av-&gt;getNumberOfComponents()==1 ) {</span></span>
+<span id="L146"><span class="lineNum">     146</span> <span class="tlaGNC">           1815 :           savedOutputs.push_back( av_label );</span></span>
+<span id="L147"><span class="lineNum">     147</span> <span class="tlaGNC">           3630 :           plumed_massert( keywords.componentHasCorrectType(&quot;.#!value&quot;,</span></span>
+<span id="L148"><span class="lineNum">     148</span>                 :                           (av-&gt;copyOutput(0))-&gt;getRank(), (av-&gt;copyOutput(0))-&gt;hasDerivatives() ),</span>
+<span id="L149"><span class="lineNum">     149</span>                 :                           &quot;documentation for type of value of &quot; + getName() + &quot; is missing or incorrect&quot;);</span>
+<span id="L150"><span class="lineNum">     150</span>                 :         } else {</span>
+<span id="L151"><span class="lineNum">     151</span> <span class="tlaGNC">          59283 :           for(const auto&amp; cname: keywords.getOutputComponents()) {</span></span>
+<span id="L152"><span class="lineNum">     152</span> <span class="tlaGNC">         101900 :             if( av_label == getShortcutLabel() + &quot;_&quot; + cname ) {</span></span>
+<span id="L153"><span class="lineNum">     153</span> <span class="tlaGNC">            569 :               savedOutputs.push_back( av_label );</span></span>
+<span id="L154"><span class="lineNum">     154</span> <span class="tlaGNC">            569 :               plumed_massert( keywords.componentHasCorrectType(cname,</span></span>
+<span id="L155"><span class="lineNum">     155</span>                 :                               (av-&gt;copyOutput(0))-&gt;getRank(),</span>
+<span id="L156"><span class="lineNum">     156</span>                 :                               (av-&gt;copyOutput(0))-&gt;hasDerivatives() ),</span>
+<span id="L157"><span class="lineNum">     157</span>                 :                               &quot;documentation for type of component &quot; + cname + &quot; of &quot; + getName() + &quot; is missing or incorrect&quot;);</span>
+<span id="L158"><span class="lineNum">     158</span> <span class="tlaGNC">          50381 :             } else if( keywords.getOutputComponentFlag(cname)!=&quot;default&quot; ) {</span></span>
+<span id="L159"><span class="lineNum">     159</span> <span class="tlaGNC">          41922 :               std::string thisflag = keywords.getOutputComponentFlag(cname);</span></span>
+<span id="L160"><span class="lineNum">     160</span> <span class="tlaGNC">          86207 :               if( keywords.numbered(thisflag) &amp;&amp; av_label.find(getShortcutLabel() + &quot;_&quot; + cname)!=std::string::npos ) {</span></span>
+<span id="L161"><span class="lineNum">     161</span> <span class="tlaGNC">             39 :                 savedOutputs.push_back( av_label );</span></span>
+<span id="L162"><span class="lineNum">     162</span> <span class="tlaGNC">             39 :                 plumed_massert( keywords.componentHasCorrectType(cname,</span></span>
+<span id="L163"><span class="lineNum">     163</span>                 :                                 (av-&gt;copyOutput(0))-&gt;getRank(),</span>
+<span id="L164"><span class="lineNum">     164</span>                 :                                 (av-&gt;copyOutput(0))-&gt;hasDerivatives() ),</span>
+<span id="L165"><span class="lineNum">     165</span>                 :                                 &quot;documentation for type of component &quot; + cname + &quot; of &quot; + getName() + &quot; is missing or incorrect&quot;);</span>
+<span id="L166"><span class="lineNum">     166</span>                 :               }</span>
+<span id="L167"><span class="lineNum">     167</span>                 :             }</span>
+<span id="L168"><span class="lineNum">     168</span>                 :           }</span>
+<span id="L169"><span class="lineNum">     169</span>                 :         }</span>
+<span id="L170"><span class="lineNum">     170</span>                 :       }</span>
+<span id="L171"><span class="lineNum">     171</span>                 :     } else {</span>
+<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">          22418 :       ActionWithValue* av = plumed.getActionSet()[plumed.getActionSet().size()-1]-&gt;castToActionWithValue();</span></span>
+<span id="L173"><span class="lineNum">     173</span> <span class="tlaGNC">          22418 :       if( !av ) {</span></span>
+<span id="L174"><span class="lineNum">     174</span> <a href="#L184" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :         error(&quot;shortcut is using suffix but action created is not ActionWithValue&quot;);</span></span>
+<span id="L175"><span class="lineNum">     175</span>                 :       }</span>
+<span id="L176"><span class="lineNum">     176</span> <a href="#L186" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">       22418 :       Keywords thiskeys;</span></span>
+<span id="L177"><span class="lineNum">     177</span>                 :       // the keywords of an action registered by a library loaded with LOAD are found through plumed</span>
+<span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">          22418 :       plumed.getKeywordsForAction( av-&gt;getName(), thiskeys );</span></span>
+<span id="L179"><span class="lineNum">     179</span> <span class="tlaGNC">          22418 :       if( thiskeys.getDisplayName()!=getName() ) {</span></span>
+<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">            105 :         warning(&quot;mismatch between display name of hidden action &quot; + thiskeys.getDisplayName() + &quot; and shortcut that creates it &quot; + getName() );</span></span>
+<span id="L181"><span class="lineNum">     181</span>                 :       }</span>
+<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">          22413 :     }</span></span>
+<span id="L183"><span class="lineNum">     183</span>                 :   } else {</span>
+<span id="L184"><span class="lineNum">     184</span> <a href="#L188" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     error(&quot;requirement for action &quot; + words[0] + &quot; should be registered in registerKeywords function for shortcut action using keys.useAction&quot;);</span></span>
+<span id="L185"><span class="lineNum">     185</span>                 :   }</span>
+<span id="L186"><span class="lineNum">     186</span> <a href="#L192" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">       32667 : }</span></span>
+<span id="L187"><span class="lineNum">     187</span>                 : </span>
+<span id="L188"><span class="lineNum">     188</span> <a href="#L216" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 : void ActionShortcut::addCommentToShortcutOutput( const std::string&amp; input ) {</span></span>
+<span id="L189"><span class="lineNum">     189</span> <span class="tlaUNC">              0 :   savedInputLines.push_back( input );</span></span>
+<span id="L190"><span class="lineNum">     190</span> <span class="tlaUNC">              0 : }</span></span>
+<span id="L191"><span class="lineNum">     191</span>                 : </span>
+<span id="L192"><span class="lineNum">     192</span> <a href="#L218" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         100 : std::string ActionShortcut::getUpdateLimits() const {</span></span>
+<span id="L193"><span class="lineNum">     193</span> <span class="tlaGNC">            100 :   std::string f_input=&quot;&quot;;</span></span>
+<span id="L194"><span class="lineNum">     194</span> <span class="tlaGNC">            100 :   if( update_from!=std::numeric_limits&lt;double&gt;::max() ) {</span></span>
+<span id="L195"><span class="lineNum">     195</span>                 :     std::string ufrom;</span>
+<span id="L196"><span class="lineNum">     196</span> <span class="tlaGNC">             20 :     Tools::convert( update_from, ufrom );</span></span>
+<span id="L197"><span class="lineNum">     197</span> <span class="tlaGNC">             20 :     f_input += &quot; UPDATE_FROM=&quot; + ufrom;</span></span>
+<span id="L198"><span class="lineNum">     198</span>                 :   }</span>
+<span id="L199"><span class="lineNum">     199</span> <span class="tlaGNC">            100 :   if( update_until!=std::numeric_limits&lt;double&gt;::max() ) {</span></span>
+<span id="L200"><span class="lineNum">     200</span>                 :     std::string util;</span>
+<span id="L201"><span class="lineNum">     201</span> <span class="tlaGNC">              6 :     Tools::convert( update_until, util );</span></span>
+<span id="L202"><span class="lineNum">     202</span> <span class="tlaGNC">              6 :     f_input += &quot; UPDATE_UNTIL=&quot; + util;</span></span>
+<span id="L203"><span class="lineNum">     203</span>                 :   }</span>
+<span id="L204"><span class="lineNum">     204</span> <span class="tlaGNC">            100 :   return f_input;</span></span>
+<span id="L205"><span class="lineNum">     205</span> <span class="tlaGNC">             26 : }</span></span>
+<span id="L206"><span class="lineNum">     206</span>                 : </span>
+<span id="L207"><span class="lineNum">     207</span> <span class="tlaGNC">          10162 : void ActionShortcut::addToSavedInputLines( const std::string&amp; line ) {</span></span>
+<span id="L208"><span class="lineNum">     208</span> <span class="tlaGNC">          10162 :   std::vector&lt;std::string&gt; words = Tools::getWords(line);</span></span>
+<span id="L209"><span class="lineNum">     209</span>                 :   std::string actname;</span>
+<span id="L210"><span class="lineNum">     210</span> <span class="tlaGNC">          10162 :   if( words[0].find_first_of(&quot;:&quot;)!=std::string::npos) {</span></span>
+<span id="L211"><span class="lineNum">     211</span>                 :     actname = words[1];</span>
+<span id="L212"><span class="lineNum">     212</span>                 :   } else {</span>
+<span id="L213"><span class="lineNum">     213</span>                 :     actname = words[0];</span>
+<span id="L214"><span class="lineNum">     214</span>                 :   }</span>
+<span id="L215"><span class="lineNum">     215</span> <span class="tlaGNC">          10162 :   if( !plumed.resolveAction(actname) ) {</span></span>
+<span id="L216"><span class="lineNum">     216</span> <a href="#L335" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     error(&quot;found no action with name &quot; + actname + &quot; to create shortcut&quot;);</span></span>
+<span id="L217"><span class="lineNum">     217</span>                 :   }</span>
+<span id="L218"><span class="lineNum">     218</span> <a href="#L343" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">       10162 :   Keywords thiskeys;</span></span>
+<span id="L219"><span class="lineNum">     219</span> <span class="tlaGNC">          10162 :   plumed.getKeywordsForAction( actname, thiskeys );</span></span>
+<span id="L220"><span class="lineNum">     220</span> <span class="tlaGNC">          10162 :   std::vector&lt;std::string&gt; numberedkeys;</span></span>
+<span id="L221"><span class="lineNum">     221</span> <span class="tlaGNC">          98508 :   for (auto&amp; keyname: thiskeys.getKeys()) {</span></span>
+<span id="L222"><span class="lineNum">     222</span> <span class="tlaGNC">          88346 :     if( thiskeys.numbered( keyname ) ) {</span></span>
+<span id="L223"><span class="lineNum">     223</span> <span class="tlaGNC">           4588 :       numberedkeys.push_back( keyname );</span></span>
+<span id="L224"><span class="lineNum">     224</span>                 :     }</span>
+<span id="L225"><span class="lineNum">     225</span>                 :   }</span>
+<span id="L226"><span class="lineNum">     226</span> <span class="tlaGNC">          10162 :   if( numberedkeys.size()&gt;0 &amp;&amp; actname!=&quot;CONCATENATE&quot; ) {</span></span>
+<span id="L227"><span class="lineNum">     227</span>                 :     std::string reducedline;</span>
+<span id="L228"><span class="lineNum">     228</span> <span class="tlaGNC">         523382 :     for(unsigned i=0; i&lt;words.size(); ++i) {</span></span>
+<span id="L229"><span class="lineNum">     229</span>                 :       bool notnumbered=true;</span>
+<span id="L230"><span class="lineNum">     230</span> <span class="tlaGNC">         780744 :       for(unsigned j=0; j&lt;numberedkeys.size(); ++j) {</span></span>
+<span id="L231"><span class="lineNum">     231</span> <span class="tlaGNC">        1805143 :         if( words[i].find(numberedkeys[j])!=std::string::npos &amp;&amp; words[i].substr(0,numberedkeys[j].length()+1)!=numberedkeys[j]+&quot;=&quot; ) {</span></span>
+<span id="L232"><span class="lineNum">     232</span>                 :           notnumbered=false;</span>
+<span id="L233"><span class="lineNum">     233</span>                 :           break;</span>
+<span id="L234"><span class="lineNum">     234</span>                 :         }</span>
+<span id="L235"><span class="lineNum">     235</span>                 :       }</span>
+<span id="L236"><span class="lineNum">     236</span> <span class="tlaGNC">         520814 :       if( notnumbered || words[i]==actname ) {</span></span>
+<span id="L237"><span class="lineNum">     237</span> <span class="tlaGNC">           8035 :         if( words[i].find(&quot; &quot;)!=std::string::npos) {</span></span>
+<span id="L238"><span class="lineNum">     238</span> <span class="tlaGNC">            217 :           std::size_t eq=words[i].find_first_of(&quot;=&quot;);</span></span>
+<span id="L239"><span class="lineNum">     239</span> <span class="tlaGNC">            651 :           reducedline += words[i].substr(0,eq) + &quot;={&quot; + words[i].substr(eq+1) + &quot;} &quot;;</span></span>
+<span id="L240"><span class="lineNum">     240</span>                 :         } else {</span>
+<span id="L241"><span class="lineNum">     241</span> <span class="tlaGNC">          15636 :           reducedline += words[i] + &quot; &quot;;</span></span>
+<span id="L242"><span class="lineNum">     242</span>                 :         }</span>
+<span id="L243"><span class="lineNum">     243</span>                 :       }</span>
+<span id="L244"><span class="lineNum">     244</span>                 :     }</span>
+<span id="L245"><span class="lineNum">     245</span>                 :     // Index the KEY=value words once.  Looking up each numbered keyword with Tools::parse</span>
+<span id="L246"><span class="lineNum">     246</span>                 :     // (a linear search followed by an erase in the middle of the vector) made this function</span>
+<span id="L247"><span class="lineNum">     247</span>                 :     // quadratic in the number of numbered keywords, which dominated the set up of shortcuts</span>
+<span id="L248"><span class="lineNum">     248</span>                 :     // such as DISTANCES with GROUPA/GROUPB (hundreds of thousands of ATOMSn keywords).</span>
+<span id="L249"><span class="lineNum">     249</span>                 :     // As in Tools::parse, the first occurrence wins, the comparison is case insensitive and</span>
+<span id="L250"><span class="lineNum">     250</span>                 :     // a keyword with an empty value is treated as not present.</span>
+<span id="L251"><span class="lineNum">     251</span> <span class="tlaGNC">         519809 :     auto upper = []( std::string s ) {</span></span>
+<span id="L252"><span class="lineNum">     252</span> <span class="tlaGNC">        5542973 :       for(auto&amp; c : s) {</span></span>
+<span id="L253"><span class="lineNum">     253</span> <span class="tlaGNC">        5023164 :         c = static_cast&lt;char&gt;( std::toupper( static_cast&lt;unsigned char&gt;(c) ) );</span></span>
+<span id="L254"><span class="lineNum">     254</span>                 :       }</span>
+<span id="L255"><span class="lineNum">     255</span> <span class="tlaGNC">         519809 :       return s;</span></span>
+<span id="L256"><span class="lineNum">     256</span>                 :     };</span>
+<span id="L257"><span class="lineNum">     257</span>                 :     std::unordered_map&lt;std::string,std::string&gt; wordvalues;</span>
+<span id="L258"><span class="lineNum">     258</span>                 :     wordvalues.reserve( words.size() );</span>
+<span id="L259"><span class="lineNum">     259</span> <span class="tlaGNC">         523382 :     for(const auto&amp; w : words ) {</span></span>
+<span id="L260"><span class="lineNum">     260</span> <span class="tlaGNC">         520814 :       std::size_t eq=w.find_first_of(&quot;=&quot;);</span></span>
+<span id="L261"><span class="lineNum">     261</span> <span class="tlaGNC">         520814 :       if( eq!=std::string::npos ) {</span></span>
+<span id="L262"><span class="lineNum">     262</span> <span class="tlaGNC">        1030612 :         wordvalues.emplace( upper( w.substr(0,eq) ), w.substr(eq+1) );</span></span>
+<span id="L263"><span class="lineNum">     263</span>                 :       }</span>
+<span id="L264"><span class="lineNum">     264</span>                 :     }</span>
+<span id="L265"><span class="lineNum">     265</span> <span class="tlaGNC">           2568 :     std::vector&lt;unsigned&gt; ninstances( numberedkeys.size(), 0 );</span></span>
+<span id="L266"><span class="lineNum">     266</span> <span class="tlaGNC">           7071 :     for(unsigned j=0; j&lt;numberedkeys.size(); ++j) {</span></span>
+<span id="L267"><span class="lineNum">     267</span> <span class="tlaGNC">           4503 :       const std::string ukey = upper( numberedkeys[j] );</span></span>
+<span id="L268"><span class="lineNum">     268</span> <span class="tlaGNC">           4503 :       for(unsigned i=1;; ++i) {</span></span>
+<span id="L269"><span class="lineNum">     269</span>                 :         std::string num;</span>
+<span id="L270"><span class="lineNum">     270</span> <span class="tlaGNC">         516965 :         Tools::convert(i, num);</span></span>
+<span id="L271"><span class="lineNum">     271</span> <span class="tlaGNC">         516965 :         auto it = wordvalues.find( ukey + num );</span></span>
+<span id="L272"><span class="lineNum">     272</span> <span class="tlaGNC">        1029427 :         if( it==wordvalues.end() || it-&gt;second.empty() ) {</span></span>
+<span id="L273"><span class="lineNum">     273</span>                 :           break ;</span>
+<span id="L274"><span class="lineNum">     274</span>                 :         }</span>
+<span id="L275"><span class="lineNum">     275</span> <span class="tlaGNC">         512462 :         if( i&lt;6 ) {</span></span>
+<span id="L276"><span class="lineNum">     276</span> <span class="tlaGNC">           7941 :           reducedline += numberedkeys[j] + num + &quot;=&quot; + it-&gt;second + &quot; &quot;;</span></span>
+<span id="L277"><span class="lineNum">     277</span>                 :         } else {</span>
+<span id="L278"><span class="lineNum">     278</span> <span class="tlaGNC">         509815 :           ninstances[j]++;</span></span>
+<span id="L279"><span class="lineNum">     279</span>                 :         }</span>
+<span id="L280"><span class="lineNum">     280</span> <span class="tlaGNC">         512462 :       }</span></span>
+<span id="L281"><span class="lineNum">     281</span>                 :     }</span>
+<span id="L282"><span class="lineNum">     282</span>                 :     bool outputcomment=false;</span>
+<span id="L283"><span class="lineNum">     283</span> <span class="tlaGNC">           6750 :     for(unsigned j=0; j&lt;numberedkeys.size(); ++j) {</span></span>
+<span id="L284"><span class="lineNum">     284</span> <span class="tlaGNC">           4414 :       if( ninstances[j]&gt;0 ) {</span></span>
+<span id="L285"><span class="lineNum">     285</span>                 :         outputcomment=true;</span>
+<span id="L286"><span class="lineNum">     286</span>                 :         break;</span>
+<span id="L287"><span class="lineNum">     287</span>                 :       }</span>
+<span id="L288"><span class="lineNum">     288</span>                 :     }</span>
+<span id="L289"><span class="lineNum">     289</span> <span class="tlaGNC">           2568 :     if( outputcomment ) {</span></span>
+<span id="L290"><span class="lineNum">     290</span>                 :       reducedline += &quot;    # Action input conctinues with &quot;;</span>
+<span id="L291"><span class="lineNum">     291</span> <span class="tlaGNC">            633 :       for(unsigned  j=0; j&lt;numberedkeys.size(); ++j) {</span></span>
+<span id="L292"><span class="lineNum">     292</span>                 :         std::string num;</span>
+<span id="L293"><span class="lineNum">     293</span> <span class="tlaGNC">            401 :         Tools::convert( ninstances[j], num );</span></span>
+<span id="L294"><span class="lineNum">     294</span> <span class="tlaGNC">            401 :         if( ninstances[j]&gt;0 ) {</span></span>
+<span id="L295"><span class="lineNum">     295</span> <span class="tlaGNC">            476 :           reducedline += num + &quot; further &quot; + numberedkeys[j] + &quot;n keywords, &quot;;</span></span>
+<span id="L296"><span class="lineNum">     296</span>                 :         }</span>
+<span id="L297"><span class="lineNum">     297</span>                 :       }</span>
+<span id="L298"><span class="lineNum">     298</span> <span class="tlaGNC">            232 :       savedInputLines.push_back( reducedline );</span></span>
+<span id="L299"><span class="lineNum">     299</span>                 :     } else {</span>
+<span id="L300"><span class="lineNum">     300</span> <span class="tlaGNC">           2336 :       savedInputLines.push_back( line );</span></span>
+<span id="L301"><span class="lineNum">     301</span>                 :     }</span>
+<span id="L302"><span class="lineNum">     302</span>                 :   } else {</span>
+<span id="L303"><span class="lineNum">     303</span> <span class="tlaGNC">           7594 :     savedInputLines.push_back( line );</span></span>
+<span id="L304"><span class="lineNum">     304</span>                 :   }</span>
+<span id="L305"><span class="lineNum">     305</span> <span class="tlaGNC">          20324 : }</span></span>
+<span id="L306"><span class="lineNum">     306</span>                 : </span>
+<span id="L307"><span class="lineNum">     307</span> <span class="tlaGNC">         112568 : const std::string &amp; ActionShortcut::getShortcutLabel() const {</span></span>
+<span id="L308"><span class="lineNum">     308</span> <span class="tlaGNC">         112568 :   return shortcutlabel;</span></span>
+<span id="L309"><span class="lineNum">     309</span>                 : }</span>
+<span id="L310"><span class="lineNum">     310</span>                 : </span>
+<span id="L311"><span class="lineNum">     311</span> <span class="tlaGNC">             22 : const std::vector&lt;std::string&gt;&amp; ActionShortcut::getSavedInputLines() const {</span></span>
+<span id="L312"><span class="lineNum">     312</span> <span class="tlaGNC">             22 :   return savedInputLines;</span></span>
+<span id="L313"><span class="lineNum">     313</span>                 : }</span>
+<span id="L314"><span class="lineNum">     314</span>                 : </span>
+<span id="L315"><span class="lineNum">     315</span> <span class="tlaGNC">             38 : const std::vector&lt;std::string&gt;&amp; ActionShortcut::getSavedOutputs() const {</span></span>
+<span id="L316"><span class="lineNum">     316</span> <span class="tlaGNC">             38 :   return savedOutputs;</span></span>
+<span id="L317"><span class="lineNum">     317</span>                 : }</span>
+<span id="L318"><span class="lineNum">     318</span>                 : </span>
+<span id="L319"><span class="lineNum">     319</span> <span class="tlaGNC">          22201 : std::string ActionShortcut::convertInputLineToString() {</span></span>
+<span id="L320"><span class="lineNum">     320</span> <span class="tlaGNC">          22201 :   return linemap.convertToString(true);</span></span>
+<span id="L321"><span class="lineNum">     321</span>                 : }</span>
+<span id="L322"><span class="lineNum">     322</span>                 : </span>
+<span id="L323"><span class="lineNum">     323</span> <span class="tlaGNC">           1039 : void ActionShortcut::interpretDataLabel( const std::string&amp; mystr, Action* myuser, std::vector&lt;Value*&gt;&amp; arg ) const {</span></span>
+<span id="L324"><span class="lineNum">     324</span>                 :   std::size_t dot=mystr.find_first_of('.');</span>
+<span id="L325"><span class="lineNum">     325</span> <span class="tlaGNC">           1039 :   std::string a=mystr.substr(0,dot);</span></span>
+<span id="L326"><span class="lineNum">     326</span> <span class="tlaGNC">           1039 :   std::string dataName=mystr.substr(dot+1);</span></span>
+<span id="L327"><span class="lineNum">     327</span>                 :   // Retrieve the keywords for the shortcut</span>
+<span id="L328"><span class="lineNum">     328</span> <span class="tlaGNC">           1039 :   Keywords skeys;</span></span>
+<span id="L329"><span class="lineNum">     329</span> <span class="tlaGNC">           1039 :   plumed.getKeywordsForAction( getName(), skeys );</span></span>
+<span id="L330"><span class="lineNum">     330</span> <span class="tlaGNC">           1039 :   std::vector&lt;std::string&gt; out_comps( skeys.getOutputComponents() );</span></span>
+<span id="L331"><span class="lineNum">     331</span>                 :   // Now get the output components</span>
+<span id="L332"><span class="lineNum">     332</span> <span class="tlaGNC">           1039 :   if( dataName==&quot;*&quot; ) {</span></span>
+<span id="L333"><span class="lineNum">     333</span> <span class="tlaGNC">           2609 :     for(unsigned k=0; k&lt;out_comps.size(); ++k) {</span></span>
+<span id="L334"><span class="lineNum">     334</span> <span class="tlaGNC">           2211 :       if( out_comps[k]==&quot;&quot; ) {</span></span>
+<span id="L335"><span class="lineNum">     335</span> <a href="#L346" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :         ActionWithValue* action=plumed.getActionSet().selectWithLabel&lt;ActionWithValue*&gt;( a );</span></span>
+<span id="L336"><span class="lineNum">     336</span> <span class="tlaUNC">              0 :         if( action ) {</span></span>
+<span id="L337"><span class="lineNum">     337</span> <span class="tlaUNC">              0 :           if( action-&gt;getNumberOfComponents()!=1 ) {</span></span>
+<span id="L338"><span class="lineNum">     338</span> <span class="tlaUNC">              0 :             myuser-&gt;error(&quot;action named &quot; + a + &quot; has more than one component&quot;);</span></span>
+<span id="L339"><span class="lineNum">     339</span>                 :           }</span>
+<span id="L340"><span class="lineNum">     340</span> <span class="tlaUNC">              0 :           arg.push_back(action-&gt;copyOutput(0));</span></span>
+<span id="L341"><span class="lineNum">     341</span>                 :         }</span>
+<span id="L342"><span class="lineNum">     342</span>                 :       } else {</span>
+<span id="L343"><span class="lineNum">     343</span> <a href="#L348" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">        2211 :         ActionWithValue* action=plumed.getActionSet().selectWithLabel&lt;ActionWithValue*&gt;( a + &quot;_&quot; + out_comps[k] );</span></span>
+<span id="L344"><span class="lineNum">     344</span> <span class="tlaGNC">           2211 :         if( action ) {</span></span>
+<span id="L345"><span class="lineNum">     345</span> <span class="tlaGNC">            294 :           if( action-&gt;getNumberOfComponents()!=1 ) {</span></span>
+<span id="L346"><span class="lineNum">     346</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :             myuser-&gt;error(&quot;action named &quot; + a + &quot;_&quot; + out_comps[k] + &quot; has more than one component&quot;);</span></span>
+<span id="L347"><span class="lineNum">     347</span>                 :           }</span>
+<span id="L348"><span class="lineNum">     348</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         294 :           arg.push_back(action-&gt;copyOutput(0));</span></span>
+<span id="L349"><span class="lineNum">     349</span>                 :         } else {</span>
+<span id="L350"><span class="lineNum">     350</span> <span class="tlaGNC">           1917 :           for(unsigned j=1;; ++j) {</span></span>
+<span id="L351"><span class="lineNum">     351</span>                 :             std::string numstr;</span>
+<span id="L352"><span class="lineNum">     352</span> <span class="tlaGNC">           3862 :             Tools::convert( j, numstr );</span></span>
+<span id="L353"><span class="lineNum">     353</span> <span class="tlaGNC">           7724 :             ActionWithValue* act=plumed.getActionSet().selectWithLabel&lt;ActionWithValue*&gt;( a + &quot;_&quot; + out_comps[k] + &quot;-&quot; + numstr );</span></span>
+<span id="L354"><span class="lineNum">     354</span> <span class="tlaGNC">           3862 :             if( act ) {</span></span>
+<span id="L355"><span class="lineNum">     355</span> <span class="tlaGNC">             90 :               for(unsigned n=0; n&lt;act-&gt;getNumberOfComponents(); ++n ) {</span></span>
+<span id="L356"><span class="lineNum">     356</span> <span class="tlaGNC">             45 :                 arg.push_back(act-&gt;copyOutput(n));</span></span>
+<span id="L357"><span class="lineNum">     357</span>                 :               }</span>
+<span id="L358"><span class="lineNum">     358</span> <span class="tlaGNC">           3817 :             } else if( j&gt;1 ) {</span></span>
+<span id="L359"><span class="lineNum">     359</span>                 :               break;  // This ensures that * syntax works with moments, which normally start from 2</span>
+<span id="L360"><span class="lineNum">     360</span>                 :             }</span>
+<span id="L361"><span class="lineNum">     361</span> <span class="tlaGNC">           1945 :           }</span></span>
+<span id="L362"><span class="lineNum">     362</span>                 :         }</span>
+<span id="L363"><span class="lineNum">     363</span>                 :       }</span>
+<span id="L364"><span class="lineNum">     364</span>                 :     }</span>
+<span id="L365"><span class="lineNum">     365</span>                 :   } else {</span>
+<span id="L366"><span class="lineNum">     366</span>                 :     // Check for an action that has action.component</span>
+<span id="L367"><span class="lineNum">     367</span> <span class="tlaGNC">            641 :     ActionWithValue* act=plumed.getActionSet().selectWithLabel&lt;ActionWithValue*&gt;( a );</span></span>
+<span id="L368"><span class="lineNum">     368</span> <span class="tlaGNC">            641 :     if( act &amp;&amp; act-&gt;exists(mystr) ) {</span></span>
+<span id="L369"><span class="lineNum">     369</span>                 :       return;</span>
+<span id="L370"><span class="lineNum">     370</span>                 :     }</span>
+<span id="L371"><span class="lineNum">     371</span>                 :     // Get components that are actually actions</span>
+<span id="L372"><span class="lineNum">     372</span> <span class="tlaGNC">            738 :     for(unsigned k=0; k&lt;out_comps.size(); ++k) {</span></span>
+<span id="L373"><span class="lineNum">     373</span> <span class="tlaGNC">            732 :       if(dataName.find_first_of(out_comps[k])!=std::string::npos ) {</span></span>
+<span id="L374"><span class="lineNum">     374</span> <span class="tlaGNC">            602 :         ActionWithValue* action=plumed.getActionSet().selectWithLabel&lt;ActionWithValue*&gt;( a + &quot;_&quot; + dataName );</span></span>
+<span id="L375"><span class="lineNum">     375</span> <span class="tlaGNC">            602 :         if( action ) {</span></span>
+<span id="L376"><span class="lineNum">     376</span> <span class="tlaGNC">            938 :           arg.push_back(action-&gt;copyOutput(a+&quot;_&quot;+dataName));</span></span>
+<span id="L377"><span class="lineNum">     377</span>                 :         }</span>
+<span id="L378"><span class="lineNum">     378</span>                 :         break;</span>
+<span id="L379"><span class="lineNum">     379</span>                 :       }</span>
+<span id="L380"><span class="lineNum">     380</span>                 :     }</span>
+<span id="L381"><span class="lineNum">     381</span>                 :   }</span>
+<span id="L382"><span class="lineNum">     382</span> <span class="tlaGNC">           1039 : }</span></span>
+<span id="L383"><span class="lineNum">     383</span>                 : </span>
+<span id="L384"><span class="lineNum">     384</span>                 : }</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

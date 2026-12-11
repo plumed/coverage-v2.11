@@ -1,0 +1,362 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - colvar/Distance.h</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory colvar">colvar</a> - Distance.h<span style="font-size: 80%;"> (source / <a href="Distance.h.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">98.6&nbsp;%</td>
+            <td class="headerCovTableEntry">143</td>
+            <td class="headerCovTableEntry"><a href="#L55" title="goto first Hit line">141</a></td>
+            <td class="headerCovTableEntry"><a href="#L126" title="goto first Missed line">2</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">6</td>
+            <td class="headerCovTableEntry">6</td>
+            <td class="headerCovTableEntry"></td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2011-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #ifndef __PLUMED_colvar_Distance_h</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #define __PLUMED_colvar_Distance_h</span>
+<span id="L24"><span class="lineNum">      24</span>                 : #include &quot;Colvar.h&quot;</span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &quot;ColvarInput.h&quot;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : #include &quot;MultiColvarTemplate.h&quot;</span>
+<span id="L27"><span class="lineNum">      27</span>                 : #include &quot;tools/Pbc.h&quot;</span>
+<span id="L28"><span class="lineNum">      28</span>                 : </span>
+<span id="L29"><span class="lineNum">      29</span>                 : namespace PLMD {</span>
+<span id="L30"><span class="lineNum">      30</span>                 : namespace colvar {</span>
+<span id="L31"><span class="lineNum">      31</span>                 : </span>
+<span id="L32"><span class="lineNum">      32</span>                 : template &lt;typename T=double&gt;</span>
+<span id="L33"><span class="lineNum">      33</span>                 : class Distance : public Colvar {</span>
+<span id="L34"><span class="lineNum">      34</span>                 :   enum components:unsigned {squared=3,scaled=2,standard=1,scalar=0} mode{scalar};</span>
+<span id="L35"><span class="lineNum">      35</span>                 :   bool pbc;</span>
+<span id="L36"><span class="lineNum">      36</span>                 : </span>
+<span id="L37"><span class="lineNum">      37</span>                 :   //not Typep, the float version is only used for the PTM</span>
+<span id="L38"><span class="lineNum">      38</span>                 :   std::vector&lt;double&gt; value;</span>
+<span id="L39"><span class="lineNum">      39</span>                 :   std::vector&lt;double&gt; derivs;</span>
+<span id="L40"><span class="lineNum">      40</span>                 : public:</span>
+<span id="L41"><span class="lineNum">      41</span>                 :   using precision = T;</span>
+<span id="L42"><span class="lineNum">      42</span>                 :   static void registerKeywords( Keywords&amp; keys );</span>
+<span id="L43"><span class="lineNum">      43</span>                 :   explicit Distance(const ActionOptions&amp;);</span>
+<span id="L44"><span class="lineNum">      44</span>                 :   static void parseAtomList( const int&amp; num,</span>
+<span id="L45"><span class="lineNum">      45</span>                 :                              std::vector&lt;AtomNumber&gt;&amp; t,</span>
+<span id="L46"><span class="lineNum">      46</span>                 :                              ActionAtomistic* aa );</span>
+<span id="L47"><span class="lineNum">      47</span>                 :   static unsigned getModeAndSetupValues( ActionWithValue* av );</span>
+<span id="L48"><span class="lineNum">      48</span>                 : // active methods:</span>
+<span id="L49"><span class="lineNum">      49</span>                 :   void calculate() override;</span>
+<span id="L50"><span class="lineNum">      50</span>                 :   static void calculateCV( const ColvarInput&lt;T&gt;&amp; cvin,</span>
+<span id="L51"><span class="lineNum">      51</span>                 :                            ColvarOutput&lt;T&gt;&amp; cvout );</span>
+<span id="L52"><span class="lineNum">      52</span>                 : };</span>
+<span id="L53"><span class="lineNum">      53</span>                 : </span>
+<span id="L54"><span class="lineNum">      54</span>                 : template &lt;typename T&gt;</span>
+<span id="L55"><span class="lineNum">      55</span> <a href="#L128" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">       11167 : void  Distance&lt;T&gt;::registerKeywords( Keywords&amp; keys ) {</span></span>
+<span id="L56"><span class="lineNum">      56</span> <span class="tlaGNC">          11167 :   Colvar::registerKeywords( keys );</span></span>
+<span id="L57"><span class="lineNum">      57</span> <span class="tlaGNC">          22334 :   keys.setDisplayName(&quot;DISTANCE&quot;);</span></span>
+<span id="L58"><span class="lineNum">      58</span>                 :   constexpr auto scalarOrVector = Keywords::componentType::scalar</span>
+<span id="L59"><span class="lineNum">      59</span>                 :                                   | Keywords::componentType::vector;</span>
+<span id="L60"><span class="lineNum">      60</span> <span class="tlaGNC">          11167 :   keys.add(&quot;atoms&quot;,&quot;ATOMS&quot;,&quot;the pair of atom that we are calculating the distance between&quot;);</span></span>
+<span id="L61"><span class="lineNum">      61</span> <span class="tlaGNC">          11167 :   keys.addFlag(&quot;SQUARED&quot;,false,&quot;calculate and store the square of the distance&quot;);</span></span>
+<span id="L62"><span class="lineNum">      62</span> <span class="tlaGNC">          11167 :   keys.addFlag(&quot;COMPONENTS&quot;,false,&quot;calculate the x, y and z components of the distance separately and store them as label.x, label.y and label.z&quot;);</span></span>
+<span id="L63"><span class="lineNum">      63</span> <span class="tlaGNC">          11167 :   keys.addFlag(&quot;SCALED_COMPONENTS&quot;,false,&quot;calculate the a, b and c scaled components of the distance separately and store them as label.a, label.b and label.c&quot;);</span></span>
+<span id="L64"><span class="lineNum">      64</span> <span class="tlaGNC">          22334 :   keys.addOutputComponent(&quot;x&quot;,&quot;COMPONENTS&quot;,scalarOrVector,&quot;the x-component of the vector connecting the two atoms&quot;);</span></span>
+<span id="L65"><span class="lineNum">      65</span> <span class="tlaGNC">          22334 :   keys.addOutputComponent(&quot;y&quot;,&quot;COMPONENTS&quot;,scalarOrVector,&quot;the y-component of the vector connecting the two atoms&quot;);</span></span>
+<span id="L66"><span class="lineNum">      66</span> <span class="tlaGNC">          22334 :   keys.addOutputComponent(&quot;z&quot;,&quot;COMPONENTS&quot;,scalarOrVector,&quot;the z-component of the vector connecting the two atoms&quot;);</span></span>
+<span id="L67"><span class="lineNum">      67</span> <span class="tlaGNC">          22334 :   keys.addOutputComponent(&quot;a&quot;,&quot;SCALED_COMPONENTS&quot;,scalarOrVector,&quot;the normalized projection on the first lattice vector of the vector connecting the two atoms&quot;);</span></span>
+<span id="L68"><span class="lineNum">      68</span> <span class="tlaGNC">          22334 :   keys.addOutputComponent(&quot;b&quot;,&quot;SCALED_COMPONENTS&quot;,scalarOrVector,&quot;the normalized projection on the second lattice vector of the vector connecting the two atoms&quot;);</span></span>
+<span id="L69"><span class="lineNum">      69</span> <span class="tlaGNC">          22334 :   keys.addOutputComponent(&quot;c&quot;,&quot;SCALED_COMPONENTS&quot;,scalarOrVector,&quot;the normalized projection on the third lattice vector of the vector connecting the two atoms&quot;);</span></span>
+<span id="L70"><span class="lineNum">      70</span> <span class="tlaGNC">          11167 :   keys.add(&quot;hidden&quot;,&quot;NO_ACTION_LOG&quot;,&quot;suppresses printing from action on the log&quot;);</span></span>
+<span id="L71"><span class="lineNum">      71</span> <span class="tlaGNC">          11167 :   keys.setValueDescription(scalarOrVector,&quot;the DISTANCE between this pair of atoms&quot;);</span></span>
+<span id="L72"><span class="lineNum">      72</span> <span class="tlaGNC">          11167 :   keys.addDOI(&quot;10.1007/978-1-4939-9608-7_21&quot;);</span></span>
+<span id="L73"><span class="lineNum">      73</span> <span class="tlaGNC">          22334 :   keys.reset_style(&quot;NUMERICAL_DERIVATIVES&quot;,&quot;hidden&quot;);</span></span>
+<span id="L74"><span class="lineNum">      74</span> <span class="tlaGNC">          11167 : }</span></span>
+<span id="L75"><span class="lineNum">      75</span>                 : </span>
+<span id="L76"><span class="lineNum">      76</span>                 : template &lt;typename T&gt;</span>
+<span id="L77"><span class="lineNum">      77</span> <span class="tlaGNC">           2994 : Distance&lt;T&gt;::Distance(const ActionOptions&amp;ao):</span></span>
+<span id="L78"><span class="lineNum">      78</span>                 :   PLUMED_COLVAR_INIT(ao),</span>
+<span id="L79"><span class="lineNum">      79</span> <span class="tlaGNC">           2994 :   pbc(true),</span></span>
+<span id="L80"><span class="lineNum">      80</span> <span class="tlaGNC">           2994 :   value(1) {</span></span>
+<span id="L81"><span class="lineNum">      81</span> <span class="tlaGNC">           2994 :   std::vector&lt;AtomNumber&gt; atoms;</span></span>
+<span id="L82"><span class="lineNum">      82</span> <span class="tlaGNC">           2994 :   parseAtomList(-1,atoms,this);</span></span>
+<span id="L83"><span class="lineNum">      83</span> <span class="tlaGNC">           2992 :   if(atoms.size()!=2) {</span></span>
+<span id="L84"><span class="lineNum">      84</span> <span class="tlaGNC">              1 :     error(&quot;Number of specified atoms should be 2&quot;);</span></span>
+<span id="L85"><span class="lineNum">      85</span>                 :   }</span>
+<span id="L86"><span class="lineNum">      86</span>                 : </span>
+<span id="L87"><span class="lineNum">      87</span> <span class="tlaGNC">           2991 :   bool nopbc=!pbc;</span></span>
+<span id="L88"><span class="lineNum">      88</span> <span class="tlaGNC">           2991 :   parseFlag(&quot;NOPBC&quot;,nopbc);</span></span>
+<span id="L89"><span class="lineNum">      89</span> <span class="tlaGNC">           2991 :   pbc=!nopbc;</span></span>
+<span id="L90"><span class="lineNum">      90</span>                 : </span>
+<span id="L91"><span class="lineNum">      91</span> <span class="tlaGNC">           2991 :   if(pbc) {</span></span>
+<span id="L92"><span class="lineNum">      92</span> <span class="tlaGNC">           2082 :     log.printf(&quot;  using periodic boundary conditions\n&quot;);</span></span>
+<span id="L93"><span class="lineNum">      93</span>                 :   } else {</span>
+<span id="L94"><span class="lineNum">      94</span> <span class="tlaGNC">            909 :     log.printf(&quot;  without periodic boundary conditions\n&quot;);</span></span>
+<span id="L95"><span class="lineNum">      95</span>                 :   }</span>
+<span id="L96"><span class="lineNum">      96</span>                 : </span>
+<span id="L97"><span class="lineNum">      97</span> <span class="tlaGNC">           2991 :   mode = static_cast&lt;components&gt;(getModeAndSetupValues(this));</span></span>
+<span id="L98"><span class="lineNum">      98</span> <span class="tlaGNC">           2990 :   if( mode == components::standard || mode == components::scaled ) {</span></span>
+<span id="L99"><span class="lineNum">      99</span> <span class="tlaGNC">            281 :     value.resize(3);</span></span>
+<span id="L100"><span class="lineNum">     100</span>                 :   }</span>
+<span id="L101"><span class="lineNum">     101</span> <span class="tlaGNC">           2990 :   requestAtoms(atoms);</span></span>
+<span id="L102"><span class="lineNum">     102</span> <span class="tlaGNC">           3002 : }</span></span>
+<span id="L103"><span class="lineNum">     103</span>                 : </span>
+<span id="L104"><span class="lineNum">     104</span>                 : template &lt;typename T&gt;</span>
+<span id="L105"><span class="lineNum">     105</span> <span class="tlaGNC">         273629 : void  Distance&lt;T&gt;::parseAtomList( const int&amp; num,</span></span>
+<span id="L106"><span class="lineNum">     106</span>                 :                                   std::vector&lt;AtomNumber&gt;&amp; t,</span>
+<span id="L107"><span class="lineNum">     107</span>                 :                                   ActionAtomistic* aa ) {</span>
+<span id="L108"><span class="lineNum">     108</span> <span class="tlaGNC">         547256 :   aa-&gt;parseAtomList(&quot;ATOMS&quot;,num,t);</span></span>
+<span id="L109"><span class="lineNum">     109</span> <span class="tlaGNC">         273627 :   if( t.size()==2 ) {</span></span>
+<span id="L110"><span class="lineNum">     110</span> <span class="tlaGNC">         273115 :     aa-&gt;log.printf(&quot;  between atoms %d %d\n&quot;,t[0].serial(),t[1].serial());</span></span>
+<span id="L111"><span class="lineNum">     111</span>                 :   }</span>
+<span id="L112"><span class="lineNum">     112</span> <span class="tlaGNC">         273627 : }</span></span>
+<span id="L113"><span class="lineNum">     113</span>                 : </span>
+<span id="L114"><span class="lineNum">     114</span>                 : template &lt;typename T&gt;</span>
+<span id="L115"><span class="lineNum">     115</span> <span class="tlaGNC">           3502 : unsigned  Distance&lt;T&gt;::getModeAndSetupValues( ActionWithValue* av ) {</span></span>
+<span id="L116"><span class="lineNum">     116</span>                 :   bool s;</span>
+<span id="L117"><span class="lineNum">     117</span> <span class="tlaGNC">           3502 :   av-&gt;parseFlag(&quot;SQUARED&quot;,s);</span></span>
+<span id="L118"><span class="lineNum">     118</span>                 :   bool c;</span>
+<span id="L119"><span class="lineNum">     119</span> <span class="tlaGNC">           3502 :   av-&gt;parseFlag(&quot;COMPONENTS&quot;,c);</span></span>
+<span id="L120"><span class="lineNum">     120</span>                 :   bool sc;</span>
+<span id="L121"><span class="lineNum">     121</span> <span class="tlaGNC">           3502 :   av-&gt;parseFlag(&quot;SCALED_COMPONENTS&quot;,sc);</span></span>
+<span id="L122"><span class="lineNum">     122</span> <span class="tlaGNC">           3502 :   if( c &amp;&amp; sc ) {</span></span>
+<span id="L123"><span class="lineNum">     123</span> <span class="tlaGNC">              1 :     av-&gt;error(&quot;COMPONENTS and SCALED_COMPONENTS are not compatible&quot;);</span></span>
+<span id="L124"><span class="lineNum">     124</span>                 :   }</span>
+<span id="L125"><span class="lineNum">     125</span> <span class="tlaGNC">           3501 :   if ( s &amp; c ) {</span></span>
+<span id="L126"><span class="lineNum">     126</span> <a href="#L129" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     av-&gt;error(&quot;SQUARED and COMPONENTS are not compatible&quot;);</span></span>
+<span id="L127"><span class="lineNum">     127</span>                 :   }</span>
+<span id="L128"><span class="lineNum">     128</span> <a href="#L131" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">        3501 :   if ( s &amp; sc ) {</span></span>
+<span id="L129"><span class="lineNum">     129</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     av-&gt;error(&quot;SQUARED and SCALED_COMPONENTS are not compatible&quot;);</span></span>
+<span id="L130"><span class="lineNum">     130</span>                 :   }</span>
+<span id="L131"><span class="lineNum">     131</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">        3501 :   if(c) {</span></span>
+<span id="L132"><span class="lineNum">     132</span> <span class="tlaGNC">            804 :     av-&gt;addComponentWithDerivatives(&quot;x&quot;);</span></span>
+<span id="L133"><span class="lineNum">     133</span> <span class="tlaGNC">            402 :     av-&gt;componentIsNotPeriodic(&quot;x&quot;);</span></span>
+<span id="L134"><span class="lineNum">     134</span> <span class="tlaGNC">            804 :     av-&gt;addComponentWithDerivatives(&quot;y&quot;);</span></span>
+<span id="L135"><span class="lineNum">     135</span> <span class="tlaGNC">            402 :     av-&gt;componentIsNotPeriodic(&quot;y&quot;);</span></span>
+<span id="L136"><span class="lineNum">     136</span> <span class="tlaGNC">            804 :     av-&gt;addComponentWithDerivatives(&quot;z&quot;);</span></span>
+<span id="L137"><span class="lineNum">     137</span> <span class="tlaGNC">            402 :     av-&gt;componentIsNotPeriodic(&quot;z&quot;);</span></span>
+<span id="L138"><span class="lineNum">     138</span> <span class="tlaGNC">            402 :     av-&gt;log&lt;&lt;&quot;  WARNING: components will not have the proper periodicity - see manual\n&quot;;</span></span>
+<span id="L139"><span class="lineNum">     139</span> <span class="tlaGNC">            402 :     return components::standard;</span></span>
+<span id="L140"><span class="lineNum">     140</span> <span class="tlaGNC">           3099 :   } else if(sc) {</span></span>
+<span id="L141"><span class="lineNum">     141</span> <span class="tlaGNC">             12 :     av-&gt;addComponentWithDerivatives(&quot;a&quot;);</span></span>
+<span id="L142"><span class="lineNum">     142</span> <span class="tlaGNC">             12 :     av-&gt;componentIsPeriodic(&quot;a&quot;,&quot;-0.5&quot;,&quot;+0.5&quot;);</span></span>
+<span id="L143"><span class="lineNum">     143</span> <span class="tlaGNC">             12 :     av-&gt;addComponentWithDerivatives(&quot;b&quot;);</span></span>
+<span id="L144"><span class="lineNum">     144</span> <span class="tlaGNC">             12 :     av-&gt;componentIsPeriodic(&quot;b&quot;,&quot;-0.5&quot;,&quot;+0.5&quot;);</span></span>
+<span id="L145"><span class="lineNum">     145</span> <span class="tlaGNC">             12 :     av-&gt;addComponentWithDerivatives(&quot;c&quot;);</span></span>
+<span id="L146"><span class="lineNum">     146</span> <span class="tlaGNC">             12 :     av-&gt;componentIsPeriodic(&quot;c&quot;,&quot;-0.5&quot;,&quot;+0.5&quot;);</span></span>
+<span id="L147"><span class="lineNum">     147</span> <span class="tlaGNC">              6 :     return components::scaled;</span></span>
+<span id="L148"><span class="lineNum">     148</span>                 :   }</span>
+<span id="L149"><span class="lineNum">     149</span> <span class="tlaGNC">           3093 :   av-&gt;addValueWithDerivatives();</span></span>
+<span id="L150"><span class="lineNum">     150</span> <span class="tlaGNC">           3093 :   av-&gt;setNotPeriodic();</span></span>
+<span id="L151"><span class="lineNum">     151</span> <span class="tlaGNC">           3093 :   if(s) {</span></span>
+<span id="L152"><span class="lineNum">     152</span> <span class="tlaGNC">              1 :     return components::squared;</span></span>
+<span id="L153"><span class="lineNum">     153</span>                 :   }</span>
+<span id="L154"><span class="lineNum">     154</span>                 :   return components::scalar;</span>
+<span id="L155"><span class="lineNum">     155</span>                 : }</span>
+<span id="L156"><span class="lineNum">     156</span>                 : </span>
+<span id="L157"><span class="lineNum">     157</span>                 : // calculator</span>
+<span id="L158"><span class="lineNum">     158</span>                 : template &lt;typename T&gt;</span>
+<span id="L159"><span class="lineNum">     159</span> <span class="tlaGNC">         313783 : void  Distance&lt;T&gt;::calculate() {</span></span>
+<span id="L160"><span class="lineNum">     160</span>                 : </span>
+<span id="L161"><span class="lineNum">     161</span> <span class="tlaGNC">         313783 :   if(pbc) {</span></span>
+<span id="L162"><span class="lineNum">     162</span> <span class="tlaGNC">         122297 :     makeWhole();</span></span>
+<span id="L163"><span class="lineNum">     163</span>                 :   }</span>
+<span id="L164"><span class="lineNum">     164</span>                 :   using CVInput= ColvarInput&lt;double&gt;;</span>
+<span id="L165"><span class="lineNum">     165</span>                 :   using CVOutput=ColvarOutput&lt;double&gt;;</span>
+<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">         313783 :   auto cvout =  CVOutput::createColvarOutput(value, derivs, this);</span></span>
+<span id="L167"><span class="lineNum">     167</span> <span class="tlaGNC">         313783 :   Distance&lt;double&gt;::calculateCV( CVInput::createColvarInput( mode, getPositions(), this ), cvout );</span></span>
+<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">         313783 :   if( mode==components::standard ) {</span></span>
+<span id="L169"><span class="lineNum">     169</span> <span class="tlaGNC">          42004 :     Value* valuex=getPntrToComponent(&quot;x&quot;);</span></span>
+<span id="L170"><span class="lineNum">     170</span> <span class="tlaGNC">          42004 :     Value* valuey=getPntrToComponent(&quot;y&quot;);</span></span>
+<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">          42004 :     Value* valuez=getPntrToComponent(&quot;z&quot;);</span></span>
+<span id="L172"><span class="lineNum">     172</span>                 : </span>
+<span id="L173"><span class="lineNum">     173</span> <span class="tlaGNC">         126012 :     for(unsigned i=0; i&lt;2; ++i) {</span></span>
+<span id="L174"><span class="lineNum">     174</span> <span class="tlaGNC">          84008 :       setAtomsDerivatives(valuex,i,cvout.getAtomDerivatives(0,i) );</span></span>
+<span id="L175"><span class="lineNum">     175</span>                 :     }</span>
+<span id="L176"><span class="lineNum">     176</span> <span class="tlaGNC">          42004 :     setBoxDerivatives(valuex,cvout.virial[0]);</span></span>
+<span id="L177"><span class="lineNum">     177</span> <span class="tlaGNC">          42004 :     valuex-&gt;set(value[0]);</span></span>
+<span id="L178"><span class="lineNum">     178</span>                 : </span>
+<span id="L179"><span class="lineNum">     179</span> <span class="tlaGNC">         126012 :     for(unsigned i=0; i&lt;2; ++i) {</span></span>
+<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">          84008 :       setAtomsDerivatives(valuey,i,cvout.getAtomDerivatives(1,i) );</span></span>
+<span id="L181"><span class="lineNum">     181</span>                 :     }</span>
+<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">          42004 :     setBoxDerivatives(valuey,cvout.virial[1]);</span></span>
+<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">          42004 :     valuey-&gt;set(value[1]);</span></span>
+<span id="L184"><span class="lineNum">     184</span>                 : </span>
+<span id="L185"><span class="lineNum">     185</span> <span class="tlaGNC">         126012 :     for(unsigned i=0; i&lt;2; ++i) {</span></span>
+<span id="L186"><span class="lineNum">     186</span> <span class="tlaGNC">          84008 :       setAtomsDerivatives(valuez,i,cvout.getAtomDerivatives(2,i) );</span></span>
+<span id="L187"><span class="lineNum">     187</span>                 :     }</span>
+<span id="L188"><span class="lineNum">     188</span> <span class="tlaGNC">          42004 :     setBoxDerivatives(valuez,cvout.virial[2]);</span></span>
+<span id="L189"><span class="lineNum">     189</span> <span class="tlaGNC">          42004 :     valuez-&gt;set(value[2]);</span></span>
+<span id="L190"><span class="lineNum">     190</span> <span class="tlaGNC">         271779 :   } else if( mode==components::scaled ) {</span></span>
+<span id="L191"><span class="lineNum">     191</span>                 : </span>
+<span id="L192"><span class="lineNum">     192</span> <span class="tlaGNC">             26 :     Value* valuea=getPntrToComponent(&quot;a&quot;);</span></span>
+<span id="L193"><span class="lineNum">     193</span> <span class="tlaGNC">             26 :     Value* valueb=getPntrToComponent(&quot;b&quot;);</span></span>
+<span id="L194"><span class="lineNum">     194</span> <span class="tlaGNC">             26 :     Value* valuec=getPntrToComponent(&quot;c&quot;);</span></span>
+<span id="L195"><span class="lineNum">     195</span> <span class="tlaGNC">             78 :     for(unsigned i=0; i&lt;2; ++i) {</span></span>
+<span id="L196"><span class="lineNum">     196</span> <span class="tlaGNC">             52 :       setAtomsDerivatives(valuea,i,cvout.getAtomDerivatives(0,i) );</span></span>
+<span id="L197"><span class="lineNum">     197</span>                 :     }</span>
+<span id="L198"><span class="lineNum">     198</span> <span class="tlaGNC">             26 :     valuea-&gt;set(value[0]);</span></span>
+<span id="L199"><span class="lineNum">     199</span> <span class="tlaGNC">             78 :     for(unsigned i=0; i&lt;2; ++i) {</span></span>
+<span id="L200"><span class="lineNum">     200</span> <span class="tlaGNC">             52 :       setAtomsDerivatives(valueb,i,cvout.getAtomDerivatives(1,i) );</span></span>
+<span id="L201"><span class="lineNum">     201</span>                 :     }</span>
+<span id="L202"><span class="lineNum">     202</span> <span class="tlaGNC">             26 :     valueb-&gt;set(value[1]);</span></span>
+<span id="L203"><span class="lineNum">     203</span> <span class="tlaGNC">             78 :     for(unsigned i=0; i&lt;2; ++i) {</span></span>
+<span id="L204"><span class="lineNum">     204</span> <span class="tlaGNC">             52 :       setAtomsDerivatives(valuec,i,cvout.getAtomDerivatives(2,i) );</span></span>
+<span id="L205"><span class="lineNum">     205</span>                 :     }</span>
+<span id="L206"><span class="lineNum">     206</span> <span class="tlaGNC">             26 :     valuec-&gt;set(value[2]);</span></span>
+<span id="L207"><span class="lineNum">     207</span>                 :   } else  {</span>
+<span id="L208"><span class="lineNum">     208</span> <span class="tlaGNC">         815259 :     for(unsigned i=0; i&lt;2; ++i) {</span></span>
+<span id="L209"><span class="lineNum">     209</span> <span class="tlaGNC">         543506 :       setAtomsDerivatives(i,cvout.getAtomDerivatives(0,i) );</span></span>
+<span id="L210"><span class="lineNum">     210</span>                 :     }</span>
+<span id="L211"><span class="lineNum">     211</span> <span class="tlaGNC">         271753 :     setBoxDerivatives(cvout.virial[0]);</span></span>
+<span id="L212"><span class="lineNum">     212</span> <span class="tlaGNC">         271753 :     setValue           (value[0]);</span></span>
+<span id="L213"><span class="lineNum">     213</span>                 :   }</span>
+<span id="L214"><span class="lineNum">     214</span> <span class="tlaGNC">         313783 : }</span></span>
+<span id="L215"><span class="lineNum">     215</span>                 : </span>
+<span id="L216"><span class="lineNum">     216</span>                 : template &lt;typename T&gt;</span>
+<span id="L217"><span class="lineNum">     217</span> <span class="tlaGNC">         765710 : void  Distance&lt;T&gt;::calculateCV( const ColvarInput&lt;T&gt;&amp; cvin, ColvarOutput&lt;T&gt;&amp; cvout ) {</span></span>
+<span id="L218"><span class="lineNum">     218</span> <span class="tlaGNC">         765710 :   auto distance=delta(cvin.pos[0],cvin.pos[1]);</span></span>
+<span id="L219"><span class="lineNum">     219</span>                 :   //these six can be compacted in a scoped `using namespac3 PLMD::Versors` but plumedcheck won't approve (even in a comment, hence the 3)</span>
+<span id="L220"><span class="lineNum">     220</span>                 :   using PLMD::Versors::xp;</span>
+<span id="L221"><span class="lineNum">     221</span>                 :   using PLMD::Versors::xm;</span>
+<span id="L222"><span class="lineNum">     222</span>                 :   using PLMD::Versors::yp;</span>
+<span id="L223"><span class="lineNum">     223</span>                 :   using PLMD::Versors::ym;</span>
+<span id="L224"><span class="lineNum">     224</span>                 :   using PLMD::Versors::zp;</span>
+<span id="L225"><span class="lineNum">     225</span>                 :   using PLMD::Versors::zm;</span>
+<span id="L226"><span class="lineNum">     226</span> <span class="tlaGNC">         765710 :   if(cvin.mode==components::standard) {</span></span>
+<span id="L227"><span class="lineNum">     227</span> <span class="tlaGNC">         218456 :     cvout.values[0] = distance[0];</span></span>
+<span id="L228"><span class="lineNum">     228</span> <span class="tlaGNC">         218456 :     cvout.values[1] = distance[1];</span></span>
+<span id="L229"><span class="lineNum">     229</span> <span class="tlaGNC">         218456 :     cvout.values[2] = distance[2];</span></span>
+<span id="L230"><span class="lineNum">     230</span> <span class="tlaGNC">         218456 :     if( cvin.noderiv ) {</span></span>
+<span id="L231"><span class="lineNum">     231</span> <span class="tlaGNC">         311992 :       return;</span></span>
+<span id="L232"><span class="lineNum">     232</span>                 :     }</span>
+<span id="L233"><span class="lineNum">     233</span>                 :     cvout.derivs[0][0] = xm&lt;T&gt;;</span>
+<span id="L234"><span class="lineNum">     234</span>                 :     cvout.derivs[0][1] = xp&lt;T&gt;;</span>
+<span id="L235"><span class="lineNum">     235</span>                 : </span>
+<span id="L236"><span class="lineNum">     236</span>                 :     cvout.derivs[1][0] = ym&lt;T&gt;;</span>
+<span id="L237"><span class="lineNum">     237</span>                 :     cvout.derivs[1][1] = yp&lt;T&gt;;</span>
+<span id="L238"><span class="lineNum">     238</span>                 : </span>
+<span id="L239"><span class="lineNum">     239</span>                 :     cvout.derivs[2][0] = zm&lt;T&gt;;</span>
+<span id="L240"><span class="lineNum">     240</span>                 :     cvout.derivs[2][1] = zp&lt;T&gt;;</span>
+<span id="L241"><span class="lineNum">     241</span> <span class="tlaGNC">          94211 :     ColvarInput&lt;T&gt;::setBoxDerivativesNoPbc( cvin, cvout );</span></span>
+<span id="L242"><span class="lineNum">     242</span> <span class="tlaGNC">         547254 :   } else if(cvin.mode==components::scaled) {</span></span>
+<span id="L243"><span class="lineNum">     243</span> <span class="tlaGNC">             41 :     auto d=cvin.pbc.realToScaled(distance);</span></span>
+<span id="L244"><span class="lineNum">     244</span> <span class="tlaGNC">             41 :     cvout.values[0] = Tools::pbc(d[0]);</span></span>
+<span id="L245"><span class="lineNum">     245</span> <span class="tlaGNC">             41 :     cvout.values[1] = Tools::pbc(d[1]);</span></span>
+<span id="L246"><span class="lineNum">     246</span> <span class="tlaGNC">             41 :     cvout.values[2] = Tools::pbc(d[2]);</span></span>
+<span id="L247"><span class="lineNum">     247</span> <span class="tlaGNC">             41 :     if( cvin.noderiv ) {</span></span>
+<span id="L248"><span class="lineNum">     248</span> <span class="tlaGNC">             15 :       return;</span></span>
+<span id="L249"><span class="lineNum">     249</span>                 :     }</span>
+<span id="L250"><span class="lineNum">     250</span> <span class="tlaGNC">             26 :     cvout.derivs[0][0].copyConv(matmul(cvin.pbc.getInvBox(),xm&lt;T&gt;));</span></span>
+<span id="L251"><span class="lineNum">     251</span> <span class="tlaGNC">             26 :     cvout.derivs[0][1].copyConv(matmul(cvin.pbc.getInvBox(),xp&lt;T&gt;));</span></span>
+<span id="L252"><span class="lineNum">     252</span> <span class="tlaGNC">             26 :     cvout.derivs[1][0].copyConv(matmul(cvin.pbc.getInvBox(),ym&lt;T&gt;));</span></span>
+<span id="L253"><span class="lineNum">     253</span> <span class="tlaGNC">             26 :     cvout.derivs[1][1].copyConv(matmul(cvin.pbc.getInvBox(),yp&lt;T&gt;));</span></span>
+<span id="L254"><span class="lineNum">     254</span> <span class="tlaGNC">             26 :     cvout.derivs[2][0].copyConv(matmul(cvin.pbc.getInvBox(),zm&lt;T&gt;));</span></span>
+<span id="L255"><span class="lineNum">     255</span> <span class="tlaGNC">             26 :     cvout.derivs[2][1].copyConv(matmul(cvin.pbc.getInvBox(),zp&lt;T&gt;));</span></span>
+<span id="L256"><span class="lineNum">     256</span> <span class="tlaGNC">         547213 :   } else if(cvin.mode==components::squared) {</span></span>
+<span id="L257"><span class="lineNum">     257</span>                 :     const double value=distance.modulo2();</span>
+<span id="L258"><span class="lineNum">     258</span> <span class="tlaGNC">          13400 :     cvout.values[0] = value;</span></span>
+<span id="L259"><span class="lineNum">     259</span> <span class="tlaGNC">          13400 :     if( cvin.noderiv ) {</span></span>
+<span id="L260"><span class="lineNum">     260</span>                 :       return;</span>
+<span id="L261"><span class="lineNum">     261</span>                 :     }</span>
+<span id="L262"><span class="lineNum">     262</span>                 :     cvout.derivs[0][0] = -2*distance;</span>
+<span id="L263"><span class="lineNum">     263</span>                 :     cvout.derivs[0][1] = 2*distance;</span>
+<span id="L264"><span class="lineNum">     264</span> <span class="tlaGNC">           6700 :     ColvarInput&lt;T&gt;::setBoxDerivativesNoPbc( cvin, cvout );</span></span>
+<span id="L265"><span class="lineNum">     265</span>                 :   } else {</span>
+<span id="L266"><span class="lineNum">     266</span> <span class="tlaGNC">         533813 :     const double value=distance.modulo();</span></span>
+<span id="L267"><span class="lineNum">     267</span> <span class="tlaGNC">         533813 :     cvout.values[0] = value;</span></span>
+<span id="L268"><span class="lineNum">     268</span> <span class="tlaGNC">         533813 :     if( cvin.noderiv ) {</span></span>
+<span id="L269"><span class="lineNum">     269</span>                 :       return;</span>
+<span id="L270"><span class="lineNum">     270</span>                 :     }</span>
+<span id="L271"><span class="lineNum">     271</span> <span class="tlaGNC">         352781 :     const double invvalue=1.0/value;</span></span>
+<span id="L272"><span class="lineNum">     272</span> <span class="tlaGNC">         352781 :     cvout.derivs[0][0] = -invvalue*distance;</span></span>
+<span id="L273"><span class="lineNum">     273</span>                 :     cvout.derivs[0][1] = invvalue*distance;</span>
+<span id="L274"><span class="lineNum">     274</span> <span class="tlaGNC">         352781 :     ColvarInput&lt;T&gt;::setBoxDerivativesNoPbc( cvin, cvout );</span></span>
+<span id="L275"><span class="lineNum">     275</span>                 :   }</span>
+<span id="L276"><span class="lineNum">     276</span>                 : }</span>
+<span id="L277"><span class="lineNum">     277</span>                 : </span>
+<span id="L278"><span class="lineNum">     278</span>                 : } //namespace colvar</span>
+<span id="L279"><span class="lineNum">     279</span>                 : } //namespace PLMD</span>
+<span id="L280"><span class="lineNum">     280</span>                 : </span>
+<span id="L281"><span class="lineNum">     281</span>                 : #endif //__PLUMED_colvar_Distance_h</span>
+<span id="L282"><span class="lineNum">     282</span>                 : </span>
+<span id="L283"><span class="lineNum">     283</span>                 : </span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

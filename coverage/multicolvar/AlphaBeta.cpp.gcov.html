@@ -1,0 +1,286 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - multicolvar/AlphaBeta.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory multicolvar">multicolvar</a> - AlphaBeta.cpp<span style="font-size: 80%;"> (source / <a href="AlphaBeta.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryMed">87.0&nbsp;%</td>
+            <td class="headerCovTableEntry">54</td>
+            <td class="headerCovTableEntry"><a href="#L113" title="goto first Hit line">47</a></td>
+            <td class="headerCovTableEntry"><a href="#L165" title="goto first Missed line">7</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">2</td>
+            <td class="headerCovTableEntry">2</td>
+            <td class="headerCovTableEntry"></td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2013-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #include &quot;core/ActionShortcut.h&quot;</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #include &quot;core/ActionWithValue.h&quot;</span>
+<span id="L24"><span class="lineNum">      24</span>                 : #include &quot;core/ActionRegister.h&quot;</span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &quot;core/PlumedMain.h&quot;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : #include &quot;core/ActionSet.h&quot;</span>
+<span id="L27"><span class="lineNum">      27</span>                 : #include &lt;string&gt;</span>
+<span id="L28"><span class="lineNum">      28</span>                 : #include &lt;cmath&gt;</span>
+<span id="L29"><span class="lineNum">      29</span>                 : </span>
+<span id="L30"><span class="lineNum">      30</span>                 : //+PLUMEDOC MCOLVAR ALPHABETA</span>
+<span id="L31"><span class="lineNum">      31</span>                 : /*</span>
+<span id="L32"><span class="lineNum">      32</span>                 : Measures a distance including pbc between the instantaneous values of a set of torsional angles and set of reference values.</span>
+<span id="L33"><span class="lineNum">      33</span>                 : </span>
+<span id="L34"><span class="lineNum">      34</span>                 : This shortcut calculates the following quantity.</span>
+<span id="L35"><span class="lineNum">      35</span>                 : </span>
+<span id="L36"><span class="lineNum">      36</span>                 : $$</span>
+<span id="L37"><span class="lineNum">      37</span>                 : s = \frac{1}{2} \sum_i c_i \left[ 1 + \cos( \phi_i - \phi_i^{\textrm{Ref}} ) \right]</span>
+<span id="L38"><span class="lineNum">      38</span>                 : $$</span>
+<span id="L39"><span class="lineNum">      39</span>                 : </span>
+<span id="L40"><span class="lineNum">      40</span>                 : where the $\phi_i$ values are the instantaneous values for the [TORSION](TORSION.md) angles of interest.</span>
+<span id="L41"><span class="lineNum">      41</span>                 : The $\phi_i^{\textrm{Ref}}$ values are reference values for the torsional angles that are specified in the input file.</span>
+<span id="L42"><span class="lineNum">      42</span>                 : </span>
+<span id="L43"><span class="lineNum">      43</span>                 : The following provides an example of the input for an alpha beta similarity.</span>
+<span id="L44"><span class="lineNum">      44</span>                 : </span>
+<span id="L45"><span class="lineNum">      45</span>                 : ```plumed</span>
+<span id="L46"><span class="lineNum">      46</span>                 : ab: ALPHABETA ...</span>
+<span id="L47"><span class="lineNum">      47</span>                 : ATOMS1=168,170,172,188 REFERENCE1=3.14</span>
+<span id="L48"><span class="lineNum">      48</span>                 : ATOMS2=170,172,188,190 REFERENCE2=3.14</span>
+<span id="L49"><span class="lineNum">      49</span>                 : ATOMS3=188,190,192,230 REFERENCE3=3.14</span>
+<span id="L50"><span class="lineNum">      50</span>                 : ...</span>
+<span id="L51"><span class="lineNum">      51</span>                 : PRINT ARG=ab FILE=colvar STRIDE=10</span>
+<span id="L52"><span class="lineNum">      52</span>                 : ```</span>
+<span id="L53"><span class="lineNum">      53</span>                 : </span>
+<span id="L54"><span class="lineNum">      54</span>                 : Because all the reference values are the same we can also calculate the same quantity using</span>
+<span id="L55"><span class="lineNum">      55</span>                 : </span>
+<span id="L56"><span class="lineNum">      56</span>                 : ```plumed</span>
+<span id="L57"><span class="lineNum">      57</span>                 : ab: ALPHABETA ...</span>
+<span id="L58"><span class="lineNum">      58</span>                 : ATOMS1=168,170,172,188 REFERENCE=3.14</span>
+<span id="L59"><span class="lineNum">      59</span>                 : ATOMS2=170,172,188,190</span>
+<span id="L60"><span class="lineNum">      60</span>                 : ATOMS3=188,190,192,230</span>
+<span id="L61"><span class="lineNum">      61</span>                 : ...</span>
+<span id="L62"><span class="lineNum">      62</span>                 : PRINT ARG=ab FILE=colvar STRIDE=10</span>
+<span id="L63"><span class="lineNum">      63</span>                 : ```</span>
+<span id="L64"><span class="lineNum">      64</span>                 : </span>
+<span id="L65"><span class="lineNum">      65</span>                 : Writing out the atoms involved in all the torsion angles in this way can be rather tedious. Thankfully if you are working with protein you</span>
+<span id="L66"><span class="lineNum">      66</span>                 : can avoid this by using the [MOLINFO](MOLINFO.md) command.  PLUMED uses the pdb file that you provide to this command to learn</span>
+<span id="L67"><span class="lineNum">      67</span>                 : about the topology of the protein molecule.  This means that you can specify torsion angles using the following syntax:</span>
+<span id="L68"><span class="lineNum">      68</span>                 : </span>
+<span id="L69"><span class="lineNum">      69</span>                 : ```plumed</span>
+<span id="L70"><span class="lineNum">      70</span>                 : #SETTINGS MOLFILE=regtest/basic/rt32/helix.pdb</span>
+<span id="L71"><span class="lineNum">      71</span>                 : MOLINFO MOLTYPE=protein STRUCTURE=regtest/basic/rt32/helix.pdb</span>
+<span id="L72"><span class="lineNum">      72</span>                 : ab: ALPHABETA ...</span>
+<span id="L73"><span class="lineNum">      73</span>                 : ATOMS1=@phi-3 REFERENCE=3.14 COEFFICIENT1=2</span>
+<span id="L74"><span class="lineNum">      74</span>                 : ATOMS2=@psi-3                COEFFICIENT2=0.5</span>
+<span id="L75"><span class="lineNum">      75</span>                 : ATOMS3=@phi-4                COEFFICIENT3=1</span>
+<span id="L76"><span class="lineNum">      76</span>                 : ...</span>
+<span id="L77"><span class="lineNum">      77</span>                 : PRINT ARG=ab FILE=colvar STRIDE=10</span>
+<span id="L78"><span class="lineNum">      78</span>                 : ```</span>
+<span id="L79"><span class="lineNum">      79</span>                 : </span>
+<span id="L80"><span class="lineNum">      80</span>                 : Here, `@phi-3` tells plumed that you would like to calculate the $\phi$ angle in the third residue of the protein.</span>
+<span id="L81"><span class="lineNum">      81</span>                 : Similarly `@psi-4` tells plumed that you want to calculate the $\psi$ angle of the fourth residue of the protein.</span>
+<span id="L82"><span class="lineNum">      82</span>                 : Notice, also, that in the first two examples the coefficients $c_i$ in the expression above were all set equal to one.</span>
+<span id="L83"><span class="lineNum">      83</span>                 : In the example above we use the COEFFICIENT keywords to set these quantities to three different values.</span>
+<span id="L84"><span class="lineNum">      84</span>                 : </span>
+<span id="L85"><span class="lineNum">      85</span>                 : Notice, last of all, that in the above examples we reassemble any molecules that have been broken by the periodic boundary</span>
+<span id="L86"><span class="lineNum">      86</span>                 : conditions using a procedure like that used in [WHOLEMOLECULES](WHOLEMOLECULES.md) before calculating the torsion angles.</span>
+<span id="L87"><span class="lineNum">      87</span>                 : If you wish to turn this off for any reason you use the NOPBC flag as shown below:</span>
+<span id="L88"><span class="lineNum">      88</span>                 : </span>
+<span id="L89"><span class="lineNum">      89</span>                 : ```plumed</span>
+<span id="L90"><span class="lineNum">      90</span>                 : ab: ALPHABETA ...</span>
+<span id="L91"><span class="lineNum">      91</span>                 : ATOMS1=168,170,172,188 REFERENCE=3.14</span>
+<span id="L92"><span class="lineNum">      92</span>                 : ATOMS2=170,172,188,190 NOPBC</span>
+<span id="L93"><span class="lineNum">      93</span>                 : ATOMS3=188,190,192,230</span>
+<span id="L94"><span class="lineNum">      94</span>                 : ...</span>
+<span id="L95"><span class="lineNum">      95</span>                 : PRINT ARG=ab FILE=colvar STRIDE=10</span>
+<span id="L96"><span class="lineNum">      96</span>                 : ```</span>
+<span id="L97"><span class="lineNum">      97</span>                 : </span>
+<span id="L98"><span class="lineNum">      98</span>                 : </span>
+<span id="L99"><span class="lineNum">      99</span>                 : */</span>
+<span id="L100"><span class="lineNum">     100</span>                 : //+ENDPLUMEDOC</span>
+<span id="L101"><span class="lineNum">     101</span>                 : </span>
+<span id="L102"><span class="lineNum">     102</span>                 : namespace PLMD {</span>
+<span id="L103"><span class="lineNum">     103</span>                 : namespace multicolvar {</span>
+<span id="L104"><span class="lineNum">     104</span>                 : </span>
+<span id="L105"><span class="lineNum">     105</span>                 : class AlphaBeta : public ActionShortcut {</span>
+<span id="L106"><span class="lineNum">     106</span>                 : public:</span>
+<span id="L107"><span class="lineNum">     107</span>                 :   static void registerKeywords(Keywords&amp; keys);</span>
+<span id="L108"><span class="lineNum">     108</span>                 :   explicit AlphaBeta(const ActionOptions&amp;);</span>
+<span id="L109"><span class="lineNum">     109</span>                 : };</span>
+<span id="L110"><span class="lineNum">     110</span>                 : </span>
+<span id="L111"><span class="lineNum">     111</span>                 : PLUMED_REGISTER_ACTION(AlphaBeta,&quot;ALPHABETA&quot;)</span>
+<span id="L112"><span class="lineNum">     112</span>                 : </span>
+<span id="L113"><span class="lineNum">     113</span> <a href="#L173" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          24 : void AlphaBeta::registerKeywords(Keywords&amp; keys) {</span></span>
+<span id="L114"><span class="lineNum">     114</span> <span class="tlaGNC">             24 :   ActionShortcut::registerKeywords( keys );</span></span>
+<span id="L115"><span class="lineNum">     115</span> <span class="tlaGNC">             24 :   keys.addFlag(&quot;NOPBC&quot;,false,&quot;ignore the periodic boundary conditions when calculating distances&quot;);</span></span>
+<span id="L116"><span class="lineNum">     116</span> <span class="tlaGNC">             24 :   keys.add(&quot;numbered&quot;,&quot;ATOMS&quot;,&quot;the atoms involved for each of the torsions you wish to calculate. &quot;</span></span>
+<span id="L117"><span class="lineNum">     117</span>                 :            &quot;Keywords like ATOMS1, ATOMS2, ATOMS3,... should be listed and one torsion will be &quot;</span>
+<span id="L118"><span class="lineNum">     118</span>                 :            &quot;calculated for each ATOM keyword you specify&quot;);</span>
+<span id="L119"><span class="lineNum">     119</span> <span class="tlaGNC">             48 :   keys.reset_style(&quot;ATOMS&quot;,&quot;atoms&quot;);</span></span>
+<span id="L120"><span class="lineNum">     120</span> <span class="tlaGNC">             24 :   keys.add(&quot;numbered&quot;,&quot;REFERENCE&quot;,&quot;the reference values for each of the torsional angles.  If you use a single REFERENCE value the &quot;</span></span>
+<span id="L121"><span class="lineNum">     121</span>                 :            &quot;same reference value is used for all torsions&quot;);</span>
+<span id="L122"><span class="lineNum">     122</span> <span class="tlaGNC">             24 :   keys.add(&quot;numbered&quot;,&quot;COEFFICIENT&quot;,&quot;the coefficient for each of the torsional angles.  If you use a single COEFFICIENT value the &quot;</span></span>
+<span id="L123"><span class="lineNum">     123</span>                 :            &quot;same reference value is used for all torsional angles&quot;);</span>
+<span id="L124"><span class="lineNum">     124</span> <span class="tlaGNC">             48 :   keys.setValueDescription(&quot;scalar&quot;,&quot;the alpha beta CV&quot;);</span></span>
+<span id="L125"><span class="lineNum">     125</span> <span class="tlaGNC">             24 :   keys.needsAction(&quot;CONSTANT&quot;);</span></span>
+<span id="L126"><span class="lineNum">     126</span> <span class="tlaGNC">             24 :   keys.needsAction(&quot;TORSION&quot;);</span></span>
+<span id="L127"><span class="lineNum">     127</span> <span class="tlaGNC">             24 :   keys.needsAction(&quot;COMBINE&quot;);</span></span>
+<span id="L128"><span class="lineNum">     128</span> <span class="tlaGNC">             24 :   keys.needsAction(&quot;CUSTOM&quot;);</span></span>
+<span id="L129"><span class="lineNum">     129</span> <span class="tlaGNC">             24 :   keys.needsAction(&quot;SUM&quot;);</span></span>
+<span id="L130"><span class="lineNum">     130</span> <span class="tlaGNC">             24 : }</span></span>
+<span id="L131"><span class="lineNum">     131</span>                 : </span>
+<span id="L132"><span class="lineNum">     132</span> <span class="tlaGNC">              3 : AlphaBeta::AlphaBeta(const ActionOptions&amp; ao):</span></span>
+<span id="L133"><span class="lineNum">     133</span>                 :   Action(ao),</span>
+<span id="L134"><span class="lineNum">     134</span> <span class="tlaGNC">              3 :   ActionShortcut(ao) {</span></span>
+<span id="L135"><span class="lineNum">     135</span>                 :   // Read in the reference value</span>
+<span id="L136"><span class="lineNum">     136</span>                 :   std::string refstr;</span>
+<span id="L137"><span class="lineNum">     137</span> <span class="tlaGNC">              6 :   parse(&quot;REFERENCE&quot;,refstr);</span></span>
+<span id="L138"><span class="lineNum">     138</span>                 :   unsigned nref=0;</span>
+<span id="L139"><span class="lineNum">     139</span> <span class="tlaGNC">              3 :   if( refstr.length()==0 ) {</span></span>
+<span id="L140"><span class="lineNum">     140</span>                 :     for(unsigned i=0;; ++i) {</span>
+<span id="L141"><span class="lineNum">     141</span>                 :       std::string refval;</span>
+<span id="L142"><span class="lineNum">     142</span> <span class="tlaGNC">             20 :       if( !parseNumbered( &quot;REFERENCE&quot;, i+1, refval ) ) {</span></span>
+<span id="L143"><span class="lineNum">     143</span>                 :         break;</span>
+<span id="L144"><span class="lineNum">     144</span>                 :       }</span>
+<span id="L145"><span class="lineNum">     145</span> <span class="tlaGNC">              8 :       if( i==0 ) {</span></span>
+<span id="L146"><span class="lineNum">     146</span>                 :         refstr = refval;</span>
+<span id="L147"><span class="lineNum">     147</span>                 :       } else {</span>
+<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC">              7 :         refstr += &quot;,&quot; + refval;</span></span>
+<span id="L149"><span class="lineNum">     149</span>                 :       }</span>
+<span id="L150"><span class="lineNum">     150</span> <span class="tlaGNC">              8 :       nref++;</span></span>
+<span id="L151"><span class="lineNum">     151</span> <span class="tlaGNC">              8 :     }</span></span>
+<span id="L152"><span class="lineNum">     152</span>                 :   }</span>
+<span id="L153"><span class="lineNum">     153</span> <span class="tlaGNC">              3 :   if( refstr.length()==0 ) {</span></span>
+<span id="L154"><span class="lineNum">     154</span> <span class="tlaGNC">              2 :     error(&quot;no reference values found: use REFERENCE to give the same value for all the torsions or REFERENCE1, REFERENCE2, ... to give one for each&quot;);</span></span>
+<span id="L155"><span class="lineNum">     155</span>                 :   }</span>
+<span id="L156"><span class="lineNum">     156</span>                 :   std::string coeffstr;</span>
+<span id="L157"><span class="lineNum">     157</span> <span class="tlaGNC">              4 :   parse(&quot;COEFFICIENT&quot;,coeffstr);</span></span>
+<span id="L158"><span class="lineNum">     158</span>                 :   unsigned ncoeff=0;</span>
+<span id="L159"><span class="lineNum">     159</span> <span class="tlaGNC">              2 :   if( coeffstr.length()==0 ) {</span></span>
+<span id="L160"><span class="lineNum">     160</span>                 :     for(unsigned i=0;; ++i) {</span>
+<span id="L161"><span class="lineNum">     161</span>                 :       std::string coeff;</span>
+<span id="L162"><span class="lineNum">     162</span> <span class="tlaGNC">              4 :       if( !parseNumbered( &quot;COEFFICIENT&quot;, i+1, coeff) ) {</span></span>
+<span id="L163"><span class="lineNum">     163</span>                 :         break;</span>
+<span id="L164"><span class="lineNum">     164</span>                 :       }</span>
+<span id="L165"><span class="lineNum">     165</span> <a href="#L186" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       if( i==0 ) {</span></span>
+<span id="L166"><span class="lineNum">     166</span>                 :         coeffstr = coeff;</span>
+<span id="L167"><span class="lineNum">     167</span>                 :       } else {</span>
+<span id="L168"><span class="lineNum">     168</span> <span class="tlaUNC">              0 :         coeffstr += &quot;,&quot; + coeff;</span></span>
+<span id="L169"><span class="lineNum">     169</span>                 :       }</span>
+<span id="L170"><span class="lineNum">     170</span> <span class="tlaUNC">              0 :       ncoeff++;</span></span>
+<span id="L171"><span class="lineNum">     171</span> <span class="tlaUNC">              0 :     }</span></span>
+<span id="L172"><span class="lineNum">     172</span>                 :   }</span>
+<span id="L173"><span class="lineNum">     173</span> <a href="#L188" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           2 :   if( coeffstr.length()==0 ) {</span></span>
+<span id="L174"><span class="lineNum">     174</span>                 :     coeffstr=&quot;1&quot;;</span>
+<span id="L175"><span class="lineNum">     175</span>                 :   }</span>
+<span id="L176"><span class="lineNum">     176</span>                 :   // Calculate angles</span>
+<span id="L177"><span class="lineNum">     177</span> <span class="tlaGNC">              4 :   readInputLine( getShortcutLabel() + &quot;_torsions: TORSION &quot; + convertInputLineToString() );</span></span>
+<span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">              2 :   ActionWithValue* av = plumed.getActionSet().selectWithLabel&lt;ActionWithValue*&gt;( getShortcutLabel() + &quot;_torsions&quot; );</span></span>
+<span id="L179"><span class="lineNum">     179</span> <span class="tlaGNC">              2 :   plumed_assert( av &amp;&amp; (av-&gt;copyOutput(0))-&gt;getRank()==1 );</span></span>
+<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">              2 :   if( nref==0 ) {</span></span>
+<span id="L181"><span class="lineNum">     181</span> <span class="tlaGNC">              1 :     std::string refval=refstr;</span></span>
+<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">              8 :     for(unsigned i=1; i&lt;(av-&gt;copyOutput(0))-&gt;getShape()[0]; ++i) {</span></span>
+<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">              7 :       refstr += &quot;,&quot; + refval;</span></span>
+<span id="L184"><span class="lineNum">     184</span>                 :     }</span>
+<span id="L185"><span class="lineNum">     185</span> <span class="tlaGNC">              1 :   } else if( nref!=(av-&gt;copyOutput(0))-&gt;getShape()[0] ) {</span></span>
+<span id="L186"><span class="lineNum">     186</span> <a href="#L193" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     error(&quot;mismatch between number of reference values and number of ATOMS specified&quot;);</span></span>
+<span id="L187"><span class="lineNum">     187</span>                 :   }</span>
+<span id="L188"><span class="lineNum">     188</span> <a href="#L196" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           2 :   if( ncoeff==0 ) {</span></span>
+<span id="L189"><span class="lineNum">     189</span> <span class="tlaGNC">              2 :     std::string coeff=coeffstr;</span></span>
+<span id="L190"><span class="lineNum">     190</span> <span class="tlaGNC">             16 :     for(unsigned i=1; i&lt;(av-&gt;copyOutput(0))-&gt;getShape()[0]; ++i) {</span></span>
+<span id="L191"><span class="lineNum">     191</span> <span class="tlaGNC">             14 :       coeffstr += &quot;,&quot; + coeff;</span></span>
+<span id="L192"><span class="lineNum">     192</span>                 :     }</span>
+<span id="L193"><span class="lineNum">     193</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :   } else if( ncoeff!=(av-&gt;copyOutput(0))-&gt;getShape()[0] ) {</span></span>
+<span id="L194"><span class="lineNum">     194</span> <span class="tlaUNC">              0 :     error(&quot;mismatch between number of coefficients and number of ATOMS specified&quot;);</span></span>
+<span id="L195"><span class="lineNum">     195</span>                 :   }</span>
+<span id="L196"><span class="lineNum">     196</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           2 :   readInputLine( getShortcutLabel() + &quot;_ref: CONSTANT VALUES=&quot; + refstr );</span></span>
+<span id="L197"><span class="lineNum">     197</span> <span class="tlaGNC">              2 :   readInputLine( getShortcutLabel() + &quot;_coeff: CONSTANT VALUES=&quot; + coeffstr );</span></span>
+<span id="L198"><span class="lineNum">     198</span>                 :   // Caculate difference from reference using combine</span>
+<span id="L199"><span class="lineNum">     199</span> <span class="tlaGNC">              6 :   readInputLine( getShortcutLabel() + &quot;_comb: COMBINE ARG=&quot; + getShortcutLabel() + &quot;_torsions,&quot; + getShortcutLabel() + &quot;_ref COEFFICIENTS=1,-1 PERIODIC=NO&quot; );</span></span>
+<span id="L200"><span class="lineNum">     200</span>                 :   // Now matheval for cosine bit</span>
+<span id="L201"><span class="lineNum">     201</span> <span class="tlaGNC">              6 :   readInputLine( getShortcutLabel() + &quot;_cos: CUSTOM ARG=&quot; + getShortcutLabel() + &quot;_comb,&quot; + getShortcutLabel() + &quot;_coeff FUNC=y*(0.5+0.5*cos(x)) PERIODIC=NO&quot;);</span></span>
+<span id="L202"><span class="lineNum">     202</span>                 :   // And combine to get final value</span>
+<span id="L203"><span class="lineNum">     203</span> <span class="tlaGNC">              6 :   readInputLine( getShortcutLabel() + &quot;: SUM ARG=&quot; + getShortcutLabel() + &quot;_cos PERIODIC=NO&quot;);</span></span>
+<span id="L204"><span class="lineNum">     204</span> <span class="tlaGNC">             32 : }</span></span>
+<span id="L205"><span class="lineNum">     205</span>                 : </span>
+<span id="L206"><span class="lineNum">     206</span>                 : }</span>
+<span id="L207"><span class="lineNum">     207</span>                 : }</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

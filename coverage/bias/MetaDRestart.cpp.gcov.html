@@ -1,0 +1,486 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - bias/MetaDRestart.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory bias">bias</a> - MetaDRestart.cpp<span style="font-size: 80%;"> (source / <a href="MetaDRestart.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">94.7&nbsp;%</td>
+            <td class="headerCovTableEntry">209</td>
+            <td class="headerCovTableEntry"><a href="#L43" title="goto first Hit line">198</a></td>
+            <td class="headerCovTableEntry"><a href="#L55" title="goto first Missed line">11</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">11</td>
+            <td class="headerCovTableEntry">11</td>
+            <td class="headerCovTableEntry"></td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2011-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #include &quot;MetaDRestart.h&quot;</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #include &quot;MetaDGrid.h&quot;</span>
+<span id="L24"><span class="lineNum">      24</span>                 : #include &quot;MetaDHills.h&quot;</span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &quot;core/Action.h&quot;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : #include &quot;core/Checkpointing.h&quot;</span>
+<span id="L27"><span class="lineNum">      27</span>                 : #include &quot;tools/H5Table.h&quot;</span>
+<span id="L28"><span class="lineNum">      28</span>                 : #include &quot;core/PlumedMain.h&quot;</span>
+<span id="L29"><span class="lineNum">      29</span>                 : #include &quot;tools/Communicator.h&quot;</span>
+<span id="L30"><span class="lineNum">      30</span>                 : #include &quot;tools/File.h&quot;</span>
+<span id="L31"><span class="lineNum">      31</span>                 : #include &quot;tools/FileTools.h&quot;</span>
+<span id="L32"><span class="lineNum">      32</span>                 : #include &quot;tools/Keywords.h&quot;</span>
+<span id="L33"><span class="lineNum">      33</span>                 : #include &quot;tools/Log.h&quot;</span>
+<span id="L34"><span class="lineNum">      34</span>                 : #include &lt;exception&gt;</span>
+<span id="L35"><span class="lineNum">      35</span>                 : #include &lt;filesystem&gt;</span>
+<span id="L36"><span class="lineNum">      36</span>                 : #include &lt;limits&gt;</span>
+<span id="L37"><span class="lineNum">      37</span>                 : #include &lt;numeric&gt;</span>
+<span id="L38"><span class="lineNum">      38</span>                 : #include &lt;vector&gt;</span>
+<span id="L39"><span class="lineNum">      39</span>                 : </span>
+<span id="L40"><span class="lineNum">      40</span>                 : namespace PLMD {</span>
+<span id="L41"><span class="lineNum">      41</span>                 : namespace bias {</span>
+<span id="L42"><span class="lineNum">      42</span>                 : </span>
+<span id="L43"><span class="lineNum">      43</span> <a href="#L57" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         567 : void MetaDWalkers::registerKeywords(Keywords&amp; keys) {</span></span>
+<span id="L44"><span class="lineNum">      44</span> <span class="tlaGNC">            567 :   keys.add(&quot;optional&quot;,&quot;WALKERS_ID&quot;, &quot;the index of this walker (from 0 to WALKERS_N-1) when using multiple walkers&quot;);</span></span>
+<span id="L45"><span class="lineNum">      45</span> <span class="tlaGNC">            567 :   keys.add(&quot;optional&quot;,&quot;WALKERS_N&quot;, &quot;the number of walkers when using multiple walkers&quot;);</span></span>
+<span id="L46"><span class="lineNum">      46</span> <span class="tlaGNC">            567 :   keys.add(&quot;optional&quot;,&quot;WALKERS_DIR&quot;, &quot;shared directory with the hills files from all the walkers&quot;);</span></span>
+<span id="L47"><span class="lineNum">      47</span> <span class="tlaGNC">            567 :   keys.add(&quot;optional&quot;,&quot;WALKERS_RSTRIDE&quot;,&quot;stride for reading hills files&quot;);</span></span>
+<span id="L48"><span class="lineNum">      48</span> <span class="tlaGNC">            567 :   keys.addFlag(&quot;WALKERS_MPI&quot;,false,&quot;Switch on MPI version of multiple walkers - not compatible with WALKERS_* options other than WALKERS_DIR&quot;);</span></span>
+<span id="L49"><span class="lineNum">      49</span> <span class="tlaGNC">            567 : }</span></span>
+<span id="L50"><span class="lineNum">      50</span>                 : </span>
+<span id="L51"><span class="lineNum">      51</span> <span class="tlaGNC">            511 : void MetaDWalkers::parse(Action&amp; action) {</span></span>
+<span id="L52"><span class="lineNum">      52</span> <span class="tlaGNC">            511 :   action.parse(&quot;WALKERS_N&quot;,n);</span></span>
+<span id="L53"><span class="lineNum">      53</span> <span class="tlaGNC">            511 :   action.parse(&quot;WALKERS_ID&quot;,id);</span></span>
+<span id="L54"><span class="lineNum">      54</span> <span class="tlaGNC">            511 :   if(n&lt;1) {</span></span>
+<span id="L55"><span class="lineNum">      55</span> <a href="#L69" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     action.error(&quot;the number of walkers should be positive&quot;);</span></span>
+<span id="L56"><span class="lineNum">      56</span>                 :   }</span>
+<span id="L57"><span class="lineNum">      57</span> <a href="#L71" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         511 :   if(id&lt;0 || n&lt;=id) {</span></span>
+<span id="L58"><span class="lineNum">      58</span> <span class="tlaGNC">              1 :     action.error(&quot;walker ID should be a numerical value between 0 and the total number of walkers minus one&quot;);</span></span>
+<span id="L59"><span class="lineNum">      59</span>                 :   }</span>
+<span id="L60"><span class="lineNum">      60</span> <span class="tlaGNC">            510 :   action.parse(&quot;WALKERS_DIR&quot;,dir);</span></span>
+<span id="L61"><span class="lineNum">      61</span> <span class="tlaGNC">            510 :   action.parse(&quot;WALKERS_RSTRIDE&quot;,rstride);</span></span>
+<span id="L62"><span class="lineNum">      62</span> <span class="tlaGNC">            510 :   if(rstride&lt;=0) {</span></span>
+<span id="L63"><span class="lineNum">      63</span> <span class="tlaGNC">              1 :     action.error(&quot;WALKERS_RSTRIDE should be positive&quot;);</span></span>
+<span id="L64"><span class="lineNum">      64</span>                 :   }</span>
+<span id="L65"><span class="lineNum">      65</span> <span class="tlaGNC">            509 :   action.parseFlag(&quot;WALKERS_MPI&quot;,mpi);</span></span>
+<span id="L66"><span class="lineNum">      66</span>                 :   // if PLUMED is not compiled with MPI the user is informed and we exit gracefully</span>
+<span id="L67"><span class="lineNum">      67</span> <span class="tlaGNC">            509 :   if(mpi) {</span></span>
+<span id="L68"><span class="lineNum">      68</span> <span class="tlaGNC">            153 :     if(!Communicator::plumedHasMPI()) {</span></span>
+<span id="L69"><span class="lineNum">      69</span> <a href="#L81" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       action.error(&quot;Invalid walkers configuration: WALKERS_MPI flag requires MPI compilation&quot;);</span></span>
+<span id="L70"><span class="lineNum">      70</span>                 :     }</span>
+<span id="L71"><span class="lineNum">      71</span> <a href="#L83" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         153 :     if(!Communicator::initialized()) {</span></span>
+<span id="L72"><span class="lineNum">      72</span> <span class="tlaGNC">              1 :       action.error(&quot;Invalid walkers configuration: WALKERS_MPI needs the communicator correctly initialized.&quot;);</span></span>
+<span id="L73"><span class="lineNum">      73</span>                 :     }</span>
+<span id="L74"><span class="lineNum">      74</span>                 :   }</span>
+<span id="L75"><span class="lineNum">      75</span> <span class="tlaGNC">            508 : }</span></span>
+<span id="L76"><span class="lineNum">      76</span>                 : </span>
+<span id="L77"><span class="lineNum">      77</span> <span class="tlaGNC">            508 : void MetaDWalkers::setup(Action&amp; action) {</span></span>
+<span id="L78"><span class="lineNum">      78</span> <span class="tlaGNC">            508 :   Log&amp; log=action.log;</span></span>
+<span id="L79"><span class="lineNum">      79</span> <span class="tlaGNC">            508 :   if(n&gt;1) {</span></span>
+<span id="L80"><span class="lineNum">      80</span> <span class="tlaGNC">             26 :     if(mpi) {</span></span>
+<span id="L81"><span class="lineNum">      81</span> <a href="#L92" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       action.error(&quot;MPI version of multiple walkers is not compatible with filesystem version of multiple walkers&quot;);</span></span>
+<span id="L82"><span class="lineNum">      82</span>                 :     }</span>
+<span id="L83"><span class="lineNum">      83</span> <a href="#L94" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          26 :     log.printf(&quot;  %d multiple walkers active\n&quot;,n);</span></span>
+<span id="L84"><span class="lineNum">      84</span> <span class="tlaGNC">             26 :     log.printf(&quot;  walker id %d\n&quot;,id);</span></span>
+<span id="L85"><span class="lineNum">      85</span> <span class="tlaGNC">             26 :     log.printf(&quot;  reading stride %d\n&quot;,rstride);</span></span>
+<span id="L86"><span class="lineNum">      86</span> <span class="tlaGNC">             26 :     if(dir!=&quot;&quot;) {</span></span>
+<span id="L87"><span class="lineNum">      87</span> <span class="tlaGNC">              3 :       log.printf(&quot;  directory with hills files %s\n&quot;,dir.c_str());</span></span>
+<span id="L88"><span class="lineNum">      88</span>                 :     }</span>
+<span id="L89"><span class="lineNum">      89</span> <span class="tlaGNC">            482 :   } else if(mpi) {</span></span>
+<span id="L90"><span class="lineNum">      90</span> <span class="tlaGNC">            152 :     log.printf(&quot;  Multiple walkers active using MPI communication\n&quot;);</span></span>
+<span id="L91"><span class="lineNum">      91</span> <span class="tlaGNC">            152 :     if(dir!=&quot;&quot;) {</span></span>
+<span id="L92"><span class="lineNum">      92</span> <a href="#L124" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       log.printf(&quot;  directory with hills files %s\n&quot;,dir.c_str());</span></span>
+<span id="L93"><span class="lineNum">      93</span>                 :     }</span>
+<span id="L94"><span class="lineNum">      94</span> <a href="#L128" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         152 :     mpi_nw=action.getNumberOfReplicas();</span></span>
+<span id="L95"><span class="lineNum">      95</span> <span class="tlaGNC">            152 :     mpi_id=action.getReplicaIndex();</span></span>
+<span id="L96"><span class="lineNum">      96</span>                 :   }</span>
+<span id="L97"><span class="lineNum">      97</span> <span class="tlaGNC">            508 : }</span></span>
+<span id="L98"><span class="lineNum">      98</span>                 : </span>
+<span id="L99"><span class="lineNum">      99</span> <span class="tlaGNC">            686 : std::string MetaDWalkers::getFileName(const std::string&amp; name, int walker) const {</span></span>
+<span id="L100"><span class="lineNum">     100</span> <span class="tlaGNC">            686 :   return MetaDHillsFiles::getWalkerFileName(name,dir,n,walker,mpi);</span></span>
+<span id="L101"><span class="lineNum">     101</span>                 : }</span>
+<span id="L102"><span class="lineNum">     102</span>                 : </span>
+<span id="L103"><span class="lineNum">     103</span> <span class="tlaGNC">            152 : std::string MetaDWalkers::firstReplicaDirectory(Action&amp; action) const {</span></span>
+<span id="L104"><span class="lineNum">     104</span> <span class="tlaGNC">            152 :   std::string cwd=pathToUTF8(std::filesystem::current_path());</span></span>
+<span id="L105"><span class="lineNum">     105</span>                 :   // the paths of the replicas can have different lengths</span>
+<span id="L106"><span class="lineNum">     106</span> <span class="tlaGNC">            152 :   if(action.comm.Get_rank()==0) {</span></span>
+<span id="L107"><span class="lineNum">     107</span> <span class="tlaGNC">             87 :     bcastString(action.multi_sim_comm,cwd);</span></span>
+<span id="L108"><span class="lineNum">     108</span>                 :   }</span>
+<span id="L109"><span class="lineNum">     109</span> <span class="tlaGNC">            152 :   bcastString(action.comm,cwd);</span></span>
+<span id="L110"><span class="lineNum">     110</span> <span class="tlaGNC">            152 :   return cwd;</span></span>
+<span id="L111"><span class="lineNum">     111</span>                 : }</span>
+<span id="L112"><span class="lineNum">     112</span>                 : </span>
+<span id="L113"><span class="lineNum">     113</span> <span class="tlaGNC">           1014 : void MetaDWalkers::checkSameChoice(Action&amp; action, bool choice, const std::string&amp; what) const {</span></span>
+<span id="L114"><span class="lineNum">     114</span> <span class="tlaGNC">           1014 :   if(!action.getRestart() || !mpi) {</span></span>
+<span id="L115"><span class="lineNum">     115</span> <span class="tlaGNC">            960 :     return;</span></span>
+<span id="L116"><span class="lineNum">     116</span>                 :   }</span>
+<span id="L117"><span class="lineNum">     117</span> <span class="tlaGNC">             54 :   std::vector&lt;int&gt; all(mpi_nw,0);</span></span>
+<span id="L118"><span class="lineNum">     118</span> <span class="tlaGNC">             54 :   if(action.comm.Get_rank()==0) {</span></span>
+<span id="L119"><span class="lineNum">     119</span> <span class="tlaGNC">             36 :     action.multi_sim_comm.Allgather(int(choice),all);</span></span>
+<span id="L120"><span class="lineNum">     120</span>                 :   }</span>
+<span id="L121"><span class="lineNum">     121</span> <span class="tlaGNC">             54 :   action.comm.Bcast(all,0);</span></span>
+<span id="L122"><span class="lineNum">     122</span> <span class="tlaGNC">             54 :   const unsigned nchoice=std::accumulate(all.begin(),all.end(),0);</span></span>
+<span id="L123"><span class="lineNum">     123</span> <span class="tlaGNC">             54 :   if(nchoice!=0 &amp;&amp; nchoice!=mpi_nw) {</span></span>
+<span id="L124"><span class="lineNum">     124</span> <a href="#L158" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     action.error(&quot;in this WALKERS_MPI run some replicas have restarted from &quot;+what+&quot; while others have not&quot;);</span></span>
+<span id="L125"><span class="lineNum">     125</span>                 :   }</span>
+<span id="L126"><span class="lineNum">     126</span>                 : }</span>
+<span id="L127"><span class="lineNum">     127</span>                 : </span>
+<span id="L128"><span class="lineNum">     128</span> <a href="#L160" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         684 : void MetaDWalkers::openOutput(Action&amp; action, OFile&amp; file, const std::string&amp; name) const {</span></span>
+<span id="L129"><span class="lineNum">     129</span> <span class="tlaGNC">            684 :   file.link(action);</span></span>
+<span id="L130"><span class="lineNum">     130</span> <span class="tlaGNC">            650 :   if(shareFiles()) {</span></span>
+<span id="L131"><span class="lineNum">     131</span> <span class="tlaGNC">            516 :     file.enforceSuffix(&quot;&quot;);</span></span>
+<span id="L132"><span class="lineNum">     132</span>                 :   }</span>
+<span id="L133"><span class="lineNum">     133</span> <span class="tlaGNC">            684 :   if(n&gt;1) {</span></span>
+<span id="L134"><span class="lineNum">     134</span>                 :     // WALKERS_N: not trimmed at the restart step (see readHillsAtStart)</span>
+<span id="L135"><span class="lineNum">     135</span>                 :     file.enforceNoTrim();</span>
+<span id="L136"><span class="lineNum">     136</span>                 :   }</span>
+<span id="L137"><span class="lineNum">     137</span> <span class="tlaGNC">            908 :   file.open(writesFiles() ? name : &quot;/dev/null&quot;);</span></span>
+<span id="L138"><span class="lineNum">     138</span> <span class="tlaGNC">            683 : }</span></span>
+<span id="L139"><span class="lineNum">     139</span>                 : </span>
+<span id="L140"><span class="lineNum">     140</span> <span class="tlaGNC">             46 : std::vector&lt;long long&gt; readBiasGrid(Action&amp; action, const MetaDWalkers&amp; walkers, MetaDBiasGrid&amp; grid, const std::string&amp; filename,</span></span>
+<span id="L141"><span class="lineNum">     141</span>                 :                                     const std::string&amp; funcl, const std::vector&lt;Value*&gt;&amp; args, const std::vector&lt;std::string&gt;&amp; gmin,</span>
+<span id="L142"><span class="lineNum">     142</span>                 :                                     const std::vector&lt;std::string&gt;&amp; gmax, const std::vector&lt;unsigned&gt;&amp; gbin, bool sparse, bool spline,</span>
+<span id="L143"><span class="lineNum">     143</span>                 :                                     bool nobounds) {</span>
+<span id="L144"><span class="lineNum">     144</span> <span class="tlaGNC">             46 :   std::string path=filename;</span></span>
+<span id="L145"><span class="lineNum">     145</span> <span class="tlaGNC">             46 :   if(walkers.mpi &amp;&amp; path.at(0)!='/') {</span></span>
+<span id="L146"><span class="lineNum">     146</span> <span class="tlaGNC">              1 :     path=walkers.firstReplicaDirectory(action)+&quot;/&quot;+path;</span></span>
+<span id="L147"><span class="lineNum">     147</span>                 :   }</span>
+<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC">             46 :   IFile gridfile;</span></span>
+<span id="L149"><span class="lineNum">     149</span> <span class="tlaGNC">             46 :   gridfile.link(action);</span></span>
+<span id="L150"><span class="lineNum">     150</span> <span class="tlaGNC">             38 :   if(walkers.shareFiles()) {</span></span>
+<span id="L151"><span class="lineNum">     151</span>                 :     // multiple walkers write their files without the suffix of the replica: with WALKERS_MPI all the walkers</span>
+<span id="L152"><span class="lineNum">     152</span>                 :     // read the same file</span>
+<span id="L153"><span class="lineNum">     153</span> <span class="tlaGNC">             16 :     gridfile.enforceSuffix(&quot;&quot;);</span></span>
+<span id="L154"><span class="lineNum">     154</span>                 :   }</span>
+<span id="L155"><span class="lineNum">     155</span> <span class="tlaGNC">             46 :   if(gridfile.FileExist(path)) {</span></span>
+<span id="L156"><span class="lineNum">     156</span> <span class="tlaGNC">             46 :     gridfile.open(path);</span></span>
+<span id="L157"><span class="lineNum">     157</span>                 :   } else {</span>
+<span id="L158"><span class="lineNum">     158</span> <a href="#L182" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     action.error(&quot;The GRID file you want to read: &quot; + path + &quot;, cannot be found!&quot;);</span></span>
+<span id="L159"><span class="lineNum">     159</span>                 :   }</span>
+<span id="L160"><span class="lineNum">     160</span> <a href="#L187" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          46 :   grid.read(gridfile,path,funcl,args,gmin,gmax,gbin,sparse,spline,nobounds);</span></span>
+<span id="L161"><span class="lineNum">     161</span> <span class="tlaGNC">             45 :   std::vector&lt;long long&gt; walkerhills;</span></span>
+<span id="L162"><span class="lineNum">     162</span> <span class="tlaGNC">             45 :   if(walkers.n&gt;1) {</span></span>
+<span id="L163"><span class="lineNum">     163</span>                 :     // the hills of the other walkers in the grid</span>
+<span id="L164"><span class="lineNum">     164</span> <span class="tlaGNC">             16 :     walkerhills=MetaDHillsFiles::readGridComment(action.comm,gridfile.getPath(),walkers.n);</span></span>
+<span id="L165"><span class="lineNum">     165</span>                 :   }</span>
+<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">             45 :   action.log.printf(&quot;  Restarting from %s\n&quot;,path.c_str());</span></span>
+<span id="L167"><span class="lineNum">     167</span> <span class="tlaGNC">             45 :   return walkerhills;</span></span>
+<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">             46 : }</span></span>
+<span id="L169"><span class="lineNum">     169</span>                 : </span>
+<span id="L170"><span class="lineNum">     170</span> <span class="tlaGNC">            507 : void readHillsAtStart(Action&amp; action, MetaDWalkers&amp; walkers, const std::vector&lt;MetaDHillsInput&gt;&amp; inputs, bool restartedFromGrid,</span></span>
+<span id="L171"><span class="lineNum">     171</span>                 :                       MetaDHillSchedule&amp; schedule, bool fromCheckpoint) {</span>
+<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">            507 :   Log&amp; log=action.log;</span></span>
+<span id="L173"><span class="lineNum">     173</span> <span class="tlaGNC">            507 :   Communicator&amp; comm=action.comm;</span></span>
+<span id="L174"><span class="lineNum">     174</span>                 :   const bool restart=action.getRestart();</span>
+<span id="L175"><span class="lineNum">     175</span>                 :   // with WALKERS_MPI the walkers must all read a grid, or none</span>
+<span id="L176"><span class="lineNum">     176</span> <span class="tlaGNC">            507 :   walkers.checkSameChoice(action,restartedFromGrid,&quot;GRID&quot;);</span></span>
+<span id="L177"><span class="lineNum">     177</span>                 :   // with WALKERS_N a walker reads the hills files while the others write them: this is possible</span>
+<span id="L178"><span class="lineNum">     178</span>                 :   // with text files, not with HDF5 tables</span>
+<span id="L179"><span class="lineNum">     179</span> <span class="tlaGNC">            507 :   if(walkers.n&gt;1) {</span></span>
+<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">             60 :     for(const auto &amp; input : inputs) {</span></span>
+<span id="L181"><span class="lineNum">     181</span> <span class="tlaGNC">             34 :       if(h5table::isTable(input.name)) {</span></span>
+<span id="L182"><span class="lineNum">     182</span> <a href="#L207" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :         action.error(&quot;the hills files of multiple walkers that share files (WALKERS_N) cannot be HDF5 tables (.hpa or .h5): use WALKERS_MPI or text files&quot;);</span></span>
+<span id="L183"><span class="lineNum">     183</span>                 :       }</span>
+<span id="L184"><span class="lineNum">     184</span>                 :     }</span>
+<span id="L185"><span class="lineNum">     185</span>                 :   }</span>
+<span id="L186"><span class="lineNum">     186</span>                 : </span>
+<span id="L187"><span class="lineNum">     187</span> <a href="#L209" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         507 :   if(walkers.mpi &amp;&amp; walkers.dir==&quot;&quot;) {</span></span>
+<span id="L188"><span class="lineNum">     188</span>                 :     // if possible the first replica shares its current directory, so that all the walkers read the same files</span>
+<span id="L189"><span class="lineNum">     189</span>                 :     bool relative=true;</span>
+<span id="L190"><span class="lineNum">     190</span> <span class="tlaGNC">            368 :     for(const auto &amp; input : inputs) {</span></span>
+<span id="L191"><span class="lineNum">     191</span> <span class="tlaGNC">            216 :       relative=relative &amp;&amp; input.name.at(0)!='/';</span></span>
+<span id="L192"><span class="lineNum">     192</span>                 :     }</span>
+<span id="L193"><span class="lineNum">     193</span> <span class="tlaGNC">            152 :     if(relative) {</span></span>
+<span id="L194"><span class="lineNum">     194</span> <span class="tlaGNC">            304 :       walkers.dir=walkers.firstReplicaDirectory(action);</span></span>
+<span id="L195"><span class="lineNum">     195</span>                 :     }</span>
+<span id="L196"><span class="lineNum">     196</span>                 :   }</span>
+<span id="L197"><span class="lineNum">     197</span>                 : </span>
+<span id="L198"><span class="lineNum">     198</span>                 :   // At a restart from a step given by the MD engine, the hills files of this walker are trimmed at that step</span>
+<span id="L199"><span class="lineNum">     199</span>                 :   // before being read (see RESTART), so that the hill of that step, which is computed again, is not read.</span>
+<span id="L200"><span class="lineNum">     200</span>                 :   // When the bias is read from a grid, written at the checkpoint of the MD engine, the grid contains the hill</span>
+<span id="L201"><span class="lineNum">     201</span>                 :   // of that step: it is kept (and the time of the last hill avoids adding it again).</span>
+<span id="L202"><span class="lineNum">     202</span>                 :   // With WALKERS_N the walkers would read the files of the others before these are trimmed: the files are</span>
+<span id="L203"><span class="lineNum">     203</span>                 :   // not trimmed (the time of the last hill avoids adding twice the hill of the repeated step).</span>
+<span id="L204"><span class="lineNum">     204</span> <span class="tlaGNC">            507 :   Checkpointing&amp; cpt=action.plumed.checkpointing;</span></span>
+<span id="L205"><span class="lineNum">     205</span> <span class="tlaGNC">            531 :   const bool trimmed=restart &amp;&amp; !fromCheckpoint &amp;&amp; cpt.trimsAtRestart() &amp;&amp; !action.getNoTrim() &amp;&amp; walkers.n==1;</span></span>
+<span id="L206"><span class="lineNum">     206</span> <span class="tlaGNC">            531 :   if(restart &amp;&amp; !fromCheckpoint &amp;&amp; cpt.trimsAtRestart() &amp;&amp; !action.getNoTrim() &amp;&amp; walkers.n&gt;1) {</span></span>
+<span id="L207"><span class="lineNum">     207</span> <a href="#L274" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     log.printf(&quot;  WARNING: with WALKERS_N the hills files are not trimmed at the restart step\n&quot;);</span></span>
+<span id="L208"><span class="lineNum">     208</span>                 :   }</span>
+<span id="L209"><span class="lineNum">     209</span> <a href="#L276" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         507 :   if(trimmed) {</span></span>
+<span id="L210"><span class="lineNum">     210</span> <span class="tlaGNC">             24 :     if(comm.Get_rank()==0 &amp;&amp; walkers.writesFiles()) {</span></span>
+<span id="L211"><span class="lineNum">     211</span> <span class="tlaGNC">             36 :       for(const auto &amp; input : inputs) {</span></span>
+<span id="L212"><span class="lineNum">     212</span> <span class="tlaGNC">             18 :         const std::string name=walkers.getFileName(input.name,walkers.id);</span></span>
+<span id="L213"><span class="lineNum">     213</span> <span class="tlaGNC">             36 :         cpt.trimAtRestart(walkers.shareFiles() ? name : FileBase::appendSuffix(name,action.plumed.getSuffix()),restartedFromGrid);</span></span>
+<span id="L214"><span class="lineNum">     214</span>                 :       }</span>
+<span id="L215"><span class="lineNum">     215</span>                 :     }</span>
+<span id="L216"><span class="lineNum">     216</span>                 :     // with WALKERS_MPI the other walkers read the files after the first one has trimmed them</span>
+<span id="L217"><span class="lineNum">     217</span> <span class="tlaGNC">             24 :     comm.Barrier();</span></span>
+<span id="L218"><span class="lineNum">     218</span> <span class="tlaGNC">             24 :     if(walkers.mpi) {</span></span>
+<span id="L219"><span class="lineNum">     219</span> <span class="tlaGNC">              6 :       if(comm.Get_rank()==0) {</span></span>
+<span id="L220"><span class="lineNum">     220</span> <span class="tlaGNC">              4 :         action.multi_sim_comm.Barrier();</span></span>
+<span id="L221"><span class="lineNum">     221</span>                 :       }</span>
+<span id="L222"><span class="lineNum">     222</span> <span class="tlaGNC">              6 :       comm.Barrier();</span></span>
+<span id="L223"><span class="lineNum">     223</span>                 :     }</span>
+<span id="L224"><span class="lineNum">     224</span>                 :   }</span>
+<span id="L225"><span class="lineNum">     225</span>                 : </span>
+<span id="L226"><span class="lineNum">     226</span>                 :   // open all the files</span>
+<span id="L227"><span class="lineNum">     227</span> <span class="tlaGNC">           1135 :   for(const auto &amp; input : inputs) {</span></span>
+<span id="L228"><span class="lineNum">     228</span> <span class="tlaGNC">           1296 :     for(int j=0; j&lt;walkers.n; ++j) {</span></span>
+<span id="L229"><span class="lineNum">     229</span>                 :       // with multiple walkers the files are written without the suffix of the replica</span>
+<span id="L230"><span class="lineNum">     230</span> <span class="tlaGNC">           1262 :       const unsigned k=input.files-&gt;addInput(walkers.getFileName(input.name,j),walkers.shareFiles());</span></span>
+<span id="L231"><span class="lineNum">     231</span> <span class="tlaGNC">            668 :       plumed_assert(k==static_cast&lt;unsigned&gt;(j));</span></span>
+<span id="L232"><span class="lineNum">     232</span>                 :     }</span>
+<span id="L233"><span class="lineNum">     233</span>                 :   }</span>
+<span id="L234"><span class="lineNum">     234</span>                 : </span>
+<span id="L235"><span class="lineNum">     235</span>                 :   // When the bias is read from grids, the own hills files are read first: the time of their last hill tells</span>
+<span id="L236"><span class="lineNum">     236</span>                 :   // which hills of the other walkers (WALKERS_N) are already in the grids (for grids without their numbers)</span>
+<span id="L237"><span class="lineNum">     237</span> <span class="tlaGNC">            507 :   std::vector&lt;int&gt; order;</span></span>
+<span id="L238"><span class="lineNum">     238</span> <span class="tlaGNC">            507 :   if(restart &amp;&amp; restartedFromGrid) {</span></span>
+<span id="L239"><span class="lineNum">     239</span> <span class="tlaGNC">             40 :     order.push_back(walkers.id);</span></span>
+<span id="L240"><span class="lineNum">     240</span>                 :   }</span>
+<span id="L241"><span class="lineNum">     241</span> <span class="tlaGNC">           1046 :   for(int j=0; j&lt;walkers.n; ++j) {</span></span>
+<span id="L242"><span class="lineNum">     242</span> <span class="tlaGNC">            539 :     if(order.empty() || order[0]!=j) {</span></span>
+<span id="L243"><span class="lineNum">     243</span> <span class="tlaGNC">            499 :       order.push_back(j);</span></span>
+<span id="L244"><span class="lineNum">     244</span>                 :     }</span>
+<span id="L245"><span class="lineNum">     245</span>                 :   }</span>
+<span id="L246"><span class="lineNum">     246</span>                 :   bool restartedFromHills=false;</span>
+<span id="L247"><span class="lineNum">     247</span>                 :   // the time of the last hill in the files of this walker (the hills of all the files are written at the same time:</span>
+<span id="L248"><span class="lineNum">     248</span>                 :   // the last one is used)</span>
+<span id="L249"><span class="lineNum">     249</span> <span class="tlaGNC">            507 :   bool lastHillTimeKnown=false;</span></span>
+<span id="L250"><span class="lineNum">     250</span> <span class="tlaGNC">            507 :   double lastHillTime=0.0;</span></span>
+<span id="L251"><span class="lineNum">     251</span>                 :   // (lasttime is set by readHills, and is valid only if at least one hill was read)</span>
+<span id="L252"><span class="lineNum">     252</span> <span class="tlaGNC">             99 :   auto setLastHill=[&amp;](unsigned nhills, double lasttime) {</span></span>
+<span id="L253"><span class="lineNum">     253</span> <span class="tlaGNC">             99 :     if(nhills&gt;0 &amp;&amp; !(lastHillTimeKnown &amp;&amp; lasttime&lt;=lastHillTime)) {</span></span>
+<span id="L254"><span class="lineNum">     254</span> <span class="tlaGNC">             87 :       lastHillTimeKnown=true;</span></span>
+<span id="L255"><span class="lineNum">     255</span> <span class="tlaGNC">             87 :       lastHillTime=lasttime;</span></span>
+<span id="L256"><span class="lineNum">     256</span>                 :     }</span>
+<span id="L257"><span class="lineNum">     257</span> <span class="tlaGNC">            507 :   };</span></span>
+<span id="L258"><span class="lineNum">     258</span>                 :   // the actual paths of the hills files of this walker, if they were read</span>
+<span id="L259"><span class="lineNum">     259</span> <span class="tlaGNC">            507 :   std::vector&lt;std::string&gt; ownpath(inputs.size());</span></span>
+<span id="L260"><span class="lineNum">     260</span> <span class="tlaGNC">           1046 :   for(const int j : order) {</span></span>
+<span id="L261"><span class="lineNum">     261</span> <span class="tlaGNC">           1207 :     for(unsigned s=0; s&lt;inputs.size(); ++s) {</span></span>
+<span id="L262"><span class="lineNum">     262</span> <span class="tlaGNC">            668 :       MetaDHillsFiles&amp; files=*inputs[s].files;</span></span>
+<span id="L263"><span class="lineNum">     263</span> <span class="tlaGNC">            668 :       const unsigned k=j;</span></span>
+<span id="L264"><span class="lineNum">     264</span> <span class="tlaGNC">            668 :       if(fromCheckpoint) {</span></span>
+<span id="L265"><span class="lineNum">     265</span>                 :         // nothing is read: the own file is closed for later writing</span>
+<span id="L266"><span class="lineNum">     266</span> <span class="tlaGNC">             37 :         if(j==walkers.id &amp;&amp; files.isOpen(k)) {</span></span>
+<span id="L267"><span class="lineNum">     267</span> <span class="tlaGNC">             36 :           files.close(k);</span></span>
+<span id="L268"><span class="lineNum">     268</span>                 :         }</span>
+<span id="L269"><span class="lineNum">     269</span> <span class="tlaGNC">             37 :         continue;</span></span>
+<span id="L270"><span class="lineNum">     270</span>                 :       }</span>
+<span id="L271"><span class="lineNum">     271</span> <span class="tlaGNC">            631 :       if(!files.isOpen(k)) {</span></span>
+<span id="L272"><span class="lineNum">     272</span>                 :         // in case a file does not exist and we are restarting, complain that the file was not found</span>
+<span id="L273"><span class="lineNum">     273</span> <span class="tlaGNC">            489 :         if(restart &amp;&amp; !restartedFromGrid) {</span></span>
+<span id="L274"><span class="lineNum">     274</span> <a href="#L323" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :           action.error(&quot;restart file &quot;+files.getInputName(k)+&quot; not found&quot;);</span></span>
+<span id="L275"><span class="lineNum">     275</span>                 :         }</span>
+<span id="L276"><span class="lineNum">     276</span> <a href="#L327" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         489 :         continue;</span></span>
+<span id="L277"><span class="lineNum">     277</span>                 :       }</span>
+<span id="L278"><span class="lineNum">     278</span> <span class="tlaGNC">            142 :       if(restart &amp;&amp; !restartedFromGrid) {</span></span>
+<span id="L279"><span class="lineNum">     279</span> <span class="tlaGNC">             86 :         log.printf(&quot;  Restarting from %s:&quot;,files.getInputName(k).c_str());</span></span>
+<span id="L280"><span class="lineNum">     280</span> <span class="tlaGNC">             86 :         if(j==walkers.id) {</span></span>
+<span id="L281"><span class="lineNum">     281</span> <span class="tlaGNC">             78 :           double lasttime=0.0;</span></span>
+<span id="L282"><span class="lineNum">     282</span> <span class="tlaGNC">             78 :           const unsigned nhills=files.readHills(k,&amp;lasttime);</span></span>
+<span id="L283"><span class="lineNum">     283</span> <span class="tlaGNC">             78 :           setLastHill(nhills,lasttime);</span></span>
+<span id="L284"><span class="lineNum">     284</span> <span class="tlaGNC">            156 :           ownpath[s]=files.getPath(k);</span></span>
+<span id="L285"><span class="lineNum">     285</span>                 :         } else {</span>
+<span id="L286"><span class="lineNum">     286</span> <span class="tlaGNC">              8 :           files.readHills(k);</span></span>
+<span id="L287"><span class="lineNum">     287</span>                 :         }</span>
+<span id="L288"><span class="lineNum">     288</span>                 :         restartedFromHills=true;</span>
+<span id="L289"><span class="lineNum">     289</span>                 :       }</span>
+<span id="L290"><span class="lineNum">     290</span> <span class="tlaGNC">            142 :       if(restart &amp;&amp; restartedFromGrid &amp;&amp; j==walkers.id) {</span></span>
+<span id="L291"><span class="lineNum">     291</span>                 :         // new hills will be appended to this file also when the bias is read from a grid</span>
+<span id="L292"><span class="lineNum">     292</span> <span class="tlaGNC">             23 :         ownpath[s]=files.getPath(k);</span></span>
+<span id="L293"><span class="lineNum">     293</span>                 :         // the bias is read from the grid, but the hills are still needed for the time of the last hill (to decide</span>
+<span id="L294"><span class="lineNum">     294</span>                 :         // if a hill is added at the first step, and which hills of the other walkers are in the grid) and for the</span>
+<span id="L295"><span class="lineNum">     295</span>                 :         // statistics of ADAPTIVE=DIFF</span>
+<span id="L296"><span class="lineNum">     296</span> <span class="tlaGNC">             23 :         log.printf(&quot;  Reading hills from %s:&quot;,files.getInputName(k).c_str());</span></span>
+<span id="L297"><span class="lineNum">     297</span> <span class="tlaGNC">             23 :         double lasttime=0.0;</span></span>
+<span id="L298"><span class="lineNum">     298</span>                 :         try {</span>
+<span id="L299"><span class="lineNum">     299</span> <span class="tlaGNC">             23 :           const unsigned nhills=files.readHills(k,&amp;lasttime,false);</span></span>
+<span id="L300"><span class="lineNum">     300</span> <span class="tlaGNC">             21 :           setLastHill(nhills,lasttime);</span></span>
+<span id="L301"><span class="lineNum">     301</span> <span class="tlaGNC">              2 :         } catch(const std::exception&amp; e) {</span></span>
+<span id="L302"><span class="lineNum">     302</span>                 :           // the bias comes from the grid: if the hills file cannot be used, its information is not used</span>
+<span id="L303"><span class="lineNum">     303</span> <span class="tlaGNC">              2 :           log.printf(&quot;\n  WARNING: the hills file cannot be used for the time of the last hill and the statistics of ADAPTIVE=DIFF&quot;</span></span>
+<span id="L304"><span class="lineNum">     304</span> <span class="tlaGNC">              2 :                      &quot; (new hills are appended to it):\n%s\n&quot;,e.what());</span></span>
+<span id="L305"><span class="lineNum">     305</span> <span class="tlaGNC">              2 :           if(files.getBias().diffrestart) {</span></span>
+<span id="L306"><span class="lineNum">     306</span> <span class="tlaGNC">              2 :             files.getBias().diffrestart-&gt;clear();</span></span>
+<span id="L307"><span class="lineNum">     307</span>                 :           }</span>
+<span id="L308"><span class="lineNum">     308</span> <span class="tlaGNC">              2 :         }</span></span>
+<span id="L309"><span class="lineNum">     309</span>                 :       }</span>
+<span id="L310"><span class="lineNum">     310</span> <span class="tlaGNC">            142 :       if(restart &amp;&amp; restartedFromGrid &amp;&amp; j!=walkers.id) {</span></span>
+<span id="L311"><span class="lineNum">     311</span>                 :         // the hills of the other walkers that are not in the grid are added</span>
+<span id="L312"><span class="lineNum">     312</span>                 :         const std::vector&lt;long long&gt;&amp; ingridcount=inputs[s].gridWalkerHills;</span>
+<span id="L313"><span class="lineNum">     313</span> <span class="tlaGNC">              8 :         const double ingrid=(lastHillTimeKnown ? lastHillTime : std::numeric_limits&lt;double&gt;::infinity());</span></span>
+<span id="L314"><span class="lineNum">     314</span> <span class="tlaGNC">              8 :         if(ingridcount.size()==static_cast&lt;unsigned&gt;(walkers.n) &amp;&amp; ingridcount[j]&gt;=0) {</span></span>
+<span id="L315"><span class="lineNum">     315</span>                 :           // the grid file contains the number of hills read from each walker</span>
+<span id="L316"><span class="lineNum">     316</span> <span class="tlaGNC">              6 :           log.printf(&quot;  Reading hills from %s (the first %lld are in the grid):&quot;,files.getInputName(k).c_str(),ingridcount[j]);</span></span>
+<span id="L317"><span class="lineNum">     317</span> <span class="tlaGNC">              6 :           files.readHills(k,nullptr,true,-std::numeric_limits&lt;double&gt;::infinity(),ingridcount[j]);</span></span>
+<span id="L318"><span class="lineNum">     318</span> <span class="tlaGNC">              2 :         } else if(lastHillTimeKnown) {</span></span>
+<span id="L319"><span class="lineNum">     319</span>                 :           // grid written by an older version: those up to the last hill of this walker are assumed to be in the grid</span>
+<span id="L320"><span class="lineNum">     320</span> <span class="tlaGNC">              2 :           log.printf(&quot;  Reading hills from %s (those up to time %f are assumed to be in the grid):&quot;,files.getInputName(k).c_str(),ingrid);</span></span>
+<span id="L321"><span class="lineNum">     321</span> <span class="tlaGNC">              2 :           files.readHills(k,nullptr,true,ingrid);</span></span>
+<span id="L322"><span class="lineNum">     322</span>                 :         } else {</span>
+<span id="L323"><span class="lineNum">     323</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :           log.printf(&quot;  Reading hills from %s (they are assumed to be in the grid):&quot;,files.getInputName(k).c_str());</span></span>
+<span id="L324"><span class="lineNum">     324</span> <span class="tlaUNC">              0 :           files.readHills(k,nullptr,true,ingrid);</span></span>
+<span id="L325"><span class="lineNum">     325</span>                 :         }</span>
+<span id="L326"><span class="lineNum">     326</span>                 :       }</span>
+<span id="L327"><span class="lineNum">     327</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         142 :       files.reset(k);</span></span>
+<span id="L328"><span class="lineNum">     328</span>                 :       // close only the walker own hills file for later writing</span>
+<span id="L329"><span class="lineNum">     329</span> <span class="tlaGNC">            142 :       if(j==walkers.id) {</span></span>
+<span id="L330"><span class="lineNum">     330</span> <span class="tlaGNC">            119 :         files.close(k);</span></span>
+<span id="L331"><span class="lineNum">     331</span>                 :       }</span>
+<span id="L332"><span class="lineNum">     332</span>                 :     }</span>
+<span id="L333"><span class="lineNum">     333</span>                 :   }</span>
+<span id="L334"><span class="lineNum">     334</span>                 : </span>
+<span id="L335"><span class="lineNum">     335</span>                 :   // with WALKERS_MPI the walkers must all read the hills files, or none</span>
+<span id="L336"><span class="lineNum">     336</span> <span class="tlaGNC">            507 :   walkers.checkSameChoice(action,restartedFromHills,&quot;FILE&quot;);</span></span>
+<span id="L337"><span class="lineNum">     337</span>                 : </span>
+<span id="L338"><span class="lineNum">     338</span> <span class="tlaGNC">            507 :   if(walkers.mpi) {</span></span>
+<span id="L339"><span class="lineNum">     339</span>                 :     // the decision to add a hill at the first step must be the same for all the walkers (they share the hills)</span>
+<span id="L340"><span class="lineNum">     340</span> <span class="tlaGNC">            285 :     std::vector&lt;double&gt; last {lastHillTimeKnown ? 1.0 : 0.0, lastHillTime};</span></span>
+<span id="L341"><span class="lineNum">     341</span> <span class="tlaGNC">            152 :     if(comm.Get_rank()==0) {</span></span>
+<span id="L342"><span class="lineNum">     342</span> <span class="tlaGNC">             87 :       action.multi_sim_comm.Bcast(last,0);</span></span>
+<span id="L343"><span class="lineNum">     343</span>                 :     }</span>
+<span id="L344"><span class="lineNum">     344</span> <span class="tlaGNC">            152 :     comm.Bcast(last,0);</span></span>
+<span id="L345"><span class="lineNum">     345</span> <span class="tlaGNC">            152 :     lastHillTimeKnown=(last[0]!=0.0);</span></span>
+<span id="L346"><span class="lineNum">     346</span> <span class="tlaGNC">            152 :     lastHillTime=last[1];</span></span>
+<span id="L347"><span class="lineNum">     347</span>                 :   }</span>
+<span id="L348"><span class="lineNum">     348</span> <span class="tlaGNC">            507 :   if(lastHillTimeKnown) {</span></span>
+<span id="L349"><span class="lineNum">     349</span> <span class="tlaGNC">             87 :     schedule.setLastHillTime(lastHillTime);</span></span>
+<span id="L350"><span class="lineNum">     350</span> <span class="tlaGNC">            420 :   } else if(trimmed &amp;&amp; !restartedFromGrid) {</span></span>
+<span id="L351"><span class="lineNum">     351</span>                 :     // the hills files hold no hill before the restart step: the hill of that step is added</span>
+<span id="L352"><span class="lineNum">     352</span>                 :     schedule.setLastHillTime(-std::numeric_limits&lt;double&gt;::infinity());</span>
+<span id="L353"><span class="lineNum">     353</span>                 :   }</span>
+<span id="L354"><span class="lineNum">     354</span>                 : </span>
+<span id="L355"><span class="lineNum">     355</span> <span class="tlaGNC">            507 :   comm.Barrier();</span></span>
+<span id="L356"><span class="lineNum">     356</span>                 :   // this barrier is needed when using walkers_mpi</span>
+<span id="L357"><span class="lineNum">     357</span>                 :   // to be sure that all files have been read before</span>
+<span id="L358"><span class="lineNum">     358</span>                 :   // backing them up</span>
+<span id="L359"><span class="lineNum">     359</span>                 :   // it should not be used when walkers_mpi is false otherwise</span>
+<span id="L360"><span class="lineNum">     360</span>                 :   // it would introduce troubles when using replicas without METAD</span>
+<span id="L361"><span class="lineNum">     361</span>                 :   // (e.g. in bias exchange with a neutral replica)</span>
+<span id="L362"><span class="lineNum">     362</span>                 :   // see issue #168 on github</span>
+<span id="L363"><span class="lineNum">     363</span> <span class="tlaGNC">            507 :   if(comm.Get_rank()==0 &amp;&amp; walkers.mpi) {</span></span>
+<span id="L364"><span class="lineNum">     364</span> <span class="tlaGNC">             87 :     action.multi_sim_comm.Barrier();</span></span>
+<span id="L365"><span class="lineNum">     365</span>                 :   }</span>
+<span id="L366"><span class="lineNum">     366</span>                 : </span>
+<span id="L367"><span class="lineNum">     367</span>                 :   // all walkers have read the hills: the one that writes the files can now remove an incomplete</span>
+<span id="L368"><span class="lineNum">     368</span>                 :   // last line (left by a run that was interrupted while writing), before new hills are appended to them</span>
+<span id="L369"><span class="lineNum">     369</span> <span class="tlaGNC">           1135 :   for(const auto &amp; path : ownpath) {</span></span>
+<span id="L370"><span class="lineNum">     370</span>                 :     std::string message;</span>
+<span id="L371"><span class="lineNum">     371</span> <span class="tlaGNC">            628 :     if(path.length()&gt;0 &amp;&amp; comm.Get_rank()==0 &amp;&amp; walkers.writesFiles()) {</span></span>
+<span id="L372"><span class="lineNum">     372</span> <span class="tlaGNC">            164 :       message=removeIncompleteLastLine(path);</span></span>
+<span id="L373"><span class="lineNum">     373</span>                 :     }</span>
+<span id="L374"><span class="lineNum">     374</span>                 :     // the log must be written by all the processes</span>
+<span id="L375"><span class="lineNum">     375</span> <span class="tlaGNC">            628 :     if(comm.Get_size()&gt;1) {</span></span>
+<span id="L376"><span class="lineNum">     376</span> <span class="tlaGNC">            270 :       bcastString(comm,message);</span></span>
+<span id="L377"><span class="lineNum">     377</span>                 :     }</span>
+<span id="L378"><span class="lineNum">     378</span> <span class="tlaGNC">            628 :     if(message.length()&gt;0) {</span></span>
+<span id="L379"><span class="lineNum">     379</span> <span class="tlaGNC">              6 :       log&lt;&lt;message;</span></span>
+<span id="L380"><span class="lineNum">     380</span>                 :     }</span>
+<span id="L381"><span class="lineNum">     381</span>                 :   }</span>
+<span id="L382"><span class="lineNum">     382</span> <span class="tlaGNC">           1014 : }</span></span>
+<span id="L383"><span class="lineNum">     383</span>                 : </span>
+<span id="L384"><span class="lineNum">     384</span> <span class="tlaGNC">           3149 : void readOtherWalkersHills(Action&amp; action, const MetaDWalkers&amp; walkers, const std::vector&lt;MetaDHillsFiles*&gt;&amp; files) {</span></span>
+<span id="L385"><span class="lineNum">     385</span> <span class="tlaGNC">          12459 :   for(int j=0; j&lt;walkers.n; ++j) {</span></span>
+<span id="L386"><span class="lineNum">     386</span>                 :     // don't read your own Gaussians</span>
+<span id="L387"><span class="lineNum">     387</span> <span class="tlaGNC">           9310 :     if(j==walkers.id) {</span></span>
+<span id="L388"><span class="lineNum">     388</span> <span class="tlaGNC">           3149 :       continue;</span></span>
+<span id="L389"><span class="lineNum">     389</span>                 :     }</span>
+<span id="L390"><span class="lineNum">     390</span> <span class="tlaGNC">          12422 :     for(auto f : files) {</span></span>
+<span id="L391"><span class="lineNum">     391</span> <span class="tlaGNC">           6261 :       if(!f-&gt;isOpen(j)) {</span></span>
+<span id="L392"><span class="lineNum">     392</span>                 :         // check if it exists now and open it!</span>
+<span id="L393"><span class="lineNum">     393</span> <span class="tlaGNC">             37 :         if(f-&gt;openIfExists(j)) {</span></span>
+<span id="L394"><span class="lineNum">     394</span> <span class="tlaGNC">             15 :           f-&gt;reset(j);</span></span>
+<span id="L395"><span class="lineNum">     395</span>                 :         }</span>
+<span id="L396"><span class="lineNum">     396</span>                 :       } else {</span>
+<span id="L397"><span class="lineNum">     397</span>                 :         // otherwise read the new Gaussians</span>
+<span id="L398"><span class="lineNum">     398</span> <span class="tlaGNC">           6224 :         action.log.printf(&quot;  Reading hills from %s:&quot;,f-&gt;getInputName(j).c_str());</span></span>
+<span id="L399"><span class="lineNum">     399</span> <span class="tlaGNC">           6224 :         f-&gt;readHills(j);</span></span>
+<span id="L400"><span class="lineNum">     400</span> <span class="tlaGNC">           6224 :         f-&gt;reset(j);</span></span>
+<span id="L401"><span class="lineNum">     401</span>                 :       }</span>
+<span id="L402"><span class="lineNum">     402</span>                 :     }</span>
+<span id="L403"><span class="lineNum">     403</span>                 :   }</span>
+<span id="L404"><span class="lineNum">     404</span> <span class="tlaGNC">           3149 : }</span></span>
+<span id="L405"><span class="lineNum">     405</span>                 : </span>
+<span id="L406"><span class="lineNum">     406</span>                 : }</span>
+<span id="L407"><span class="lineNum">     407</span>                 : }</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

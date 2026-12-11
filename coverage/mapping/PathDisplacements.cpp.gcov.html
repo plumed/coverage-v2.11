@@ -1,0 +1,409 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - mapping/PathDisplacements.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory mapping">mapping</a> - PathDisplacements.cpp<span style="font-size: 80%;"> (source / <a href="PathDisplacements.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">95.2&nbsp;%</td>
+            <td class="headerCovTableEntry">105</td>
+            <td class="headerCovTableEntry"><a href="#L148" title="goto first Hit line">100</a></td>
+            <td class="headerCovTableEntry"><a href="#L142" title="goto first Missed line">5</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryMed">75.0&nbsp;%</td>
+            <td class="headerCovTableEntry">8</td>
+            <td class="headerCovTableEntry">6</td>
+            <td class="headerCovTableEntry">2</td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2016-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #include &quot;core/ActionWithValue.h&quot;</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #include &quot;core/ActionPilot.h&quot;</span>
+<span id="L24"><span class="lineNum">      24</span>                 : #include &quot;core/ActionWithArguments.h&quot;</span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &quot;core/ActionRegister.h&quot;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : #include &quot;tools/Matrix.h&quot;</span>
+<span id="L27"><span class="lineNum">      27</span>                 : #include &quot;PathProjectionCalculator.h&quot;</span>
+<span id="L28"><span class="lineNum">      28</span>                 : </span>
+<span id="L29"><span class="lineNum">      29</span>                 : //+PLUMEDOC ANALYSIS AVERAGE_PATH_DISPLACEMENT</span>
+<span id="L30"><span class="lineNum">      30</span>                 : /*</span>
+<span id="L31"><span class="lineNum">      31</span>                 : Accumulate the distances between the reference frames in the paths and the configurations visited</span>
+<span id="L32"><span class="lineNum">      32</span>                 : </span>
+<span id="L33"><span class="lineNum">      33</span>                 : This action is used in the shortcut for [ADAPTIVE_PATH](ADAPTIVE_PATH.md) as it is helps us to adapt and refine</span>
+<span id="L34"><span class="lineNum">      34</span>                 : the defintition of a path CV based on the sampling that is observed in the trajectory.</span>
+<span id="L35"><span class="lineNum">      35</span>                 : </span>
+<span id="L36"><span class="lineNum">      36</span>                 : By way of reminder path CVs were introduced by Branduardi _et al._ in the first paper cited in the bibliography below.</span>
+<span id="L37"><span class="lineNum">      37</span>                 : In PLUMED this method is implemented in [PATH](PATH.md) and works by definition a position along the path as:</span>
+<span id="L38"><span class="lineNum">      38</span>                 : </span>
+<span id="L39"><span class="lineNum">      39</span>                 : $$</span>
+<span id="L40"><span class="lineNum">      40</span>                 : s = \frac{ \sum_{i=1}^N i \exp( -\lambda R[X - X_i] ) }{ \sum_{i=1}^N \exp( -\lambda R[X - X_i] ) }</span>
+<span id="L41"><span class="lineNum">      41</span>                 : $$</span>
+<span id="L42"><span class="lineNum">      42</span>                 : </span>
+<span id="L43"><span class="lineNum">      43</span>                 : while the distance from the path (z) is measured using:</span>
+<span id="L44"><span class="lineNum">      44</span>                 : </span>
+<span id="L45"><span class="lineNum">      45</span>                 : $$</span>
+<span id="L46"><span class="lineNum">      46</span>                 : z = -\frac{1}{\lambda} \ln\left[ \sum_{i=1}^N \exp( -\lambda R[X - X_i] ) \right]</span>
+<span id="L47"><span class="lineNum">      47</span>                 : $$</span>
+<span id="L48"><span class="lineNum">      48</span>                 : </span>
+<span id="L49"><span class="lineNum">      49</span>                 : In these expressions $N$ high-dimensional frames ($X_i$) are used to describe the path in the high-dimensional</span>
+<span id="L50"><span class="lineNum">      50</span>                 : space. The two expressions above are then functions of the distances from each of the high-dimensional frames $R[X - X_i]$.</span>
+<span id="L51"><span class="lineNum">      51</span>                 : </span>
+<span id="L52"><span class="lineNum">      52</span>                 : When a simulator uses this method of path CVs the assumption is that when the system undergoes the transition from state A</span>
+<span id="L53"><span class="lineNum">      53</span>                 : to state B it passes through a narrow (non-linear) tube that is centered on the $s$ coordinate that is defined above in terms the</span>
+<span id="L54"><span class="lineNum">      54</span>                 : various milestones that are used to define the path. In other words, when the system transitions from A to be B it does not pass along the $s$</span>
+<span id="L55"><span class="lineNum">      55</span>                 : coordinate. If, however, we average the vector connecting each position the system passes through to the nearest</span>
+<span id="L56"><span class="lineNum">      56</span>                 : point on the path that underpins the definition of the $s$ we should get zero as the $s$ coordinate is centered on the path connecting the two states.</span>
+<span id="L57"><span class="lineNum">      57</span>                 : </span>
+<span id="L58"><span class="lineNum">      58</span>                 : With that theory in mind this action can be used to collect the average displacement between the points that trajectories are passing through and the path.</span>
+<span id="L59"><span class="lineNum">      59</span>                 : This action can thus be used to update the definitions of the milestones that are used in the definition of a [PATH](PATH.md) or [GPATH](GPATH.md) coordinate</span>
+<span id="L60"><span class="lineNum">      60</span>                 : so that the PATH more clearly passes through the center of the path that the system has traversed along in passing from state A to state B.  These path displacements</span>
+<span id="L61"><span class="lineNum">      61</span>                 : are accumulated as follows.  You first determine the vectors, $\mathbf{v}_1$ and $\mathbf{v}_3$ that connect the instantaneous position to the closest and second closest milestones on the</span>
+<span id="L62"><span class="lineNum">      62</span>                 : current path.  You can then compute the following:</span>
+<span id="L63"><span class="lineNum">      63</span>                 : </span>
+<span id="L64"><span class="lineNum">      64</span>                 : $$</span>
+<span id="L65"><span class="lineNum">      65</span>                 : \delta = \frac{ \sqrt{( \mathbf{v}_1\cdot\mathbf{v}_2 )^2 - |\mathbf{v}_2|^2(|\mathbf{v}_1|^2 - |\mathbf{v}_3|^2) } + \mathbf{v}_1\cdot\mathbf{v}_2 }{2|\mathbf{v}_2|^2} - \frac{1}{2}</span>
+<span id="L66"><span class="lineNum">      66</span>                 : $$</span>
+<span id="L67"><span class="lineNum">      67</span>                 : </span>
+<span id="L68"><span class="lineNum">      68</span>                 : where $\mathbf{v}_2$ is the vector connecting the closest and second closest milestone on your path. Displacements for these two milestones are then computed as:</span>
+<span id="L69"><span class="lineNum">      69</span>                 : </span>
+<span id="L70"><span class="lineNum">      70</span>                 : $$</span>
+<span id="L71"><span class="lineNum">      71</span>                 : d_1 = (1 + \delta) \left(\mathbf{v}_1 - \delta \mathbf{v}_2\right) \qquad d_2 = -\delta \left(\mathbf{v}_1 - \delta \mathbf{v}_2\right)</span>
+<span id="L72"><span class="lineNum">      72</span>                 : $$</span>
+<span id="L73"><span class="lineNum">      73</span>                 : </span>
+<span id="L74"><span class="lineNum">      74</span>                 : These displacement vectors for the two closest nodes are computed on every accumulate step and are then averaged with the factors of $(1 + \delta)$ and $-\delta$ in these expressions</span>
+<span id="L75"><span class="lineNum">      75</span>                 : serving as weights that are used when normalising these averages.</span>
+<span id="L76"><span class="lineNum">      76</span>                 : </span>
+<span id="L77"><span class="lineNum">      77</span>                 : ## Examples</span>
+<span id="L78"><span class="lineNum">      78</span>                 : </span>
+<span id="L79"><span class="lineNum">      79</span>                 : Suppose that you are interested in a transition between two states A and B and that you have representative structures for these two states in the files `start.pdb` and `end.pdb`.  You can</span>
+<span id="L80"><span class="lineNum">      80</span>                 : use [pathtools](pathtools.md) to create an initial (linear) path connecting these two states as follows:</span>
+<span id="L81"><span class="lineNum">      81</span>                 : </span>
+<span id="L82"><span class="lineNum">      82</span>                 : ```plumed</span>
+<span id="L83"><span class="lineNum">      83</span>                 : plumed pathtools --start start.pdb --end end.pdb --nframes 20 --metric OPTIMAL --out path.pdb</span>
+<span id="L84"><span class="lineNum">      84</span>                 : ```</span>
+<span id="L85"><span class="lineNum">      85</span>                 : </span>
+<span id="L86"><span class="lineNum">      86</span>                 : This path is likely not even close to the transition pathway that the system takes between these two states as the assumption that the path is linear is pretty severe.  We can nevertheless use</span>
+<span id="L87"><span class="lineNum">      87</span>                 : a path generated by such a command in a [MOVINGRESTRAINT](MOVINGRESTRAINT.md) command like the one shown below:</span>
+<span id="L88"><span class="lineNum">      88</span>                 : </span>
+<span id="L89"><span class="lineNum">      89</span>                 : ```plumed</span>
+<span id="L90"><span class="lineNum">      90</span>                 : #SETTINGS INPUTFILES=regtest/trajectories/path_msd/all.pdb</span>
+<span id="L91"><span class="lineNum">      91</span>                 : p1: PATH REFERENCE=regtest/trajectories/path_msd/all.pdb TYPE=OPTIMAL LAMBDA=69087</span>
+<span id="L92"><span class="lineNum">      92</span>                 : mv: MOVINGRESTRAINT ...</span>
+<span id="L93"><span class="lineNum">      93</span>                 :    ARG=p1.s KAPPA0=1000</span>
+<span id="L94"><span class="lineNum">      94</span>                 :    STEP0=0 AT0=1</span>
+<span id="L95"><span class="lineNum">      95</span>                 :    STEP1=1000000 AT1=42</span>
+<span id="L96"><span class="lineNum">      96</span>                 :    STEP2=2000000 AT2=1</span>
+<span id="L97"><span class="lineNum">      97</span>                 :    STEP3=3000000 AT3=42</span>
+<span id="L98"><span class="lineNum">      98</span>                 :    STEP4=4000000 AT4=1</span>
+<span id="L99"><span class="lineNum">      99</span>                 :    STEP5=5000000 AT5=42</span>
+<span id="L100"><span class="lineNum">     100</span>                 :    STEP6=6000000 AT6=1</span>
+<span id="L101"><span class="lineNum">     101</span>                 :    STEP7=7000000 AT7=42</span>
+<span id="L102"><span class="lineNum">     102</span>                 :    STEP8=8000000 AT8=1</span>
+<span id="L103"><span class="lineNum">     103</span>                 : ...</span>
+<span id="L104"><span class="lineNum">     104</span>                 : PRINT ARG=p1.s,p1.z FILE=colvar</span>
+<span id="L105"><span class="lineNum">     105</span>                 : ```</span>
+<span id="L106"><span class="lineNum">     106</span>                 : </span>
+<span id="L107"><span class="lineNum">     107</span>                 : This input hopefully (you need to check by looking at your trajectory) drives our system between the two states of interest 8 times - four of these transitions are from A to B and four are from B to A.</span>
+<span id="L108"><span class="lineNum">     108</span>                 : You can then analyze the trajectories that are generated using [driver](driver.md) and reparameterize a new path that passes more closely through the sampled trajectories using:</span>
+<span id="L109"><span class="lineNum">     109</span>                 : </span>
+<span id="L110"><span class="lineNum">     110</span>                 : ```plumed</span>
+<span id="L111"><span class="lineNum">     111</span>                 : #SETTINGS INPUTFILES=regtest/trajectories/path_msd/all.pdb</span>
+<span id="L112"><span class="lineNum">     112</span>                 : rmsd: RMSD REFERENCE=regtest/trajectories/path_msd/all.pdb DISPLACEMENT TYPE=OPTIMAL</span>
+<span id="L113"><span class="lineNum">     113</span>                 : # Accumulate the average displacement between the reference path and the trajectories that have sampled the transition</span>
+<span id="L114"><span class="lineNum">     114</span>                 : disp: AVERAGE_PATH_DISPLACEMENT ARG=rmsd.disp STRIDE=1 METRIC={RMSD DISPLACEMENT TYPE=OPTIMAL ALIGN=1,1,1,1,1,1,1,1,1,1,1,1,1 DISPLACE=1,1,1,1,1,1,1,1,1,1,1,1,1} METRIC_COMPONENT=disp REFERENCE=rmsd_ref</span>
+<span id="L115"><span class="lineNum">     115</span>                 : # Now displace the original path by the accumulated displacement and reparameterize so that all frames are equally spaced</span>
+<span id="L116"><span class="lineNum">     116</span>                 : REPARAMETERIZE_PATH DISPLACE_FRAMES=disp FIXED=1,42 METRIC={RMSD DISPLACEMENT TYPE=OPTIMAL ALIGN=1,1,1,1,1,1,1,1,1,1,1,1,1 DISPLACE=1,1,1,1,1,1,1,1,1,1,1,1,1} METRIC_COMPONENT=disp REFERENCE=rmsd_ref</span>
+<span id="L117"><span class="lineNum">     117</span>                 : # And output the final reparameterized path at the end of the simulation</span>
+<span id="L118"><span class="lineNum">     118</span>                 : DUMPPDB DESCRIPTION=PATH STRIDE=0 FILE=outpatb.pdb ATOMS=rmsd_ref ATOM_INDICES=1-13</span>
+<span id="L119"><span class="lineNum">     119</span>                 : ```</span>
+<span id="L120"><span class="lineNum">     120</span>                 : </span>
+<span id="L121"><span class="lineNum">     121</span>                 : You can then try the same calculation with the reparameterized path before eventually using a method such as [METAD](METAD.md) to obtain the free energy as a function of your $s$ path coordinate.</span>
+<span id="L122"><span class="lineNum">     122</span>                 : </span>
+<span id="L123"><span class="lineNum">     123</span>                 : Notice that the METRIC keyword appears here as the calculation involves calculating the vectors connecting the milestones on your path.  This keyword operates in the same way that is described in</span>
+<span id="L124"><span class="lineNum">     124</span>                 : the documentation for [GEOMETRIC_PATH](GEOMETRIC_PATH.md).</span>
+<span id="L125"><span class="lineNum">     125</span>                 : </span>
+<span id="L126"><span class="lineNum">     126</span>                 : */</span>
+<span id="L127"><span class="lineNum">     127</span>                 : //+ENDPLUMEDOC</span>
+<span id="L128"><span class="lineNum">     128</span>                 : </span>
+<span id="L129"><span class="lineNum">     129</span>                 : namespace PLMD {</span>
+<span id="L130"><span class="lineNum">     130</span>                 : namespace mapping {</span>
+<span id="L131"><span class="lineNum">     131</span>                 : </span>
+<span id="L132"><span class="lineNum">     132</span>                 : class PathDisplacements : public ActionWithValue, public ActionPilot, public ActionWithArguments {</span>
+<span id="L133"><span class="lineNum">     133</span>                 : private:</span>
+<span id="L134"><span class="lineNum">     134</span>                 :   bool clearnextstep;</span>
+<span id="L135"><span class="lineNum">     135</span>                 :   unsigned clearstride;</span>
+<span id="L136"><span class="lineNum">     136</span>                 :   double fadefact;</span>
+<span id="L137"><span class="lineNum">     137</span>                 :   std::vector&lt;double&gt; wsum, displace_v;</span>
+<span id="L138"><span class="lineNum">     138</span>                 :   Matrix&lt;double&gt; displacements;</span>
+<span id="L139"><span class="lineNum">     139</span>                 :   PathProjectionCalculator path_projector;</span>
+<span id="L140"><span class="lineNum">     140</span>                 : public:</span>
+<span id="L141"><span class="lineNum">     141</span>                 :   /// the internal state is not stored in the checkpoint yet: the action is listed in the warning</span>
+<span id="L142"><span class="lineNum">     142</span> <a href="#L183" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :   bool hasCheckpointState() const override {</span></span>
+<span id="L143"><span class="lineNum">     143</span> <span class="tlaUNC">              0 :     return true;</span></span>
+<span id="L144"><span class="lineNum">     144</span>                 :   }</span>
+<span id="L145"><span class="lineNum">     145</span>                 :   static void registerKeywords( Keywords&amp; keys );</span>
+<span id="L146"><span class="lineNum">     146</span>                 :   explicit PathDisplacements(const ActionOptions&amp;);</span>
+<span id="L147"><span class="lineNum">     147</span>                 :   unsigned getNumberOfDerivatives() override;</span>
+<span id="L148"><span class="lineNum">     148</span> <a href="#L185" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">        1665 :   void clearDerivatives( const bool&amp; force=false ) override {}</span></span>
+<span id="L149"><span class="lineNum">     149</span> <span class="tlaGNC">           1665 :   void calculate() override {}</span></span>
+<span id="L150"><span class="lineNum">     150</span> <span class="tlaGNC">           1665 :   void apply() override {}</span></span>
+<span id="L151"><span class="lineNum">     151</span>                 :   void update() override;</span>
+<span id="L152"><span class="lineNum">     152</span>                 : };</span>
+<span id="L153"><span class="lineNum">     153</span>                 : </span>
+<span id="L154"><span class="lineNum">     154</span>                 : PLUMED_REGISTER_ACTION(PathDisplacements,&quot;AVERAGE_PATH_DISPLACEMENT&quot;)</span>
+<span id="L155"><span class="lineNum">     155</span>                 : </span>
+<span id="L156"><span class="lineNum">     156</span> <span class="tlaGNC">             29 : void PathDisplacements::registerKeywords( Keywords&amp; keys ) {</span></span>
+<span id="L157"><span class="lineNum">     157</span> <span class="tlaGNC">             29 :   Action::registerKeywords( keys );</span></span>
+<span id="L158"><span class="lineNum">     158</span> <span class="tlaGNC">             29 :   ActionWithValue::registerKeywords( keys );</span></span>
+<span id="L159"><span class="lineNum">     159</span> <span class="tlaGNC">             29 :   ActionPilot::registerKeywords( keys );</span></span>
+<span id="L160"><span class="lineNum">     160</span> <span class="tlaGNC">             29 :   ActionWithArguments::registerKeywords( keys );</span></span>
+<span id="L161"><span class="lineNum">     161</span> <span class="tlaGNC">             29 :   PathProjectionCalculator::registerKeywords( keys );</span></span>
+<span id="L162"><span class="lineNum">     162</span> <span class="tlaGNC">             58 :   keys.remove(&quot;NUMERICAL_DERIVATIVES&quot;);</span></span>
+<span id="L163"><span class="lineNum">     163</span> <span class="tlaGNC">             29 :   keys.add(&quot;compulsory&quot;,&quot;STRIDE&quot;,&quot;1&quot;,&quot;the frequency with which the average displacements should be collected and added to the average displacements&quot;);</span></span>
+<span id="L164"><span class="lineNum">     164</span> <span class="tlaGNC">             29 :   keys.add(&quot;compulsory&quot;,&quot;HALFLIFE&quot;,&quot;-1&quot;,&quot;the number of MD steps after which a previously measured path distance weighs only 50 percent in the average. This option may increase convergence by allowing to forget the memory of a bad initial guess path. The default is to set this to infinity&quot;);</span></span>
+<span id="L165"><span class="lineNum">     165</span> <span class="tlaGNC">             29 :   keys.add(&quot;compulsory&quot;,&quot;CLEAR&quot;,&quot;0&quot;,&quot;the frequency with which to clear all the accumulated data.  The default value &quot;</span></span>
+<span id="L166"><span class="lineNum">     166</span>                 :            &quot;of 0 implies that all the data will be used and that the grid will never be cleared&quot;);</span>
+<span id="L167"><span class="lineNum">     167</span> <span class="tlaGNC">             58 :   keys.setValueDescription(&quot;matrix&quot;,&quot;matrix containing the average displacement between the trajectory and each of the landmarks that makes up the path&quot;);</span></span>
+<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">             29 :   keys.addDOI(&quot;10.1063/1.2432340&quot;);</span></span>
+<span id="L169"><span class="lineNum">     169</span> <span class="tlaGNC">             29 :   keys.addDOI(&quot;10.1063/1.3660208&quot;);</span></span>
+<span id="L170"><span class="lineNum">     170</span> <span class="tlaGNC">             29 : }</span></span>
+<span id="L171"><span class="lineNum">     171</span>                 : </span>
+<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">              4 : PathDisplacements::PathDisplacements(const ActionOptions&amp; ao):</span></span>
+<span id="L173"><span class="lineNum">     173</span>                 :   Action(ao),</span>
+<span id="L174"><span class="lineNum">     174</span>                 :   ActionWithValue(ao),</span>
+<span id="L175"><span class="lineNum">     175</span>                 :   ActionPilot(ao),</span>
+<span id="L176"><span class="lineNum">     176</span>                 :   ActionWithArguments(ao),</span>
+<span id="L177"><span class="lineNum">     177</span> <span class="tlaGNC">              4 :   clearnextstep(false),</span></span>
+<span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">              4 :   path_projector(this) {</span></span>
+<span id="L179"><span class="lineNum">     179</span>                 :   // Read in clear instructions</span>
+<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">              4 :   parse(&quot;CLEAR&quot;,clearstride);</span></span>
+<span id="L181"><span class="lineNum">     181</span> <span class="tlaGNC">              4 :   if( clearstride&gt;0 ) {</span></span>
+<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">              4 :     if( clearstride%getStride()!=0 ) {</span></span>
+<span id="L183"><span class="lineNum">     183</span> <a href="#L217" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       error(&quot;CLEAR parameter must be a multiple of STRIDE&quot;);</span></span>
+<span id="L184"><span class="lineNum">     184</span>                 :     }</span>
+<span id="L185"><span class="lineNum">     185</span> <a href="#L221" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           4 :     log.printf(&quot;  clearing average every %u steps \n&quot;,clearstride);</span></span>
+<span id="L186"><span class="lineNum">     186</span>                 :   }</span>
+<span id="L187"><span class="lineNum">     187</span>                 :   double halflife;</span>
+<span id="L188"><span class="lineNum">     188</span> <span class="tlaGNC">              4 :   parse(&quot;HALFLIFE&quot;,halflife);</span></span>
+<span id="L189"><span class="lineNum">     189</span> <span class="tlaGNC">              4 :   log.printf(&quot;  weight of contribution to frame halves every %f steps \n&quot;,halflife);</span></span>
+<span id="L190"><span class="lineNum">     190</span> <span class="tlaGNC">              4 :   if( halflife&lt;0 ) {</span></span>
+<span id="L191"><span class="lineNum">     191</span> <span class="tlaGNC">              3 :     fadefact=1.0;</span></span>
+<span id="L192"><span class="lineNum">     192</span>                 :   } else {</span>
+<span id="L193"><span class="lineNum">     193</span> <span class="tlaGNC">              1 :     fadefact = exp( -0.693147180559945 / static_cast&lt;double&gt;(halflife) );</span></span>
+<span id="L194"><span class="lineNum">     194</span>                 :   }</span>
+<span id="L195"><span class="lineNum">     195</span>                 :   // Now create the weights vector and displacements matrix</span>
+<span id="L196"><span class="lineNum">     196</span> <span class="tlaGNC">              4 :   unsigned nrows = getPntrToArgument(0)-&gt;getShape()[0];</span></span>
+<span id="L197"><span class="lineNum">     197</span> <span class="tlaGNC">              4 :   unsigned ncols = getPntrToArgument(0)-&gt;getShape()[1];</span></span>
+<span id="L198"><span class="lineNum">     198</span> <span class="tlaGNC">              4 :   wsum.resize( nrows );</span></span>
+<span id="L199"><span class="lineNum">     199</span> <span class="tlaGNC">              4 :   displacements.resize( nrows, ncols );</span></span>
+<span id="L200"><span class="lineNum">     200</span> <span class="tlaGNC">             84 :   for(unsigned i=0; i&lt;nrows; ++i) {</span></span>
+<span id="L201"><span class="lineNum">     201</span> <span class="tlaGNC">             80 :     wsum[i]=0;</span></span>
+<span id="L202"><span class="lineNum">     202</span> <span class="tlaGNC">           2460 :     for(unsigned j=0; j&lt;ncols; ++j) {</span></span>
+<span id="L203"><span class="lineNum">     203</span> <span class="tlaGNC">           2380 :       displacements(i,j)=0;</span></span>
+<span id="L204"><span class="lineNum">     204</span>                 :     }</span>
+<span id="L205"><span class="lineNum">     205</span>                 :   }</span>
+<span id="L206"><span class="lineNum">     206</span>                 :   // Add bibliography</span>
+<span id="L207"><span class="lineNum">     207</span> <span class="tlaGNC">              4 :   log&lt;&lt;&quot;  Bibliography &quot;&lt;&lt;plumed.cite(&quot;Diaz Leines and Ensing, Phys. Rev. Lett. 109, 020601 (2012)&quot;)&lt;&lt;&quot;\n&quot;;</span></span>
+<span id="L208"><span class="lineNum">     208</span>                 :   // And create a value to hold the displacements</span>
+<span id="L209"><span class="lineNum">     209</span> <span class="tlaGNC">              4 :   std::vector&lt;std::size_t&gt; shape(2);</span></span>
+<span id="L210"><span class="lineNum">     210</span> <span class="tlaGNC">              4 :   shape[0]=nrows;</span></span>
+<span id="L211"><span class="lineNum">     211</span> <span class="tlaGNC">              4 :   shape[1]=ncols;</span></span>
+<span id="L212"><span class="lineNum">     212</span> <span class="tlaGNC">              4 :   addValue( shape );</span></span>
+<span id="L213"><span class="lineNum">     213</span> <span class="tlaGNC">              4 :   setNotPeriodic();</span></span>
+<span id="L214"><span class="lineNum">     214</span> <span class="tlaGNC">              4 :   getPntrToComponent(0)-&gt;reshapeMatrixStore( shape[1] );</span></span>
+<span id="L215"><span class="lineNum">     215</span> <span class="tlaGNC">              4 : }</span></span>
+<span id="L216"><span class="lineNum">     216</span>                 : </span>
+<span id="L217"><span class="lineNum">     217</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 : unsigned PathDisplacements::getNumberOfDerivatives() {</span></span>
+<span id="L218"><span class="lineNum">     218</span> <span class="tlaUNC">              0 :   return 0;</span></span>
+<span id="L219"><span class="lineNum">     219</span>                 : }</span>
+<span id="L220"><span class="lineNum">     220</span>                 : </span>
+<span id="L221"><span class="lineNum">     221</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">        1665 : void PathDisplacements::update() {</span></span>
+<span id="L222"><span class="lineNum">     222</span> <span class="tlaGNC">           1665 :   unsigned nrows = getPntrToArgument(0)-&gt;getShape()[0];</span></span>
+<span id="L223"><span class="lineNum">     223</span> <span class="tlaGNC">           1665 :   unsigned ncols = getPntrToArgument(0)-&gt;getShape()[1];</span></span>
+<span id="L224"><span class="lineNum">     224</span>                 : </span>
+<span id="L225"><span class="lineNum">     225</span> <span class="tlaGNC">           1665 :   if( clearnextstep ) {</span></span>
+<span id="L226"><span class="lineNum">     226</span>                 :     unsigned k=0;</span>
+<span id="L227"><span class="lineNum">     227</span> <span class="tlaGNC">           1820 :     for(unsigned i=0; i&lt;nrows; ++i) {</span></span>
+<span id="L228"><span class="lineNum">     228</span> <span class="tlaGNC">          67860 :       for(unsigned j=0; j&lt;ncols; ++j) {</span></span>
+<span id="L229"><span class="lineNum">     229</span> <span class="tlaGNC">          66145 :         displacements(i,j)=0;</span></span>
+<span id="L230"><span class="lineNum">     230</span> <span class="tlaGNC">          66145 :         getPntrToComponent(0)-&gt;set(k,0);</span></span>
+<span id="L231"><span class="lineNum">     231</span> <span class="tlaGNC">          66145 :         k++;</span></span>
+<span id="L232"><span class="lineNum">     232</span>                 :       }</span>
+<span id="L233"><span class="lineNum">     233</span>                 :     }</span>
+<span id="L234"><span class="lineNum">     234</span> <span class="tlaGNC">            105 :     clearnextstep=false;</span></span>
+<span id="L235"><span class="lineNum">     235</span>                 :   }</span>
+<span id="L236"><span class="lineNum">     236</span>                 : </span>
+<span id="L237"><span class="lineNum">     237</span>                 :   unsigned k=0, iclose1=0, iclose2=0;</span>
+<span id="L238"><span class="lineNum">     238</span>                 :   double v1v1=0, v3v3=0;</span>
+<span id="L239"><span class="lineNum">     239</span> <span class="tlaGNC">          33337 :   for(unsigned i=0; i&lt;nrows; ++i) {</span></span>
+<span id="L240"><span class="lineNum">     240</span>                 :     double dist = 0;</span>
+<span id="L241"><span class="lineNum">     241</span> <span class="tlaGNC">        1192140 :     for(unsigned j=0; j&lt;ncols; ++j) {</span></span>
+<span id="L242"><span class="lineNum">     242</span> <span class="tlaGNC">        1160468 :       double tmp = getPntrToArgument(0)-&gt;get(k);</span></span>
+<span id="L243"><span class="lineNum">     243</span> <span class="tlaGNC">        1160468 :       dist += tmp*tmp;</span></span>
+<span id="L244"><span class="lineNum">     244</span> <span class="tlaGNC">        1160468 :       k++;</span></span>
+<span id="L245"><span class="lineNum">     245</span>                 :     }</span>
+<span id="L246"><span class="lineNum">     246</span> <span class="tlaGNC">          31672 :     if( i==0 ) {</span></span>
+<span id="L247"><span class="lineNum">     247</span>                 :       v1v1 = dist;</span>
+<span id="L248"><span class="lineNum">     248</span>                 :       iclose1 = 0;</span>
+<span id="L249"><span class="lineNum">     249</span> <span class="tlaGNC">          30007 :     } else if( dist&lt;v1v1 ) {</span></span>
+<span id="L250"><span class="lineNum">     250</span>                 :       v3v3=v1v1;</span>
+<span id="L251"><span class="lineNum">     251</span>                 :       v1v1=dist;</span>
+<span id="L252"><span class="lineNum">     252</span>                 :       iclose2=iclose1;</span>
+<span id="L253"><span class="lineNum">     253</span>                 :       iclose1=i;</span>
+<span id="L254"><span class="lineNum">     254</span> <span class="tlaGNC">          15285 :     } else if( i==1 ) {</span></span>
+<span id="L255"><span class="lineNum">     255</span>                 :       v3v3=dist;</span>
+<span id="L256"><span class="lineNum">     256</span>                 :       iclose2=1;</span>
+<span id="L257"><span class="lineNum">     257</span> <span class="tlaGNC">          15179 :     } else if( dist&lt;v3v3 ) {</span></span>
+<span id="L258"><span class="lineNum">     258</span>                 :       v3v3=dist;</span>
+<span id="L259"><span class="lineNum">     259</span>                 :       iclose2=i;</span>
+<span id="L260"><span class="lineNum">     260</span>                 :     }</span>
+<span id="L261"><span class="lineNum">     261</span>                 :   }</span>
+<span id="L262"><span class="lineNum">     262</span>                 :   // And find third closest point</span>
+<span id="L263"><span class="lineNum">     263</span> <span class="tlaGNC">           1665 :   int isign = iclose1 - iclose2;</span></span>
+<span id="L264"><span class="lineNum">     264</span>                 :   if( isign&gt;1 ) {</span>
+<span id="L265"><span class="lineNum">     265</span>                 :     isign=1;</span>
+<span id="L266"><span class="lineNum">     266</span> <span class="tlaGNC">           1665 :   } else if( isign&lt;-1 ) {</span></span>
+<span id="L267"><span class="lineNum">     267</span>                 :     isign=-1;</span>
+<span id="L268"><span class="lineNum">     268</span>                 :   }</span>
+<span id="L269"><span class="lineNum">     269</span> <span class="tlaGNC">           1665 :   int iclose3 = iclose1 + isign;</span></span>
+<span id="L270"><span class="lineNum">     270</span> <span class="tlaGNC">           1665 :   unsigned ifrom=iclose1, ito=iclose3;</span></span>
+<span id="L271"><span class="lineNum">     271</span> <span class="tlaGNC">           1665 :   if( iclose3&lt;0 || static_cast&lt;unsigned&gt;(iclose3)&gt;=nrows ) {</span></span>
+<span id="L272"><span class="lineNum">     272</span> <span class="tlaGNC">            230 :     ifrom=iclose2;</span></span>
+<span id="L273"><span class="lineNum">     273</span> <span class="tlaGNC">            230 :     ito=iclose1;</span></span>
+<span id="L274"><span class="lineNum">     274</span>                 :   }</span>
+<span id="L275"><span class="lineNum">     275</span>                 : </span>
+<span id="L276"><span class="lineNum">     276</span>                 :   // Calculate the dot product of v1 with v2</span>
+<span id="L277"><span class="lineNum">     277</span> <span class="tlaGNC">           1665 :   path_projector.getDisplaceVector( ifrom, ito, displace_v );</span></span>
+<span id="L278"><span class="lineNum">     278</span>                 :   double v2v2=0, v1v2=0;</span>
+<span id="L279"><span class="lineNum">     279</span> <span class="tlaGNC">           1665 :   unsigned kclose1 = iclose1*ncols;</span></span>
+<span id="L280"><span class="lineNum">     280</span> <span class="tlaGNC">          62863 :   for(unsigned i=0; i&lt;displace_v.size(); ++i) {</span></span>
+<span id="L281"><span class="lineNum">     281</span> <span class="tlaGNC">          61198 :     v2v2 += displace_v[i]*displace_v[i];</span></span>
+<span id="L282"><span class="lineNum">     282</span> <span class="tlaGNC">          61198 :     v1v2 += displace_v[i]*getPntrToArgument(0)-&gt;get(kclose1+i);</span></span>
+<span id="L283"><span class="lineNum">     283</span>                 :   }</span>
+<span id="L284"><span class="lineNum">     284</span>                 : </span>
+<span id="L285"><span class="lineNum">     285</span> <span class="tlaGNC">           1665 :   double root = sqrt( v1v2*v1v2 - v2v2 * ( v1v1 - v3v3) );</span></span>
+<span id="L286"><span class="lineNum">     286</span> <span class="tlaGNC">           1665 :   double dx = 0.5 * ( (root + v1v2) / v2v2 - 1.);</span></span>
+<span id="L287"><span class="lineNum">     287</span> <span class="tlaGNC">           1665 :   double weight2 = -1.* dx;</span></span>
+<span id="L288"><span class="lineNum">     288</span> <span class="tlaGNC">           1665 :   double weight1 = 1.0 + dx;</span></span>
+<span id="L289"><span class="lineNum">     289</span> <span class="tlaGNC">           1665 :   if( weight1&gt;1.0 ) {</span></span>
+<span id="L290"><span class="lineNum">     290</span>                 :     weight1=1.0;</span>
+<span id="L291"><span class="lineNum">     291</span>                 :     weight2=0.0;</span>
+<span id="L292"><span class="lineNum">     292</span> <span class="tlaGNC">           1523 :   } else if( weight2&gt;1.0 ) {</span></span>
+<span id="L293"><span class="lineNum">     293</span>                 :     weight1=0.0;</span>
+<span id="L294"><span class="lineNum">     294</span>                 :     weight2=1.0;</span>
+<span id="L295"><span class="lineNum">     295</span>                 :   }</span>
+<span id="L296"><span class="lineNum">     296</span>                 : </span>
+<span id="L297"><span class="lineNum">     297</span>                 :   // Accumulate displacements for path</span>
+<span id="L298"><span class="lineNum">     298</span> <span class="tlaGNC">          62863 :   for(unsigned i=0; i&lt;ncols; ++i) {</span></span>
+<span id="L299"><span class="lineNum">     299</span> <span class="tlaGNC">          61198 :     double displace = getPntrToArgument(0)-&gt;get(kclose1+i) - dx*displace_v[i];</span></span>
+<span id="L300"><span class="lineNum">     300</span> <span class="tlaGNC">          61198 :     displacements(iclose1,i) += weight1 * displace;</span></span>
+<span id="L301"><span class="lineNum">     301</span> <span class="tlaGNC">          61198 :     displacements(iclose2,i) += weight2 * displace;</span></span>
+<span id="L302"><span class="lineNum">     302</span>                 :   }</span>
+<span id="L303"><span class="lineNum">     303</span>                 : </span>
+<span id="L304"><span class="lineNum">     304</span>                 :   // Update weight accumulators</span>
+<span id="L305"><span class="lineNum">     305</span> <span class="tlaGNC">           1665 :   wsum[iclose1] *= fadefact;</span></span>
+<span id="L306"><span class="lineNum">     306</span> <span class="tlaGNC">           1665 :   wsum[iclose2] *= fadefact;</span></span>
+<span id="L307"><span class="lineNum">     307</span> <span class="tlaGNC">           1665 :   wsum[iclose1] += weight1;</span></span>
+<span id="L308"><span class="lineNum">     308</span> <span class="tlaGNC">           1665 :   wsum[iclose2] += weight2;</span></span>
+<span id="L309"><span class="lineNum">     309</span>                 : </span>
+<span id="L310"><span class="lineNum">     310</span>                 :   // Update numbers in values</span>
+<span id="L311"><span class="lineNum">     311</span> <span class="tlaGNC">           1665 :   if( wsum[iclose1] &gt; epsilon ) {</span></span>
+<span id="L312"><span class="lineNum">     312</span> <span class="tlaGNC">          62863 :     for(unsigned i=0; i&lt;ncols; ++i) {</span></span>
+<span id="L313"><span class="lineNum">     313</span> <span class="tlaGNC">          61198 :       getPntrToComponent(0)-&gt;set( kclose1+i, displacements(iclose1,i) / wsum[iclose1] );</span></span>
+<span id="L314"><span class="lineNum">     314</span>                 :     }</span>
+<span id="L315"><span class="lineNum">     315</span>                 :   }</span>
+<span id="L316"><span class="lineNum">     316</span> <span class="tlaGNC">           1665 :   if( wsum[iclose2] &gt; epsilon ) {</span></span>
+<span id="L317"><span class="lineNum">     317</span> <span class="tlaGNC">           1665 :     unsigned kclose2 = iclose2*ncols;</span></span>
+<span id="L318"><span class="lineNum">     318</span> <span class="tlaGNC">          62863 :     for(unsigned i=0; i&lt;ncols; ++i) {</span></span>
+<span id="L319"><span class="lineNum">     319</span> <span class="tlaGNC">          61198 :       getPntrToComponent(0)-&gt;set( kclose2+i, displacements(iclose2,i) / wsum[iclose2] );</span></span>
+<span id="L320"><span class="lineNum">     320</span>                 :     }</span>
+<span id="L321"><span class="lineNum">     321</span>                 :   }</span>
+<span id="L322"><span class="lineNum">     322</span>                 : </span>
+<span id="L323"><span class="lineNum">     323</span>                 :   // Clear if required</span>
+<span id="L324"><span class="lineNum">     324</span> <span class="tlaGNC">           1665 :   if( (getStep()&gt;0 &amp;&amp; clearstride&gt;0 &amp;&amp; getStep()%clearstride==0) ) {</span></span>
+<span id="L325"><span class="lineNum">     325</span> <span class="tlaGNC">            106 :     clearnextstep=true;</span></span>
+<span id="L326"><span class="lineNum">     326</span>                 :   }</span>
+<span id="L327"><span class="lineNum">     327</span> <span class="tlaGNC">           1665 : }</span></span>
+<span id="L328"><span class="lineNum">     328</span>                 : </span>
+<span id="L329"><span class="lineNum">     329</span>                 : }</span>
+<span id="L330"><span class="lineNum">     330</span>                 : }</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

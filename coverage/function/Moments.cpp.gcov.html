@@ -1,0 +1,285 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - function/Moments.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory function">function</a> - Moments.cpp<span style="font-size: 80%;"> (source / <a href="Moments.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">71</td>
+            <td class="headerCovTableEntry"><a href="#L74" title="goto first Hit line">71</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">3</td>
+            <td class="headerCovTableEntry">3</td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2011-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #include &quot;FunctionShortcut.h&quot;</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #include &quot;FunctionOfScalar.h&quot;</span>
+<span id="L24"><span class="lineNum">      24</span>                 : #include &quot;FunctionOfVector.h&quot;</span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &quot;FunctionWithSingleArgument.h&quot;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : #include &quot;core/ActionRegister.h&quot;</span>
+<span id="L27"><span class="lineNum">      27</span>                 : #include &quot;FunctionSetup.h&quot;</span>
+<span id="L28"><span class="lineNum">      28</span>                 : </span>
+<span id="L29"><span class="lineNum">      29</span>                 : #include &lt;cmath&gt;</span>
+<span id="L30"><span class="lineNum">      30</span>                 : </span>
+<span id="L31"><span class="lineNum">      31</span>                 : namespace PLMD {</span>
+<span id="L32"><span class="lineNum">      32</span>                 : namespace function {</span>
+<span id="L33"><span class="lineNum">      33</span>                 : </span>
+<span id="L34"><span class="lineNum">      34</span>                 : //+PLUMEDOC FUNCTION MOMENTS</span>
+<span id="L35"><span class="lineNum">      35</span>                 : /*</span>
+<span id="L36"><span class="lineNum">      36</span>                 : Calculate central moments from the distribution of input quantities</span>
+<span id="L37"><span class="lineNum">      37</span>                 : </span>
+<span id="L38"><span class="lineNum">      38</span>                 : This action takes a set of $N$ input arguments, $s_i$, and evaluates the $k$th central moment of the distribution of input arguments using:</span>
+<span id="L39"><span class="lineNum">      39</span>                 : </span>
+<span id="L40"><span class="lineNum">      40</span>                 : $$</span>
+<span id="L41"><span class="lineNum">      41</span>                 : \mu_k = \frac{1}{N} \sum_{i=1}^N ( s_i - \langle s \rangle )^k \qquad \textrm{where} \qquad \langle s \rangle = \frac{1}{N} \sum_{i=1}^N s_i</span>
+<span id="L42"><span class="lineNum">      42</span>                 : $$</span>
+<span id="L43"><span class="lineNum">      43</span>                 : </span>
+<span id="L44"><span class="lineNum">      44</span>                 : A single moments action can evaluate more than one central moment at once so, for example, the input below can be used to calculate the second</span>
+<span id="L45"><span class="lineNum">      45</span>                 : and third central moment for the distribution of the four input distances.</span>
+<span id="L46"><span class="lineNum">      46</span>                 : </span>
+<span id="L47"><span class="lineNum">      47</span>                 : ```plumed</span>
+<span id="L48"><span class="lineNum">      48</span>                 : d12:  DISTANCE ATOMS=1,2</span>
+<span id="L49"><span class="lineNum">      49</span>                 : d13:  DISTANCE ATOMS=1,3</span>
+<span id="L50"><span class="lineNum">      50</span>                 : d14:  DISTANCE ATOMS=1,4</span>
+<span id="L51"><span class="lineNum">      51</span>                 : d15:  DISTANCE ATOMS=1,5</span>
+<span id="L52"><span class="lineNum">      52</span>                 : mv: MOMENTS ARG=d12,d13,d14,d15 POWERS=2,3</span>
+<span id="L53"><span class="lineNum">      53</span>                 : PRINT ARG=mv.moment-2,mv.moment-3 FILE=colvar</span>
+<span id="L54"><span class="lineNum">      54</span>                 : ```</span>
+<span id="L55"><span class="lineNum">      55</span>                 : </span>
+<span id="L56"><span class="lineNum">      56</span>                 : Notice that you can also achieve the same result using the following input:</span>
+<span id="L57"><span class="lineNum">      57</span>                 : </span>
+<span id="L58"><span class="lineNum">      58</span>                 : ```plumed</span>
+<span id="L59"><span class="lineNum">      59</span>                 : d: DISTANCE ATOMS1=1,2 ATOMS2=1,3 ATOMS3=1,4 ATOMS4=1,5</span>
+<span id="L60"><span class="lineNum">      60</span>                 : mv: MOMENTS ARG=d POWERS=2,3</span>
+<span id="L61"><span class="lineNum">      61</span>                 : PRINT ARG=mv.moment-2,mv.moment-3 FILE=colvar</span>
+<span id="L62"><span class="lineNum">      62</span>                 : ```</span>
+<span id="L63"><span class="lineNum">      63</span>                 : </span>
+<span id="L64"><span class="lineNum">      64</span>                 : In this second case the four distances are passed to the MOMENTS action as a vector.  The MOMENTS action then outputs 2 components - the</span>
+<span id="L65"><span class="lineNum">      65</span>                 : two central moments that were requested.</span>
+<span id="L66"><span class="lineNum">      66</span>                 : </span>
+<span id="L67"><span class="lineNum">      67</span>                 : These examples are representative of the two main ways you can use this action: in input it can accept either a list of scalars or a single vector.</span>
+<span id="L68"><span class="lineNum">      68</span>                 : It can also accept a list of vectors with the same number of elements, in which case the moments are computed element by element,</span>
+<span id="L69"><span class="lineNum">      69</span>                 : i.e. the output components are vectors whose $i$th element is the moment of the $i$th elements of the input vectors.</span>
+<span id="L70"><span class="lineNum">      70</span>                 : </span>
+<span id="L71"><span class="lineNum">      71</span>                 : */</span>
+<span id="L72"><span class="lineNum">      72</span>                 : //+ENDPLUMEDOC</span>
+<span id="L73"><span class="lineNum">      73</span>                 : </span>
+<span id="L74"><span class="lineNum">      74</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           9 : class Moments {</span></span>
+<span id="L75"><span class="lineNum">      75</span>                 : public:</span>
+<span id="L76"><span class="lineNum">      76</span>                 :   bool isperiodic;</span>
+<span id="L77"><span class="lineNum">      77</span>                 :   double min, max, pfactor;</span>
+<span id="L78"><span class="lineNum">      78</span>                 :   double max_minus_min;</span>
+<span id="L79"><span class="lineNum">      79</span>                 :   double inv_max_minus_min;</span>
+<span id="L80"><span class="lineNum">      80</span>                 :   std::vector&lt;int&gt; powers;</span>
+<span id="L81"><span class="lineNum">      81</span>                 :   static void registerKeywords(Keywords&amp; keys);</span>
+<span id="L82"><span class="lineNum">      82</span>                 :   static void read( Moments&amp; func, ActionWithArguments* action, FunctionOptions&amp; options );</span>
+<span id="L83"><span class="lineNum">      83</span>                 :   static void calc( const Moments&amp; func, bool noderiv, View&lt;const double&gt; args, FunctionOutput&amp; funcout );</span>
+<span id="L84"><span class="lineNum">      84</span>                 : };</span>
+<span id="L85"><span class="lineNum">      85</span>                 : </span>
+<span id="L86"><span class="lineNum">      86</span>                 : typedef FunctionShortcut&lt;Moments&gt; MomentsShortcut;</span>
+<span id="L87"><span class="lineNum">      87</span>                 : PLUMED_REGISTER_ACTION(MomentsShortcut,&quot;MOMENTS&quot;)</span>
+<span id="L88"><span class="lineNum">      88</span>                 : typedef FunctionWithSingleArgument&lt;Moments&gt; SingleargMoments;</span>
+<span id="L89"><span class="lineNum">      89</span>                 : PLUMED_REGISTER_ACTION(SingleargMoments,&quot;MOMENTS_ONEARG&quot;)</span>
+<span id="L90"><span class="lineNum">      90</span>                 : typedef FunctionOfScalar&lt;Moments&gt; ScalarMoments;</span>
+<span id="L91"><span class="lineNum">      91</span>                 : PLUMED_REGISTER_ACTION(ScalarMoments,&quot;MOMENTS_SCALAR&quot;)</span>
+<span id="L92"><span class="lineNum">      92</span>                 : typedef FunctionOfVector&lt;Moments&gt; VectorMoments;</span>
+<span id="L93"><span class="lineNum">      93</span>                 : PLUMED_REGISTER_ACTION(VectorMoments,&quot;MOMENTS_VECTOR&quot;)</span>
+<span id="L94"><span class="lineNum">      94</span>                 : </span>
+<span id="L95"><span class="lineNum">      95</span> <span class="tlaGNC">            132 : void Moments::registerKeywords(Keywords&amp; keys) {</span></span>
+<span id="L96"><span class="lineNum">      96</span> <span class="tlaGNC">            132 :   keys.add(&quot;compulsory&quot;,&quot;POWERS&quot;,&quot;calculate the central moments of the distribution of collective variables. &quot;</span></span>
+<span id="L97"><span class="lineNum">      97</span>                 :            &quot;The $m$th central moment of a distribution is calculated using $\\frac{1}{N} \\sum_{i=1}^N ( s_i - \\overline{s} )^m$, where $\\overline{s}$ is &quot;</span>
+<span id="L98"><span class="lineNum">      98</span>                 :            &quot;the average for the distribution. The POWERS keyword takes a lists of integers as input or a range. Each integer is a value of $m$. The final &quot;</span>
+<span id="L99"><span class="lineNum">      99</span>                 :            &quot;calculated values can be referenced using moment-$m$.&quot;);</span>
+<span id="L100"><span class="lineNum">     100</span> <span class="tlaGNC">            264 :   keys.addOutputComponent(&quot;moment&quot;,&quot;default&quot;,&quot;scalar/vector&quot;,&quot;the central moments of the distribution of values. The second central moment &quot;</span></span>
+<span id="L101"><span class="lineNum">     101</span>                 :                           &quot;would be referenced elsewhere in the input file using &quot;</span>
+<span id="L102"><span class="lineNum">     102</span>                 :                           &quot;&lt;em&gt;label&lt;/em&gt;.moment-2, the third as &lt;em&gt;label&lt;/em&gt;.moment-3, etc.&quot;);</span>
+<span id="L103"><span class="lineNum">     103</span> <span class="tlaGNC">            132 : }</span></span>
+<span id="L104"><span class="lineNum">     104</span>                 : </span>
+<span id="L105"><span class="lineNum">     105</span> <span class="tlaGNC">             14 : void Moments::read( Moments&amp; func, ActionWithArguments* action, FunctionOptions&amp; options ) {</span></span>
+<span id="L106"><span class="lineNum">     106</span> <span class="tlaGNC">             14 :   func.isperiodic = (action-&gt;getPntrToArgument(0))-&gt;isPeriodic();</span></span>
+<span id="L107"><span class="lineNum">     107</span> <span class="tlaGNC">             14 :   if( func.isperiodic ) {</span></span>
+<span id="L108"><span class="lineNum">     108</span>                 :     std::string str_min, str_max;</span>
+<span id="L109"><span class="lineNum">     109</span> <span class="tlaGNC">              4 :     (action-&gt;getPntrToArgument(0))-&gt;getDomain( str_min, str_max );</span></span>
+<span id="L110"><span class="lineNum">     110</span> <span class="tlaGNC">              4 :     for(unsigned i=1; i&lt;action-&gt;getNumberOfArguments(); ++i) {</span></span>
+<span id="L111"><span class="lineNum">     111</span> <span class="tlaGNC">              2 :       if( !(action-&gt;getPntrToArgument(i))-&gt;isPeriodic() ) {</span></span>
+<span id="L112"><span class="lineNum">     112</span> <span class="tlaGNC">              3 :         action-&gt;error(&quot;cannot mix periodic and non periodic variables when calculating moments&quot;);</span></span>
+<span id="L113"><span class="lineNum">     113</span>                 :       }</span>
+<span id="L114"><span class="lineNum">     114</span>                 :       std::string str_min2, str_max2;</span>
+<span id="L115"><span class="lineNum">     115</span> <span class="tlaGNC">              1 :       (action-&gt;getPntrToArgument(i))-&gt;getDomain( str_min2, str_max2);</span></span>
+<span id="L116"><span class="lineNum">     116</span> <span class="tlaGNC">              1 :       if( str_min!=str_min2 || str_max!=str_max2 ) {</span></span>
+<span id="L117"><span class="lineNum">     117</span> <span class="tlaGNC">              2 :         action-&gt;error(&quot;all input arguments should have same domain when calculating moments&quot;);</span></span>
+<span id="L118"><span class="lineNum">     118</span>                 :       }</span>
+<span id="L119"><span class="lineNum">     119</span>                 :     }</span>
+<span id="L120"><span class="lineNum">     120</span> <span class="tlaGNC">              2 :     Tools::convert(str_min,func.min);</span></span>
+<span id="L121"><span class="lineNum">     121</span> <span class="tlaGNC">              2 :     Tools::convert(str_max,func.max);</span></span>
+<span id="L122"><span class="lineNum">     122</span> <span class="tlaGNC">              2 :     func.max_minus_min = func.max - func.min;</span></span>
+<span id="L123"><span class="lineNum">     123</span> <span class="tlaGNC">              2 :     func.inv_max_minus_min = 1 / func.max_minus_min;</span></span>
+<span id="L124"><span class="lineNum">     124</span> <span class="tlaGNC">              2 :     func.pfactor = 2*pi*func.inv_max_minus_min;</span></span>
+<span id="L125"><span class="lineNum">     125</span>                 :   } else {</span>
+<span id="L126"><span class="lineNum">     126</span> <span class="tlaGNC">             21 :     for(unsigned i=1; i&lt;action-&gt;getNumberOfArguments(); ++i) {</span></span>
+<span id="L127"><span class="lineNum">     127</span> <span class="tlaGNC">             12 :       if( (action-&gt;getPntrToArgument(i))-&gt;isPeriodic() ) {</span></span>
+<span id="L128"><span class="lineNum">     128</span> <span class="tlaGNC">              1 :         action-&gt;error(&quot;cannot mix periodic and non periodic variables when calculating moments&quot;);</span></span>
+<span id="L129"><span class="lineNum">     129</span>                 :       }</span>
+<span id="L130"><span class="lineNum">     130</span>                 :     }</span>
+<span id="L131"><span class="lineNum">     131</span>                 :   }</span>
+<span id="L132"><span class="lineNum">     132</span>                 : </span>
+<span id="L133"><span class="lineNum">     133</span> <span class="tlaGNC">             11 :   action-&gt;parseVector(&quot;POWERS&quot;,func.powers);</span></span>
+<span id="L134"><span class="lineNum">     134</span> <span class="tlaGNC">             27 :   for(unsigned i=0; i&lt;func.powers.size(); ++i) {</span></span>
+<span id="L135"><span class="lineNum">     135</span> <span class="tlaGNC">             17 :     if( func.powers[i]&lt;2 ) {</span></span>
+<span id="L136"><span class="lineNum">     136</span> <span class="tlaGNC">              1 :       action-&gt;error(&quot;first central moment is zero do you really need to calculate that&quot;);</span></span>
+<span id="L137"><span class="lineNum">     137</span>                 :     }</span>
+<span id="L138"><span class="lineNum">     138</span> <span class="tlaGNC">             16 :     action-&gt;log.printf(&quot;  computing %dth central moment of distribution of input cvs \n&quot;, func.powers[i]);</span></span>
+<span id="L139"><span class="lineNum">     139</span>                 :     std::string num;</span>
+<span id="L140"><span class="lineNum">     140</span> <span class="tlaGNC">             16 :     Tools::convert(func.powers[i],num);</span></span>
+<span id="L141"><span class="lineNum">     141</span> <span class="tlaGNC">             32 :     options.multipleValuesForEachRegisteredComponent.push_back( &quot;-&quot; + num );</span></span>
+<span id="L142"><span class="lineNum">     142</span>                 :   }</span>
+<span id="L143"><span class="lineNum">     143</span> <span class="tlaGNC">             10 : }</span></span>
+<span id="L144"><span class="lineNum">     144</span>                 : </span>
+<span id="L145"><span class="lineNum">     145</span> <span class="tlaGNC">          10286 : void Moments::calc( const Moments&amp; func, bool noderiv, const View&lt;const double&gt; args, FunctionOutput&amp; funcout ) {</span></span>
+<span id="L146"><span class="lineNum">     146</span>                 :   double mean=0;</span>
+<span id="L147"><span class="lineNum">     147</span> <span class="tlaGNC">          10286 :   double inorm = 1.0 / static_cast&lt;double&gt;( args.size() );</span></span>
+<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC">          10286 :   if( func.isperiodic ) {</span></span>
+<span id="L149"><span class="lineNum">     149</span>                 :     // Circular mean: the angles are measured from the lower end of the domain,</span>
+<span id="L150"><span class="lineNum">     150</span>                 :     // so the mean is min + (max-min)*atan2(&lt;sin&gt;,&lt;cos&gt;)/(2 pi)</span>
+<span id="L151"><span class="lineNum">     151</span>                 :     double sinsum=0, cossum=0;</span>
+<span id="L152"><span class="lineNum">     152</span> <span class="tlaGNC">             60 :     for(unsigned i=0; i&lt;args.size(); ++i) {</span></span>
+<span id="L153"><span class="lineNum">     153</span> <span class="tlaGNC">             50 :       const double val=func.pfactor*( args[i] - func.min );</span></span>
+<span id="L154"><span class="lineNum">     154</span> <span class="tlaGNC">             50 :       sinsum+=sin(val);</span></span>
+<span id="L155"><span class="lineNum">     155</span> <span class="tlaGNC">             50 :       cossum+=cos(val);</span></span>
+<span id="L156"><span class="lineNum">     156</span>                 :     }</span>
+<span id="L157"><span class="lineNum">     157</span> <span class="tlaGNC">             10 :     const double meanangle = atan2( sinsum, cossum );</span></span>
+<span id="L158"><span class="lineNum">     158</span> <span class="tlaGNC">             10 :     mean = func.min + func.max_minus_min*meanangle/(2*pi);</span></span>
+<span id="L159"><span class="lineNum">     159</span>                 :     // derivative of the circular mean with respect to argument i is cos(theta_i-theta_mean)/R</span>
+<span id="L160"><span class="lineNum">     160</span>                 :     // with R=|sum_j exp(i theta_j)|; it reduces to 1/N when all the angles are equal</span>
+<span id="L161"><span class="lineNum">     161</span> <span class="tlaGNC">             10 :     const double r2 = sinsum*sinsum + cossum*cossum;</span></span>
+<span id="L162"><span class="lineNum">     162</span> <span class="tlaGNC">             10 :     const double invr = r2&gt;0 ? 1.0/std::sqrt(r2) : 0.0;</span></span>
+<span id="L163"><span class="lineNum">     163</span> <span class="tlaGNC">             30 :     for(unsigned npow=0; npow&lt;func.powers.size(); ++npow) {</span></span>
+<span id="L164"><span class="lineNum">     164</span>                 :       double dev1=0;</span>
+<span id="L165"><span class="lineNum">     165</span> <span class="tlaGNC">            120 :       for(unsigned i=0; i&lt;args.size(); ++i) {</span></span>
+<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">            100 :         double s = func.inv_max_minus_min*( args[i] - mean );</span></span>
+<span id="L167"><span class="lineNum">     167</span> <span class="tlaGNC">            100 :         s = Tools::pbc(s);</span></span>
+<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">            100 :         dev1+=pow( s*func.max_minus_min, func.powers[npow] - 1 );</span></span>
+<span id="L169"><span class="lineNum">     169</span>                 :       }</span>
+<span id="L170"><span class="lineNum">     170</span> <span class="tlaGNC">             20 :       funcout.values[npow] = 0;</span></span>
+<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">             20 :       double prefactor = func.powers[npow]*inorm;</span></span>
+<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">            120 :       for(unsigned i=0; i&lt;args.size(); ++i) {</span></span>
+<span id="L173"><span class="lineNum">     173</span> <span class="tlaGNC">            100 :         double tmp = func.inv_max_minus_min*( args[i] - mean );</span></span>
+<span id="L174"><span class="lineNum">     174</span> <span class="tlaGNC">            100 :         tmp = func.max_minus_min*Tools::pbc(tmp);</span></span>
+<span id="L175"><span class="lineNum">     175</span> <span class="tlaGNC">            100 :         funcout.values[npow] += inorm*pow( tmp, func.powers[npow] );</span></span>
+<span id="L176"><span class="lineNum">     176</span> <span class="tlaGNC">            100 :         if( !noderiv ) {</span></span>
+<span id="L177"><span class="lineNum">     177</span> <span class="tlaGNC">            100 :           const double dmean = invr*cos( func.pfactor*( args[i] - func.min ) - meanangle );</span></span>
+<span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">            100 :           funcout.derivs[npow][i] = prefactor*(pow( tmp, func.powers[npow] - 1 ) - dev1*dmean);</span></span>
+<span id="L179"><span class="lineNum">     179</span>                 :         }</span>
+<span id="L180"><span class="lineNum">     180</span>                 :       }</span>
+<span id="L181"><span class="lineNum">     181</span>                 :     }</span>
+<span id="L182"><span class="lineNum">     182</span>                 :   } else {</span>
+<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">          31929 :     for(unsigned i=0; i&lt;args.size(); ++i) {</span></span>
+<span id="L184"><span class="lineNum">     184</span> <span class="tlaGNC">          21653 :       mean+=args[i];</span></span>
+<span id="L185"><span class="lineNum">     185</span>                 :     }</span>
+<span id="L186"><span class="lineNum">     186</span> <span class="tlaGNC">          10276 :     mean *= inorm;</span></span>
+<span id="L187"><span class="lineNum">     187</span> <span class="tlaGNC">          20766 :     for(unsigned npow=0; npow&lt;func.powers.size(); ++npow) {</span></span>
+<span id="L188"><span class="lineNum">     188</span>                 :       double dev1=0;</span>
+<span id="L189"><span class="lineNum">     189</span> <span class="tlaGNC">          33590 :       for(unsigned i=0; i&lt;args.size(); ++i) {</span></span>
+<span id="L190"><span class="lineNum">     190</span> <span class="tlaGNC">          23100 :         dev1+=pow( args[i] - mean, func.powers[npow] - 1 );</span></span>
+<span id="L191"><span class="lineNum">     191</span>                 :       }</span>
+<span id="L192"><span class="lineNum">     192</span> <span class="tlaGNC">          10490 :       dev1*=inorm;</span></span>
+<span id="L193"><span class="lineNum">     193</span> <span class="tlaGNC">          10490 :       funcout.values[npow] = 0;</span></span>
+<span id="L194"><span class="lineNum">     194</span> <span class="tlaGNC">          10490 :       double prefactor = func.powers[npow]*inorm;</span></span>
+<span id="L195"><span class="lineNum">     195</span> <span class="tlaGNC">          33590 :       for(unsigned i=0; i&lt;args.size(); ++i) {</span></span>
+<span id="L196"><span class="lineNum">     196</span> <span class="tlaGNC">          23100 :         double tmp=args[i] - mean;</span></span>
+<span id="L197"><span class="lineNum">     197</span> <span class="tlaGNC">          23100 :         funcout.values[npow] += inorm*pow( tmp, func.powers[npow] );</span></span>
+<span id="L198"><span class="lineNum">     198</span> <span class="tlaGNC">          23100 :         if( !noderiv ) {</span></span>
+<span id="L199"><span class="lineNum">     199</span> <span class="tlaGNC">          10162 :           funcout.derivs[npow][i] = prefactor*(pow( tmp, func.powers[npow] - 1 ) - dev1);</span></span>
+<span id="L200"><span class="lineNum">     200</span>                 :         }</span>
+<span id="L201"><span class="lineNum">     201</span>                 :       }</span>
+<span id="L202"><span class="lineNum">     202</span>                 :     }</span>
+<span id="L203"><span class="lineNum">     203</span>                 :   }</span>
+<span id="L204"><span class="lineNum">     204</span> <span class="tlaGNC">          10286 : }</span></span>
+<span id="L205"><span class="lineNum">     205</span>                 : </span>
+<span id="L206"><span class="lineNum">     206</span>                 : }</span>
+<span id="L207"><span class="lineNum">     207</span>                 : }</span>
+<span id="L208"><span class="lineNum">     208</span>                 : </span>
+<span id="L209"><span class="lineNum">     209</span>                 : </span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

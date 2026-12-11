@@ -1,0 +1,537 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage (other modules) - asmjit/x86opcode_p.h</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory asmjit">asmjit</a> - x86opcode_p.h</td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage (other modules)</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryLo">70.0&nbsp;%</td>
+            <td class="headerCovTableEntry">20</td>
+            <td class="headerCovTableEntry"><a href="#L374" title="goto first Hit line">14</a></td>
+            <td class="headerCovTableEntry"><a href="#L368" title="goto first Missed line">6</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:48</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">-</td>
+            <td class="headerCovTableEntry">0</td>
+            <td class="headerCovTableEntry"></td>
+            <td class="headerCovTableEntry"></td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 : Copyright (c) 2008-2017, Petr Kobalicek</span>
+<span id="L3"><span class="lineNum">       3</span>                 : </span>
+<span id="L4"><span class="lineNum">       4</span>                 : This software is provided 'as-is', without any express or implied</span>
+<span id="L5"><span class="lineNum">       5</span>                 : warranty. In no event will the authors be held liable for any damages</span>
+<span id="L6"><span class="lineNum">       6</span>                 : arising from the use of this software.</span>
+<span id="L7"><span class="lineNum">       7</span>                 : </span>
+<span id="L8"><span class="lineNum">       8</span>                 : Permission is granted to anyone to use this software for any purpose,</span>
+<span id="L9"><span class="lineNum">       9</span>                 : including commercial applications, and to alter it and redistribute it</span>
+<span id="L10"><span class="lineNum">      10</span>                 : freely, subject to the following restrictions:</span>
+<span id="L11"><span class="lineNum">      11</span>                 : </span>
+<span id="L12"><span class="lineNum">      12</span>                 : 1. The origin of this software must not be misrepresented; you must not</span>
+<span id="L13"><span class="lineNum">      13</span>                 :    claim that you wrote the original software. If you use this software</span>
+<span id="L14"><span class="lineNum">      14</span>                 :    in a product, an acknowledgment in the product documentation would be</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    appreciated but is not required.</span>
+<span id="L16"><span class="lineNum">      16</span>                 : 2. Altered source versions must be plainly marked as such, and must not be</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    misrepresented as being the original software.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : 3. This notice may not be removed or altered from any source distribution.</span>
+<span id="L19"><span class="lineNum">      19</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L20"><span class="lineNum">      20</span>                 : #ifdef __PLUMED_HAS_ASMJIT</span>
+<span id="L21"><span class="lineNum">      21</span>                 : // This file is part of AsmJit project &lt;https://asmjit.com&gt;</span>
+<span id="L22"><span class="lineNum">      22</span>                 : //</span>
+<span id="L23"><span class="lineNum">      23</span>                 : // See asmjit.h or LICENSE.md for license and copyright information</span>
+<span id="L24"><span class="lineNum">      24</span>                 : // SPDX-License-Identifier: Zlib</span>
+<span id="L25"><span class="lineNum">      25</span>                 : </span>
+<span id="L26"><span class="lineNum">      26</span>                 : #ifndef __PLUMED_asmjit_x86opcode_p_h</span>
+<span id="L27"><span class="lineNum">      27</span>                 : #define __PLUMED_asmjit_x86opcode_p_h</span>
+<span id="L28"><span class="lineNum">      28</span>                 : </span>
+<span id="L29"><span class="lineNum">      29</span>                 : #include &quot;x86globals.h&quot;</span>
+<span id="L30"><span class="lineNum">      30</span>                 : </span>
+<span id="L31"><span class="lineNum">      31</span>                 : ASMJIT_BEGIN_SUB_NAMESPACE(x86)</span>
+<span id="L32"><span class="lineNum">      32</span>                 : </span>
+<span id="L33"><span class="lineNum">      33</span>                 : //! \cond INTERNAL</span>
+<span id="L34"><span class="lineNum">      34</span>                 : //! \addtogroup asmjit_x86</span>
+<span id="L35"><span class="lineNum">      35</span>                 : //! \{</span>
+<span id="L36"><span class="lineNum">      36</span>                 : </span>
+<span id="L37"><span class="lineNum">      37</span>                 : //! Helper class to store and manipulate X86 opcodes.</span>
+<span id="L38"><span class="lineNum">      38</span>                 : //!</span>
+<span id="L39"><span class="lineNum">      39</span>                 : //! The first 8 least significant bits describe the opcode byte as defined in ISA manuals, all other bits</span>
+<span id="L40"><span class="lineNum">      40</span>                 : //! describe other properties like prefixes, see `Opcode::Bits` for more information.</span>
+<span id="L41"><span class="lineNum">      41</span>                 : struct Opcode {</span>
+<span id="L42"><span class="lineNum">      42</span>                 :   uint32_t v;</span>
+<span id="L43"><span class="lineNum">      43</span>                 : </span>
+<span id="L44"><span class="lineNum">      44</span>                 :   //! Describes a meaning of all bits of AsmJit's 32-bit opcode value.</span>
+<span id="L45"><span class="lineNum">      45</span>                 :   //!</span>
+<span id="L46"><span class="lineNum">      46</span>                 :   //! This schema is AsmJit specific and has been designed to allow encoding of all X86 instructions available. X86,</span>
+<span id="L47"><span class="lineNum">      47</span>                 :   //! MMX, and SSE+ instructions always use `MM` and `PP` fields, which are encoded to corresponding prefixes needed</span>
+<span id="L48"><span class="lineNum">      48</span>                 :   //! by X86 or SIMD instructions. AVX+ instructions embed `MMMMM` and `PP` fields in a VEX prefix, and AVX-512</span>
+<span id="L49"><span class="lineNum">      49</span>                 :   //! instructions embed `MM` and `PP` in EVEX prefix.</span>
+<span id="L50"><span class="lineNum">      50</span>                 :   //!</span>
+<span id="L51"><span class="lineNum">      51</span>                 :   //! The instruction opcode definition uses 1 or 2 bytes as an opcode value. 1 byte is needed by most of the</span>
+<span id="L52"><span class="lineNum">      52</span>                 :   //! instructions, 2 bytes are only used by legacy X87-FPU instructions. This means that a second byte is free to</span>
+<span id="L53"><span class="lineNum">      53</span>                 :   //! by used by instructions encoded by using VEX and/or EVEX prefix.</span>
+<span id="L54"><span class="lineNum">      54</span>                 :   //!</span>
+<span id="L55"><span class="lineNum">      55</span>                 :   //! The fields description:</span>
+<span id="L56"><span class="lineNum">      56</span>                 :   //!</span>
+<span id="L57"><span class="lineNum">      57</span>                 :   //! - `MM` field is used to encode prefixes needed by the instruction or as a part of VEX/EVEX prefix. Described as</span>
+<span id="L58"><span class="lineNum">      58</span>                 :   //!   `mm` and `mmmmm` in instruction manuals.</span>
+<span id="L59"><span class="lineNum">      59</span>                 :   //!</span>
+<span id="L60"><span class="lineNum">      60</span>                 :   //!   NOTE: Since `MM` field is defined as `mmmmm` (5 bits), but only 2 least significant bits are used by VEX and</span>
+<span id="L61"><span class="lineNum">      61</span>                 :   //!   EVEX prefixes, and additional 4th bit is used by XOP prefix, AsmJit uses the 3rd and 5th bit for it's own</span>
+<span id="L62"><span class="lineNum">      62</span>                 :   //!   purposes. These bits will probably never be used in future encodings as AVX512 uses only `000mm` from `mmmmm`.</span>
+<span id="L63"><span class="lineNum">      63</span>                 :   //!</span>
+<span id="L64"><span class="lineNum">      64</span>                 :   //! - `PP` field is used to encode prefixes needed by the instruction or as a part of VEX/EVEX prefix. Described as</span>
+<span id="L65"><span class="lineNum">      65</span>                 :   //!   `pp` in instruction manuals.</span>
+<span id="L66"><span class="lineNum">      66</span>                 :   //!</span>
+<span id="L67"><span class="lineNum">      67</span>                 :   //! - `LL` field is used exclusively by AVX+ and AVX512+ instruction sets. It describes vector size, which is `L.128`</span>
+<span id="L68"><span class="lineNum">      68</span>                 :   //!   for XMM register, `L.256` for for YMM register, and `L.512` for ZMM register. The `LL` field is omitted in case</span>
+<span id="L69"><span class="lineNum">      69</span>                 :   //!   that instruction supports multiple vector lengths, however, if the instruction requires specific `L` value it</span>
+<span id="L70"><span class="lineNum">      70</span>                 :   //!   must be specified as a part of the opcode.</span>
+<span id="L71"><span class="lineNum">      71</span>                 :   //!</span>
+<span id="L72"><span class="lineNum">      72</span>                 :   //!   NOTE: `LL` having value `11` is not defined yet.</span>
+<span id="L73"><span class="lineNum">      73</span>                 :   //!</span>
+<span id="L74"><span class="lineNum">      74</span>                 :   //! - `W` field is the most complicated. It was added by 64-bit architecture to promote default operation width</span>
+<span id="L75"><span class="lineNum">      75</span>                 :   //!   (instructions that perform 32-bit operation by default require to override the width to 64-bit explicitly).</span>
+<span id="L76"><span class="lineNum">      76</span>                 :   //!   There is nothing wrong on this, however, some instructions introduced implicit `W` override, for example a</span>
+<span id="L77"><span class="lineNum">      77</span>                 :   //!   `cdqe` instruction is basically a `cwde` instruction with overridden `W` (set to 1). There are some others</span>
+<span id="L78"><span class="lineNum">      78</span>                 :   //!   in the base X86 instruction set. More recent instruction sets started using `W` field more often:</span>
+<span id="L79"><span class="lineNum">      79</span>                 :   //!</span>
+<span id="L80"><span class="lineNum">      80</span>                 :   //!   - AVX instructions started using `W` field as an extended opcode for FMA, GATHER, PERM, and other instructions.</span>
+<span id="L81"><span class="lineNum">      81</span>                 :   //!     It also uses `W` field to override the default operation width in instructions like `vmovq`.</span>
+<span id="L82"><span class="lineNum">      82</span>                 :   //!</span>
+<span id="L83"><span class="lineNum">      83</span>                 :   //!   - AVX-512 instructions started using `W` field as an extended opcode for all new instructions. This wouldn't</span>
+<span id="L84"><span class="lineNum">      84</span>                 :   //!     have been an issue if the `W` field of AVX-512 have matched AVX, but this is not always the case.</span>
+<span id="L85"><span class="lineNum">      85</span>                 :   //!</span>
+<span id="L86"><span class="lineNum">      86</span>                 :   //! - `O` field is an extended opcode field (3 bits) embedded in ModR/M BYTE.</span>
+<span id="L87"><span class="lineNum">      87</span>                 :   //!</span>
+<span id="L88"><span class="lineNum">      88</span>                 :   //! - `CDSHL` and `CDTT` fields describe 'compressed-displacement'. `CDSHL` is defined for each instruction that is</span>
+<span id="L89"><span class="lineNum">      89</span>                 :   //!   AVX-512 encodable (EVEX) and contains a base N shift (base shift to perform the calculation). The `CDTT` field</span>
+<span id="L90"><span class="lineNum">      90</span>                 :   //!   is derived from instruction specification and describes additional shift to calculate the final `CDSHL` that</span>
+<span id="L91"><span class="lineNum">      91</span>                 :   //!   will be used in SIB byte.</span>
+<span id="L92"><span class="lineNum">      92</span>                 :   //!</span>
+<span id="L93"><span class="lineNum">      93</span>                 :   //! \note Don't reorder any fields here, the shifts and masks were defined carefully to make encoding of X86</span>
+<span id="L94"><span class="lineNum">      94</span>                 :   //! instructions fast, especially to construct REX, VEX, and EVEX prefixes in the most efficient way. Changing</span>
+<span id="L95"><span class="lineNum">      95</span>                 :   //! values defined by these enums many cause AsmJit to emit invalid binary representations of instructions passed to</span>
+<span id="L96"><span class="lineNum">      96</span>                 :   //! `x86::Assembler::_emit`.</span>
+<span id="L97"><span class="lineNum">      97</span>                 :   enum Bits : uint32_t {</span>
+<span id="L98"><span class="lineNum">      98</span>                 :     // MM &amp; VEX &amp; EVEX &amp; XOP</span>
+<span id="L99"><span class="lineNum">      99</span>                 :     // ---------------------</span>
+<span id="L100"><span class="lineNum">     100</span>                 :     //</span>
+<span id="L101"><span class="lineNum">     101</span>                 :     // Two meanings:</span>
+<span id="L102"><span class="lineNum">     102</span>                 :     //  * Part of a legacy opcode (prefixes emitted before the main opcode byte).</span>
+<span id="L103"><span class="lineNum">     103</span>                 :     //  * `MMMMM` field in VEX|EVEX|XOP instruction.</span>
+<span id="L104"><span class="lineNum">     104</span>                 :     //</span>
+<span id="L105"><span class="lineNum">     105</span>                 :     // AVX reserves 5 bits for `MMMMM` field, however AVX instructions only use 2 bits and XOP 3 bits. AVX-512 shrinks</span>
+<span id="L106"><span class="lineNum">     106</span>                 :     // `MMMMM` field into `MMM` so it's safe to use [4:3] bits of `MMMMM` field for internal payload.</span>
+<span id="L107"><span class="lineNum">     107</span>                 :     //</span>
+<span id="L108"><span class="lineNum">     108</span>                 :     // AsmJit divides MMMMM field into this layout:</span>
+<span id="L109"><span class="lineNum">     109</span>                 :     //</span>
+<span id="L110"><span class="lineNum">     110</span>                 :     // [2:0] - Used to describe 0F, 0F38 and 0F3A legacy prefix bytes and 3 bits of MMMMM field for XOP/AVX/AVX512.</span>
+<span id="L111"><span class="lineNum">     111</span>                 :     // [3]   - Required by XOP instructions, so we use this bit also to indicate that this is a XOP opcode.</span>
+<span id="L112"><span class="lineNum">     112</span>                 :     // [4]   - Used to force EVEX prefix - this bit is not used by any X86 instruction yet, so AsmJit uses it to</span>
+<span id="L113"><span class="lineNum">     113</span>                 :     //         describe EVEX only instructions or sets its bit when user uses InstOptions::kX86_Evex to force EVEX.</span>
+<span id="L114"><span class="lineNum">     114</span>                 :     kMM_Shift      = 8,</span>
+<span id="L115"><span class="lineNum">     115</span>                 :     kMM_Mask       = 0x1Fu &lt;&lt; kMM_Shift,</span>
+<span id="L116"><span class="lineNum">     116</span>                 :     kMM_00         = 0x00u &lt;&lt; kMM_Shift,</span>
+<span id="L117"><span class="lineNum">     117</span>                 :     kMM_0F         = 0x01u &lt;&lt; kMM_Shift,</span>
+<span id="L118"><span class="lineNum">     118</span>                 :     kMM_0F38       = 0x02u &lt;&lt; kMM_Shift,</span>
+<span id="L119"><span class="lineNum">     119</span>                 :     kMM_0F3A       = 0x03u &lt;&lt; kMM_Shift,   // Described also as XOP.M3 in AMD manuals.</span>
+<span id="L120"><span class="lineNum">     120</span>                 :     kMM_0F01       = 0x04u &lt;&lt; kMM_Shift,   // AsmJit way to describe 0F01 (never VEX/EVEX).</span>
+<span id="L121"><span class="lineNum">     121</span>                 : </span>
+<span id="L122"><span class="lineNum">     122</span>                 :     kMM_MAP5       = 0x05u &lt;&lt; kMM_Shift,   // EVEX.MAP5.</span>
+<span id="L123"><span class="lineNum">     123</span>                 :     kMM_MAP6       = 0x06u &lt;&lt; kMM_Shift,   // EVEX.MAP6.</span>
+<span id="L124"><span class="lineNum">     124</span>                 : </span>
+<span id="L125"><span class="lineNum">     125</span>                 :     // `XOP` field is only used to force XOP prefix instead of VEX3 prefix. We know XOP encodings always use 0b1000</span>
+<span id="L126"><span class="lineNum">     126</span>                 :     // bit of MM field and that no VEX and EVEX instruction use such bit yet, so we can use this bit to force XOP</span>
+<span id="L127"><span class="lineNum">     127</span>                 :     // prefix to be emitted instead of VEX3 prefix. See `x86VEXPrefix` defined in `x86assembler.cpp`.</span>
+<span id="L128"><span class="lineNum">     128</span>                 :     kMM_XOP08      = 0x08u &lt;&lt; kMM_Shift,   // XOP.M8.</span>
+<span id="L129"><span class="lineNum">     129</span>                 :     kMM_XOP09      = 0x09u &lt;&lt; kMM_Shift,   // XOP.M9.</span>
+<span id="L130"><span class="lineNum">     130</span>                 :     kMM_XOP0A      = 0x0Au &lt;&lt; kMM_Shift,   // XOP.MA.</span>
+<span id="L131"><span class="lineNum">     131</span>                 : </span>
+<span id="L132"><span class="lineNum">     132</span>                 :     kMM_IsXOP_Shift= kMM_Shift + 3,</span>
+<span id="L133"><span class="lineNum">     133</span>                 :     kMM_IsXOP      = kMM_XOP08,</span>
+<span id="L134"><span class="lineNum">     134</span>                 : </span>
+<span id="L135"><span class="lineNum">     135</span>                 :     // NOTE: Force VEX3 allows to force to emit VEX3 instead of VEX2 in some cases (similar to forcing REX prefix).</span>
+<span id="L136"><span class="lineNum">     136</span>                 :     // Force EVEX will force emitting EVEX prefix instead of VEX2|VEX3. EVEX-only instructions will have ForceEvex</span>
+<span id="L137"><span class="lineNum">     137</span>                 :     // always set, however. instructions that can be encoded by either VEX or EVEX prefix should not have ForceEvex</span>
+<span id="L138"><span class="lineNum">     138</span>                 :     // set.</span>
+<span id="L139"><span class="lineNum">     139</span>                 :     kMM_ForceEvex  = 0x10u &lt;&lt; kMM_Shift,   // Force 4-BYTE EVEX prefix.</span>
+<span id="L140"><span class="lineNum">     140</span>                 : </span>
+<span id="L141"><span class="lineNum">     141</span>                 :     // FPU_2B - Second-Byte of the Opcode used by FPU</span>
+<span id="L142"><span class="lineNum">     142</span>                 :     // ----------------------------------------------</span>
+<span id="L143"><span class="lineNum">     143</span>                 :     //</span>
+<span id="L144"><span class="lineNum">     144</span>                 :     // Second byte opcode. This BYTE is ONLY used by FPU instructions and collides with 3 bits from `MM` and 5 bits</span>
+<span id="L145"><span class="lineNum">     145</span>                 :     // from 'CDSHL' and 'CDTT'. It's fine as FPU and AVX512 flags are never used at the same time.</span>
+<span id="L146"><span class="lineNum">     146</span>                 :     kFPU_2B_Shift  = 10,</span>
+<span id="L147"><span class="lineNum">     147</span>                 :     kFPU_2B_Mask   = 0xFF &lt;&lt; kFPU_2B_Shift,</span>
+<span id="L148"><span class="lineNum">     148</span>                 : </span>
+<span id="L149"><span class="lineNum">     149</span>                 :     // CDSHL &amp; CDTT</span>
+<span id="L150"><span class="lineNum">     150</span>                 :     // ------------</span>
+<span id="L151"><span class="lineNum">     151</span>                 :     //</span>
+<span id="L152"><span class="lineNum">     152</span>                 :     // Compressed displacement bits.</span>
+<span id="L153"><span class="lineNum">     153</span>                 :     //</span>
+<span id="L154"><span class="lineNum">     154</span>                 :     // Each opcode defines the base size (N) shift:</span>
+<span id="L155"><span class="lineNum">     155</span>                 :     //   [0]: BYTE  (1 byte).</span>
+<span id="L156"><span class="lineNum">     156</span>                 :     //   [1]: WORD  (2 bytes).</span>
+<span id="L157"><span class="lineNum">     157</span>                 :     //   [2]: DWORD (4 bytes - float/int32).</span>
+<span id="L158"><span class="lineNum">     158</span>                 :     //   [3]: QWORD (8 bytes - double/int64).</span>
+<span id="L159"><span class="lineNum">     159</span>                 :     //   [4]: OWORD (16 bytes - used by FV|FVM|M128).</span>
+<span id="L160"><span class="lineNum">     160</span>                 :     //</span>
+<span id="L161"><span class="lineNum">     161</span>                 :     // Which is then scaled by the instruction's TT (TupleType) into possible:</span>
+<span id="L162"><span class="lineNum">     162</span>                 :     //   [5]: YWORD (32 bytes)</span>
+<span id="L163"><span class="lineNum">     163</span>                 :     //   [6]: ZWORD (64 bytes)</span>
+<span id="L164"><span class="lineNum">     164</span>                 :     //</span>
+<span id="L165"><span class="lineNum">     165</span>                 :     // These bits are then adjusted before calling EmitModSib or EmitModVSib.</span>
+<span id="L166"><span class="lineNum">     166</span>                 :     kCDSHL_Shift   = 13,</span>
+<span id="L167"><span class="lineNum">     167</span>                 :     kCDSHL_Mask    = 0x7u &lt;&lt; kCDSHL_Shift,</span>
+<span id="L168"><span class="lineNum">     168</span>                 : </span>
+<span id="L169"><span class="lineNum">     169</span>                 :     kCDSHL__       = 0x0u &lt;&lt; kCDSHL_Shift, // Base element size not used.</span>
+<span id="L170"><span class="lineNum">     170</span>                 :     kCDSHL_0       = 0x0u &lt;&lt; kCDSHL_Shift, // N &lt;&lt; 0.</span>
+<span id="L171"><span class="lineNum">     171</span>                 :     kCDSHL_1       = 0x1u &lt;&lt; kCDSHL_Shift, // N &lt;&lt; 1.</span>
+<span id="L172"><span class="lineNum">     172</span>                 :     kCDSHL_2       = 0x2u &lt;&lt; kCDSHL_Shift, // N &lt;&lt; 2.</span>
+<span id="L173"><span class="lineNum">     173</span>                 :     kCDSHL_3       = 0x3u &lt;&lt; kCDSHL_Shift, // N &lt;&lt; 3.</span>
+<span id="L174"><span class="lineNum">     174</span>                 :     kCDSHL_4       = 0x4u &lt;&lt; kCDSHL_Shift, // N &lt;&lt; 4.</span>
+<span id="L175"><span class="lineNum">     175</span>                 :     kCDSHL_5       = 0x5u &lt;&lt; kCDSHL_Shift, // N &lt;&lt; 5.</span>
+<span id="L176"><span class="lineNum">     176</span>                 : </span>
+<span id="L177"><span class="lineNum">     177</span>                 :     // Compressed displacement tuple-type (specific to AsmJit).</span>
+<span id="L178"><span class="lineNum">     178</span>                 :     //</span>
+<span id="L179"><span class="lineNum">     179</span>                 :     // Since we store the base offset independently of CDTT we can simplify the number of 'TUPLE_TYPE' groups</span>
+<span id="L180"><span class="lineNum">     180</span>                 :     // significantly and just handle special cases.</span>
+<span id="L181"><span class="lineNum">     181</span>                 :     kCDTT_Shift    = 16,</span>
+<span id="L182"><span class="lineNum">     182</span>                 :     kCDTT_Mask     = 0x3u &lt;&lt; kCDTT_Shift,</span>
+<span id="L183"><span class="lineNum">     183</span>                 :     kCDTT_None     = 0x0u &lt;&lt; kCDTT_Shift,  // Does nothing.</span>
+<span id="L184"><span class="lineNum">     184</span>                 :     kCDTT_ByLL     = 0x1u &lt;&lt; kCDTT_Shift,  // Scales by LL (1x 2x 4x).</span>
+<span id="L185"><span class="lineNum">     185</span>                 :     kCDTT_T1W      = 0x2u &lt;&lt; kCDTT_Shift,  // Used to add 'W' to the shift.</span>
+<span id="L186"><span class="lineNum">     186</span>                 :     kCDTT_DUP      = 0x3u &lt;&lt; kCDTT_Shift,  // Special 'VMOVDDUP' case.</span>
+<span id="L187"><span class="lineNum">     187</span>                 : </span>
+<span id="L188"><span class="lineNum">     188</span>                 :     // Aliases that match names used in instruction manuals.</span>
+<span id="L189"><span class="lineNum">     189</span>                 :     kCDTT__        = kCDTT_None,</span>
+<span id="L190"><span class="lineNum">     190</span>                 :     kCDTT_FV       = kCDTT_ByLL,</span>
+<span id="L191"><span class="lineNum">     191</span>                 :     kCDTT_HV       = kCDTT_ByLL,</span>
+<span id="L192"><span class="lineNum">     192</span>                 :     kCDTT_QV       = kCDTT_ByLL,</span>
+<span id="L193"><span class="lineNum">     193</span>                 :     kCDTT_FVM      = kCDTT_ByLL,</span>
+<span id="L194"><span class="lineNum">     194</span>                 :     kCDTT_T1S      = kCDTT_None,</span>
+<span id="L195"><span class="lineNum">     195</span>                 :     kCDTT_T1F      = kCDTT_None,</span>
+<span id="L196"><span class="lineNum">     196</span>                 :     kCDTT_T1_4X    = kCDTT_None,</span>
+<span id="L197"><span class="lineNum">     197</span>                 :     kCDTT_T4X      = kCDTT_None,           // Alias to have only 3 letters.</span>
+<span id="L198"><span class="lineNum">     198</span>                 :     kCDTT_T2       = kCDTT_None,</span>
+<span id="L199"><span class="lineNum">     199</span>                 :     kCDTT_T4       = kCDTT_None,</span>
+<span id="L200"><span class="lineNum">     200</span>                 :     kCDTT_T8       = kCDTT_None,</span>
+<span id="L201"><span class="lineNum">     201</span>                 :     kCDTT_HVM      = kCDTT_ByLL,</span>
+<span id="L202"><span class="lineNum">     202</span>                 :     kCDTT_QVM      = kCDTT_ByLL,</span>
+<span id="L203"><span class="lineNum">     203</span>                 :     kCDTT_OVM      = kCDTT_ByLL,</span>
+<span id="L204"><span class="lineNum">     204</span>                 :     kCDTT_128      = kCDTT_None,</span>
+<span id="L205"><span class="lineNum">     205</span>                 : </span>
+<span id="L206"><span class="lineNum">     206</span>                 :     // `O` Field in ModR/M (??:xxx:???)</span>
+<span id="L207"><span class="lineNum">     207</span>                 :     // --------------------------------</span>
+<span id="L208"><span class="lineNum">     208</span>                 : </span>
+<span id="L209"><span class="lineNum">     209</span>                 :     kModO_Shift    = 18,</span>
+<span id="L210"><span class="lineNum">     210</span>                 :     kModO_Mask     = 0x7u &lt;&lt; kModO_Shift,</span>
+<span id="L211"><span class="lineNum">     211</span>                 : </span>
+<span id="L212"><span class="lineNum">     212</span>                 :     kModO__        = 0x0u,</span>
+<span id="L213"><span class="lineNum">     213</span>                 :     kModO_0        = 0x0u &lt;&lt; kModO_Shift,</span>
+<span id="L214"><span class="lineNum">     214</span>                 :     kModO_1        = 0x1u &lt;&lt; kModO_Shift,</span>
+<span id="L215"><span class="lineNum">     215</span>                 :     kModO_2        = 0x2u &lt;&lt; kModO_Shift,</span>
+<span id="L216"><span class="lineNum">     216</span>                 :     kModO_3        = 0x3u &lt;&lt; kModO_Shift,</span>
+<span id="L217"><span class="lineNum">     217</span>                 :     kModO_4        = 0x4u &lt;&lt; kModO_Shift,</span>
+<span id="L218"><span class="lineNum">     218</span>                 :     kModO_5        = 0x5u &lt;&lt; kModO_Shift,</span>
+<span id="L219"><span class="lineNum">     219</span>                 :     kModO_6        = 0x6u &lt;&lt; kModO_Shift,</span>
+<span id="L220"><span class="lineNum">     220</span>                 :     kModO_7        = 0x7u &lt;&lt; kModO_Shift,</span>
+<span id="L221"><span class="lineNum">     221</span>                 : </span>
+<span id="L222"><span class="lineNum">     222</span>                 :     // `RM` Field in ModR/M (??:???:xxx)</span>
+<span id="L223"><span class="lineNum">     223</span>                 :     // ---------------------------------</span>
+<span id="L224"><span class="lineNum">     224</span>                 :     //</span>
+<span id="L225"><span class="lineNum">     225</span>                 :     // Second data field used by ModR/M byte. This is only used by few instructions that use OPCODE+MOD/RM where both</span>
+<span id="L226"><span class="lineNum">     226</span>                 :     // values in Mod/RM are part of the opcode.</span>
+<span id="L227"><span class="lineNum">     227</span>                 : </span>
+<span id="L228"><span class="lineNum">     228</span>                 :     kModRM_Shift    = 13,</span>
+<span id="L229"><span class="lineNum">     229</span>                 :     kModRM_Mask     = 0x7u &lt;&lt; kModRM_Shift,</span>
+<span id="L230"><span class="lineNum">     230</span>                 : </span>
+<span id="L231"><span class="lineNum">     231</span>                 :     kModRM__        = 0x0u,</span>
+<span id="L232"><span class="lineNum">     232</span>                 :     kModRM_0        = 0x0u &lt;&lt; kModRM_Shift,</span>
+<span id="L233"><span class="lineNum">     233</span>                 :     kModRM_1        = 0x1u &lt;&lt; kModRM_Shift,</span>
+<span id="L234"><span class="lineNum">     234</span>                 :     kModRM_2        = 0x2u &lt;&lt; kModRM_Shift,</span>
+<span id="L235"><span class="lineNum">     235</span>                 :     kModRM_3        = 0x3u &lt;&lt; kModRM_Shift,</span>
+<span id="L236"><span class="lineNum">     236</span>                 :     kModRM_4        = 0x4u &lt;&lt; kModRM_Shift,</span>
+<span id="L237"><span class="lineNum">     237</span>                 :     kModRM_5        = 0x5u &lt;&lt; kModRM_Shift,</span>
+<span id="L238"><span class="lineNum">     238</span>                 :     kModRM_6        = 0x6u &lt;&lt; kModRM_Shift,</span>
+<span id="L239"><span class="lineNum">     239</span>                 :     kModRM_7        = 0x7u &lt;&lt; kModRM_Shift,</span>
+<span id="L240"><span class="lineNum">     240</span>                 : </span>
+<span id="L241"><span class="lineNum">     241</span>                 :     // `PP` Field</span>
+<span id="L242"><span class="lineNum">     242</span>                 :     // ----------</span>
+<span id="L243"><span class="lineNum">     243</span>                 :     //</span>
+<span id="L244"><span class="lineNum">     244</span>                 :     // These fields are stored deliberately right after each other as it makes it easier to construct VEX prefix from</span>
+<span id="L245"><span class="lineNum">     245</span>                 :     // the opcode value stored in the instruction database.</span>
+<span id="L246"><span class="lineNum">     246</span>                 :     //</span>
+<span id="L247"><span class="lineNum">     247</span>                 :     // Two meanings:</span>
+<span id="L248"><span class="lineNum">     248</span>                 :     //   * &quot;PP&quot; field in AVX/XOP/AVX-512 instruction.</span>
+<span id="L249"><span class="lineNum">     249</span>                 :     //   * Mandatory Prefix in legacy encoding.</span>
+<span id="L250"><span class="lineNum">     250</span>                 :     //</span>
+<span id="L251"><span class="lineNum">     251</span>                 :     // AVX reserves 2 bits for `PP` field, but AsmJit extends the storage by 1 more bit that is used to emit 9B prefix</span>
+<span id="L252"><span class="lineNum">     252</span>                 :     // for some X87-FPU instructions.</span>
+<span id="L253"><span class="lineNum">     253</span>                 : </span>
+<span id="L254"><span class="lineNum">     254</span>                 :     kPP_Shift      = 21,</span>
+<span id="L255"><span class="lineNum">     255</span>                 :     kPP_VEXMask    = 0x03u &lt;&lt; kPP_Shift,   // PP field mask used by VEX/EVEX.</span>
+<span id="L256"><span class="lineNum">     256</span>                 :     kPP_FPUMask    = 0x07u &lt;&lt; kPP_Shift,   // Mask used by EMIT_PP, also includes '0x9B'.</span>
+<span id="L257"><span class="lineNum">     257</span>                 :     kPP_00         = 0x00u &lt;&lt; kPP_Shift,</span>
+<span id="L258"><span class="lineNum">     258</span>                 :     kPP_66         = 0x01u &lt;&lt; kPP_Shift,</span>
+<span id="L259"><span class="lineNum">     259</span>                 :     kPP_F3         = 0x02u &lt;&lt; kPP_Shift,</span>
+<span id="L260"><span class="lineNum">     260</span>                 :     kPP_F2         = 0x03u &lt;&lt; kPP_Shift,</span>
+<span id="L261"><span class="lineNum">     261</span>                 : </span>
+<span id="L262"><span class="lineNum">     262</span>                 :     kPP_9B         = 0x07u &lt;&lt; kPP_Shift,   // AsmJit specific to emit FPU's '9B' byte.</span>
+<span id="L263"><span class="lineNum">     263</span>                 : </span>
+<span id="L264"><span class="lineNum">     264</span>                 :     // REX|VEX|EVEX B|X|R|W Bits</span>
+<span id="L265"><span class="lineNum">     265</span>                 :     // -------------------------</span>
+<span id="L266"><span class="lineNum">     266</span>                 :     //</span>
+<span id="L267"><span class="lineNum">     267</span>                 :     // NOTE: REX.[B|X|R] are never stored within the opcode itself, they are reserved by AsmJit are are added</span>
+<span id="L268"><span class="lineNum">     268</span>                 :     // dynamically to the opcode to represent [REX|VEX|EVEX].[B|X|R] bits. REX.W can be stored in DB as it's sometimes</span>
+<span id="L269"><span class="lineNum">     269</span>                 :     // part of the opcode itself.</span>
+<span id="L270"><span class="lineNum">     270</span>                 : </span>
+<span id="L271"><span class="lineNum">     271</span>                 :     // These must be binary compatible with instruction options.</span>
+<span id="L272"><span class="lineNum">     272</span>                 :     kREX_Shift     = 24,</span>
+<span id="L273"><span class="lineNum">     273</span>                 :     kREX_Mask      = 0x0Fu &lt;&lt; kREX_Shift,</span>
+<span id="L274"><span class="lineNum">     274</span>                 :     kB             = 0x01u &lt;&lt; kREX_Shift,  // Never stored in DB, used by encoder.</span>
+<span id="L275"><span class="lineNum">     275</span>                 :     kX             = 0x02u &lt;&lt; kREX_Shift,  // Never stored in DB, used by encoder.</span>
+<span id="L276"><span class="lineNum">     276</span>                 :     kR             = 0x04u &lt;&lt; kREX_Shift,  // Never stored in DB, used by encoder.</span>
+<span id="L277"><span class="lineNum">     277</span>                 :     kW             = 0x08u &lt;&lt; kREX_Shift,</span>
+<span id="L278"><span class="lineNum">     278</span>                 :     kW_Shift       = kREX_Shift + 3,</span>
+<span id="L279"><span class="lineNum">     279</span>                 : </span>
+<span id="L280"><span class="lineNum">     280</span>                 :     kW__           = 0u &lt;&lt; kW_Shift,       // REX.W/VEX.W is unspecified.</span>
+<span id="L281"><span class="lineNum">     281</span>                 :     kW_x           = 0u &lt;&lt; kW_Shift,       // REX.W/VEX.W is based on instruction operands.</span>
+<span id="L282"><span class="lineNum">     282</span>                 :     kW_I           = 0u &lt;&lt; kW_Shift,       // REX.W/VEX.W is ignored (WIG).</span>
+<span id="L283"><span class="lineNum">     283</span>                 :     kW_0           = 0u &lt;&lt; kW_Shift,       // REX.W/VEX.W is 0 (W0).</span>
+<span id="L284"><span class="lineNum">     284</span>                 :     kW_1           = 1u &lt;&lt; kW_Shift,       // REX.W/VEX.W is 1 (W1).</span>
+<span id="L285"><span class="lineNum">     285</span>                 : </span>
+<span id="L286"><span class="lineNum">     286</span>                 :     // EVEX.W Field</span>
+<span id="L287"><span class="lineNum">     287</span>                 :     // ------------</span>
+<span id="L288"><span class="lineNum">     288</span>                 :     //</span>
+<span id="L289"><span class="lineNum">     289</span>                 :     // `W` field used by EVEX instruction encoding.</span>
+<span id="L290"><span class="lineNum">     290</span>                 : </span>
+<span id="L291"><span class="lineNum">     291</span>                 :     kEvex_W_Shift  = 28,</span>
+<span id="L292"><span class="lineNum">     292</span>                 :     kEvex_W_Mask   = 1u &lt;&lt; kEvex_W_Shift,</span>
+<span id="L293"><span class="lineNum">     293</span>                 : </span>
+<span id="L294"><span class="lineNum">     294</span>                 :     kEvex_W__      = 0u &lt;&lt; kEvex_W_Shift,  // EVEX.W is unspecified (not EVEX instruction).</span>
+<span id="L295"><span class="lineNum">     295</span>                 :     kEvex_W_x      = 0u &lt;&lt; kEvex_W_Shift,  // EVEX.W is based on instruction operands.</span>
+<span id="L296"><span class="lineNum">     296</span>                 :     kEvex_W_I      = 0u &lt;&lt; kEvex_W_Shift,  // EVEX.W is ignored (WIG).</span>
+<span id="L297"><span class="lineNum">     297</span>                 :     kEvex_W_0      = 0u &lt;&lt; kEvex_W_Shift,  // EVEX.W is 0 (W0).</span>
+<span id="L298"><span class="lineNum">     298</span>                 :     kEvex_W_1      = 1u &lt;&lt; kEvex_W_Shift,  // EVEX.W is 1 (W1).</span>
+<span id="L299"><span class="lineNum">     299</span>                 : </span>
+<span id="L300"><span class="lineNum">     300</span>                 :     // `L` or `LL` field in AVX/XOP/AVX-512</span>
+<span id="L301"><span class="lineNum">     301</span>                 :     // ------------------------------------</span>
+<span id="L302"><span class="lineNum">     302</span>                 :     //</span>
+<span id="L303"><span class="lineNum">     303</span>                 :     // VEX/XOP prefix can only use the first bit `L.128` or `L.256`. EVEX prefix prefix makes it possible to use also</span>
+<span id="L304"><span class="lineNum">     304</span>                 :     // `L.512`. If the instruction set manual describes an instruction by `LIG` it means that the `L` field is ignored</span>
+<span id="L305"><span class="lineNum">     305</span>                 :     // and AsmJit defaults to `0` in such case.</span>
+<span id="L306"><span class="lineNum">     306</span>                 :     kLL_Shift      = 29,</span>
+<span id="L307"><span class="lineNum">     307</span>                 :     kLL_Mask       = 0x3u &lt;&lt; kLL_Shift,</span>
+<span id="L308"><span class="lineNum">     308</span>                 : </span>
+<span id="L309"><span class="lineNum">     309</span>                 :     kLL__          = 0x0u &lt;&lt; kLL_Shift,    // LL is unspecified.</span>
+<span id="L310"><span class="lineNum">     310</span>                 :     kLL_x          = 0x0u &lt;&lt; kLL_Shift,    // LL is based on instruction operands.</span>
+<span id="L311"><span class="lineNum">     311</span>                 :     kLL_I          = 0x0u &lt;&lt; kLL_Shift,    // LL is ignored (LIG).</span>
+<span id="L312"><span class="lineNum">     312</span>                 :     kLL_0          = 0x0u &lt;&lt; kLL_Shift,    // LL is 0 (L.128).</span>
+<span id="L313"><span class="lineNum">     313</span>                 :     kLL_1          = 0x1u &lt;&lt; kLL_Shift,    // LL is 1 (L.256).</span>
+<span id="L314"><span class="lineNum">     314</span>                 :     kLL_2          = 0x2u &lt;&lt; kLL_Shift,    // LL is 2 (L.512).</span>
+<span id="L315"><span class="lineNum">     315</span>                 : </span>
+<span id="L316"><span class="lineNum">     316</span>                 :     // Opcode Combinations</span>
+<span id="L317"><span class="lineNum">     317</span>                 :     // -------------------</span>
+<span id="L318"><span class="lineNum">     318</span>                 : </span>
+<span id="L319"><span class="lineNum">     319</span>                 :     k0      = 0,                           // '__' (no prefix, used internally).</span>
+<span id="L320"><span class="lineNum">     320</span>                 :     k000000 = kPP_00 | kMM_00,             // '__' (no prefix, to be the same width as others).</span>
+<span id="L321"><span class="lineNum">     321</span>                 :     k000F00 = kPP_00 | kMM_0F,             // '0F'</span>
+<span id="L322"><span class="lineNum">     322</span>                 :     k000F01 = kPP_00 | kMM_0F01,           // '0F01'</span>
+<span id="L323"><span class="lineNum">     323</span>                 :     k000F0F = kPP_00 | kMM_0F,             // '0F0F' - 3DNOW, equal to 0x0F, must have special encoding to take effect.</span>
+<span id="L324"><span class="lineNum">     324</span>                 :     k000F38 = kPP_00 | kMM_0F38,           // 'NP.0F38'</span>
+<span id="L325"><span class="lineNum">     325</span>                 :     k000F3A = kPP_00 | kMM_0F3A,           // 'NP.0F3A'</span>
+<span id="L326"><span class="lineNum">     326</span>                 :     k00MAP5 = kPP_00 | kMM_MAP5,           // 'NP.MAP5'</span>
+<span id="L327"><span class="lineNum">     327</span>                 :     k00MAP6 = kPP_00 | kMM_MAP6,           // 'NP.MAP5'</span>
+<span id="L328"><span class="lineNum">     328</span>                 :     k660000 = kPP_66 | kMM_00,             // '66'</span>
+<span id="L329"><span class="lineNum">     329</span>                 :     k660F00 = kPP_66 | kMM_0F,             // '66.0F'</span>
+<span id="L330"><span class="lineNum">     330</span>                 :     k660F01 = kPP_66 | kMM_0F01,           // '66.0F01'</span>
+<span id="L331"><span class="lineNum">     331</span>                 :     k660F38 = kPP_66 | kMM_0F38,           // '66.0F38'</span>
+<span id="L332"><span class="lineNum">     332</span>                 :     k660F3A = kPP_66 | kMM_0F3A,           // '66.0F3A'</span>
+<span id="L333"><span class="lineNum">     333</span>                 :     k66MAP5 = kPP_66 | kMM_MAP5,           // '66.MAP5'</span>
+<span id="L334"><span class="lineNum">     334</span>                 :     k66MAP6 = kPP_66 | kMM_MAP6,           // '66.MAP5'</span>
+<span id="L335"><span class="lineNum">     335</span>                 :     kF20000 = kPP_F2 | kMM_00,             // 'F2'</span>
+<span id="L336"><span class="lineNum">     336</span>                 :     kF20F00 = kPP_F2 | kMM_0F,             // 'F2.0F'</span>
+<span id="L337"><span class="lineNum">     337</span>                 :     kF20F01 = kPP_F2 | kMM_0F01,           // 'F2.0F01'</span>
+<span id="L338"><span class="lineNum">     338</span>                 :     kF20F38 = kPP_F2 | kMM_0F38,           // 'F2.0F38'</span>
+<span id="L339"><span class="lineNum">     339</span>                 :     kF20F3A = kPP_F2 | kMM_0F3A,           // 'F2.0F3A'</span>
+<span id="L340"><span class="lineNum">     340</span>                 :     kF2MAP5 = kPP_F2 | kMM_MAP5,           // 'F2.MAP5'</span>
+<span id="L341"><span class="lineNum">     341</span>                 :     kF2MAP6 = kPP_F2 | kMM_MAP6,           // 'F2.MAP5'</span>
+<span id="L342"><span class="lineNum">     342</span>                 :     kF30000 = kPP_F3 | kMM_00,             // 'F3'</span>
+<span id="L343"><span class="lineNum">     343</span>                 :     kF30F00 = kPP_F3 | kMM_0F,             // 'F3.0F'</span>
+<span id="L344"><span class="lineNum">     344</span>                 :     kF30F01 = kPP_F3 | kMM_0F01,           // 'F3.0F01'</span>
+<span id="L345"><span class="lineNum">     345</span>                 :     kF30F38 = kPP_F3 | kMM_0F38,           // 'F3.0F38'</span>
+<span id="L346"><span class="lineNum">     346</span>                 :     kF30F3A = kPP_F3 | kMM_0F3A,           // 'F3.0F3A'</span>
+<span id="L347"><span class="lineNum">     347</span>                 :     kF3MAP5 = kPP_F3 | kMM_MAP5,           // 'F3.MAP5'</span>
+<span id="L348"><span class="lineNum">     348</span>                 :     kF3MAP6 = kPP_F3 | kMM_MAP6,           // 'F3.MAP5'</span>
+<span id="L349"><span class="lineNum">     349</span>                 :     kFPU_00 = kPP_00 | kMM_00,             // '__' (FPU)</span>
+<span id="L350"><span class="lineNum">     350</span>                 :     kFPU_9B = kPP_9B | kMM_00,             // '9B' (FPU)</span>
+<span id="L351"><span class="lineNum">     351</span>                 :     kXOP_M8 = kPP_00 | kMM_XOP08,          // 'M8' (XOP)</span>
+<span id="L352"><span class="lineNum">     352</span>                 :     kXOP_M9 = kPP_00 | kMM_XOP09,          // 'M9' (XOP)</span>
+<span id="L353"><span class="lineNum">     353</span>                 :     kXOP_MA = kPP_00 | kMM_XOP0A           // 'MA' (XOP)</span>
+<span id="L354"><span class="lineNum">     354</span>                 :   };</span>
+<span id="L355"><span class="lineNum">     355</span>                 : </span>
+<span id="L356"><span class="lineNum">     356</span>                 :   // Opcode Builder</span>
+<span id="L357"><span class="lineNum">     357</span>                 :   // --------------</span>
+<span id="L358"><span class="lineNum">     358</span>                 : </span>
+<span id="L359"><span class="lineNum">     359</span>                 :   inline uint32_t get() const noexcept { return v; }</span>
+<span id="L360"><span class="lineNum">     360</span>                 : </span>
+<span id="L361"><span class="lineNum">     361</span>                 :   inline bool hasW() const noexcept { return (v &amp; kW) != 0; }</span>
+<span id="L362"><span class="lineNum">     362</span>                 :   inline bool has66h() const noexcept { return (v &amp; kPP_66) != 0; }</span>
+<span id="L363"><span class="lineNum">     363</span>                 : </span>
+<span id="L364"><span class="lineNum">     364</span>                 :   inline Opcode&amp; add(uint32_t x) noexcept { return operator+=(x); }</span>
+<span id="L365"><span class="lineNum">     365</span>                 : </span>
+<span id="L366"><span class="lineNum">     366</span>                 :   inline Opcode&amp; add66h() noexcept { return operator|=(kPP_66); }</span>
+<span id="L367"><span class="lineNum">     367</span>                 :   template&lt;typename T&gt;</span>
+<span id="L368"><span class="lineNum">     368</span> <a href="#L410" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :   inline Opcode&amp; add66hIf(T exp) noexcept { return operator|=(uint32_t(exp) &lt;&lt; kPP_Shift); }</span></span>
+<span id="L369"><span class="lineNum">     369</span>                 :   template&lt;typename T&gt;</span>
+<span id="L370"><span class="lineNum">     370</span> <span class="tlaUNC">              0 :   inline Opcode&amp; add66hBySize(T size) noexcept { return add66hIf(size == 2); }</span></span>
+<span id="L371"><span class="lineNum">     371</span>                 : </span>
+<span id="L372"><span class="lineNum">     372</span>                 :   inline Opcode&amp; addW() noexcept { return operator|=(kW); }</span>
+<span id="L373"><span class="lineNum">     373</span>                 :   template&lt;typename T&gt;</span>
+<span id="L374"><span class="lineNum">     374</span> <a href="#L412" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">       11612 :   inline Opcode&amp; addWIf(T exp) noexcept { return operator|=(uint32_t(exp) &lt;&lt; kW_Shift); }</span></span>
+<span id="L375"><span class="lineNum">     375</span>                 :   template&lt;typename T&gt;</span>
+<span id="L376"><span class="lineNum">     376</span> <span class="tlaGNC">          11612 :   inline Opcode&amp; addWBySize(T size) noexcept { return addWIf(size == 8); }</span></span>
+<span id="L377"><span class="lineNum">     377</span>                 : </span>
+<span id="L378"><span class="lineNum">     378</span>                 :   template&lt;typename T&gt;</span>
+<span id="L379"><span class="lineNum">     379</span>                 :   inline Opcode&amp; addPrefixBySize(T size) noexcept {</span>
+<span id="L380"><span class="lineNum">     380</span>                 :     static const uint32_t mask[16] = {</span>
+<span id="L381"><span class="lineNum">     381</span>                 :       0,          // #0</span>
+<span id="L382"><span class="lineNum">     382</span>                 :       0,          // #1 -&gt; nothing (already handled or not possible)</span>
+<span id="L383"><span class="lineNum">     383</span>                 :       kPP_66,     // #2 -&gt; 66H</span>
+<span id="L384"><span class="lineNum">     384</span>                 :       0,          // #3</span>
+<span id="L385"><span class="lineNum">     385</span>                 :       0,          // #4 -&gt; nothing</span>
+<span id="L386"><span class="lineNum">     386</span>                 :       0,          // #5</span>
+<span id="L387"><span class="lineNum">     387</span>                 :       0,          // #6</span>
+<span id="L388"><span class="lineNum">     388</span>                 :       0,          // #7</span>
+<span id="L389"><span class="lineNum">     389</span>                 :       kW          // #8 -&gt; REX.W</span>
+<span id="L390"><span class="lineNum">     390</span>                 :     };</span>
+<span id="L391"><span class="lineNum">     391</span> <span class="tlaGNC">         119375 :     return operator|=(mask[size &amp; 0xF]);</span></span>
+<span id="L392"><span class="lineNum">     392</span>                 :   }</span>
+<span id="L393"><span class="lineNum">     393</span>                 : </span>
+<span id="L394"><span class="lineNum">     394</span>                 :   template&lt;typename T&gt;</span>
+<span id="L395"><span class="lineNum">     395</span>                 :   inline Opcode&amp; addArithBySize(T size) noexcept {</span>
+<span id="L396"><span class="lineNum">     396</span>                 :     static const uint32_t mask[16] = {</span>
+<span id="L397"><span class="lineNum">     397</span>                 :       0,          // #0</span>
+<span id="L398"><span class="lineNum">     398</span>                 :       0,          // #1 -&gt; nothing</span>
+<span id="L399"><span class="lineNum">     399</span>                 :       1 | kPP_66, // #2 -&gt; NOT_BYTE_OP(1) and 66H</span>
+<span id="L400"><span class="lineNum">     400</span>                 :       0,          // #3</span>
+<span id="L401"><span class="lineNum">     401</span>                 :       1,          // #4 -&gt; NOT_BYTE_OP(1)</span>
+<span id="L402"><span class="lineNum">     402</span>                 :       0,          // #5</span>
+<span id="L403"><span class="lineNum">     403</span>                 :       0,          // #6</span>
+<span id="L404"><span class="lineNum">     404</span>                 :       0,          // #7</span>
+<span id="L405"><span class="lineNum">     405</span>                 :       1 | kW      // #8 -&gt; NOT_BYTE_OP(1) and REX.W</span>
+<span id="L406"><span class="lineNum">     406</span>                 :     };</span>
+<span id="L407"><span class="lineNum">     407</span> <span class="tlaGNC">             20 :     return operator|=(mask[size &amp; 0xF]);</span></span>
+<span id="L408"><span class="lineNum">     408</span>                 :   }</span>
+<span id="L409"><span class="lineNum">     409</span>                 : </span>
+<span id="L410"><span class="lineNum">     410</span> <a href="#L421" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :   inline Opcode&amp; forceEvex() noexcept { return operator|=(kMM_ForceEvex); }</span></span>
+<span id="L411"><span class="lineNum">     411</span>                 :   template&lt;typename T&gt;</span>
+<span id="L412"><span class="lineNum">     412</span> <a href="#L428" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">        1653 :   inline Opcode&amp; forceEvexIf(T exp) noexcept { return operator|=(uint32_t(exp) &lt;&lt; Support::ConstCTZ&lt;uint32_t(kMM_ForceEvex)&gt;::value); }</span></span>
+<span id="L413"><span class="lineNum">     413</span>                 : </span>
+<span id="L414"><span class="lineNum">     414</span>                 :   //! Extract `O` field (R) from the opcode (specified as /0..7 in instruction manuals).</span>
+<span id="L415"><span class="lineNum">     415</span>                 :   inline uint32_t extractModO() const noexcept {</span>
+<span id="L416"><span class="lineNum">     416</span> <span class="tlaGNC">         475321 :     return (v &gt;&gt; kModO_Shift) &amp; 0x07;</span></span>
+<span id="L417"><span class="lineNum">     417</span>                 :   }</span>
+<span id="L418"><span class="lineNum">     418</span>                 : </span>
+<span id="L419"><span class="lineNum">     419</span>                 :   //! Extract `RM` field (RM) from the opcode (usually specified as another opcode value).</span>
+<span id="L420"><span class="lineNum">     420</span>                 :   inline uint32_t extractModRM() const noexcept {</span>
+<span id="L421"><span class="lineNum">     421</span> <a href="#L439" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     return (v &gt;&gt; kModRM_Shift) &amp; 0x07;</span></span>
+<span id="L422"><span class="lineNum">     422</span>                 :   }</span>
+<span id="L423"><span class="lineNum">     423</span>                 : </span>
+<span id="L424"><span class="lineNum">     424</span>                 :   //! Extract `REX` prefix from opcode combined with `options`.</span>
+<span id="L425"><span class="lineNum">     425</span>                 :   inline uint32_t extractRex(InstOptions options) const noexcept {</span>
+<span id="L426"><span class="lineNum">     426</span>                 :     // kREX was designed in a way that when shifted there will be no bytes set except REX.[B|X|R|W].</span>
+<span id="L427"><span class="lineNum">     427</span>                 :     // The returned value forms a real REX prefix byte. This case should be unit-tested as well.</span>
+<span id="L428"><span class="lineNum">     428</span> <a href="#L440" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">      179833 :     return (v | uint32_t(options)) &gt;&gt; kREX_Shift;</span></span>
+<span id="L429"><span class="lineNum">     429</span>                 :   }</span>
+<span id="L430"><span class="lineNum">     430</span>                 : </span>
+<span id="L431"><span class="lineNum">     431</span>                 :   inline uint32_t extractLLMMMMM(InstOptions options) const noexcept {</span>
+<span id="L432"><span class="lineNum">     432</span> <span class="tlaGNC">         295488 :     uint32_t llMmmmm = uint32_t(v &amp; (kLL_Mask | kMM_Mask));</span></span>
+<span id="L433"><span class="lineNum">     433</span>                 :     uint32_t vexEvex = uint32_t(options &amp; InstOptions::kX86_Evex);</span>
+<span id="L434"><span class="lineNum">     434</span> <span class="tlaGNC">         295488 :     return (llMmmmm | vexEvex) &gt;&gt; kMM_Shift;</span></span>
+<span id="L435"><span class="lineNum">     435</span>                 :   }</span>
+<span id="L436"><span class="lineNum">     436</span>                 : </span>
+<span id="L437"><span class="lineNum">     437</span>                 :   inline Opcode&amp; operator=(uint32_t x) noexcept { v = x; return *this; }</span>
+<span id="L438"><span class="lineNum">     438</span> <span class="tlaGNC">         169623 :   inline Opcode&amp; operator+=(uint32_t x) noexcept { v += x; return *this; }</span></span>
+<span id="L439"><span class="lineNum">     439</span> <a href="#L444" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :   inline Opcode&amp; operator-=(uint32_t x) noexcept { v -= x; return *this; }</span></span>
+<span id="L440"><span class="lineNum">     440</span> <a href="#L447" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">      155864 :   inline Opcode&amp; operator&amp;=(uint32_t x) noexcept { v &amp;= x; return *this; }</span></span>
+<span id="L441"><span class="lineNum">     441</span> <span class="tlaGNC">         606308 :   inline Opcode&amp; operator|=(uint32_t x) noexcept { v |= x; return *this; }</span></span>
+<span id="L442"><span class="lineNum">     442</span>                 :   inline Opcode&amp; operator^=(uint32_t x) noexcept { v ^= x; return *this; }</span>
+<span id="L443"><span class="lineNum">     443</span>                 : </span>
+<span id="L444"><span class="lineNum">     444</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :   inline uint32_t operator&amp;(uint32_t x) const noexcept { return v &amp; x; }</span></span>
+<span id="L445"><span class="lineNum">     445</span>                 :   inline uint32_t operator|(uint32_t x) const noexcept { return v | x; }</span>
+<span id="L446"><span class="lineNum">     446</span>                 :   inline uint32_t operator^(uint32_t x) const noexcept { return v ^ x; }</span>
+<span id="L447"><span class="lineNum">     447</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">        1816 :   inline uint32_t operator&lt;&lt;(uint32_t x) const noexcept { return v &lt;&lt; x; }</span></span>
+<span id="L448"><span class="lineNum">     448</span> <span class="tlaGNC">         295488 :   inline uint32_t operator&gt;&gt;(uint32_t x) const noexcept { return v &gt;&gt; x; }</span></span>
+<span id="L449"><span class="lineNum">     449</span>                 : };</span>
+<span id="L450"><span class="lineNum">     450</span>                 : </span>
+<span id="L451"><span class="lineNum">     451</span>                 : //! \}</span>
+<span id="L452"><span class="lineNum">     452</span>                 : //! \endcond</span>
+<span id="L453"><span class="lineNum">     453</span>                 : </span>
+<span id="L454"><span class="lineNum">     454</span>                 : ASMJIT_END_SUB_NAMESPACE</span>
+<span id="L455"><span class="lineNum">     455</span>                 : </span>
+<span id="L456"><span class="lineNum">     456</span>                 : #endif // __PLUMED_asmjit_x86opcode_p_h</span>
+<span id="L457"><span class="lineNum">     457</span>                 : </span>
+<span id="L458"><span class="lineNum">     458</span>                 : #endif // __PLUMED_HAS_ASMJIT</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

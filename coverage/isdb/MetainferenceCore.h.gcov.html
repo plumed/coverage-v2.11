@@ -1,0 +1,555 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - isdb/MetainferenceCore.h</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory isdb">isdb</a> - MetainferenceCore.h<span style="font-size: 80%;"> (source / <a href="MetainferenceCore.h.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">92.6&nbsp;%</td>
+            <td class="headerCovTableEntry">95</td>
+            <td class="headerCovTableEntry"><a href="#L46" title="goto first Hit line">88</a></td>
+            <td class="headerCovTableEntry"><a href="#L69" title="goto first Missed line">7</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">14</td>
+            <td class="headerCovTableEntry">14</td>
+            <td class="headerCovTableEntry"></td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2017-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #ifndef __PLUMED_isdb_MetainferenceCore_h</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #define __PLUMED_isdb_MetainferenceCore_h</span>
+<span id="L24"><span class="lineNum">      24</span>                 : </span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &quot;core/Action.h&quot;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : #include &quot;core/ActionWithValue.h&quot;</span>
+<span id="L27"><span class="lineNum">      27</span>                 : #include &quot;tools/File.h&quot;</span>
+<span id="L28"><span class="lineNum">      28</span>                 : #include &quot;tools/Checkpoint.h&quot;</span>
+<span id="L29"><span class="lineNum">      29</span>                 : #include &quot;tools/Random.h&quot;</span>
+<span id="L30"><span class="lineNum">      30</span>                 : #include &quot;tools/OpenMP.h&quot;</span>
+<span id="L31"><span class="lineNum">      31</span>                 : #include &lt;functional&gt;</span>
+<span id="L32"><span class="lineNum">      32</span>                 : #include &lt;string&gt;</span>
+<span id="L33"><span class="lineNum">      33</span>                 : #include &lt;vector&gt;</span>
+<span id="L34"><span class="lineNum">      34</span>                 : </span>
+<span id="L35"><span class="lineNum">      35</span>                 : namespace PLMD {</span>
+<span id="L36"><span class="lineNum">      36</span>                 : </span>
+<span id="L37"><span class="lineNum">      37</span>                 : class Communicator;</span>
+<span id="L38"><span class="lineNum">      38</span>                 : class Keywords;</span>
+<span id="L39"><span class="lineNum">      39</span>                 : class Log;</span>
+<span id="L40"><span class="lineNum">      40</span>                 : class Value;</span>
+<span id="L41"><span class="lineNum">      41</span>                 : </span>
+<span id="L42"><span class="lineNum">      42</span>                 : namespace isdb {</span>
+<span id="L43"><span class="lineNum">      43</span>                 : </span>
+<span id="L44"><span class="lineNum">      44</span>                 : /// History of the estimates of the squared standard error of the mean of one datum:</span>
+<span id="L45"><span class="lineNum">      45</span>                 : /// a circular buffer of fixed capacity that keeps track of its maximum</span>
+<span id="L46"><span class="lineNum">      46</span> <a href="#L74" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">        6505 : class SigmaMeanHistory {</span></span>
+<span id="L47"><span class="lineNum">      47</span>                 :   std::vector&lt;double&gt; buf_;</span>
+<span id="L48"><span class="lineNum">      48</span>                 :   unsigned first_=0;</span>
+<span id="L49"><span class="lineNum">      49</span>                 :   unsigned n_=0;</span>
+<span id="L50"><span class="lineNum">      50</span>                 :   double max_=0.;</span>
+<span id="L51"><span class="lineNum">      51</span>                 :   // One committed insertion can overwrite at most one ring entry. Keep an</span>
+<span id="L52"><span class="lineNum">      52</span>                 :   // O(1) undo record so same-step trials can read the start-of-step window.</span>
+<span id="L53"><span class="lineNum">      53</span>                 :   bool replayBase_=false;</span>
+<span id="L54"><span class="lineNum">      54</span>                 :   unsigned baseFirst_=0,baseSize_=0,baseIndex_=0;</span>
+<span id="L55"><span class="lineNum">      55</span>                 :   double baseMax_=0.,baseValue_=0.;</span>
+<span id="L56"><span class="lineNum">      56</span> <span class="tlaGNC">           3112 :   double baseGet(unsigned k) const {</span></span>
+<span id="L57"><span class="lineNum">      57</span> <span class="tlaGNC">           3112 :     const unsigned i=(baseFirst_+k)%buf_.size();</span></span>
+<span id="L58"><span class="lineNum">      58</span> <span class="tlaGNC">           3112 :     return i==baseIndex_ ? baseValue_ : buf_[i];</span></span>
+<span id="L59"><span class="lineNum">      59</span>                 :   }</span>
+<span id="L60"><span class="lineNum">      60</span> <span class="tlaGNC">           8844 :   void saveReplayBase(unsigned index) {</span></span>
+<span id="L61"><span class="lineNum">      61</span> <span class="tlaGNC">           8844 :     if(!replayBase_) {</span></span>
+<span id="L62"><span class="lineNum">      62</span> <span class="tlaGNC">           8844 :       baseFirst_=first_;</span></span>
+<span id="L63"><span class="lineNum">      63</span> <span class="tlaGNC">           8844 :       baseSize_=n_;</span></span>
+<span id="L64"><span class="lineNum">      64</span> <span class="tlaGNC">           8844 :       baseMax_=max_;</span></span>
+<span id="L65"><span class="lineNum">      65</span> <span class="tlaGNC">           8844 :       baseIndex_=index;</span></span>
+<span id="L66"><span class="lineNum">      66</span> <span class="tlaGNC">           8844 :       baseValue_=buf_[index];</span></span>
+<span id="L67"><span class="lineNum">      67</span> <span class="tlaGNC">           8844 :       replayBase_=true;</span></span>
+<span id="L68"><span class="lineNum">      68</span>                 :     } else {</span>
+<span id="L69"><span class="lineNum">      69</span> <a href="#L131" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       buf_[baseIndex_]=baseValue_;</span></span>
+<span id="L70"><span class="lineNum">      70</span> <span class="tlaUNC">              0 :       first_=baseFirst_;</span></span>
+<span id="L71"><span class="lineNum">      71</span> <span class="tlaUNC">              0 :       n_=baseSize_;</span></span>
+<span id="L72"><span class="lineNum">      72</span> <span class="tlaUNC">              0 :       max_=baseMax_;</span></span>
+<span id="L73"><span class="lineNum">      73</span>                 :     }</span>
+<span id="L74"><span class="lineNum">      74</span> <a href="#L136" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">        8844 :   }</span></span>
+<span id="L75"><span class="lineNum">      75</span> <span class="tlaGNC">           2212 :   void recomputeMax() {</span></span>
+<span id="L76"><span class="lineNum">      76</span> <span class="tlaGNC">           2212 :     max_=get(0);</span></span>
+<span id="L77"><span class="lineNum">      77</span> <span class="tlaGNC">           7736 :     for(unsigned k=1; k&lt;n_; ++k) {</span></span>
+<span id="L78"><span class="lineNum">      78</span> <span class="tlaGNC">           5524 :       if(max_&lt;get(k)) {</span></span>
+<span id="L79"><span class="lineNum">      79</span> <span class="tlaGNC">            180 :         max_=get(k);</span></span>
+<span id="L80"><span class="lineNum">      80</span>                 :       }</span>
+<span id="L81"><span class="lineNum">      81</span>                 :     }</span>
+<span id="L82"><span class="lineNum">      82</span> <span class="tlaGNC">           2212 :   }</span></span>
+<span id="L83"><span class="lineNum">      83</span>                 : public:</span>
+<span id="L84"><span class="lineNum">      84</span> <span class="tlaGNC">            313 :   explicit SigmaMeanHistory(const unsigned capacity=1): buf_(capacity&gt;0?capacity:1) {}</span></span>
+<span id="L85"><span class="lineNum">      85</span>                 :   unsigned size() const {</span>
+<span id="L86"><span class="lineNum">      86</span> <span class="tlaGNC">          10160 :     return n_;</span></span>
+<span id="L87"><span class="lineNum">      87</span>                 :   }</span>
+<span id="L88"><span class="lineNum">      88</span>                 :   /// the maximum of the stored values (the history must not be empty)</span>
+<span id="L89"><span class="lineNum">      89</span>                 :   double max() const {</span>
+<span id="L90"><span class="lineNum">      90</span> <span class="tlaGNC">           8302 :     return max_;</span></span>
+<span id="L91"><span class="lineNum">      91</span>                 :   }</span>
+<span id="L92"><span class="lineNum">      92</span>                 :   /// the k-th value, from the oldest</span>
+<span id="L93"><span class="lineNum">      93</span>                 :   double get(const unsigned k) const {</span>
+<span id="L94"><span class="lineNum">      94</span> <span class="tlaGNC">          44859 :     return buf_[(first_+k)%buf_.size()];</span></span>
+<span id="L95"><span class="lineNum">      95</span>                 :   }</span>
+<span id="L96"><span class="lineNum">      96</span>                 :   void clear() {</span>
+<span id="L97"><span class="lineNum">      97</span> <span class="tlaGNC">            528 :     first_=0;</span></span>
+<span id="L98"><span class="lineNum">      98</span> <span class="tlaGNC">            528 :     n_=0;</span></span>
+<span id="L99"><span class="lineNum">      99</span> <span class="tlaGNC">            528 :     replayBase_=false;</span></span>
+<span id="L100"><span class="lineNum">     100</span>                 :   }</span>
+<span id="L101"><span class="lineNum">     101</span>                 :   /// add a value, removing the oldest one if the history is full</span>
+<span id="L102"><span class="lineNum">     102</span> <span class="tlaGNC">          15222 :   void push(const double v) {</span></span>
+<span id="L103"><span class="lineNum">     103</span> <span class="tlaGNC">          15222 :     if(n_==buf_.size()) {</span></span>
+<span id="L104"><span class="lineNum">     104</span> <span class="tlaGNC">           6312 :       const double old=buf_[first_];</span></span>
+<span id="L105"><span class="lineNum">     105</span> <span class="tlaGNC">           6312 :       buf_[first_]=v;</span></span>
+<span id="L106"><span class="lineNum">     106</span> <span class="tlaGNC">           6312 :       first_=(first_+1)%buf_.size();</span></span>
+<span id="L107"><span class="lineNum">     107</span> <span class="tlaGNC">           6312 :       if(max_&lt;v) {</span></span>
+<span id="L108"><span class="lineNum">     108</span> <span class="tlaGNC">           3360 :         max_=v;</span></span>
+<span id="L109"><span class="lineNum">     109</span> <span class="tlaGNC">           2952 :       } else if(!(old&lt;max_)) {</span></span>
+<span id="L110"><span class="lineNum">     110</span>                 :         // Only a strictly smaller removed sample guarantees that the cached</span>
+<span id="L111"><span class="lineNum">     111</span>                 :         // maximum remains in the buffer; otherwise rescan the stored values.</span>
+<span id="L112"><span class="lineNum">     112</span> <span class="tlaGNC">           2212 :         recomputeMax();</span></span>
+<span id="L113"><span class="lineNum">     113</span>                 :       }</span>
+<span id="L114"><span class="lineNum">     114</span>                 :     } else {</span>
+<span id="L115"><span class="lineNum">     115</span> <span class="tlaGNC">           8910 :       buf_[(first_+n_)%buf_.size()]=v;</span></span>
+<span id="L116"><span class="lineNum">     116</span> <span class="tlaGNC">           8910 :       n_++;</span></span>
+<span id="L117"><span class="lineNum">     117</span> <span class="tlaGNC">           8910 :       if(n_==1||max_&lt;v) {</span></span>
+<span id="L118"><span class="lineNum">     118</span> <span class="tlaGNC">           7918 :         max_=v;</span></span>
+<span id="L119"><span class="lineNum">     119</span>                 :       }</span>
+<span id="L120"><span class="lineNum">     120</span>                 :     }</span>
+<span id="L121"><span class="lineNum">     121</span> <span class="tlaGNC">          15222 :   }</span></span>
+<span id="L122"><span class="lineNum">     122</span>                 :   /// replace the oldest value</span>
+<span id="L123"><span class="lineNum">     123</span> <span class="tlaGNC">           1062 :   void setFirst(const double v) {</span></span>
+<span id="L124"><span class="lineNum">     124</span>                 :     // the maximum is updated from the values, without reading back the one just stored:</span>
+<span id="L125"><span class="lineNum">     125</span>                 :     // icpx -O3 (2026.2, its loop optimizer) reordered that read before the store when</span>
+<span id="L126"><span class="lineNum">     126</span>                 :     // setFirst() is called in a loop, as in MetainferenceCore::update()</span>
+<span id="L127"><span class="lineNum">     127</span> <span class="tlaGNC">           1062 :     const double old=buf_[first_];</span></span>
+<span id="L128"><span class="lineNum">     128</span> <span class="tlaGNC">           1062 :     buf_[first_]=v;</span></span>
+<span id="L129"><span class="lineNum">     129</span> <span class="tlaGNC">           1062 :     if(n_&lt;=1||max_&lt;v) {</span></span>
+<span id="L130"><span class="lineNum">     130</span> <span class="tlaGNC">           1062 :       max_=v;</span></span>
+<span id="L131"><span class="lineNum">     131</span> <a href="#L174" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     } else if(!(old&lt;max_)) {</span></span>
+<span id="L132"><span class="lineNum">     132</span>                 :       // The maximum is copied from a stored sample. A strictly smaller old</span>
+<span id="L133"><span class="lineNum">     133</span>                 :       // value cannot remove it; otherwise rescan, without a tolerance test.</span>
+<span id="L134"><span class="lineNum">     134</span> <span class="tlaUNC">              0 :       recomputeMax();</span></span>
+<span id="L135"><span class="lineNum">     135</span>                 :     }</span>
+<span id="L136"><span class="lineNum">     136</span> <a href="#L181" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">        1062 :   }</span></span>
+<span id="L137"><span class="lineNum">     137</span>                 :   /// the maximum that push(v) would give, without changing the history</span>
+<span id="L138"><span class="lineNum">     138</span> <span class="tlaGNC">          10112 :   double maxAfterPush(const double v) const {</span></span>
+<span id="L139"><span class="lineNum">     139</span> <span class="tlaGNC">          10112 :     const unsigned size=replayBase_ ? baseSize_ : n_;</span></span>
+<span id="L140"><span class="lineNum">     140</span> <span class="tlaGNC">          10112 :     const double maximum=replayBase_ ? baseMax_ : max_;</span></span>
+<span id="L141"><span class="lineNum">     141</span> <span class="tlaGNC">          11588 :     auto at=[&amp;](unsigned k) {</span></span>
+<span id="L142"><span class="lineNum">     142</span> <span class="tlaGNC">          11588 :       return replayBase_ ? baseGet(k) : get(k);</span></span>
+<span id="L143"><span class="lineNum">     143</span> <span class="tlaGNC">          10112 :     };</span></span>
+<span id="L144"><span class="lineNum">     144</span> <span class="tlaGNC">          10112 :     if(size&lt;buf_.size()) {</span></span>
+<span id="L145"><span class="lineNum">     145</span> <span class="tlaGNC">           2044 :       return (size==0||maximum&lt;v) ? v : maximum;</span></span>
+<span id="L146"><span class="lineNum">     146</span>                 :     }</span>
+<span id="L147"><span class="lineNum">     147</span> <span class="tlaGNC">           8704 :     if(maximum&lt;v) {</span></span>
+<span id="L148"><span class="lineNum">     148</span>                 :       return v;</span>
+<span id="L149"><span class="lineNum">     149</span>                 :     }</span>
+<span id="L150"><span class="lineNum">     150</span>                 :     // maximum is one of the stored entries; a smaller oldest entry cannot evict it.</span>
+<span id="L151"><span class="lineNum">     151</span> <span class="tlaGNC">           4024 :     if(at(0)&lt;maximum) {</span></span>
+<span id="L152"><span class="lineNum">     152</span>                 :       return maximum;</span>
+<span id="L153"><span class="lineNum">     153</span>                 :     }</span>
+<span id="L154"><span class="lineNum">     154</span>                 :     // the oldest value, which would be removed, is the maximum</span>
+<span id="L155"><span class="lineNum">     155</span>                 :     double m=v;</span>
+<span id="L156"><span class="lineNum">     156</span> <span class="tlaGNC">          10600 :     for(unsigned k=1; k&lt;size; ++k) {</span></span>
+<span id="L157"><span class="lineNum">     157</span> <span class="tlaGNC">           7564 :       if(m&lt;at(k)) {</span></span>
+<span id="L158"><span class="lineNum">     158</span>                 :         m=at(k);</span>
+<span id="L159"><span class="lineNum">     159</span>                 :       }</span>
+<span id="L160"><span class="lineNum">     160</span>                 :     }</span>
+<span id="L161"><span class="lineNum">     161</span>                 :     return m;</span>
+<span id="L162"><span class="lineNum">     162</span>                 :   }</span>
+<span id="L163"><span class="lineNum">     163</span>                 :   /// the maximum that setFirst(v) would give if v is larger than the oldest value, without changing the history</span>
+<span id="L164"><span class="lineNum">     164</span> <span class="tlaGNC">           1260 :   double maxAfterRaiseFirst(const double v) const {</span></span>
+<span id="L165"><span class="lineNum">     165</span> <span class="tlaGNC">           1260 :     const unsigned size=replayBase_ ? baseSize_ : n_;</span></span>
+<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">           1260 :     auto at=[&amp;](unsigned k) {</span></span>
+<span id="L167"><span class="lineNum">     167</span> <span class="tlaGNC">           1260 :       return replayBase_ ? baseGet(k) : get(k);</span></span>
+<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">           1260 :     };</span></span>
+<span id="L169"><span class="lineNum">     169</span> <span class="tlaGNC">           1260 :     if(!(v&gt;at(0))) {</span></span>
+<span id="L170"><span class="lineNum">     170</span> <span class="tlaGNC">            972 :       return replayBase_ ? baseMax_ : max_;</span></span>
+<span id="L171"><span class="lineNum">     171</span>                 :     }</span>
+<span id="L172"><span class="lineNum">     172</span>                 :     double m=v;</span>
+<span id="L173"><span class="lineNum">     173</span> <span class="tlaGNC">            288 :     for(unsigned k=1; k&lt;size; ++k) {</span></span>
+<span id="L174"><span class="lineNum">     174</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       if(m&lt;at(k)) {</span></span>
+<span id="L175"><span class="lineNum">     175</span>                 :         m=at(k);</span>
+<span id="L176"><span class="lineNum">     176</span>                 :       }</span>
+<span id="L177"><span class="lineNum">     177</span>                 :     }</span>
+<span id="L178"><span class="lineNum">     178</span>                 :     return m;</span>
+<span id="L179"><span class="lineNum">     179</span>                 :   }</span>
+<span id="L180"><span class="lineNum">     180</span>                 :   void beginStep() {</span>
+<span id="L181"><span class="lineNum">     181</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">       21045 :     replayBase_=false;</span></span>
+<span id="L182"><span class="lineNum">     182</span>                 :   }</span>
+<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">           7584 :   void commitPush(double value) {</span></span>
+<span id="L184"><span class="lineNum">     184</span> <span class="tlaGNC">           7584 :     saveReplayBase(n_==buf_.size() ? first_ : (first_+n_)%buf_.size());</span></span>
+<span id="L185"><span class="lineNum">     185</span> <span class="tlaGNC">           7584 :     push(value);</span></span>
+<span id="L186"><span class="lineNum">     186</span> <span class="tlaGNC">           7584 :   }</span></span>
+<span id="L187"><span class="lineNum">     187</span> <span class="tlaGNC">           1260 :   void commitRaiseFirst(double value) {</span></span>
+<span id="L188"><span class="lineNum">     188</span> <span class="tlaGNC">           1260 :     saveReplayBase(first_);</span></span>
+<span id="L189"><span class="lineNum">     189</span> <span class="tlaGNC">           1260 :     if(value&gt;get(0)) {</span></span>
+<span id="L190"><span class="lineNum">     190</span> <span class="tlaGNC">            288 :       setFirst(value);</span></span>
+<span id="L191"><span class="lineNum">     191</span>                 :     }</span>
+<span id="L192"><span class="lineNum">     192</span> <span class="tlaGNC">           1260 :   }</span></span>
+<span id="L193"><span class="lineNum">     193</span>                 :   /// the stored values, from the oldest</span>
+<span id="L194"><span class="lineNum">     194</span> <span class="tlaGNC">            904 :   std::vector&lt;double&gt; values() const {</span></span>
+<span id="L195"><span class="lineNum">     195</span> <span class="tlaGNC">            904 :     std::vector&lt;double&gt; v(n_);</span></span>
+<span id="L196"><span class="lineNum">     196</span> <span class="tlaGNC">           2968 :     for(unsigned k=0; k&lt;n_; ++k) {</span></span>
+<span id="L197"><span class="lineNum">     197</span> <span class="tlaGNC">           2064 :       v[k]=get(k);</span></span>
+<span id="L198"><span class="lineNum">     198</span>                 :     }</span>
+<span id="L199"><span class="lineNum">     199</span> <span class="tlaGNC">            904 :     return v;</span></span>
+<span id="L200"><span class="lineNum">     200</span>                 :   }</span>
+<span id="L201"><span class="lineNum">     201</span>                 :   /// replace the content with the given values (at most the capacity), from the oldest</span>
+<span id="L202"><span class="lineNum">     202</span> <span class="tlaGNC">             80 :   bool setValues(const std::vector&lt;double&gt;&amp; v) {</span></span>
+<span id="L203"><span class="lineNum">     203</span> <span class="tlaGNC">             80 :     if(v.size()&gt;buf_.size()) {</span></span>
+<span id="L204"><span class="lineNum">     204</span>                 :       return false;</span>
+<span id="L205"><span class="lineNum">     205</span>                 :     }</span>
+<span id="L206"><span class="lineNum">     206</span>                 :     clear();</span>
+<span id="L207"><span class="lineNum">     207</span> <span class="tlaGNC">            280 :     for(const double x : v) {</span></span>
+<span id="L208"><span class="lineNum">     208</span> <span class="tlaGNC">            200 :       push(x);</span></span>
+<span id="L209"><span class="lineNum">     209</span>                 :     }</span>
+<span id="L210"><span class="lineNum">     210</span>                 :     return true;</span>
+<span id="L211"><span class="lineNum">     211</span>                 :   }</span>
+<span id="L212"><span class="lineNum">     212</span>                 : };</span>
+<span id="L213"><span class="lineNum">     213</span>                 : </span>
+<span id="L214"><span class="lineNum">     214</span>                 : /**</span>
+<span id="L215"><span class="lineNum">     215</span>                 : The Metainference algorithm shared by the METAINFERENCE bias and by the</span>
+<span id="L216"><span class="lineNum">     216</span>                 : ISDB collective variables that inherit from MetainferenceBase.</span>
+<span id="L217"><span class="lineNum">     217</span>                 : </span>
+<span id="L218"><span class="lineNum">     218</span>                 : This is not an Action: it is owned by an Action, which it uses for input</span>
+<span id="L219"><span class="lineNum">     219</span>                 : parsing, communication, log, restart and status files. The owner adds its</span>
+<span id="L220"><span class="lineNum">     220</span>                 : own value (the bias or the score) and calls setup() once the number of data</span>
+<span id="L221"><span class="lineNum">     221</span>                 : and the experimental values are known; setup() adds the components of</span>
+<span id="L222"><span class="lineNum">     222</span>                 : Metainference to the owner. At every step the owner fills data() with the</span>
+<span id="L223"><span class="lineNum">     223</span>                 : back-calculated values, calls calculate() and applies the derivatives of the</span>
+<span id="L224"><span class="lineNum">     224</span>                 : energy with respect to the data (getMetaDer()) and to the bias used for</span>
+<span id="L225"><span class="lineNum">     225</span>                 : reweighting (getBiasDer()).</span>
+<span id="L226"><span class="lineNum">     226</span>                 : */</span>
+<span id="L227"><span class="lineNum">     227</span>                 : class MetainferenceCore {</span>
+<span id="L228"><span class="lineNum">     228</span>                 : public:</span>
+<span id="L229"><span class="lineNum">     229</span>                 :   /// get a pointer to a component of the owner action, given its name</span>
+<span id="L230"><span class="lineNum">     230</span>                 :   typedef std::function&lt;Value*(const std::string&amp;)&gt; ComponentGetter;</span>
+<span id="L231"><span class="lineNum">     231</span>                 : private:</span>
+<span id="L232"><span class="lineNum">     232</span>                 :   Action&amp; action_;</span>
+<span id="L233"><span class="lineNum">     233</span>                 :   Communicator&amp; comm;</span>
+<span id="L234"><span class="lineNum">     234</span>                 :   Communicator&amp; multi_sim_comm;</span>
+<span id="L235"><span class="lineNum">     235</span>                 :   Log&amp; log;</span>
+<span id="L236"><span class="lineNum">     236</span>                 : </span>
+<span id="L237"><span class="lineNum">     237</span>                 :   // true if Metainference is active (always for the bias, DOSCORE for the CVs)</span>
+<span id="L238"><span class="lineNum">     238</span>                 :   bool active_;</span>
+<span id="L239"><span class="lineNum">     239</span>                 :   unsigned write_stride_;</span>
+<span id="L240"><span class="lineNum">     240</span>                 :   // number of experimental data</span>
+<span id="L241"><span class="lineNum">     241</span>                 :   unsigned narg;</span>
+<span id="L242"><span class="lineNum">     242</span>                 :   // experimental data</span>
+<span id="L243"><span class="lineNum">     243</span>                 :   std::vector&lt;double&gt; parameters;</span>
+<span id="L244"><span class="lineNum">     244</span>                 :   // metainference derivatives</span>
+<span id="L245"><span class="lineNum">     245</span>                 :   std::vector&lt;double&gt; metader_;</span>
+<span id="L246"><span class="lineNum">     246</span>                 :   // vector of back-calculated experimental data</span>
+<span id="L247"><span class="lineNum">     247</span>                 :   std::vector&lt;double&gt; calc_data_;</span>
+<span id="L248"><span class="lineNum">     248</span>                 : </span>
+<span id="L249"><span class="lineNum">     249</span>                 :   // noise type</span>
+<span id="L250"><span class="lineNum">     250</span>                 :   unsigned noise_type_;</span>
+<span id="L251"><span class="lineNum">     251</span>                 :   enum { GAUSS, MGAUSS, OUTLIERS, MOUTLIERS, GENERIC };</span>
+<span id="L252"><span class="lineNum">     252</span>                 :   unsigned gen_likelihood_;</span>
+<span id="L253"><span class="lineNum">     253</span>                 :   enum { LIKE_GAUSS, LIKE_LOGN };</span>
+<span id="L254"><span class="lineNum">     254</span>                 :   bool   doscale_;</span>
+<span id="L255"><span class="lineNum">     255</span>                 :   unsigned scale_prior_;</span>
+<span id="L256"><span class="lineNum">     256</span>                 :   enum { SC_GAUSS, SC_FLAT };</span>
+<span id="L257"><span class="lineNum">     257</span>                 :   double scale_;</span>
+<span id="L258"><span class="lineNum">     258</span>                 :   double scale_mu_;</span>
+<span id="L259"><span class="lineNum">     259</span>                 :   double scale_min_;</span>
+<span id="L260"><span class="lineNum">     260</span>                 :   double scale_max_;</span>
+<span id="L261"><span class="lineNum">     261</span>                 :   double Dscale_;</span>
+<span id="L262"><span class="lineNum">     262</span>                 :   // scale is data scaling factor</span>
+<span id="L263"><span class="lineNum">     263</span>                 :   // noise type</span>
+<span id="L264"><span class="lineNum">     264</span>                 :   unsigned offset_prior_;</span>
+<span id="L265"><span class="lineNum">     265</span>                 :   bool   dooffset_;</span>
+<span id="L266"><span class="lineNum">     266</span>                 :   double offset_;</span>
+<span id="L267"><span class="lineNum">     267</span>                 :   double offset_mu_;</span>
+<span id="L268"><span class="lineNum">     268</span>                 :   double offset_min_;</span>
+<span id="L269"><span class="lineNum">     269</span>                 :   double offset_max_;</span>
+<span id="L270"><span class="lineNum">     270</span>                 :   double Doffset_;</span>
+<span id="L271"><span class="lineNum">     271</span>                 :   // scale and offset regression</span>
+<span id="L272"><span class="lineNum">     272</span>                 :   bool doregres_zero_;</span>
+<span id="L273"><span class="lineNum">     273</span>                 :   int  nregres_zero_;</span>
+<span id="L274"><span class="lineNum">     274</span>                 :   // sigma is data uncertainty</span>
+<span id="L275"><span class="lineNum">     275</span>                 :   std::vector&lt;double&gt; sigma_;</span>
+<span id="L276"><span class="lineNum">     276</span>                 :   std::vector&lt;double&gt; sigma_min_;</span>
+<span id="L277"><span class="lineNum">     277</span>                 :   std::vector&lt;double&gt; sigma_max_;</span>
+<span id="L278"><span class="lineNum">     278</span>                 :   std::vector&lt;double&gt; Dsigma_;</span>
+<span id="L279"><span class="lineNum">     279</span>                 :   // sigma_mean is uncertainty in the mean estimate</span>
+<span id="L280"><span class="lineNum">     280</span>                 :   std::vector&lt;double&gt; sigma_mean2_;</span>
+<span id="L281"><span class="lineNum">     281</span>                 :   // this is the estimator of the mean value per replica for generic metainference</span>
+<span id="L282"><span class="lineNum">     282</span>                 :   std::vector&lt;double&gt; ftilde_;</span>
+<span id="L283"><span class="lineNum">     283</span>                 :   double Dftilde_;</span>
+<span id="L284"><span class="lineNum">     284</span>                 : </span>
+<span id="L285"><span class="lineNum">     285</span>                 :   // temperature in kbt</span>
+<span id="L286"><span class="lineNum">     286</span>                 :   double   kbt_;</span>
+<span id="L287"><span class="lineNum">     287</span>                 : </span>
+<span id="L288"><span class="lineNum">     288</span>                 :   // Monte Carlo stuff</span>
+<span id="L289"><span class="lineNum">     289</span>                 :   std::vector&lt;Random&gt; random;</span>
+<span id="L290"><span class="lineNum">     290</span>                 :   unsigned MCsteps_;</span>
+<span id="L291"><span class="lineNum">     291</span>                 :   long long unsigned MCaccept_;</span>
+<span id="L292"><span class="lineNum">     292</span>                 :   long long unsigned MCacceptScale_;</span>
+<span id="L293"><span class="lineNum">     293</span>                 :   long long unsigned MCacceptFT_;</span>
+<span id="L294"><span class="lineNum">     294</span>                 :   long long unsigned MCtrial_;</span>
+<span id="L295"><span class="lineNum">     295</span>                 :   unsigned MCchunksize_;</span>
+<span id="L296"><span class="lineNum">     296</span>                 : </span>
+<span id="L297"><span class="lineNum">     297</span>                 :   // output</span>
+<span id="L298"><span class="lineNum">     298</span>                 :   Value*   valueScale=nullptr;</span>
+<span id="L299"><span class="lineNum">     299</span>                 :   Value*   valueOffset=nullptr;</span>
+<span id="L300"><span class="lineNum">     300</span>                 :   Value*   valueAccept=nullptr;</span>
+<span id="L301"><span class="lineNum">     301</span>                 :   Value*   valueAcceptScale=nullptr;</span>
+<span id="L302"><span class="lineNum">     302</span>                 :   Value*   valueAcceptFT=nullptr;</span>
+<span id="L303"><span class="lineNum">     303</span>                 :   Value*   valueBiasDer_=nullptr;</span>
+<span id="L304"><span class="lineNum">     304</span>                 :   Value*   valueWeight_=nullptr;</span>
+<span id="L305"><span class="lineNum">     305</span>                 :   Value*   valueNeff_=nullptr;</span>
+<span id="L306"><span class="lineNum">     306</span>                 :   std::vector&lt;Value*&gt; valueSigma;</span>
+<span id="L307"><span class="lineNum">     307</span>                 :   std::vector&lt;Value*&gt; valueSigmaMean;</span>
+<span id="L308"><span class="lineNum">     308</span>                 :   std::vector&lt;Value*&gt; valueFtilde;</span>
+<span id="L309"><span class="lineNum">     309</span>                 : </span>
+<span id="L310"><span class="lineNum">     310</span>                 :   // restart</span>
+<span id="L311"><span class="lineNum">     311</span>                 :   std::string status_file_name_;</span>
+<span id="L312"><span class="lineNum">     312</span>                 :   OFile    sfile_;</span>
+<span id="L313"><span class="lineNum">     313</span>                 :   std::string fmt_;</span>
+<span id="L314"><span class="lineNum">     314</span>                 : </span>
+<span id="L315"><span class="lineNum">     315</span>                 :   // others</span>
+<span id="L316"><span class="lineNum">     316</span>                 :   bool     firstTime;</span>
+<span id="L317"><span class="lineNum">     317</span>                 :   std::vector&lt;bool&gt; firstTimeW;</span>
+<span id="L318"><span class="lineNum">     318</span>                 :   bool     master;</span>
+<span id="L319"><span class="lineNum">     319</span>                 :   bool     do_reweight_;</span>
+<span id="L320"><span class="lineNum">     320</span>                 :   unsigned do_optsigmamean_;</span>
+<span id="L321"><span class="lineNum">     321</span>                 :   unsigned nrep_;</span>
+<span id="L322"><span class="lineNum">     322</span>                 :   unsigned replica_;</span>
+<span id="L323"><span class="lineNum">     323</span>                 : </span>
+<span id="L324"><span class="lineNum">     324</span>                 :   // selector</span>
+<span id="L325"><span class="lineNum">     325</span>                 :   unsigned nsel_;</span>
+<span id="L326"><span class="lineNum">     326</span>                 :   std::string selector_;</span>
+<span id="L327"><span class="lineNum">     327</span>                 :   unsigned iselect;</span>
+<span id="L328"><span class="lineNum">     328</span>                 : </span>
+<span id="L329"><span class="lineNum">     329</span>                 :   // optimize sigma mean</span>
+<span id="L330"><span class="lineNum">     330</span>                 :   std::vector&lt; std::vector &lt;SigmaMeanHistory&gt; &gt; sigma_mean2_last_;</span>
+<span id="L331"><span class="lineNum">     331</span>                 :   unsigned optsigmamean_stride_;</span>
+<span id="L332"><span class="lineNum">     332</span>                 :   // optimize sigma max</span>
+<span id="L333"><span class="lineNum">     333</span>                 :   unsigned N_optimized_step_;</span>
+<span id="L334"><span class="lineNum">     334</span>                 :   unsigned optimized_step_;</span>
+<span id="L335"><span class="lineNum">     335</span>                 :   bool sigmamax_opt_done_;</span>
+<span id="L336"><span class="lineNum">     336</span>                 :   std::vector&lt;double&gt; sigma_max_est_;</span>
+<span id="L337"><span class="lineNum">     337</span>                 :   // GENERIC: sigma mean (the minimum of sigma) has exceeded SIGMA_MAX</span>
+<span id="L338"><span class="lineNum">     338</span>                 :   bool warned_sigma_max_=false;</span>
+<span id="L339"><span class="lineNum">     339</span>                 : </span>
+<span id="L340"><span class="lineNum">     340</span>                 :   // average weights</span>
+<span id="L341"><span class="lineNum">     341</span>                 :   double decay_w_;</span>
+<span id="L342"><span class="lineNum">     342</span>                 :   std::vector&lt; std::vector &lt;double&gt; &gt;  average_weights_;</span>
+<span id="L343"><span class="lineNum">     343</span>                 : </span>
+<span id="L344"><span class="lineNum">     344</span>                 :   /// The state that the Monte Carlo and the averages change at every evaluation.</span>
+<span id="L345"><span class="lineNum">     345</span>                 :   /// Every evaluation of a step starts from the state at the beginning of the step,</span>
+<span id="L346"><span class="lineNum">     346</span>                 :   /// and update() keeps the state of the last evaluation before it: evaluations that</span>
+<span id="L347"><span class="lineNum">     347</span>                 :   /// are not followed by update() (replica-exchange trials, numerical derivatives,</span>
+<span id="L348"><span class="lineNum">     348</span>                 :   /// the further force calculations of a step with shells) change nothing.</span>
+<span id="L349"><span class="lineNum">     349</span>                 :   /// The sigma mean histories, which can be long, are not in it: the evaluation</span>
+<span id="L350"><span class="lineNum">     350</span>                 :   /// computes their maxima as if the new value were added, and update() adds it.</span>
+<span id="L351"><span class="lineNum">     351</span>                 :   struct State {</span>
+<span id="L352"><span class="lineNum">     352</span>                 :     double scale=0.;</span>
+<span id="L353"><span class="lineNum">     353</span>                 :     double offset=0.;</span>
+<span id="L354"><span class="lineNum">     354</span>                 :     std::vector&lt;double&gt; sigma;</span>
+<span id="L355"><span class="lineNum">     355</span>                 :     std::vector&lt;double&gt; sigma_min;</span>
+<span id="L356"><span class="lineNum">     356</span>                 :     std::vector&lt;double&gt; sigma_max;</span>
+<span id="L357"><span class="lineNum">     357</span>                 :     std::vector&lt;double&gt; Dsigma;</span>
+<span id="L358"><span class="lineNum">     358</span>                 :     std::vector&lt;double&gt; ftilde;</span>
+<span id="L359"><span class="lineNum">     359</span>                 :     std::vector&lt;double&gt; sigma_max_est;</span>
+<span id="L360"><span class="lineNum">     360</span>                 :     std::vector&lt;Random&gt; random;</span>
+<span id="L361"><span class="lineNum">     361</span>                 :     long long unsigned MCaccept=0;</span>
+<span id="L362"><span class="lineNum">     362</span>                 :     long long unsigned MCacceptScale=0;</span>
+<span id="L363"><span class="lineNum">     363</span>                 :     long long unsigned MCacceptFT=0;</span>
+<span id="L364"><span class="lineNum">     364</span>                 :     long long unsigned MCtrial=0;</span>
+<span id="L365"><span class="lineNum">     365</span>                 :     unsigned optimized_step=0;</span>
+<span id="L366"><span class="lineNum">     366</span>                 :     bool sigmamax_opt_done=false;</span>
+<span id="L367"><span class="lineNum">     367</span>                 :     bool firstTime=true;</span>
+<span id="L368"><span class="lineNum">     368</span>                 :     std::vector&lt;bool&gt; firstTimeW;</span>
+<span id="L369"><span class="lineNum">     369</span>                 :     std::vector&lt; std::vector&lt;double&gt; &gt; average_weights;</span>
+<span id="L370"><span class="lineNum">     370</span>                 :   };</span>
+<span id="L371"><span class="lineNum">     371</span>                 :   void saveState(State&amp; s) const;</span>
+<span id="L372"><span class="lineNum">     372</span>                 :   void loadState(const State&amp; s);</span>
+<span id="L373"><span class="lineNum">     373</span>                 :   /// the state at the beginning of step baseStep_</span>
+<span id="L374"><span class="lineNum">     374</span>                 :   State base_;</span>
+<span id="L375"><span class="lineNum">     375</span>                 :   long long int baseStep_=-1;</span>
+<span id="L376"><span class="lineNum">     376</span>                 :   /// the state kept by update(), when an evaluation of the same step followed it</span>
+<span id="L377"><span class="lineNum">     377</span>                 :   State committed_;</span>
+<span id="L378"><span class="lineNum">     378</span>                 :   bool committedSaved_=false;</span>
+<span id="L379"><span class="lineNum">     379</span>                 :   /// what the members of the state hold: the state kept by the last update(),</span>
+<span id="L380"><span class="lineNum">     380</span>                 :   /// base_, or the result of an evaluation that update() has not kept yet</span>
+<span id="L381"><span class="lineNum">     381</span>                 :   enum class Working { committed, base, evaluated } working_=Working::committed;</span>
+<span id="L382"><span class="lineNum">     382</span>                 :   /// prepare the state for an evaluation of the current step</span>
+<span id="L383"><span class="lineNum">     383</span>                 :   void beginEvaluation();</span>
+<span id="L384"><span class="lineNum">     384</span>                 :   /// make the members hold the state kept by the last update()</span>
+<span id="L385"><span class="lineNum">     385</span>                 :   void restoreCommitted();</span>
+<span id="L386"><span class="lineNum">     386</span>                 :   /// the values to add to the sigma mean histories at update()</span>
+<span id="L387"><span class="lineNum">     387</span>                 :   std::vector&lt;double&gt; pendingSigmaMean2_;</span>
+<span id="L388"><span class="lineNum">     388</span>                 :   unsigned pendingSelector_=0;</span>
+<span id="L389"><span class="lineNum">     389</span>                 :   bool historyPending_=false;</span>
+<span id="L390"><span class="lineNum">     390</span>                 : </span>
+<span id="L391"><span class="lineNum">     391</span>                 :   // derivative of the energy with respect to the bias used for reweighting</span>
+<span id="L392"><span class="lineNum">     392</span>                 :   double biasDer_;</span>
+<span id="L393"><span class="lineNum">     393</span>                 :   // value of the bias used for reweighting at this step</span>
+<span id="L394"><span class="lineNum">     394</span>                 :   double reweight_bias_;</span>
+<span id="L395"><span class="lineNum">     395</span>                 :   // the sigmas moved by the last MC move (MC_CHUNKSIZE)</span>
+<span id="L396"><span class="lineNum">     396</span>                 :   std::vector&lt;unsigned&gt; moved_;</span>
+<span id="L397"><span class="lineNum">     397</span>                 :   // the energy of the MC has been updated with differences</span>
+<span id="L398"><span class="lineNum">     398</span>                 :   bool energy_from_differences_=false;</span>
+<span id="L399"><span class="lineNum">     399</span>                 : </span>
+<span id="L400"><span class="lineNum">     400</span>                 :   double getEnergyMIGEN(const std::vector&lt;double&gt; &amp;mean, const std::vector&lt;double&gt; &amp;ftilde, const std::vector&lt;double&gt; &amp;sigma,</span>
+<span id="L401"><span class="lineNum">     401</span>                 :                         const double scale, const double offset);</span>
+<span id="L402"><span class="lineNum">     402</span>                 :   double getEnergySP(const std::vector&lt;double&gt; &amp;mean, const std::vector&lt;double&gt; &amp;sigma,</span>
+<span id="L403"><span class="lineNum">     403</span>                 :                      const double scale, const double offset);</span>
+<span id="L404"><span class="lineNum">     404</span>                 :   double getEnergySPE(const std::vector&lt;double&gt; &amp;mean, const std::vector&lt;double&gt; &amp;sigma,</span>
+<span id="L405"><span class="lineNum">     405</span>                 :                       const double scale, const double offset);</span>
+<span id="L406"><span class="lineNum">     406</span>                 :   double getEnergyGJ(const std::vector&lt;double&gt; &amp;mean, const std::vector&lt;double&gt; &amp;sigma,</span>
+<span id="L407"><span class="lineNum">     407</span>                 :                      const double scale, const double offset);</span>
+<span id="L408"><span class="lineNum">     408</span>                 :   double getEnergyGJE(const std::vector&lt;double&gt; &amp;mean, const std::vector&lt;double&gt; &amp;sigma,</span>
+<span id="L409"><span class="lineNum">     409</span>                 :                       const double scale, const double offset);</span>
+<span id="L410"><span class="lineNum">     410</span>                 :   double getEnergyTerm(const unsigned i, const double mean_i, const double sigma_i) const;</span>
+<span id="L411"><span class="lineNum">     411</span>                 :   void getEnergyForceSP(const std::vector&lt;double&gt; &amp;mean, const std::vector&lt;double&gt; &amp;dmean_x, const std::vector&lt;double&gt; &amp;dmean_b);</span>
+<span id="L412"><span class="lineNum">     412</span>                 :   void getEnergyForceSPE(const std::vector&lt;double&gt; &amp;mean, const std::vector&lt;double&gt; &amp;dmean_x, const std::vector&lt;double&gt; &amp;dmean_b);</span>
+<span id="L413"><span class="lineNum">     413</span>                 :   void getEnergyForceGJ(const std::vector&lt;double&gt; &amp;mean, const std::vector&lt;double&gt; &amp;dmean_x, const std::vector&lt;double&gt; &amp;dmean_b);</span>
+<span id="L414"><span class="lineNum">     414</span>                 :   void getEnergyForceGJE(const std::vector&lt;double&gt; &amp;mean, const std::vector&lt;double&gt; &amp;dmean_x, const std::vector&lt;double&gt; &amp;dmean_b);</span>
+<span id="L415"><span class="lineNum">     415</span>                 :   void getEnergyForceMIGEN(const std::vector&lt;double&gt; &amp;mean, const std::vector&lt;double&gt; &amp;dmean_x, const std::vector&lt;double&gt; &amp;dmean_b);</span>
+<span id="L416"><span class="lineNum">     416</span>                 :   void get_weights(double &amp;weight, double &amp;norm, double &amp;neff);</span>
+<span id="L417"><span class="lineNum">     417</span>                 :   void replica_averaging(const double weight, const double norm, std::vector&lt;double&gt; &amp;mean, std::vector&lt;double&gt; &amp;dmean_b);</span>
+<span id="L418"><span class="lineNum">     418</span>                 :   void get_sigma_mean(const double weight, const double norm, const double neff, const std::vector&lt;double&gt; &amp;mean);</span>
+<span id="L419"><span class="lineNum">     419</span>                 :   void do_regression_zero(const std::vector&lt;double&gt; &amp;mean);</span>
+<span id="L420"><span class="lineNum">     420</span>                 :   void moveTilde(const std::vector&lt;double&gt; &amp;mean_, double &amp;old_energy);</span>
+<span id="L421"><span class="lineNum">     421</span>                 :   void moveScaleOffset(const std::vector&lt;double&gt; &amp;mean_, double &amp;old_energy);</span>
+<span id="L422"><span class="lineNum">     422</span>                 :   void moveSigmas(const std::vector&lt;double&gt; &amp;mean_, double &amp;old_energy, const unsigned i, const std::vector&lt;unsigned&gt; &amp;indices, bool &amp;breaknow);</span>
+<span id="L423"><span class="lineNum">     423</span>                 :   double doMonteCarlo(const std::vector&lt;double&gt; &amp;mean);</span>
+<span id="L424"><span class="lineNum">     424</span>                 : </span>
+<span id="L425"><span class="lineNum">     425</span>                 : public:</span>
+<span id="L426"><span class="lineNum">     426</span>                 :   /// register the keywords and the components shared by all the Metainference actions</span>
+<span id="L427"><span class="lineNum">     427</span>                 :   static void registerKeywords( Keywords&amp; keys );</span>
+<span id="L428"><span class="lineNum">     428</span>                 :   /// read the input of the owner action; active is false for a CV without DOSCORE</span>
+<span id="L429"><span class="lineNum">     429</span>                 :   MetainferenceCore(Action&amp; action, bool active);</span>
+<span id="L430"><span class="lineNum">     430</span>                 :   ~MetainferenceCore();</span>
+<span id="L431"><span class="lineNum">     431</span>                 :   MetainferenceCore(const MetainferenceCore&amp;) = delete;</span>
+<span id="L432"><span class="lineNum">     432</span>                 :   MetainferenceCore&amp; operator=(const MetainferenceCore&amp;) = delete;</span>
+<span id="L433"><span class="lineNum">     433</span>                 :   /// set the experimental values, read the status file at restart and add the components to the owner</span>
+<span id="L434"><span class="lineNum">     434</span>                 :   void setup(const std::vector&lt;double&gt;&amp; params, ActionWithValue&amp; av, const ComponentGetter&amp; getComponent);</span>
+<span id="L435"><span class="lineNum">     435</span>                 :   /// the back-calculated data, to be set before calculate()</span>
+<span id="L436"><span class="lineNum">     436</span>                 :   std::vector&lt;double&gt;&amp; data() {</span>
+<span id="L437"><span class="lineNum">     437</span>                 :     return calc_data_;</span>
+<span id="L438"><span class="lineNum">     438</span>                 :   }</span>
+<span id="L439"><span class="lineNum">     439</span>                 :   /// run Metainference with the current data and return the energy summed over the replicas</span>
+<span id="L440"><span class="lineNum">     440</span>                 :   /// isel is the selector index, reweight_bias the value of the bias used with REWEIGHT</span>
+<span id="L441"><span class="lineNum">     441</span>                 :   double calculate(unsigned isel, double reweight_bias);</span>
+<span id="L442"><span class="lineNum">     442</span>                 :   /// derivative of the energy with respect to the back-calculated datum i</span>
+<span id="L443"><span class="lineNum">     443</span>                 :   double getMetaDer(const unsigned i) const {</span>
+<span id="L444"><span class="lineNum">     444</span> <span class="tlaGNC">         704821 :     return metader_[i];</span></span>
+<span id="L445"><span class="lineNum">     445</span>                 :   }</span>
+<span id="L446"><span class="lineNum">     446</span>                 :   /// derivative of the energy with respect to the bias used with REWEIGHT</span>
+<span id="L447"><span class="lineNum">     447</span>                 :   double getBiasDer() const {</span>
+<span id="L448"><span class="lineNum">     448</span> <span class="tlaGNC">           4092 :     return biasDer_;</span></span>
+<span id="L449"><span class="lineNum">     449</span>                 :   }</span>
+<span id="L450"><span class="lineNum">     450</span>                 :   /// the selector index (0 without SELECTOR)</span>
+<span id="L451"><span class="lineNum">     451</span>                 :   unsigned getSelector() const;</span>
+<span id="L452"><span class="lineNum">     452</span>                 :   bool doReweight() const {</span>
+<span id="L453"><span class="lineNum">     453</span> <span class="tlaGNC">          19870 :     return do_reweight_;</span></span>
+<span id="L454"><span class="lineNum">     454</span>                 :   }</span>
+<span id="L455"><span class="lineNum">     455</span>                 :   bool isActive() const {</span>
+<span id="L456"><span class="lineNum">     456</span>                 :     return active_;</span>
+<span id="L457"><span class="lineNum">     457</span>                 :   }</span>
+<span id="L458"><span class="lineNum">     458</span>                 :   unsigned getWriteStride() const {</span>
+<span id="L459"><span class="lineNum">     459</span>                 :     return write_stride_;</span>
+<span id="L460"><span class="lineNum">     460</span>                 :   }</span>
+<span id="L461"><span class="lineNum">     461</span>                 :   unsigned getNarg() const {</span>
+<span id="L462"><span class="lineNum">     462</span>                 :     return narg;</span>
+<span id="L463"><span class="lineNum">     463</span>                 :   }</span>
+<span id="L464"><span class="lineNum">     464</span>                 :   /// keep the state of the last evaluation and write the status file if this is a step at which it should be written</span>
+<span id="L465"><span class="lineNum">     465</span>                 :   void update();</span>
+<span id="L466"><span class="lineNum">     466</span>                 :   void writeStatus();</span>
+<span id="L467"><span class="lineNum">     467</span>                 :   /// store the state of the Monte Carlo and of the averages in the checkpoint (nothing if not active)</span>
+<span id="L468"><span class="lineNum">     468</span>                 :   void writeCheckpoint(CheckpointWriter&amp; w);</span>
+<span id="L469"><span class="lineNum">     469</span>                 :   /// restore the state stored by writeCheckpoint()</span>
+<span id="L470"><span class="lineNum">     470</span>                 :   void readCheckpoint(CheckpointReader&amp; r);</span>
+<span id="L471"><span class="lineNum">     471</span>                 : };</span>
+<span id="L472"><span class="lineNum">     472</span>                 : </span>
+<span id="L473"><span class="lineNum">     473</span>                 : }</span>
+<span id="L474"><span class="lineNum">     474</span>                 : }</span>
+<span id="L475"><span class="lineNum">     475</span>                 : </span>
+<span id="L476"><span class="lineNum">     476</span>                 : #endif</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

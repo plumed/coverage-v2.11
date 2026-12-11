@@ -1,0 +1,179 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - colvar/CoordinationBase.h</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory colvar">colvar</a> - CoordinationBase.h<span style="font-size: 80%;"> (source / <a href="CoordinationBase.h.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">5</td>
+            <td class="headerCovTableEntry"><a href="#L78" title="goto first Hit line">5</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">1</td>
+            <td class="headerCovTableEntry">1</td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2013-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #ifndef __PLUMED_colvar_CoordinationBase_h</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #define __PLUMED_colvar_CoordinationBase_h</span>
+<span id="L24"><span class="lineNum">      24</span>                 : #include &quot;Colvar.h&quot;</span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &lt;memory&gt;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : #include &lt;vector&gt;</span>
+<span id="L27"><span class="lineNum">      27</span>                 : #include &quot;tools/Tensor.h&quot;</span>
+<span id="L28"><span class="lineNum">      28</span>                 : </span>
+<span id="L29"><span class="lineNum">      29</span>                 : namespace PLMD {</span>
+<span id="L30"><span class="lineNum">      30</span>                 : </span>
+<span id="L31"><span class="lineNum">      31</span>                 : class NeighborList;</span>
+<span id="L32"><span class="lineNum">      32</span>                 : </span>
+<span id="L33"><span class="lineNum">      33</span>                 : namespace colvar {</span>
+<span id="L34"><span class="lineNum">      34</span>                 : </span>
+<span id="L35"><span class="lineNum">      35</span>                 : class CoordinationBase : public Colvar {</span>
+<span id="L36"><span class="lineNum">      36</span>                 :   bool pbc;</span>
+<span id="L37"><span class="lineNum">      37</span>                 :   bool serial;</span>
+<span id="L38"><span class="lineNum">      38</span>                 : /// The neighbor list, only with NLIST, NLISTCELLS or PAIR (otherwise the pairs come from the groups)</span>
+<span id="L39"><span class="lineNum">      39</span>                 :   std::unique_ptr&lt;NeighborList&gt; nl;</span>
+<span id="L40"><span class="lineNum">      40</span>                 :   bool invalidateList;</span>
+<span id="L41"><span class="lineNum">      41</span>                 :   bool firsttime;</span>
+<span id="L42"><span class="lineNum">      42</span>                 : /// Without NL_STRIDE the list is rebuilt when an atom moved more than half the skin, NL_CUTOFF minus the cutoff of the interactions:</span>
+<span id="L43"><span class="lineNum">      43</span>                 : /// the skin is set at the first step, when the cutoff of the derived class (pairCutoff2) is known</span>
+<span id="L44"><span class="lineNum">      44</span>                 :   bool useSkin=false;</span>
+<span id="L45"><span class="lineNum">      45</span>                 :   bool skinSet=false;</span>
+<span id="L46"><span class="lineNum">      46</span>                 : /// Without a neighbor list: the pairs are the rows times the columns</span>
+<span id="L47"><span class="lineNum">      47</span>                 : /// (all the pairs i&lt;j in GROUPA when GROUPB is empty).</span>
+<span id="L48"><span class="lineNum">      48</span>                 : /// The rows are the larger group, split in blocks of rowsPerBlock rows.</span>
+<span id="L49"><span class="lineNum">      49</span>                 :   unsigned nrows=0;</span>
+<span id="L50"><span class="lineNum">      50</span>                 :   unsigned ncols=0;</span>
+<span id="L51"><span class="lineNum">      51</span>                 : /// Index in the list of atoms of the first row and of the first column</span>
+<span id="L52"><span class="lineNum">      52</span>                 :   unsigned rowBase=0;</span>
+<span id="L53"><span class="lineNum">      53</span>                 :   unsigned colBase=0;</span>
+<span id="L54"><span class="lineNum">      54</span>                 : /// The atom of the row is the first of the pair (the one in GROUPA)</span>
+<span id="L55"><span class="lineNum">      55</span>                 :   bool rowFirst=true;</span>
+<span id="L56"><span class="lineNum">      56</span>                 : /// The pairs are i&lt;j in a single group</span>
+<span id="L57"><span class="lineNum">      57</span>                 :   bool singleGroup=false;</span>
+<span id="L58"><span class="lineNum">      58</span>                 :   unsigned rowsPerBlock=1;</span>
+<span id="L59"><span class="lineNum">      59</span>                 : /// A pair can be made of the same atom twice (the groups share some atoms)</span>
+<span id="L60"><span class="lineNum">      60</span>                 :   bool samePairsPossible=false;</span>
+<span id="L61"><span class="lineNum">      61</span>                 : /// Contributions of each block to the derivatives of the columns, and the value and the virial of each block</span>
+<span id="L62"><span class="lineNum">      62</span>                 :   std::vector&lt;Vector&gt; blockColumns;</span>
+<span id="L63"><span class="lineNum">      63</span>                 :   std::vector&lt;double&gt; blockValue;</span>
+<span id="L64"><span class="lineNum">      64</span>                 :   std::vector&lt;Tensor&gt; blockVirial;</span>
+<span id="L65"><span class="lineNum">      65</span>                 : /// Buffers of the threads for the neighbor list</span>
+<span id="L66"><span class="lineNum">      66</span>                 :   std::vector&lt;std::vector&lt;Vector&gt;&gt; threadDeriv;</span>
+<span id="L67"><span class="lineNum">      67</span>                 :   std::vector&lt;double&gt; threadValue;</span>
+<span id="L68"><span class="lineNum">      68</span>                 :   std::vector&lt;Tensor&gt; threadVirial;</span>
+<span id="L69"><span class="lineNum">      69</span>                 :   std::vector&lt;char&gt; threadUsed;</span>
+<span id="L70"><span class="lineNum">      70</span>                 : /// Derivatives summed over the MPI processes</span>
+<span id="L71"><span class="lineNum">      71</span>                 :   std::vector&lt;Vector&gt; mpiDeriv;</span>
+<span id="L72"><span class="lineNum">      72</span>                 : </span>
+<span id="L73"><span class="lineNum">      73</span>                 :   template&lt;bool usePbc&gt;</span>
+<span id="L74"><span class="lineNum">      74</span>                 :   void calculateBlocks();</span>
+<span id="L75"><span class="lineNum">      75</span>                 :   template&lt;bool usePbc&gt;</span>
+<span id="L76"><span class="lineNum">      76</span>                 :   void calculateList();</span>
+<span id="L77"><span class="lineNum">      77</span>                 : /// Add d to the derivatives of atom i: to the value, or to mpiDeriv when the processes have to sum them</span>
+<span id="L78"><span class="lineNum">      78</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">      538820 :   void addAtomDerivatives(bool toBuffer,unsigned i,const Vector&amp; d) {</span></span>
+<span id="L79"><span class="lineNum">      79</span> <span class="tlaGNC">         538820 :     if(toBuffer) {</span></span>
+<span id="L80"><span class="lineNum">      80</span> <span class="tlaGNC">          84578 :       mpiDeriv[i]+=d;</span></span>
+<span id="L81"><span class="lineNum">      81</span>                 :     } else {</span>
+<span id="L82"><span class="lineNum">      82</span> <span class="tlaGNC">         454242 :       setAtomsDerivatives(i,d);</span></span>
+<span id="L83"><span class="lineNum">      83</span>                 :     }</span>
+<span id="L84"><span class="lineNum">      84</span> <span class="tlaGNC">         538820 :   }</span></span>
+<span id="L85"><span class="lineNum">      85</span>                 : /// Sum the derivatives of mpiDeriv over the processes and add them to the value</span>
+<span id="L86"><span class="lineNum">      86</span>                 :   void sumAndSetDerivatives();</span>
+<span id="L87"><span class="lineNum">      87</span>                 : </span>
+<span id="L88"><span class="lineNum">      88</span>                 : public:</span>
+<span id="L89"><span class="lineNum">      89</span>                 :   explicit CoordinationBase(const ActionOptions&amp;);</span>
+<span id="L90"><span class="lineNum">      90</span>                 :   ~CoordinationBase();</span>
+<span id="L91"><span class="lineNum">      91</span>                 : // active methods:</span>
+<span id="L92"><span class="lineNum">      92</span>                 :   void calculate() override;</span>
+<span id="L93"><span class="lineNum">      93</span>                 :   void prepare() override;</span>
+<span id="L94"><span class="lineNum">      94</span>                 :   virtual double pairing(double distance,double&amp;dfunc,unsigned i,unsigned j)const=0;</span>
+<span id="L95"><span class="lineNum">      95</span>                 : /// Square of the distance beyond which pairing() is exactly zero, with zero derivative:</span>
+<span id="L96"><span class="lineNum">      96</span>                 : /// the pairs farther than this are skipped. By default all the pairs are computed.</span>
+<span id="L97"><span class="lineNum">      97</span>                 :   virtual double pairCutoff2() const;</span>
+<span id="L98"><span class="lineNum">      98</span>                 :   static void registerKeywords( Keywords&amp; keys );</span>
+<span id="L99"><span class="lineNum">      99</span>                 : };</span>
+<span id="L100"><span class="lineNum">     100</span>                 : </span>
+<span id="L101"><span class="lineNum">     101</span>                 : }</span>
+<span id="L102"><span class="lineNum">     102</span>                 : }</span>
+<span id="L103"><span class="lineNum">     103</span>                 : #endif</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

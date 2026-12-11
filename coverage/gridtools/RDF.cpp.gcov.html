@@ -1,0 +1,354 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - gridtools/RDF.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory gridtools">gridtools</a> - RDF.cpp<span style="font-size: 80%;"> (source / <a href="RDF.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">92.1&nbsp;%</td>
+            <td class="headerCovTableEntry">126</td>
+            <td class="headerCovTableEntry"><a href="#L78" title="goto first Hit line">116</a></td>
+            <td class="headerCovTableEntry"><a href="#L87" title="goto first Missed line">10</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryMed">75.0&nbsp;%</td>
+            <td class="headerCovTableEntry">4</td>
+            <td class="headerCovTableEntry">3</td>
+            <td class="headerCovTableEntry">1</td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2012-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #include &quot;RDF.h&quot;</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #include &quot;core/PlumedMain.h&quot;</span>
+<span id="L24"><span class="lineNum">      24</span>                 : #include &quot;core/ActionSet.h&quot;</span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &quot;core/ActionWithArguments.h&quot;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : #include &quot;core/ActionRegister.h&quot;</span>
+<span id="L27"><span class="lineNum">      27</span>                 : </span>
+<span id="L28"><span class="lineNum">      28</span>                 : //+PLUMEDOC ANALYSIS RDF</span>
+<span id="L29"><span class="lineNum">      29</span>                 : /*</span>
+<span id="L30"><span class="lineNum">      30</span>                 : Calculate the radial distribution function</span>
+<span id="L31"><span class="lineNum">      31</span>                 : </span>
+<span id="L32"><span class="lineNum">      32</span>                 : This shortcut can be used to evaluate the [radial distribution function](https://en.wikipedia.org/wiki/Radial_distribution_function) for</span>
+<span id="L33"><span class="lineNum">      33</span>                 : a collection of atoms.  The following example illustrates how it can be used to compute the average radial distribution from a</span>
+<span id="L34"><span class="lineNum">      34</span>                 : trajectory:</span>
+<span id="L35"><span class="lineNum">      35</span>                 : </span>
+<span id="L36"><span class="lineNum">      36</span>                 : ```plumed</span>
+<span id="L37"><span class="lineNum">      37</span>                 : rdf: RDF GROUP=1-108 MAXR=2.5 GRID_BIN=25 KERNEL=DISCRETE STRIDE=1 CLEAR=0</span>
+<span id="L38"><span class="lineNum">      38</span>                 : DUMPGRID ARG=rdf FILE=rdf.dat</span>
+<span id="L39"><span class="lineNum">      39</span>                 : ```</span>
+<span id="L40"><span class="lineNum">      40</span>                 : </span>
+<span id="L41"><span class="lineNum">      41</span>                 : If you expand the shortcut in this input you can see how the radial distribution function is computed using [KDE](KDE.md) actions and that the</span>
+<span id="L42"><span class="lineNum">      42</span>                 : average is obtained by using [ACCUMULATE](ACCUMULATE.md) actions.  By using expanded versions of this shortcut you can thus calculate and print</span>
+<span id="L43"><span class="lineNum">      43</span>                 : the instantaneous value of the radial distribution function.  Alternatively, if you use the CLEAR option in the [ACCUMULATE](ACCUMULATE.md) commands</span>
+<span id="L44"><span class="lineNum">      44</span>                 : you can calculate radial distribution functions from various parts of the trajectory.</span>
+<span id="L45"><span class="lineNum">      45</span>                 : </span>
+<span id="L46"><span class="lineNum">      46</span>                 : The following example shows how you can use this function to calculate the radial distribution for the atoms in GROUPB around the atoms in GROUPA.</span>
+<span id="L47"><span class="lineNum">      47</span>                 : Notice that the DISCRETE keyword has been removed here so we are using [kernel density estimation](https://en.wikipedia.org/wiki/Kernel_density_estimation)</span>
+<span id="L48"><span class="lineNum">      48</span>                 : to compute the radial distribution function.</span>
+<span id="L49"><span class="lineNum">      49</span>                 : </span>
+<span id="L50"><span class="lineNum">      50</span>                 : ```plumed</span>
+<span id="L51"><span class="lineNum">      51</span>                 : rdf: RDF GROUPA=1-108 GROUPB=109-300 MAXR=2.5 GRID_BIN=25 BANDWIDTH=0.01 DENSITY=1 STRIDE=1 CLEAR=0</span>
+<span id="L52"><span class="lineNum">      52</span>                 : DUMPGRID ARG=rdf FILE=rdf.dat</span>
+<span id="L53"><span class="lineNum">      53</span>                 : ```</span>
+<span id="L54"><span class="lineNum">      54</span>                 : </span>
+<span id="L55"><span class="lineNum">      55</span>                 : We have also used the `DENSITY` keyword to set the background density that is used when normalizing the radial distribution function explicity to 1 atom$/nm^{3}$.</span>
+<span id="L56"><span class="lineNum">      56</span>                 : When this keyword is not used, this density is calculated by dividing the number of atoms by the volume of the box as you can see if you expand the shortcut in the</span>
+<span id="L57"><span class="lineNum">      57</span>                 : first input above.</span>
+<span id="L58"><span class="lineNum">      58</span>                 : </span>
+<span id="L59"><span class="lineNum">      59</span>                 : Notice that you can also use the `NO_AVERAGE` keyword as shown below to calculate an independent RDF around each of the atoms:</span>
+<span id="L60"><span class="lineNum">      60</span>                 : </span>
+<span id="L61"><span class="lineNum">      61</span>                 : ```plumed</span>
+<span id="L62"><span class="lineNum">      62</span>                 : rdf: RDF GROUPA=1-3 GROUPB=4-108 MAXR=2.5 GRID_BIN=25 BANDWIDTH=0.01 DENSITY=1 STRIDE=1 NO_AVERAGE CLEAR=0</span>
+<span id="L63"><span class="lineNum">      63</span>                 : DUMPGRID ARG=rdf FILE=rdf.dat</span>
+<span id="L64"><span class="lineNum">      64</span>                 : ```</span>
+<span id="L65"><span class="lineNum">      65</span>                 : </span>
+<span id="L66"><span class="lineNum">      66</span>                 : This command will output a function on a $25 \times 3$ grid.  The first coordinate is the distance between atoms.  The second coordinate is then then an index that tells</span>
+<span id="L67"><span class="lineNum">      67</span>                 : you, which central atom.  In other words, the input above will output three radial distribution functions.  The first of these is the radial distribution function around atom 1,</span>
+<span id="L68"><span class="lineNum">      68</span>                 : the second is the radial distribution function around atom 2 and the last is the radial distribution function around atom 3.</span>
+<span id="L69"><span class="lineNum">      69</span>                 : </span>
+<span id="L70"><span class="lineNum">      70</span>                 : */</span>
+<span id="L71"><span class="lineNum">      71</span>                 : //+ENDPLUMEDOC</span>
+<span id="L72"><span class="lineNum">      72</span>                 : </span>
+<span id="L73"><span class="lineNum">      73</span>                 : namespace PLMD {</span>
+<span id="L74"><span class="lineNum">      74</span>                 : namespace gridtools {</span>
+<span id="L75"><span class="lineNum">      75</span>                 : </span>
+<span id="L76"><span class="lineNum">      76</span>                 : PLUMED_REGISTER_ACTION(RDF,&quot;RDF&quot;)</span>
+<span id="L77"><span class="lineNum">      77</span>                 : </span>
+<span id="L78"><span class="lineNum">      78</span> <a href="#L100" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          13 : void RDF::getDistanceMatrixShape( const std::string&amp; lab, ActionShortcut* action, std::vector&lt;std::string&gt;&amp; shape_str ) {</span></span>
+<span id="L79"><span class="lineNum">      79</span> <span class="tlaGNC">             13 :   std::vector&lt;Value*&gt; args;</span></span>
+<span id="L80"><span class="lineNum">      80</span> <span class="tlaGNC">             13 :   std::vector&lt;std::string&gt; arglabs(1);</span></span>
+<span id="L81"><span class="lineNum">      81</span>                 :   arglabs[0] = lab;</span>
+<span id="L82"><span class="lineNum">      82</span> <span class="tlaGNC">             13 :   ActionWithArguments::interpretArgumentList( arglabs, action-&gt;plumed.getActionSet(), action, args );</span></span>
+<span id="L83"><span class="lineNum">      83</span> <span class="tlaGNC">             13 :   Tools::convert( args[0]-&gt;getShape()[0], shape_str[0] );</span></span>
+<span id="L84"><span class="lineNum">      84</span> <span class="tlaGNC">             13 :   Tools::convert( args[0]-&gt;getShape()[1], shape_str[1] );</span></span>
+<span id="L85"><span class="lineNum">      85</span> <span class="tlaGNC">             26 : }</span></span>
+<span id="L86"><span class="lineNum">      86</span>                 : </span>
+<span id="L87"><span class="lineNum">      87</span> <a href="#L259" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 : void RDF::createX2ReferenceObject( const std::string&amp; lab, const std::string&amp; grid_setup, const bool&amp; calc_dens, const bool&amp; no_average, ActionShortcut* action ) {</span></span>
+<span id="L88"><span class="lineNum">      88</span>                 :   // Create grid with normalizing function</span>
+<span id="L89"><span class="lineNum">      89</span> <span class="tlaUNC">              0 :   if( no_average ) {</span></span>
+<span id="L90"><span class="lineNum">      90</span> <span class="tlaUNC">              0 :     action-&gt;readInputLine( lab  + &quot;_x2: REFERENCE_GRID PERIODIC=NO,NO FUNC=x*x+0*y &quot; + grid_setup );</span></span>
+<span id="L91"><span class="lineNum">      91</span>                 :   } else {</span>
+<span id="L92"><span class="lineNum">      92</span> <span class="tlaUNC">              0 :     action-&gt;readInputLine( lab  + &quot;_x2: REFERENCE_GRID PERIODIC=NO FUNC=x*x &quot; + grid_setup );</span></span>
+<span id="L93"><span class="lineNum">      93</span>                 :   }</span>
+<span id="L94"><span class="lineNum">      94</span>                 :   // Compute density if required</span>
+<span id="L95"><span class="lineNum">      95</span> <span class="tlaUNC">              0 :   if( calc_dens ) {</span></span>
+<span id="L96"><span class="lineNum">      96</span> <span class="tlaUNC">              0 :     action-&gt;readInputLine( lab + &quot;_vol: VOLUME&quot; );</span></span>
+<span id="L97"><span class="lineNum">      97</span>                 :   }</span>
+<span id="L98"><span class="lineNum">      98</span> <span class="tlaUNC">              0 : }</span></span>
+<span id="L99"><span class="lineNum">      99</span>                 : </span>
+<span id="L100"><span class="lineNum">     100</span> <a href="#L265" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          85 : void RDF::registerKeywords( Keywords&amp; keys ) {</span></span>
+<span id="L101"><span class="lineNum">     101</span> <span class="tlaGNC">             85 :   ActionShortcut::registerKeywords( keys );</span></span>
+<span id="L102"><span class="lineNum">     102</span> <span class="tlaGNC">             85 :   keys.add(&quot;atoms&quot;,&quot;GROUP&quot;,&quot;the atoms that are being used to calculate the RDF&quot;);</span></span>
+<span id="L103"><span class="lineNum">     103</span> <span class="tlaGNC">             85 :   keys.addDeprecatedKeyword(&quot;ATOMS&quot;,&quot;GROUP&quot;);</span></span>
+<span id="L104"><span class="lineNum">     104</span> <span class="tlaGNC">             85 :   keys.add(&quot;atoms-2&quot;,&quot;GROUPA&quot;,&quot;the atoms that you would like to compute the RDF about.  Must be used with GROUPB.&quot;);</span></span>
+<span id="L105"><span class="lineNum">     105</span> <span class="tlaGNC">             85 :   keys.add(&quot;atoms-2&quot;,&quot;GROUPB&quot;,&quot;the atoms that you would like to use when computing the RDF around the atoms that were specified with GROUPA&quot;);</span></span>
+<span id="L106"><span class="lineNum">     106</span> <span class="tlaGNC">             85 :   keys.add(&quot;compulsory&quot;,&quot;GRID_BIN&quot;,&quot;the number of bins to use when computing the RDF&quot;);</span></span>
+<span id="L107"><span class="lineNum">     107</span>                 :   std::string strcut;</span>
+<span id="L108"><span class="lineNum">     108</span> <span class="tlaGNC">             85 :   Tools::convert( sqrt(2*dp2cutoff), strcut );</span></span>
+<span id="L109"><span class="lineNum">     109</span> <span class="tlaGNC">             85 :   keys.add(&quot;compulsory&quot;,&quot;KERNEL&quot;,&quot;GAUSSIAN D_MAX=&quot; + strcut,&quot;the type of kernel to use for computing the histograms for the RDF&quot;);</span></span>
+<span id="L110"><span class="lineNum">     110</span> <span class="tlaGNC">             85 :   keys.add(&quot;compulsory&quot;,&quot;MAXR&quot;,&quot;the maximum distance to use for the rdf&quot;);</span></span>
+<span id="L111"><span class="lineNum">     111</span> <span class="tlaGNC">             85 :   keys.add(&quot;compulsory&quot;,&quot;BANDWIDTH&quot;,&quot;the bandwidths for kernel density esimtation&quot;);</span></span>
+<span id="L112"><span class="lineNum">     112</span> <span class="tlaGNC">             85 :   if( keys.getDisplayName()==&quot;RDF&quot;) {</span></span>
+<span id="L113"><span class="lineNum">     113</span> <span class="tlaGNC">             37 :     keys.add(&quot;compulsory&quot;,&quot;CLEAR&quot;,&quot;1&quot;,&quot;the frequency with which to clear the estimate of the rdf.  Set equal to 0 if you want to compute an rdf over the whole trajectory&quot;);</span></span>
+<span id="L114"><span class="lineNum">     114</span> <span class="tlaGNC">             37 :     keys.add(&quot;compulsory&quot;,&quot;STRIDE&quot;,&quot;1&quot;,&quot;the frequency with which to compute the rdf and accumulate averages&quot;);</span></span>
+<span id="L115"><span class="lineNum">     115</span>                 :   }</span>
+<span id="L116"><span class="lineNum">     116</span> <span class="tlaGNC">             85 :   keys.add(&quot;optional&quot;,&quot;DENSITY&quot;,&quot;the reference density to use when normalizing the RDF&quot;);</span></span>
+<span id="L117"><span class="lineNum">     117</span> <span class="tlaGNC">             85 :   keys.addFlag(&quot;NO_AVERAGE&quot;,false,&quot;output a two-dimensional grid with separate RDF functions for each of the central atoms&quot;);</span></span>
+<span id="L118"><span class="lineNum">     118</span> <span class="tlaGNC">             85 :   keys.add(&quot;hidden&quot;,&quot;REFERENCE&quot;,&quot;this is the label of the reference objects&quot;);</span></span>
+<span id="L119"><span class="lineNum">     119</span> <span class="tlaGNC">             85 :   keys.add(&quot;hidden&quot;,&quot;CUTOFF&quot;,&quot;removed in PLUMED 2.11: use D_MAX in KERNEL instead&quot;);</span></span>
+<span id="L120"><span class="lineNum">     120</span> <span class="tlaGNC">            170 :   keys.setValueDescription(&quot;grid&quot;,&quot;the radial distribution function&quot;);</span></span>
+<span id="L121"><span class="lineNum">     121</span> <span class="tlaGNC">             85 :   keys.needsAction(&quot;REFERENCE_GRID&quot;);</span></span>
+<span id="L122"><span class="lineNum">     122</span> <span class="tlaGNC">             85 :   keys.needsAction(&quot;VOLUME&quot;);</span></span>
+<span id="L123"><span class="lineNum">     123</span> <span class="tlaGNC">             85 :   keys.needsAction(&quot;DISTANCE_MATRIX&quot;);</span></span>
+<span id="L124"><span class="lineNum">     124</span> <span class="tlaGNC">             85 :   keys.needsAction(&quot;CUSTOM&quot;);</span></span>
+<span id="L125"><span class="lineNum">     125</span> <span class="tlaGNC">             85 :   keys.needsAction(&quot;KDE&quot;);</span></span>
+<span id="L126"><span class="lineNum">     126</span> <span class="tlaGNC">             85 :   keys.needsAction(&quot;ACCUMULATE&quot;);</span></span>
+<span id="L127"><span class="lineNum">     127</span> <span class="tlaGNC">             85 :   keys.needsAction(&quot;CONSTANT&quot;);</span></span>
+<span id="L128"><span class="lineNum">     128</span> <span class="tlaGNC">             85 :   keys.needsAction(&quot;ONES&quot;);</span></span>
+<span id="L129"><span class="lineNum">     129</span> <span class="tlaGNC">            170 :   keys.needsAction(&quot;OUTER_PRODUCT&quot;);</span></span>
+<span id="L130"><span class="lineNum">     130</span> <span class="tlaGNC">            170 : }</span></span>
+<span id="L131"><span class="lineNum">     131</span>                 : </span>
+<span id="L132"><span class="lineNum">     132</span> <span class="tlaGNC">             11 : RDF::RDF(const ActionOptions&amp;ao):</span></span>
+<span id="L133"><span class="lineNum">     133</span>                 :   Action(ao),</span>
+<span id="L134"><span class="lineNum">     134</span> <span class="tlaGNC">             11 :   ActionShortcut(ao) {</span></span>
+<span id="L135"><span class="lineNum">     135</span>                 :   // CUTOFF was removed with the new syntax for the kernels: say what to write instead</span>
+<span id="L136"><span class="lineNum">     136</span> <span class="tlaGNC">             11 :   double oldcut=-1;</span></span>
+<span id="L137"><span class="lineNum">     137</span> <span class="tlaGNC">             11 :   parse(&quot;CUTOFF&quot;,oldcut);</span></span>
+<span id="L138"><span class="lineNum">     138</span> <span class="tlaGNC">             11 :   if( oldcut&gt;=0 ) {</span></span>
+<span id="L139"><span class="lineNum">     139</span>                 :     std::string dmax;</span>
+<span id="L140"><span class="lineNum">     140</span> <span class="tlaGNC">              1 :     Tools::convert( std::sqrt(2*oldcut), dmax );</span></span>
+<span id="L141"><span class="lineNum">     141</span> <span class="tlaGNC">              3 :     error(&quot;CUTOFF was removed in PLUMED 2.11: the kernels are now truncated with KERNEL, use KERNEL={GAUSSIAN D_MAX=&quot; + dmax + &quot;} (D_MAX=sqrt(2*CUTOFF), in units of BANDWIDTH)&quot;);</span></span>
+<span id="L142"><span class="lineNum">     142</span>                 :   }</span>
+<span id="L143"><span class="lineNum">     143</span>                 :   bool noaverage;</span>
+<span id="L144"><span class="lineNum">     144</span> <span class="tlaGNC">             20 :   parseFlag(&quot;NO_AVERAGE&quot;,noaverage);</span></span>
+<span id="L145"><span class="lineNum">     145</span>                 :   // Read in grid extent and number of bins</span>
+<span id="L146"><span class="lineNum">     146</span>                 :   std::string maxr, nbins, dens;</span>
+<span id="L147"><span class="lineNum">     147</span> <span class="tlaGNC">             10 :   parse(&quot;MAXR&quot;,maxr);</span></span>
+<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC">             10 :   parse(&quot;GRID_BIN&quot;,nbins);</span></span>
+<span id="L149"><span class="lineNum">     149</span> <span class="tlaGNC">             20 :   parse(&quot;DENSITY&quot;,dens);</span></span>
+<span id="L150"><span class="lineNum">     150</span>                 :   double dval;</span>
+<span id="L151"><span class="lineNum">     151</span> <span class="tlaGNC">             10 :   if( dens.length()&gt;0 &amp;&amp; Tools::convertNoexcept( dens, dval ) &amp;&amp; dval&lt;=0 ) {</span></span>
+<span id="L152"><span class="lineNum">     152</span> <span class="tlaGNC">              2 :     error(&quot;DENSITY should be positive&quot;);</span></span>
+<span id="L153"><span class="lineNum">     153</span>                 :   }</span>
+<span id="L154"><span class="lineNum">     154</span>                 :   // Read input to histogram</span>
+<span id="L155"><span class="lineNum">     155</span>                 :   std::string cutoff, kernel, bandwidth, kernel_data;</span>
+<span id="L156"><span class="lineNum">     156</span> <span class="tlaGNC">              9 :   parse(&quot;KERNEL&quot;,kernel);</span></span>
+<span id="L157"><span class="lineNum">     157</span> <span class="tlaGNC">              9 :   if( kernel==&quot;DISCRETE&quot; ) {</span></span>
+<span id="L158"><span class="lineNum">     158</span>                 :     cutoff = maxr;</span>
+<span id="L159"><span class="lineNum">     159</span>                 :     kernel_data=&quot;KERNEL=DISCRETE&quot;;</span>
+<span id="L160"><span class="lineNum">     160</span> <span class="tlaGNC">              4 :     warning(&quot;rdf is normalised by dividing by the surface area at the grid value and not by the volume of the bin as it should be with discrete kernels&quot;);</span></span>
+<span id="L161"><span class="lineNum">     161</span>                 :   } else {</span>
+<span id="L162"><span class="lineNum">     162</span> <span class="tlaGNC">              7 :     parse(&quot;BANDWIDTH&quot;,bandwidth);</span></span>
+<span id="L163"><span class="lineNum">     163</span>                 :     double bw;</span>
+<span id="L164"><span class="lineNum">     164</span> <span class="tlaGNC">              7 :     Tools::convert( bandwidth, bw );</span></span>
+<span id="L165"><span class="lineNum">     165</span> <span class="tlaGNC">              7 :     if( noaverage ) {</span></span>
+<span id="L166"><span class="lineNum">     166</span>                 :       bandwidth += &quot;,0&quot;;</span>
+<span id="L167"><span class="lineNum">     167</span>                 :     }</span>
+<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">             14 :     kernel_data=&quot;KERNEL={&quot; + kernel + &quot;} BANDWIDTH=&quot; + bandwidth;</span></span>
+<span id="L169"><span class="lineNum">     169</span>                 :     double fcut;</span>
+<span id="L170"><span class="lineNum">     170</span> <span class="tlaGNC">              7 :     Tools::convert( maxr, fcut );</span></span>
+<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">              7 :     double rcut = 0;</span></span>
+<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">              7 :     std::vector&lt;std::string&gt; kwords( Tools::getWords(kernel) );</span></span>
+<span id="L173"><span class="lineNum">     173</span> <span class="tlaGNC">              7 :     Tools::parse( kwords, &quot;D_MAX&quot;, rcut );</span></span>
+<span id="L174"><span class="lineNum">     174</span> <span class="tlaGNC">              7 :     if( rcut==0 ) {</span></span>
+<span id="L175"><span class="lineNum">     175</span> <span class="tlaGNC">              1 :       rcut = sqrt(2.0*dp2cutoff);</span></span>
+<span id="L176"><span class="lineNum">     176</span>                 :     }</span>
+<span id="L177"><span class="lineNum">     177</span> <span class="tlaGNC">              7 :     Tools::convert( fcut + rcut*bw, cutoff );</span></span>
+<span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">              7 :   }</span></span>
+<span id="L179"><span class="lineNum">     179</span>                 : </span>
+<span id="L180"><span class="lineNum">     180</span>                 :   // Create contact matrix</span>
+<span id="L181"><span class="lineNum">     181</span>                 :   std::string atom_str, group_str, groupa_str, groupb_str;</span>
+<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">             18 :   parse(&quot;GROUP&quot;,group_str);</span></span>
+<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">              9 :   if( group_str.length()&gt;0 ) {</span></span>
+<span id="L184"><span class="lineNum">     184</span> <span class="tlaGNC">             16 :     atom_str=&quot;GROUP=&quot; + group_str;</span></span>
+<span id="L185"><span class="lineNum">     185</span>                 :   } else {</span>
+<span id="L186"><span class="lineNum">     186</span> <span class="tlaGNC">              1 :     parse(&quot;GROUPA&quot;,groupa_str);</span></span>
+<span id="L187"><span class="lineNum">     187</span> <span class="tlaGNC">              1 :     parse(&quot;GROUPB&quot;,groupb_str);</span></span>
+<span id="L188"><span class="lineNum">     188</span> <span class="tlaGNC">              3 :     atom_str=&quot;GROUPA=&quot; + groupa_str + &quot; GROUPB=&quot; + groupb_str;</span></span>
+<span id="L189"><span class="lineNum">     189</span>                 :   }</span>
+<span id="L190"><span class="lineNum">     190</span>                 : </span>
+<span id="L191"><span class="lineNum">     191</span>                 :   // Calculate all the distances</span>
+<span id="L192"><span class="lineNum">     192</span> <span class="tlaGNC">             18 :   readInputLine( getShortcutLabel() + &quot;_mat: DISTANCE_MATRIX LINKCELL_CUTOFF=&quot; + cutoff + &quot; &quot; + atom_str);</span></span>
+<span id="L193"><span class="lineNum">     193</span>                 :   // Get the shape of the matrix</span>
+<span id="L194"><span class="lineNum">     194</span> <span class="tlaGNC">              9 :   std::vector&lt;std::string&gt; shape_str(2);</span></span>
+<span id="L195"><span class="lineNum">     195</span> <span class="tlaGNC">              9 :   getDistanceMatrixShape( getShortcutLabel() + &quot;_mat&quot;, this, shape_str );</span></span>
+<span id="L196"><span class="lineNum">     196</span>                 : </span>
+<span id="L197"><span class="lineNum">     197</span>                 :   // Setup the grid</span>
+<span id="L198"><span class="lineNum">     198</span> <span class="tlaGNC">             18 :   std::string grid_setup = &quot;GRID_MIN=0 GRID_MAX=&quot; + maxr + &quot; GRID_BIN=&quot; + nbins;</span></span>
+<span id="L199"><span class="lineNum">     199</span> <span class="tlaGNC">              9 :   if( noaverage ) {</span></span>
+<span id="L200"><span class="lineNum">     200</span>                 :     int iatoms;</span>
+<span id="L201"><span class="lineNum">     201</span>                 :     std::string num, str_values;</span>
+<span id="L202"><span class="lineNum">     202</span> <span class="tlaGNC">              2 :     Tools::convert( 0, str_values );</span></span>
+<span id="L203"><span class="lineNum">     203</span> <span class="tlaGNC">              2 :     Tools::convert( shape_str[0], iatoms );</span></span>
+<span id="L204"><span class="lineNum">     204</span> <span class="tlaGNC">             67 :     for(int i=1; i&lt;iatoms; ++i) {</span></span>
+<span id="L205"><span class="lineNum">     205</span> <span class="tlaGNC">             65 :       Tools::convert( i, num );</span></span>
+<span id="L206"><span class="lineNum">     206</span> <span class="tlaGNC">            130 :       str_values += &quot;,&quot; + num;</span></span>
+<span id="L207"><span class="lineNum">     207</span>                 :     }</span>
+<span id="L208"><span class="lineNum">     208</span> <span class="tlaGNC">              2 :     Tools::convert( iatoms-1, num );</span></span>
+<span id="L209"><span class="lineNum">     209</span> <span class="tlaGNC">              2 :     readInputLine( getShortcutLabel() + &quot;_ones: ONES SIZE=&quot; + shape_str[1] );</span></span>
+<span id="L210"><span class="lineNum">     210</span> <span class="tlaGNC">              2 :     readInputLine( getShortcutLabel() + &quot;_index: CONSTANT VALUES=&quot; + str_values );</span></span>
+<span id="L211"><span class="lineNum">     211</span> <span class="tlaGNC">              6 :     readInputLine( getShortcutLabel() + &quot;_atno: OUTER_PRODUCT ARG=&quot; + getShortcutLabel() + &quot;_index,&quot; + getShortcutLabel() + &quot;_ones&quot; );</span></span>
+<span id="L212"><span class="lineNum">     212</span> <span class="tlaGNC">             10 :     grid_setup = &quot;GRID_MIN=0,0 GRID_MAX=&quot; + maxr + &quot;,&quot; + num + &quot; GRID_BIN=&quot; + nbins + &quot;,&quot; + num;</span></span>
+<span id="L213"><span class="lineNum">     213</span>                 :     shape_str[0] = &quot;1&quot;;</span>
+<span id="L214"><span class="lineNum">     214</span>                 :   }</span>
+<span id="L215"><span class="lineNum">     215</span>                 :   // Create grid with normalizing function on it</span>
+<span id="L216"><span class="lineNum">     216</span>                 :   std::string refstr;</span>
+<span id="L217"><span class="lineNum">     217</span> <span class="tlaGNC">             18 :   parse(&quot;REFERENCE&quot;,refstr);</span></span>
+<span id="L218"><span class="lineNum">     218</span> <span class="tlaGNC">              9 :   if( refstr.length()==0 ) {</span></span>
+<span id="L219"><span class="lineNum">     219</span> <span class="tlaGNC">              9 :     if( noaverage ) {</span></span>
+<span id="L220"><span class="lineNum">     220</span> <span class="tlaGNC">              4 :       readInputLine( getShortcutLabel() + &quot;_x2: REFERENCE_GRID PERIODIC=NO,NO FUNC=x*x+0*y &quot; + grid_setup );</span></span>
+<span id="L221"><span class="lineNum">     221</span>                 :     } else {</span>
+<span id="L222"><span class="lineNum">     222</span> <span class="tlaGNC">             14 :       readInputLine( getShortcutLabel() + &quot;_x2: REFERENCE_GRID PERIODIC=NO FUNC=x*x &quot; + grid_setup );</span></span>
+<span id="L223"><span class="lineNum">     223</span>                 :     }</span>
+<span id="L224"><span class="lineNum">     224</span> <span class="tlaGNC">              9 :     refstr = getShortcutLabel();</span></span>
+<span id="L225"><span class="lineNum">     225</span>                 :   }</span>
+<span id="L226"><span class="lineNum">     226</span> <span class="tlaGNC">              9 :   if( dens.length()==0 ) {</span></span>
+<span id="L227"><span class="lineNum">     227</span> <span class="tlaGNC">             18 :     readInputLine( getShortcutLabel() + &quot;_vol: VOLUME&quot; );</span></span>
+<span id="L228"><span class="lineNum">     228</span>                 :   }</span>
+<span id="L229"><span class="lineNum">     229</span>                 :   // Calculate weights of distances</span>
+<span id="L230"><span class="lineNum">     230</span> <span class="tlaGNC">             27 :   readInputLine( getShortcutLabel() + &quot;_wmat: CUSTOM ARG=&quot; + getShortcutLabel() + &quot;_mat FUNC=step(&quot; + cutoff + &quot;-x) PERIODIC=NO&quot;);</span></span>
+<span id="L231"><span class="lineNum">     231</span>                 :   // Now create a histogram from the contact matrix</span>
+<span id="L232"><span class="lineNum">     232</span>                 :   unsigned clear, stride;</span>
+<span id="L233"><span class="lineNum">     233</span> <span class="tlaGNC">              9 :   parse(&quot;CLEAR&quot;,clear);</span></span>
+<span id="L234"><span class="lineNum">     234</span> <span class="tlaGNC">              9 :   parse(&quot;STRIDE&quot;,stride);</span></span>
+<span id="L235"><span class="lineNum">     235</span> <span class="tlaGNC">              9 :   if( clear==1 ) {</span></span>
+<span id="L236"><span class="lineNum">     236</span> <span class="tlaGNC">              6 :     if( noaverage ) {</span></span>
+<span id="L237"><span class="lineNum">     237</span> <span class="tlaGNC">              7 :       readInputLine( getShortcutLabel() + &quot;_kde: KDE ARG=&quot; + getShortcutLabel() + &quot;_mat,&quot; + getShortcutLabel() + &quot;_atno VOLUMES=&quot; + getShortcutLabel() + &quot;_wmat &quot; + grid_setup + &quot; &quot; + kernel_data + &quot; NO_EXTEND&quot;);</span></span>
+<span id="L238"><span class="lineNum">     238</span>                 :     } else {</span>
+<span id="L239"><span class="lineNum">     239</span> <span class="tlaGNC">             30 :       readInputLine( getShortcutLabel() + &quot;_kde: KDE ARG=&quot; + getShortcutLabel() + &quot;_mat VOLUMES=&quot; + getShortcutLabel() + &quot;_wmat &quot; + grid_setup + &quot; &quot; + kernel_data + &quot; NO_EXTEND&quot;);</span></span>
+<span id="L240"><span class="lineNum">     240</span>                 :     }</span>
+<span id="L241"><span class="lineNum">     241</span>                 :   } else {</span>
+<span id="L242"><span class="lineNum">     242</span>                 :     std::string stridestr, clearstr;</span>
+<span id="L243"><span class="lineNum">     243</span> <span class="tlaGNC">              3 :     Tools::convert( stride, stridestr );</span></span>
+<span id="L244"><span class="lineNum">     244</span> <span class="tlaGNC">              3 :     Tools::convert( clear, clearstr );</span></span>
+<span id="L245"><span class="lineNum">     245</span> <span class="tlaGNC">              3 :     if( noaverage ) {</span></span>
+<span id="L246"><span class="lineNum">     246</span> <span class="tlaGNC">              7 :       readInputLine( getShortcutLabel() + &quot;_okde: KDE ARG=&quot; + getShortcutLabel() + &quot;_mat,&quot; + getShortcutLabel() + &quot;_atno HEIGHTS=&quot; + getShortcutLabel() + &quot;_wmat &quot; + grid_setup + &quot; &quot; + kernel_data + &quot; NO_EXTEND&quot;);</span></span>
+<span id="L247"><span class="lineNum">     247</span>                 :     } else {</span>
+<span id="L248"><span class="lineNum">     248</span> <span class="tlaGNC">             12 :       readInputLine( getShortcutLabel() + &quot;_okde: KDE ARG=&quot; + getShortcutLabel() + &quot;_mat HEIGHTS=&quot; + getShortcutLabel() + &quot;_wmat &quot; + grid_setup + &quot; &quot; + kernel_data + &quot; NO_EXTEND&quot;);</span></span>
+<span id="L249"><span class="lineNum">     249</span>                 :     }</span>
+<span id="L250"><span class="lineNum">     250</span> <span class="tlaGNC">              9 :     readInputLine( getShortcutLabel() + &quot;_kde: ACCUMULATE ARG=&quot; + getShortcutLabel() + &quot;_okde STRIDE=&quot; + stridestr + &quot; CLEAR=&quot; + clearstr );</span></span>
+<span id="L251"><span class="lineNum">     251</span> <span class="tlaGNC">              3 :     readInputLine( getShortcutLabel() + &quot;_one: CONSTANT VALUE=1&quot;);</span></span>
+<span id="L252"><span class="lineNum">     252</span> <span class="tlaGNC">             12 :     readInputLine( getShortcutLabel() + &quot;_norm: ACCUMULATE ARG=&quot; + getShortcutLabel() + &quot;_one STRIDE=&quot; + stridestr + &quot; CLEAR=&quot; + clearstr );</span></span>
+<span id="L253"><span class="lineNum">     253</span>                 :   }</span>
+<span id="L254"><span class="lineNum">     254</span>                 :   // Transform the histogram by normalizing factor for rdf</span>
+<span id="L255"><span class="lineNum">     255</span> <span class="tlaGNC">             27 :   readInputLine( getShortcutLabel() + &quot;_vrdf: CUSTOM ARG=&quot; + getShortcutLabel() + &quot;_kde,&quot; + refstr + &quot;_x2 FUNC=x/(4*pi*y) PERIODIC=NO&quot;);</span></span>
+<span id="L256"><span class="lineNum">     256</span>                 :   // And normalize by density and number of atoms (separated from above to avoid nans)</span>
+<span id="L257"><span class="lineNum">     257</span> <span class="tlaGNC">             18 :   std::string func_str = &quot;PERIODIC=NO ARG=&quot; + getShortcutLabel() + &quot;_vrdf&quot;;</span></span>
+<span id="L258"><span class="lineNum">     258</span> <span class="tlaGNC">              9 :   if( dens.length()&gt;0 ) {</span></span>
+<span id="L259"><span class="lineNum">     259</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     if( clear==1 ) {</span></span>
+<span id="L260"><span class="lineNum">     260</span> <span class="tlaUNC">              0 :       func_str += &quot; FUNC=x/(&quot; + dens + &quot;*&quot; + shape_str[0] + &quot;)&quot;;</span></span>
+<span id="L261"><span class="lineNum">     261</span>                 :     } else {</span>
+<span id="L262"><span class="lineNum">     262</span> <span class="tlaUNC">              0 :       func_str += &quot;,&quot; + getShortcutLabel() + &quot;_norm FUNC=x/(y*&quot; + dens + &quot;*&quot; + shape_str[0] + &quot;)&quot;;</span></span>
+<span id="L263"><span class="lineNum">     263</span>                 :     }</span>
+<span id="L264"><span class="lineNum">     264</span>                 :   } else {</span>
+<span id="L265"><span class="lineNum">     265</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           9 :     if( clear==1 ) {</span></span>
+<span id="L266"><span class="lineNum">     266</span> <span class="tlaGNC">             24 :       func_str += &quot;,&quot; + refstr + &quot;_vol FUNC=x*y/(&quot; + shape_str[1] + &quot;*&quot; + shape_str[0] + &quot;)&quot;;</span></span>
+<span id="L267"><span class="lineNum">     267</span>                 :     } else {</span>
+<span id="L268"><span class="lineNum">     268</span> <span class="tlaGNC">             15 :       func_str += &quot;,&quot; + refstr + &quot;_vol,&quot; + getShortcutLabel() + &quot;_norm FUNC=x*y/(z*&quot; + shape_str[1] + &quot;*&quot; + shape_str[0] + &quot;)&quot;;</span></span>
+<span id="L269"><span class="lineNum">     269</span>                 :     }</span>
+<span id="L270"><span class="lineNum">     270</span>                 :   }</span>
+<span id="L271"><span class="lineNum">     271</span> <span class="tlaGNC">             18 :   readInputLine( getShortcutLabel() + &quot;: CUSTOM &quot; + func_str);</span></span>
+<span id="L272"><span class="lineNum">     272</span> <span class="tlaGNC">             22 : }</span></span>
+<span id="L273"><span class="lineNum">     273</span>                 : </span>
+<span id="L274"><span class="lineNum">     274</span>                 : }</span>
+<span id="L275"><span class="lineNum">     275</span>                 : }</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

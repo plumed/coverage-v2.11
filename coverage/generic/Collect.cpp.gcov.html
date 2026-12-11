@@ -1,0 +1,467 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - generic/Collect.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory generic">generic</a> - Collect.cpp<span style="font-size: 80%;"> (source / <a href="Collect.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">91.7&nbsp;%</td>
+            <td class="headerCovTableEntry">144</td>
+            <td class="headerCovTableEntry"><a href="#L166" title="goto first Hit line">132</a></td>
+            <td class="headerCovTableEntry"><a href="#L212" title="goto first Missed line">12</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">90.9&nbsp;%</td>
+            <td class="headerCovTableEntry">11</td>
+            <td class="headerCovTableEntry">10</td>
+            <td class="headerCovTableEntry">1</td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2016-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #include &quot;core/ActionWithValue.h&quot;</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #include &quot;core/ActionWithArguments.h&quot;</span>
+<span id="L24"><span class="lineNum">      24</span>                 : #include &quot;core/ActionPilot.h&quot;</span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &quot;core/ActionRegister.h&quot;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : #include &quot;core/PlumedMain.h&quot;</span>
+<span id="L27"><span class="lineNum">      27</span>                 : #include &quot;core/ActionSet.h&quot;</span>
+<span id="L28"><span class="lineNum">      28</span>                 : #include &quot;tools/Checkpoint.h&quot;</span>
+<span id="L29"><span class="lineNum">      29</span>                 : </span>
+<span id="L30"><span class="lineNum">      30</span>                 : //+PLUMEDOC ANALYSIS COLLECT</span>
+<span id="L31"><span class="lineNum">      31</span>                 : /*</span>
+<span id="L32"><span class="lineNum">      32</span>                 : Collect data from the trajectory for later analysis</span>
+<span id="L33"><span class="lineNum">      33</span>                 : </span>
+<span id="L34"><span class="lineNum">      34</span>                 : The way this command can be used is illustrated by the following example:</span>
+<span id="L35"><span class="lineNum">      35</span>                 : </span>
+<span id="L36"><span class="lineNum">      36</span>                 : ```plumed</span>
+<span id="L37"><span class="lineNum">      37</span>                 : d: DISTANCE ATOMS=1,2</span>
+<span id="L38"><span class="lineNum">      38</span>                 : c: COLLECT ARG=d STRIDE=1</span>
+<span id="L39"><span class="lineNum">      39</span>                 : DUMPVECTOR ARG=c FILE=timeseries</span>
+<span id="L40"><span class="lineNum">      40</span>                 : ```</span>
+<span id="L41"><span class="lineNum">      41</span>                 : </span>
+<span id="L42"><span class="lineNum">      42</span>                 : The COLLECT command in the input above stores the time series of distances over the whole</span>
+<span id="L43"><span class="lineNum">      43</span>                 : trajectory. The STRIDE keyword controls how frequently data is stored and the [DUMPVECTOR](DUMPVECTOR.md)</span>
+<span id="L44"><span class="lineNum">      44</span>                 : command then outputs the full time series of `d` values at the end of the calculation.</span>
+<span id="L45"><span class="lineNum">      45</span>                 : </span>
+<span id="L46"><span class="lineNum">      46</span>                 : The above example is not particularly useful as you can achieve the same result by using simply</span>
+<span id="L47"><span class="lineNum">      47</span>                 : a DISTANCE command and the [PRINT](PRINT.md) command.  The COLLECT command is useful if you want</span>
+<span id="L48"><span class="lineNum">      48</span>                 : use the whole trajectory to perform a analysis such as  dimensionality reduction (see [dimred](module_dimred.md)).</span>
+<span id="L49"><span class="lineNum">      49</span>                 : The shortcut command [COLLECT_FRAMES](COLLECT_FRAMES.md) uses this action heavily and allows one to easily</span>
+<span id="L50"><span class="lineNum">      50</span>                 : deal with the fact that COLLECT can only collect the time series for one PLUMED Value at a time.</span>
+<span id="L51"><span class="lineNum">      51</span>                 : </span>
+<span id="L52"><span class="lineNum">      52</span>                 : ## Collecting a part of the trajectory</span>
+<span id="L53"><span class="lineNum">      53</span>                 : </span>
+<span id="L54"><span class="lineNum">      54</span>                 : You can use the CLEAR keyword to collect a subset of the trajectory as illustrated below:</span>
+<span id="L55"><span class="lineNum">      55</span>                 : </span>
+<span id="L56"><span class="lineNum">      56</span>                 : ```plumed</span>
+<span id="L57"><span class="lineNum">      57</span>                 : d: DISTANCE ATOMS=1,2</span>
+<span id="L58"><span class="lineNum">      58</span>                 : c: COLLECT ARG=d STRIDE=1 CLEAR=1000</span>
+<span id="L59"><span class="lineNum">      59</span>                 : DUMPVECTOR ARG=c FILE=timeseries STRIDE=1000</span>
+<span id="L60"><span class="lineNum">      60</span>                 : ```</span>
+<span id="L61"><span class="lineNum">      61</span>                 : </span>
+<span id="L62"><span class="lineNum">      62</span>                 : This outputs files contain from this input contain 1000-frame blocks of the trajectory for the distance between atom 1 and 2.</span>
+<span id="L63"><span class="lineNum">      63</span>                 : This type of input might proove useful if you wish to perform separate analysis on different parts of the trajectory for</span>
+<span id="L64"><span class="lineNum">      64</span>                 : later comparison.</span>
+<span id="L65"><span class="lineNum">      65</span>                 : </span>
+<span id="L66"><span class="lineNum">      66</span>                 : An alternative way to collect part of the trajectry is to use the UPDATE_FROM and UPDATE_UNTIL arguments as illustrated in the</span>
+<span id="L67"><span class="lineNum">      67</span>                 : example shown below:</span>
+<span id="L68"><span class="lineNum">      68</span>                 : </span>
+<span id="L69"><span class="lineNum">      69</span>                 : ```plumed</span>
+<span id="L70"><span class="lineNum">      70</span>                 : d: DISTANCE ATOMS=1,2</span>
+<span id="L71"><span class="lineNum">      71</span>                 : c: COLLECT ARG=d STRIDE=1 UPDATE_FROM=100 UPDATE_UNTIL=200</span>
+<span id="L72"><span class="lineNum">      72</span>                 : DUMPVECTOR ARG=c FILE=timeseries</span>
+<span id="L73"><span class="lineNum">      73</span>                 : ```</span>
+<span id="L74"><span class="lineNum">      74</span>                 : </span>
+<span id="L75"><span class="lineNum">      75</span>                 : In this input the COLLECT action only starts collecting the data on step 100 so the first 100 values of the trajectory are discarded.</span>
+<span id="L76"><span class="lineNum">      76</span>                 : The COLLECT action then stops collecting data on step 200. These 200 stored distances are then output at the end of the simulation</span>
+<span id="L77"><span class="lineNum">      77</span>                 : even if the trajectory contains more than 200 frames.</span>
+<span id="L78"><span class="lineNum">      78</span>                 : </span>
+<span id="L79"><span class="lineNum">      79</span>                 : ## Analysing the remaining data in the trajectory</span>
+<span id="L80"><span class="lineNum">      80</span>                 : </span>
+<span id="L81"><span class="lineNum">      81</span>                 : Suppose that you use the first input in the previous section to analyse a 3500-frame trajectory. Three files will be output that contain</span>
+<span id="L82"><span class="lineNum">      82</span>                 : the distances between atom 1 and 2 for the first, second and third 1000-frame blocks of the trajectory. However, the distances between the atoms in the</span>
+<span id="L83"><span class="lineNum">      83</span>                 : final 500 frames are not output anywhere.  If you want to output these last 500 distances as well you can use an input similar to the one shown below:</span>
+<span id="L84"><span class="lineNum">      84</span>                 : </span>
+<span id="L85"><span class="lineNum">      85</span>                 : ```plumed</span>
+<span id="L86"><span class="lineNum">      86</span>                 : d: DISTANCE ATOMS=1,2</span>
+<span id="L87"><span class="lineNum">      87</span>                 : c: COLLECT ARG=d STRIDE=1 CLEAR=1000 ANALYZED_AT_END</span>
+<span id="L88"><span class="lineNum">      88</span>                 : DUMPVECTOR ARG=c FILE=timeseries STRIDE=1000 DO_AFTER_FINAL_STEP</span>
+<span id="L89"><span class="lineNum">      89</span>                 : ```</span>
+<span id="L90"><span class="lineNum">      90</span>                 : </span>
+<span id="L91"><span class="lineNum">      91</span>                 : Now four files will be output from that 3500-frame trajectory. However, the last of these files only contains 500 distances.</span>
+<span id="L92"><span class="lineNum">      92</span>                 : </span>
+<span id="L93"><span class="lineNum">      93</span>                 : ## Collecting vectors</span>
+<span id="L94"><span class="lineNum">      94</span>                 : </span>
+<span id="L95"><span class="lineNum">      95</span>                 : You can use the collect command even if the input value has a rank that is greater than zero.  For example, the following</span>
+<span id="L96"><span class="lineNum">      96</span>                 : input collects vectors of distances from the trajectory:</span>
+<span id="L97"><span class="lineNum">      97</span>                 : </span>
+<span id="L98"><span class="lineNum">      98</span>                 : ```plumed</span>
+<span id="L99"><span class="lineNum">      99</span>                 : d: DISTANCE ATOMS1=1,2 ATOMS2=3,4 ATOMS3=5,6 ATOMS4=7,8</span>
+<span id="L100"><span class="lineNum">     100</span>                 : c: COLLECT ARG=d TYPE=vector STRIDE=1 CLEAR=100</span>
+<span id="L101"><span class="lineNum">     101</span>                 : DUMPVECTOR ARG=c FILE=timeseries STRIDE=100</span>
+<span id="L102"><span class="lineNum">     102</span>                 : ```</span>
+<span id="L103"><span class="lineNum">     103</span>                 : </span>
+<span id="L104"><span class="lineNum">     104</span>                 : Notice that if the input to the collect action is a value with rank&gt;0 you __must__ use the TYPE keyword to specify whether</span>
+<span id="L105"><span class="lineNum">     105</span>                 : the output Value is a vector or matrix.  In the above input we are storing a vector so the DUMPVECTOR command outputs</span>
+<span id="L106"><span class="lineNum">     106</span>                 : a list of 400 distances - 4 distances for each frame.  The assumption in the input above is that the four distances that have</span>
+<span id="L107"><span class="lineNum">     107</span>                 : been computed by the DISTANCES command are indistinguishable.</span>
+<span id="L108"><span class="lineNum">     108</span>                 : </span>
+<span id="L109"><span class="lineNum">     109</span>                 : By using the following input we can ensure the four distances are treated as distinguishable when we do any analysis:</span>
+<span id="L110"><span class="lineNum">     110</span>                 : </span>
+<span id="L111"><span class="lineNum">     111</span>                 : ```plumed</span>
+<span id="L112"><span class="lineNum">     112</span>                 : d: DISTANCE ATOMS1=1,2 ATOMS2=3,4 ATOMS3=5,6 ATOMS4=7,8</span>
+<span id="L113"><span class="lineNum">     113</span>                 : c: COLLECT ARG=d TYPE=matrix STRIDE=1 CLEAR=100</span>
+<span id="L114"><span class="lineNum">     114</span>                 : DUMPVECTOR ARG=c FILE=timeseries STRIDE=100</span>
+<span id="L115"><span class="lineNum">     115</span>                 : ```</span>
+<span id="L116"><span class="lineNum">     116</span>                 : </span>
+<span id="L117"><span class="lineNum">     117</span>                 : The value `c` is now a $100\times 4$ matrix.  Furthermore, when we use DUMPVECTOR to output the output file will contain</span>
+<span id="L118"><span class="lineNum">     118</span>                 : four columns of data.</span>
+<span id="L119"><span class="lineNum">     119</span>                 : </span>
+<span id="L120"><span class="lineNum">     120</span>                 : ## Collecting matrices</span>
+<span id="L121"><span class="lineNum">     121</span>                 : </span>
+<span id="L122"><span class="lineNum">     122</span>                 : You can also use this action to collect a matrix as illustrated by the following example:</span>
+<span id="L123"><span class="lineNum">     123</span>                 : </span>
+<span id="L124"><span class="lineNum">     124</span>                 : ```plumed</span>
+<span id="L125"><span class="lineNum">     125</span>                 : d: DISTANCE_MATRIX GROUPA=1,2 GROUPB=3,4,5</span>
+<span id="L126"><span class="lineNum">     126</span>                 : c: COLLECT ARG=d TYPE=vector STRIDE=1 CLEAR=100</span>
+<span id="L127"><span class="lineNum">     127</span>                 : DUMPVECTOR ARG=c FILE=timeseries STRIDE=100</span>
+<span id="L128"><span class="lineNum">     128</span>                 : ```</span>
+<span id="L129"><span class="lineNum">     129</span>                 : </span>
+<span id="L130"><span class="lineNum">     130</span>                 : The value `c` here is a vector with 600 elements as the input matrix is converted to a vector. These vectors are then stored in</span>
+<span id="L131"><span class="lineNum">     131</span>                 : one contiguous object.</span>
+<span id="L132"><span class="lineNum">     132</span>                 : </span>
+<span id="L133"><span class="lineNum">     133</span>                 : If by contrast we use `TYPE=matrix` as shown below:</span>
+<span id="L134"><span class="lineNum">     134</span>                 : </span>
+<span id="L135"><span class="lineNum">     135</span>                 : ```plumed</span>
+<span id="L136"><span class="lineNum">     136</span>                 : d: DISTANCE_MATRIX GROUPA=1,2 GROUPB=3,4,5</span>
+<span id="L137"><span class="lineNum">     137</span>                 : c: COLLECT ARG=d TYPE=matrix STRIDE=1 CLEAR=100</span>
+<span id="L138"><span class="lineNum">     138</span>                 : DUMPVECTOR ARG=c FILE=timeseries STRIDE=100</span>
+<span id="L139"><span class="lineNum">     139</span>                 : ```</span>
+<span id="L140"><span class="lineNum">     140</span>                 : </span>
+<span id="L141"><span class="lineNum">     141</span>                 : A $100 \times 6$ matrix is stored.  Each row of this matrix contains a vectorized version of the input matrix.</span>
+<span id="L142"><span class="lineNum">     142</span>                 : There is currently no way to store the collected data in a way that recognises that each of the input PLUMED Value</span>
+<span id="L143"><span class="lineNum">     143</span>                 : was a matrix. You also cannot use this action to store functions evaluated on a grid.</span>
+<span id="L144"><span class="lineNum">     144</span>                 : </span>
+<span id="L145"><span class="lineNum">     145</span>                 : ## Restart</span>
+<span id="L146"><span class="lineNum">     146</span>                 : </span>
+<span id="L147"><span class="lineNum">     147</span>                 : With [CHECKPOINT](CHECKPOINT.md) the collected data is stored in the checkpoint, so that the time series continues exactly after a restart.</span>
+<span id="L148"><span class="lineNum">     148</span>                 : </span>
+<span id="L149"><span class="lineNum">     149</span>                 : */</span>
+<span id="L150"><span class="lineNum">     150</span>                 : //+ENDPLUMEDOC</span>
+<span id="L151"><span class="lineNum">     151</span>                 : </span>
+<span id="L152"><span class="lineNum">     152</span>                 : namespace PLMD {</span>
+<span id="L153"><span class="lineNum">     153</span>                 : namespace generic {</span>
+<span id="L154"><span class="lineNum">     154</span>                 : </span>
+<span id="L155"><span class="lineNum">     155</span>                 : class Collect :</span>
+<span id="L156"><span class="lineNum">     156</span>                 :   public ActionWithValue,</span>
+<span id="L157"><span class="lineNum">     157</span>                 :   public ActionWithArguments,</span>
+<span id="L158"><span class="lineNum">     158</span>                 :   public ActionPilot {</span>
+<span id="L159"><span class="lineNum">     159</span>                 : private:</span>
+<span id="L160"><span class="lineNum">     160</span>                 :   bool usefirstconf;</span>
+<span id="L161"><span class="lineNum">     161</span>                 :   bool analysedAtEnd;</span>
+<span id="L162"><span class="lineNum">     162</span>                 :   bool clearnextstep;</span>
+<span id="L163"><span class="lineNum">     163</span>                 :   unsigned clearstride;</span>
+<span id="L164"><span class="lineNum">     164</span>                 : public:</span>
+<span id="L165"><span class="lineNum">     165</span>                 :   static void registerKeywords( Keywords&amp; keys );</span>
+<span id="L166"><span class="lineNum">     166</span> <a href="#L214" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         100 :   bool hasCheckpointState() const override {</span></span>
+<span id="L167"><span class="lineNum">     167</span> <span class="tlaGNC">            100 :     return true;</span></span>
+<span id="L168"><span class="lineNum">     168</span>                 :   }</span>
+<span id="L169"><span class="lineNum">     169</span>                 :   void writeCheckpoint(CheckpointWriter&amp; w) override;</span>
+<span id="L170"><span class="lineNum">     170</span>                 :   void readCheckpoint(CheckpointReader&amp; r) override;</span>
+<span id="L171"><span class="lineNum">     171</span>                 :   Collect( const ActionOptions&amp; );</span>
+<span id="L172"><span class="lineNum">     172</span>                 :   unsigned getNumberOfDerivatives() override;</span>
+<span id="L173"><span class="lineNum">     173</span> <span class="tlaGNC">          55010 :   bool calculateOnUpdate() override {</span></span>
+<span id="L174"><span class="lineNum">     174</span> <span class="tlaGNC">          55010 :     return false;</span></span>
+<span id="L175"><span class="lineNum">     175</span>                 :   }</span>
+<span id="L176"><span class="lineNum">     176</span> <span class="tlaGNC">            374 :   bool calculateConstantValues( const bool&amp; have_atoms ) override {</span></span>
+<span id="L177"><span class="lineNum">     177</span> <span class="tlaGNC">            374 :     return false;</span></span>
+<span id="L178"><span class="lineNum">     178</span>                 :   }</span>
+<span id="L179"><span class="lineNum">     179</span> <span class="tlaGNC">          27330 :   void calculate() override {}</span></span>
+<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">          27330 :   void apply() override {}</span></span>
+<span id="L181"><span class="lineNum">     181</span>                 :   void update() override ;</span>
+<span id="L182"><span class="lineNum">     182</span>                 : };</span>
+<span id="L183"><span class="lineNum">     183</span>                 : </span>
+<span id="L184"><span class="lineNum">     184</span>                 : PLUMED_REGISTER_ACTION(Collect,&quot;COLLECT&quot;)</span>
+<span id="L185"><span class="lineNum">     185</span>                 : </span>
+<span id="L186"><span class="lineNum">     186</span> <span class="tlaGNC">            381 : void Collect::registerKeywords( Keywords&amp; keys ) {</span></span>
+<span id="L187"><span class="lineNum">     187</span> <span class="tlaGNC">            381 :   Action::registerKeywords( keys );</span></span>
+<span id="L188"><span class="lineNum">     188</span> <span class="tlaGNC">            381 :   ActionWithValue::registerKeywords( keys );</span></span>
+<span id="L189"><span class="lineNum">     189</span> <span class="tlaGNC">            381 :   ActionWithArguments::registerKeywords( keys );</span></span>
+<span id="L190"><span class="lineNum">     190</span> <span class="tlaGNC">            381 :   ActionPilot::registerKeywords( keys );</span></span>
+<span id="L191"><span class="lineNum">     191</span> <span class="tlaGNC">            381 :   keys.use(&quot;UPDATE_FROM&quot;);</span></span>
+<span id="L192"><span class="lineNum">     192</span> <span class="tlaGNC">            381 :   keys.use(&quot;UPDATE_UNTIL&quot;);</span></span>
+<span id="L193"><span class="lineNum">     193</span> <span class="tlaGNC">            381 :   keys.remove(&quot;NUMERICAL_DERIVATIVES&quot;);</span></span>
+<span id="L194"><span class="lineNum">     194</span> <span class="tlaGNC">            762 :   keys.addInputKeyword(&quot;compulsory&quot;,&quot;ARG&quot;,&quot;scalar/vector/matrix&quot;,&quot;the label of the value whose time series is being stored for later analysis&quot;);</span></span>
+<span id="L195"><span class="lineNum">     195</span> <span class="tlaGNC">            381 :   keys.add(&quot;compulsory&quot;,&quot;STRIDE&quot;,&quot;1&quot;,&quot;the frequency with which the data should be collected and added to the quantity being averaged&quot;);</span></span>
+<span id="L196"><span class="lineNum">     196</span> <span class="tlaGNC">            381 :   keys.add(&quot;compulsory&quot;,&quot;CLEAR&quot;,&quot;0&quot;,&quot;the frequency with which to clear all the accumulated data.  The default value &quot;</span></span>
+<span id="L197"><span class="lineNum">     197</span>                 :            &quot;of 0 implies that all the data will be used and that the grid will never be cleared&quot;);</span>
+<span id="L198"><span class="lineNum">     198</span> <span class="tlaGNC">            381 :   keys.add(&quot;compulsory&quot;,&quot;TYPE&quot;,&quot;auto&quot;,&quot;required if you are collecting an object with rank&gt;0. Should be vector/matrix and determines how data is stored.  If rank==0 then data has to be stored as a vector&quot;);</span></span>
+<span id="L199"><span class="lineNum">     199</span> <span class="tlaGNC">            381 :   keys.addFlag(&quot;ANALYZED_AT_END&quot;,false,&quot;ensure this data is stored so that it can be analysed the trajectory even when the number of steps in the trajectory is not a multiple of stride&quot;);</span></span>
+<span id="L200"><span class="lineNum">     200</span> <span class="tlaGNC">            762 :   keys.setValueDescription(&quot;vector/matrix&quot;,&quot;the time series for the input quantity&quot;);</span></span>
+<span id="L201"><span class="lineNum">     201</span> <span class="tlaGNC">            381 : }</span></span>
+<span id="L202"><span class="lineNum">     202</span>                 : </span>
+<span id="L203"><span class="lineNum">     203</span> <span class="tlaGNC">            200 : Collect::Collect( const ActionOptions&amp; ao ):</span></span>
+<span id="L204"><span class="lineNum">     204</span>                 :   Action(ao),</span>
+<span id="L205"><span class="lineNum">     205</span>                 :   ActionWithValue(ao),</span>
+<span id="L206"><span class="lineNum">     206</span>                 :   ActionWithArguments(ao),</span>
+<span id="L207"><span class="lineNum">     207</span>                 :   ActionPilot(ao),</span>
+<span id="L208"><span class="lineNum">     208</span> <span class="tlaGNC">            200 :   usefirstconf(false),</span></span>
+<span id="L209"><span class="lineNum">     209</span> <span class="tlaGNC">            200 :   analysedAtEnd(false),</span></span>
+<span id="L210"><span class="lineNum">     210</span> <span class="tlaGNC">            200 :   clearnextstep(false) {</span></span>
+<span id="L211"><span class="lineNum">     211</span> <span class="tlaGNC">            200 :   if( getNumberOfArguments()!=1 ) {</span></span>
+<span id="L212"><span class="lineNum">     212</span> <a href="#L223" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     error(&quot;there should only be one argument to this action&quot;);</span></span>
+<span id="L213"><span class="lineNum">     213</span>                 :   }</span>
+<span id="L214"><span class="lineNum">     214</span> <a href="#L224" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         200 :   if( getPntrToArgument(0)-&gt;getRank()&gt;0 &amp;&amp; getPntrToArgument(0)-&gt;hasDerivatives() ) {</span></span>
+<span id="L215"><span class="lineNum">     215</span> <span class="tlaGNC">              1 :     error(&quot;input to the collect argument cannot be a grid&quot;);</span></span>
+<span id="L216"><span class="lineNum">     216</span>                 :   }</span>
+<span id="L217"><span class="lineNum">     217</span>                 : </span>
+<span id="L218"><span class="lineNum">     218</span>                 :   std::string type;</span>
+<span id="L219"><span class="lineNum">     219</span> <span class="tlaGNC">            400 :   parse(&quot;TYPE&quot;,type);</span></span>
+<span id="L220"><span class="lineNum">     220</span> <span class="tlaGNC">            200 :   if( getPntrToArgument(0)-&gt;getNumberOfValues()==1 &amp;&amp; (type==&quot;auto&quot; || type==&quot;vector&quot;) ) {</span></span>
+<span id="L221"><span class="lineNum">     221</span>                 :     type=&quot;vector&quot;;</span>
+<span id="L222"><span class="lineNum">     222</span> <span class="tlaGNC">             44 :   } else if( getPntrToArgument(0)-&gt;getNumberOfValues()==1 &amp;&amp; type==&quot;matrix&quot; ) {</span></span>
+<span id="L223"><span class="lineNum">     223</span> <a href="#L225" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     error(&quot;invalid type specified. Cannot construct a matrix by collecting scalars&quot;);</span></span>
+<span id="L224"><span class="lineNum">     224</span> <a href="#L226" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          44 :   } else if(  getPntrToArgument(0)-&gt;getNumberOfValues()!=1 &amp;&amp; type==&quot;auto&quot; ) {</span></span>
+<span id="L225"><span class="lineNum">     225</span> <a href="#L227" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     error(&quot;missing TYPE keyword.  TYPE should specify whether data is to be stored as a vector or a matrix&quot;);</span></span>
+<span id="L226"><span class="lineNum">     226</span> <a href="#L230" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          44 :   } else if( type!=&quot;vector&quot; &amp;&amp; type!=&quot;matrix&quot; ) {</span></span>
+<span id="L227"><span class="lineNum">     227</span> <a href="#L247" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     error(&quot;invalid TYPE specified. Should be matrix/scalar found &quot; + type);</span></span>
+<span id="L228"><span class="lineNum">     228</span>                 :   }</span>
+<span id="L229"><span class="lineNum">     229</span>                 : </span>
+<span id="L230"><span class="lineNum">     230</span> <a href="#L249" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         200 :   if( type==&quot;vector&quot; ) {</span></span>
+<span id="L231"><span class="lineNum">     231</span> <span class="tlaGNC">            168 :     log.printf(&quot;  adding %zu elements to stored vector each time we collect\n&quot;, getPntrToArgument(0)-&gt;getNumberOfValues() );</span></span>
+<span id="L232"><span class="lineNum">     232</span>                 :   } else {</span>
+<span id="L233"><span class="lineNum">     233</span> <span class="tlaGNC">             32 :     log.printf(&quot;  constructing matrix with rows of length %zu from input data\n&quot;, getPntrToArgument(0)-&gt;getNumberOfValues() );</span></span>
+<span id="L234"><span class="lineNum">     234</span>                 :   }</span>
+<span id="L235"><span class="lineNum">     235</span>                 : </span>
+<span id="L236"><span class="lineNum">     236</span> <span class="tlaGNC">            200 :   parse(&quot;CLEAR&quot;,clearstride);</span></span>
+<span id="L237"><span class="lineNum">     237</span> <span class="tlaGNC">            200 :   parseFlag(&quot;ANALYZED_AT_END&quot;,analysedAtEnd);</span></span>
+<span id="L238"><span class="lineNum">     238</span>                 :   std::size_t nvals=0;</span>
+<span id="L239"><span class="lineNum">     239</span> <span class="tlaGNC">            200 :   if( clearstride==getStride() ) {</span></span>
+<span id="L240"><span class="lineNum">     240</span>                 :     nvals=1;</span>
+<span id="L241"><span class="lineNum">     241</span> <span class="tlaGNC">             11 :     usefirstconf=(getStride()==0);</span></span>
+<span id="L242"><span class="lineNum">     242</span> <span class="tlaGNC">            189 :   } else if( clearstride&gt;0 ) {</span></span>
+<span id="L243"><span class="lineNum">     243</span> <span class="tlaGNC">             54 :     if( getStride()==0 ) {</span></span>
+<span id="L244"><span class="lineNum">     244</span> <span class="tlaGNC">              1 :       error(&quot;CLEAR cannot be used with STRIDE=0&quot;);</span></span>
+<span id="L245"><span class="lineNum">     245</span>                 :     }</span>
+<span id="L246"><span class="lineNum">     246</span> <span class="tlaGNC">             53 :     if( clearstride%getStride()!=0 ) {</span></span>
+<span id="L247"><span class="lineNum">     247</span> <a href="#L279" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       error(&quot;CLEAR parameter must be a multiple of STRIDE&quot;);</span></span>
+<span id="L248"><span class="lineNum">     248</span>                 :     }</span>
+<span id="L249"><span class="lineNum">     249</span> <a href="#L285" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          53 :     log.printf(&quot;  clearing collected data every %u steps \n&quot;,clearstride);</span></span>
+<span id="L250"><span class="lineNum">     250</span> <span class="tlaGNC">             53 :     if( !analysedAtEnd ) {</span></span>
+<span id="L251"><span class="lineNum">     251</span> <span class="tlaGNC">             48 :       nvals=(clearstride/getStride());</span></span>
+<span id="L252"><span class="lineNum">     252</span>                 :     } else {</span>
+<span id="L253"><span class="lineNum">     253</span> <span class="tlaGNC">              5 :       clearnextstep=true;</span></span>
+<span id="L254"><span class="lineNum">     254</span>                 :     }</span>
+<span id="L255"><span class="lineNum">     255</span>                 :   }</span>
+<span id="L256"><span class="lineNum">     256</span>                 : </span>
+<span id="L257"><span class="lineNum">     257</span> <span class="tlaGNC">            200 :   std::vector&lt;std::size_t&gt; shape(1);</span></span>
+<span id="L258"><span class="lineNum">     258</span> <span class="tlaGNC">            199 :   shape[0]=nvals;</span></span>
+<span id="L259"><span class="lineNum">     259</span> <span class="tlaGNC">            199 :   if( type==&quot;matrix&quot; ) {</span></span>
+<span id="L260"><span class="lineNum">     260</span> <span class="tlaGNC">             32 :     shape.resize(2);</span></span>
+<span id="L261"><span class="lineNum">     261</span> <span class="tlaGNC">             32 :     shape[1] = getPntrToArgument(0)-&gt;getNumberOfValues();</span></span>
+<span id="L262"><span class="lineNum">     262</span>                 :   }</span>
+<span id="L263"><span class="lineNum">     263</span> <span class="tlaGNC">            199 :   if( type==&quot;vector&quot; ) {</span></span>
+<span id="L264"><span class="lineNum">     264</span> <span class="tlaGNC">            167 :     shape[0] = nvals*getPntrToArgument(0)-&gt;getNumberOfValues();</span></span>
+<span id="L265"><span class="lineNum">     265</span>                 :   }</span>
+<span id="L266"><span class="lineNum">     266</span> <span class="tlaGNC">            199 :   addValue( shape );</span></span>
+<span id="L267"><span class="lineNum">     267</span> <span class="tlaGNC">            199 :   if( shape.size()==2 ) {</span></span>
+<span id="L268"><span class="lineNum">     268</span> <span class="tlaGNC">             32 :     getPntrToComponent(0)-&gt;reshapeMatrixStore( shape[1] );</span></span>
+<span id="L269"><span class="lineNum">     269</span>                 :   }</span>
+<span id="L270"><span class="lineNum">     270</span> <span class="tlaGNC">            199 :   if( getPntrToArgument(0)-&gt;isPeriodic() ) {</span></span>
+<span id="L271"><span class="lineNum">     271</span>                 :     std::string min, max;</span>
+<span id="L272"><span class="lineNum">     272</span> <span class="tlaGNC">             20 :     getPntrToArgument(0)-&gt;getDomain( min, max );</span></span>
+<span id="L273"><span class="lineNum">     273</span> <span class="tlaGNC">             20 :     setPeriodic( min, max );</span></span>
+<span id="L274"><span class="lineNum">     274</span>                 :   } else {</span>
+<span id="L275"><span class="lineNum">     275</span> <span class="tlaGNC">            179 :     setNotPeriodic();</span></span>
+<span id="L276"><span class="lineNum">     276</span>                 :   }</span>
+<span id="L277"><span class="lineNum">     277</span> <span class="tlaGNC">            401 : }</span></span>
+<span id="L278"><span class="lineNum">     278</span>                 : </span>
+<span id="L279"><span class="lineNum">     279</span> <a href="#L289" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 : unsigned Collect::getNumberOfDerivatives() {</span></span>
+<span id="L280"><span class="lineNum">     280</span> <span class="tlaUNC">              0 :   return 0;</span></span>
+<span id="L281"><span class="lineNum">     281</span>                 : }</span>
+<span id="L282"><span class="lineNum">     282</span>                 : </span>
+<span id="L283"><span class="lineNum">     283</span>                 : // The collected data (value of type &quot;average&quot;), with its shape because it grows</span>
+<span id="L284"><span class="lineNum">     284</span>                 : // when CLEAR is not used, and the flag of the first configuration</span>
+<span id="L285"><span class="lineNum">     285</span> <a href="#L291" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          92 : void Collect::writeCheckpoint(CheckpointWriter&amp; w) {</span></span>
+<span id="L286"><span class="lineNum">     286</span> <span class="tlaGNC">             92 :   w.write(&quot;usefirstconf&quot;,(long long) usefirstconf);</span></span>
+<span id="L287"><span class="lineNum">     287</span> <span class="tlaGNC">             92 :   w.write(&quot;clearnextstep&quot;,(long long) clearnextstep);</span></span>
+<span id="L288"><span class="lineNum">     288</span> <span class="tlaGNC">             92 :   if( clearnextstep ) {</span></span>
+<span id="L289"><span class="lineNum">     289</span> <a href="#L313" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     return;</span></span>
+<span id="L290"><span class="lineNum">     290</span>                 :   }</span>
+<span id="L291"><span class="lineNum">     291</span> <a href="#L315" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          92 :   const Value* myout = getPntrToComponent(0);</span></span>
+<span id="L292"><span class="lineNum">     292</span> <span class="tlaGNC">             92 :   std::vector&lt;long long&gt; shape;</span></span>
+<span id="L293"><span class="lineNum">     293</span> <span class="tlaGNC">            230 :   for(const auto&amp; d : myout-&gt;getShape()) {</span></span>
+<span id="L294"><span class="lineNum">     294</span> <span class="tlaGNC">            138 :     shape.push_back(d);</span></span>
+<span id="L295"><span class="lineNum">     295</span>                 :   }</span>
+<span id="L296"><span class="lineNum">     296</span> <span class="tlaGNC">            184 :   w.write(&quot;shape&quot;,shape);</span></span>
+<span id="L297"><span class="lineNum">     297</span> <span class="tlaGNC">             92 :   std::vector&lt;double&gt; data;</span></span>
+<span id="L298"><span class="lineNum">     298</span> <span class="tlaGNC">             92 :   const std::size_t nvals = myout-&gt;getNumberOfValues();</span></span>
+<span id="L299"><span class="lineNum">     299</span> <span class="tlaGNC">           2187 :   for(std::size_t i=0; i&lt;nvals; ++i) {</span></span>
+<span id="L300"><span class="lineNum">     300</span> <span class="tlaGNC">           2095 :     data.push_back( myout-&gt;get(i) );</span></span>
+<span id="L301"><span class="lineNum">     301</span>                 :   }</span>
+<span id="L302"><span class="lineNum">     302</span> <span class="tlaGNC">            184 :   w.write(&quot;data&quot;,data);</span></span>
+<span id="L303"><span class="lineNum">     303</span> <span class="tlaGNC">             92 : }</span></span>
+<span id="L304"><span class="lineNum">     304</span>                 : </span>
+<span id="L305"><span class="lineNum">     305</span> <span class="tlaGNC">              8 : void Collect::readCheckpoint(CheckpointReader&amp; r) {</span></span>
+<span id="L306"><span class="lineNum">     306</span>                 :   long long uf;</span>
+<span id="L307"><span class="lineNum">     307</span> <span class="tlaGNC">              8 :   r.read(&quot;usefirstconf&quot;,uf);</span></span>
+<span id="L308"><span class="lineNum">     308</span> <span class="tlaGNC">              8 :   usefirstconf = uf!=0;</span></span>
+<span id="L309"><span class="lineNum">     309</span>                 :   long long cl;</span>
+<span id="L310"><span class="lineNum">     310</span> <span class="tlaGNC">              8 :   r.read(&quot;clearnextstep&quot;,cl);</span></span>
+<span id="L311"><span class="lineNum">     311</span> <span class="tlaGNC">              8 :   clearnextstep = cl!=0;</span></span>
+<span id="L312"><span class="lineNum">     312</span> <span class="tlaGNC">              8 :   if( clearnextstep ) {</span></span>
+<span id="L313"><span class="lineNum">     313</span> <a href="#L320" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     return;</span></span>
+<span id="L314"><span class="lineNum">     314</span>                 :   }</span>
+<span id="L315"><span class="lineNum">     315</span> <a href="#L322" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           8 :   Value* myout = getPntrToComponent(0);</span></span>
+<span id="L316"><span class="lineNum">     316</span> <span class="tlaGNC">              8 :   std::vector&lt;long long&gt; shape;</span></span>
+<span id="L317"><span class="lineNum">     317</span> <span class="tlaGNC">             16 :   r.read(&quot;shape&quot;,shape);</span></span>
+<span id="L318"><span class="lineNum">     318</span> <span class="tlaGNC">              8 :   std::vector&lt;std::size_t&gt; ss(shape.begin(),shape.end());</span></span>
+<span id="L319"><span class="lineNum">     319</span> <span class="tlaGNC">              8 :   if( ss.size()!=myout-&gt;getRank() ) {</span></span>
+<span id="L320"><span class="lineNum">     320</span> <a href="#L331" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     error(&quot;the checkpoint was written with a different type of output&quot;);</span></span>
+<span id="L321"><span class="lineNum">     321</span>                 :   }</span>
+<span id="L322"><span class="lineNum">     322</span> <a href="#L333" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           8 :   std::vector&lt;double&gt; data;</span></span>
+<span id="L323"><span class="lineNum">     323</span> <span class="tlaGNC">             16 :   r.read(&quot;data&quot;,data);</span></span>
+<span id="L324"><span class="lineNum">     324</span> <span class="tlaGNC">              8 :   if( myout-&gt;getShape()!=ss ) {</span></span>
+<span id="L325"><span class="lineNum">     325</span> <span class="tlaGNC">              4 :     myout-&gt;setShape(ss);</span></span>
+<span id="L326"><span class="lineNum">     326</span> <span class="tlaGNC">              4 :     if( ss.size()==2 ) {</span></span>
+<span id="L327"><span class="lineNum">     327</span> <span class="tlaGNC">              2 :       myout-&gt;reshapeMatrixStore( ss[1] );</span></span>
+<span id="L328"><span class="lineNum">     328</span>                 :     }</span>
+<span id="L329"><span class="lineNum">     329</span>                 :   }</span>
+<span id="L330"><span class="lineNum">     330</span> <span class="tlaGNC">              8 :   if( data.size()!=myout-&gt;getNumberOfValues() ) {</span></span>
+<span id="L331"><span class="lineNum">     331</span> <a href="#L362" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     error(&quot;the checkpoint was written with a different number of values&quot;);</span></span>
+<span id="L332"><span class="lineNum">     332</span>                 :   }</span>
+<span id="L333"><span class="lineNum">     333</span> <a href="#L364" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         154 :   for(std::size_t i=0; i&lt;data.size(); ++i) {</span></span>
+<span id="L334"><span class="lineNum">     334</span> <span class="tlaGNC">            146 :     myout-&gt;set( i, data[i] );</span></span>
+<span id="L335"><span class="lineNum">     335</span>                 :   }</span>
+<span id="L336"><span class="lineNum">     336</span> <span class="tlaGNC">              8 : }</span></span>
+<span id="L337"><span class="lineNum">     337</span>                 : </span>
+<span id="L338"><span class="lineNum">     338</span> <span class="tlaGNC">          27339 : void Collect::update() {</span></span>
+<span id="L339"><span class="lineNum">     339</span> <span class="tlaGNC">          27339 :   if( getStep()==0 || (!onStep() &amp;&amp; !usefirstconf) ) {</span></span>
+<span id="L340"><span class="lineNum">     340</span> <span class="tlaGNC">           1469 :     return ;</span></span>
+<span id="L341"><span class="lineNum">     341</span>                 :   }</span>
+<span id="L342"><span class="lineNum">     342</span> <span class="tlaGNC">          25870 :   usefirstconf=false;</span></span>
+<span id="L343"><span class="lineNum">     343</span> <span class="tlaGNC">          25870 :   if( clearnextstep ) {</span></span>
+<span id="L344"><span class="lineNum">     344</span> <span class="tlaGNC">             20 :     std::vector&lt;std::size_t&gt; ss( getPntrToComponent(0)-&gt;getRank(), 0 );</span></span>
+<span id="L345"><span class="lineNum">     345</span> <span class="tlaGNC">             20 :     getPntrToComponent(0)-&gt;setShape( ss );</span></span>
+<span id="L346"><span class="lineNum">     346</span> <span class="tlaGNC">             20 :     clearnextstep = false;</span></span>
+<span id="L347"><span class="lineNum">     347</span> <span class="tlaGNC">             20 :   }</span></span>
+<span id="L348"><span class="lineNum">     348</span>                 : </span>
+<span id="L349"><span class="lineNum">     349</span>                 :   Value* myin=getPntrToArgument(0);</span>
+<span id="L350"><span class="lineNum">     350</span> <span class="tlaGNC">          25870 :   Value* myout=getPntrToComponent(0);</span></span>
+<span id="L351"><span class="lineNum">     351</span> <span class="tlaGNC">          25870 :   unsigned nargs=myin-&gt;getNumberOfValues();</span></span>
+<span id="L352"><span class="lineNum">     352</span> <span class="tlaGNC">          25870 :   if( clearstride==getStride() ) {</span></span>
+<span id="L353"><span class="lineNum">     353</span> <span class="tlaGNC">            390 :     for(unsigned i=0; i&lt;nargs; ++i) {</span></span>
+<span id="L354"><span class="lineNum">     354</span> <span class="tlaGNC">            381 :       myout-&gt;set( i, myin-&gt;get(i) );</span></span>
+<span id="L355"><span class="lineNum">     355</span>                 :     }</span>
+<span id="L356"><span class="lineNum">     356</span> <span class="tlaGNC">          25861 :   } else if( clearstride&gt;0 ) {</span></span>
+<span id="L357"><span class="lineNum">     357</span> <span class="tlaGNC">           4353 :     if( analysedAtEnd ) {</span></span>
+<span id="L358"><span class="lineNum">     358</span> <span class="tlaGNC">            940 :       for(unsigned i=0; i&lt;nargs; ++i) {</span></span>
+<span id="L359"><span class="lineNum">     359</span> <span class="tlaGNC">            470 :         myout-&gt;push_back( myin-&gt;get(i) );</span></span>
+<span id="L360"><span class="lineNum">     360</span>                 :       }</span>
+<span id="L361"><span class="lineNum">     361</span> <span class="tlaGNC">            470 :       if( myout-&gt;getRank()==2 ) {</span></span>
+<span id="L362"><span class="lineNum">     362</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :         myout-&gt;reshapeMatrixStore( nargs );</span></span>
+<span id="L363"><span class="lineNum">     363</span>                 :       }</span>
+<span id="L364"><span class="lineNum">     364</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         470 :       if( getStep()%clearstride==0 ) {</span></span>
+<span id="L365"><span class="lineNum">     365</span> <span class="tlaGNC">             15 :         clearnextstep=true;</span></span>
+<span id="L366"><span class="lineNum">     366</span>                 :       }</span>
+<span id="L367"><span class="lineNum">     367</span>                 :     } else {</span>
+<span id="L368"><span class="lineNum">     368</span> <span class="tlaGNC">           3883 :       unsigned step = getStep()%clearstride;</span></span>
+<span id="L369"><span class="lineNum">     369</span> <span class="tlaGNC">           3883 :       if( getStep()%clearstride==0 ) {</span></span>
+<span id="L370"><span class="lineNum">     370</span> <span class="tlaGNC">             92 :         step = step + clearstride;</span></span>
+<span id="L371"><span class="lineNum">     371</span>                 :       }</span>
+<span id="L372"><span class="lineNum">     372</span> <span class="tlaGNC">           3883 :       unsigned base = (step/getStride()-1)*nargs;</span></span>
+<span id="L373"><span class="lineNum">     373</span> <span class="tlaGNC">           7950 :       for(unsigned i=0; i&lt;nargs; ++i) {</span></span>
+<span id="L374"><span class="lineNum">     374</span> <span class="tlaGNC">           4067 :         myout-&gt;set( base+i, myin-&gt;get(i) );</span></span>
+<span id="L375"><span class="lineNum">     375</span>                 :       }</span>
+<span id="L376"><span class="lineNum">     376</span>                 :     }</span>
+<span id="L377"><span class="lineNum">     377</span>                 :   } else {</span>
+<span id="L378"><span class="lineNum">     378</span> <span class="tlaGNC">         118083 :     for(unsigned i=0; i&lt;nargs; ++i) {</span></span>
+<span id="L379"><span class="lineNum">     379</span> <span class="tlaGNC">          96575 :       myout-&gt;push_back( myin-&gt;get(i) );</span></span>
+<span id="L380"><span class="lineNum">     380</span>                 :     }</span>
+<span id="L381"><span class="lineNum">     381</span> <span class="tlaGNC">          21508 :     if( myout-&gt;getRank()==2 ) {</span></span>
+<span id="L382"><span class="lineNum">     382</span> <span class="tlaGNC">           1232 :       myout-&gt;reshapeMatrixStore( nargs );</span></span>
+<span id="L383"><span class="lineNum">     383</span>                 :     }</span>
+<span id="L384"><span class="lineNum">     384</span>                 :   }</span>
+<span id="L385"><span class="lineNum">     385</span>                 : }</span>
+<span id="L386"><span class="lineNum">     386</span>                 : </span>
+<span id="L387"><span class="lineNum">     387</span>                 : }</span>
+<span id="L388"><span class="lineNum">     388</span>                 : }</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

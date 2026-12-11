@@ -1,0 +1,520 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - ves/BasisFunctions.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory ves">ves</a> - BasisFunctions.cpp<span style="font-size: 80%;"> (source / <a href="BasisFunctions.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryMed">86.5&nbsp;%</td>
+            <td class="headerCovTableEntry">281</td>
+            <td class="headerCovTableEntry"><a href="#L36" title="goto first Hit line">243</a></td>
+            <td class="headerCovTableEntry"><a href="#L98" title="goto first Missed line">38</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryMed">81.0&nbsp;%</td>
+            <td class="headerCovTableEntry">21</td>
+            <td class="headerCovTableEntry">17</td>
+            <td class="headerCovTableEntry">4</td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2016-2021 The VES code team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE-VES file at the root of this folder for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.ves-code.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of VES code module.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    The VES code module is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    The VES code module is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with the VES code module.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : </span>
+<span id="L23"><span class="lineNum">      23</span>                 : #include &quot;BasisFunctions.h&quot;</span>
+<span id="L24"><span class="lineNum">      24</span>                 : #include &quot;TargetDistribution.h&quot;</span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &quot;VesBias.h&quot;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : #include &quot;VesTools.h&quot;</span>
+<span id="L27"><span class="lineNum">      27</span>                 : #include &quot;GridIntegrationWeights.h&quot;</span>
+<span id="L28"><span class="lineNum">      28</span>                 : </span>
+<span id="L29"><span class="lineNum">      29</span>                 : #include &quot;tools/Grid.h&quot;</span>
+<span id="L30"><span class="lineNum">      30</span>                 : #include &quot;tools/Tools.h&quot;</span>
+<span id="L31"><span class="lineNum">      31</span>                 : </span>
+<span id="L32"><span class="lineNum">      32</span>                 : </span>
+<span id="L33"><span class="lineNum">      33</span>                 : namespace PLMD {</span>
+<span id="L34"><span class="lineNum">      34</span>                 : namespace ves {</span>
+<span id="L35"><span class="lineNum">      35</span>                 : </span>
+<span id="L36"><span class="lineNum">      36</span> <a href="#L100" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         495 : void BasisFunctions::registerKeywords(Keywords&amp; keys) {</span></span>
+<span id="L37"><span class="lineNum">      37</span> <span class="tlaGNC">            495 :   Action::registerKeywords(keys);</span></span>
+<span id="L38"><span class="lineNum">      38</span> <span class="tlaGNC">            495 :   keys.add(&quot;compulsory&quot;,&quot;ORDER&quot;,&quot;The order of the basis function expansion.&quot;);</span></span>
+<span id="L39"><span class="lineNum">      39</span> <span class="tlaGNC">            495 :   keys.add(&quot;compulsory&quot;,&quot;MINIMUM&quot;,&quot;The minimum of the interval on which the basis functions are defined.&quot;);</span></span>
+<span id="L40"><span class="lineNum">      40</span> <span class="tlaGNC">            495 :   keys.add(&quot;compulsory&quot;,&quot;MAXIMUM&quot;,&quot;The maximum of the interval on which the basis functions are defined.&quot;);</span></span>
+<span id="L41"><span class="lineNum">      41</span> <span class="tlaGNC">            495 :   keys.add(&quot;hidden&quot;,&quot;NGRID_POINTS&quot;,&quot;The number of grid points used for numerical integrals&quot;);</span></span>
+<span id="L42"><span class="lineNum">      42</span> <span class="tlaGNC">            495 :   keys.addFlag(&quot;DEBUG_INFO&quot;,false,&quot;Print out more detailed information about the basis set. Useful for debugging.&quot;);</span></span>
+<span id="L43"><span class="lineNum">      43</span> <span class="tlaGNC">            495 :   keys.addFlag(&quot;NUMERICAL_INTEGRALS&quot;,false,&quot;Calculate basis function integral for the uniform distribution numerically. Useful for debugging.&quot;);</span></span>
+<span id="L44"><span class="lineNum">      44</span> <span class="tlaGNC">            495 : }</span></span>
+<span id="L45"><span class="lineNum">      45</span>                 : </span>
+<span id="L46"><span class="lineNum">      46</span>                 : </span>
+<span id="L47"><span class="lineNum">      47</span> <span class="tlaGNC">            264 : BasisFunctions::BasisFunctions(const ActionOptions&amp;ao):</span></span>
+<span id="L48"><span class="lineNum">      48</span>                 :   Action(ao),</span>
+<span id="L49"><span class="lineNum">      49</span> <span class="tlaGNC">            264 :   print_debug_info_(false),</span></span>
+<span id="L50"><span class="lineNum">      50</span> <span class="tlaGNC">            264 :   has_been_set(false),</span></span>
+<span id="L51"><span class="lineNum">      51</span> <span class="tlaGNC">            528 :   description_(&quot;Undefined&quot;),</span></span>
+<span id="L52"><span class="lineNum">      52</span> <span class="tlaGNC">            264 :   type_(&quot;Undefined&quot;),</span></span>
+<span id="L53"><span class="lineNum">      53</span> <span class="tlaGNC">            264 :   norder_(0),</span></span>
+<span id="L54"><span class="lineNum">      54</span> <span class="tlaGNC">            264 :   nbasis_(1),</span></span>
+<span id="L55"><span class="lineNum">      55</span> <span class="tlaGNC">            264 :   bf_label_prefix_(&quot;f&quot;),</span></span>
+<span id="L56"><span class="lineNum">      56</span> <span class="tlaGNC">            264 :   bf_labels_(nbasis_,&quot;f0&quot;),</span></span>
+<span id="L57"><span class="lineNum">      57</span> <span class="tlaGNC">            264 :   periodic_(false),</span></span>
+<span id="L58"><span class="lineNum">      58</span> <span class="tlaGNC">            264 :   interval_bounded_(true),</span></span>
+<span id="L59"><span class="lineNum">      59</span> <span class="tlaGNC">            264 :   interval_intrinsic_min_str_(&quot;1.0&quot;),</span></span>
+<span id="L60"><span class="lineNum">      60</span> <span class="tlaGNC">            264 :   interval_intrinsic_max_str_(&quot;-1.0&quot;),</span></span>
+<span id="L61"><span class="lineNum">      61</span> <span class="tlaGNC">            264 :   interval_intrinsic_min_(1.0),</span></span>
+<span id="L62"><span class="lineNum">      62</span> <span class="tlaGNC">            264 :   interval_intrinsic_max_(-1.0),</span></span>
+<span id="L63"><span class="lineNum">      63</span> <span class="tlaGNC">            264 :   interval_intrinsic_range_(0.0),</span></span>
+<span id="L64"><span class="lineNum">      64</span> <span class="tlaGNC">            264 :   interval_intrinsic_mean_(0.0),</span></span>
+<span id="L65"><span class="lineNum">      65</span> <span class="tlaGNC">            264 :   interval_min_str_(&quot;&quot;),</span></span>
+<span id="L66"><span class="lineNum">      66</span> <span class="tlaGNC">            264 :   interval_max_str_(&quot;&quot;),</span></span>
+<span id="L67"><span class="lineNum">      67</span> <span class="tlaGNC">            264 :   interval_min_(0.0),</span></span>
+<span id="L68"><span class="lineNum">      68</span> <span class="tlaGNC">            264 :   interval_max_(0.0),</span></span>
+<span id="L69"><span class="lineNum">      69</span> <span class="tlaGNC">            264 :   interval_range_(0.0),</span></span>
+<span id="L70"><span class="lineNum">      70</span> <span class="tlaGNC">            264 :   interval_mean_(0.0),</span></span>
+<span id="L71"><span class="lineNum">      71</span> <span class="tlaGNC">            264 :   argT_derivf_(1.0),</span></span>
+<span id="L72"><span class="lineNum">      72</span> <span class="tlaGNC">            264 :   numerical_uniform_integrals_(false),</span></span>
+<span id="L73"><span class="lineNum">      73</span> <span class="tlaGNC">            264 :   nbins_(1001),</span></span>
+<span id="L74"><span class="lineNum">      74</span> <span class="tlaGNC">            264 :   uniform_integrals_(nbasis_,0.0),</span></span>
+<span id="L75"><span class="lineNum">      75</span> <span class="tlaGNC">            264 :   vesbias_pntr_(NULL),</span></span>
+<span id="L76"><span class="lineNum">      76</span> <span class="tlaGNC">            264 :   action_pntr_(NULL) {</span></span>
+<span id="L77"><span class="lineNum">      77</span> <span class="tlaGNC">            264 :   bf_keywords_.push_back(getName());</span></span>
+<span id="L78"><span class="lineNum">      78</span> <span class="tlaGNC">            264 :   if(keywords.exists(&quot;ORDER&quot;)) {</span></span>
+<span id="L79"><span class="lineNum">      79</span> <span class="tlaGNC">            252 :     parse(&quot;ORDER&quot;,norder_);</span></span>
+<span id="L80"><span class="lineNum">      80</span> <span class="tlaGNC">            504 :     addKeywordToList(&quot;ORDER&quot;,norder_);</span></span>
+<span id="L81"><span class="lineNum">      81</span>                 :   }</span>
+<span id="L82"><span class="lineNum">      82</span> <span class="tlaGNC">            264 :   nbasis_=norder_+1;</span></span>
+<span id="L83"><span class="lineNum">      83</span>                 :   //</span>
+<span id="L84"><span class="lineNum">      84</span>                 :   std::string str_imin;</span>
+<span id="L85"><span class="lineNum">      85</span>                 :   std::string str_imax;</span>
+<span id="L86"><span class="lineNum">      86</span> <span class="tlaGNC">            264 :   if(keywords.exists(&quot;MINIMUM&quot;) &amp;&amp; keywords.exists(&quot;MAXIMUM&quot;)) {</span></span>
+<span id="L87"><span class="lineNum">      87</span> <span class="tlaGNC">            262 :     parse(&quot;MINIMUM&quot;,str_imin);</span></span>
+<span id="L88"><span class="lineNum">      88</span> <span class="tlaGNC">            524 :     addKeywordToList(&quot;MINIMUM&quot;,str_imin);</span></span>
+<span id="L89"><span class="lineNum">      89</span> <span class="tlaGNC">            262 :     parse(&quot;MAXIMUM&quot;,str_imax);</span></span>
+<span id="L90"><span class="lineNum">      90</span> <span class="tlaGNC">            524 :     addKeywordToList(&quot;MAXIMUM&quot;,str_imax);</span></span>
+<span id="L91"><span class="lineNum">      91</span>                 :   } else {</span>
+<span id="L92"><span class="lineNum">      92</span>                 :     str_imin = &quot;-1.0&quot;;</span>
+<span id="L93"><span class="lineNum">      93</span>                 :     str_imax = &quot;1.0&quot;;</span>
+<span id="L94"><span class="lineNum">      94</span>                 :   }</span>
+<span id="L95"><span class="lineNum">      95</span>                 :   interval_min_str_ = str_imin;</span>
+<span id="L96"><span class="lineNum">      96</span>                 :   interval_max_str_ = str_imax;</span>
+<span id="L97"><span class="lineNum">      97</span> <span class="tlaGNC">            264 :   if(!Tools::convertNoexcept(str_imin,interval_min_)) {</span></span>
+<span id="L98"><span class="lineNum">      98</span> <a href="#L101" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     plumed_merror(getName()+&quot;: cannot convert the value given in MINIMUM to a double&quot;);</span></span>
+<span id="L99"><span class="lineNum">      99</span>                 :   }</span>
+<span id="L100"><span class="lineNum">     100</span> <a href="#L103" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         264 :   if(!Tools::convertNoexcept(str_imax,interval_max_)) {</span></span>
+<span id="L101"><span class="lineNum">     101</span> <a href="#L104" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     plumed_merror(getName()+&quot;: cannot convert the value given in MAXIMUM to a double&quot;);</span></span>
+<span id="L102"><span class="lineNum">     102</span>                 :   }</span>
+<span id="L103"><span class="lineNum">     103</span> <a href="#L107" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         264 :   if(interval_min_&gt;interval_max_) {</span></span>
+<span id="L104"><span class="lineNum">     104</span> <a href="#L131" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     plumed_merror(getName()+&quot;: MINIMUM and MAXIMUM are not correctly defined&quot;);</span></span>
+<span id="L105"><span class="lineNum">     105</span>                 :   }</span>
+<span id="L106"><span class="lineNum">     106</span>                 :   //</span>
+<span id="L107"><span class="lineNum">     107</span> <a href="#L133" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         264 :   parseFlag(&quot;DEBUG_INFO&quot;,print_debug_info_);</span></span>
+<span id="L108"><span class="lineNum">     108</span> <span class="tlaGNC">            264 :   if(keywords.exists(&quot;NUMERICAL_INTEGRALS&quot;)) {</span></span>
+<span id="L109"><span class="lineNum">     109</span> <span class="tlaGNC">            360 :     parseFlag(&quot;NUMERICAL_INTEGRALS&quot;,numerical_uniform_integrals_);</span></span>
+<span id="L110"><span class="lineNum">     110</span>                 :   }</span>
+<span id="L111"><span class="lineNum">     111</span> <span class="tlaGNC">            264 :   if(keywords.exists(&quot;NGRID_POINTS&quot;)) {</span></span>
+<span id="L112"><span class="lineNum">     112</span> <span class="tlaGNC">            524 :     parse(&quot;NGRID_POINTS&quot;,nbins_);</span></span>
+<span id="L113"><span class="lineNum">     113</span>                 :   }</span>
+<span id="L114"><span class="lineNum">     114</span>                 : </span>
+<span id="L115"><span class="lineNum">     115</span> <span class="tlaGNC">            264 : }</span></span>
+<span id="L116"><span class="lineNum">     116</span>                 : </span>
+<span id="L117"><span class="lineNum">     117</span>                 : </span>
+<span id="L118"><span class="lineNum">     118</span> <span class="tlaGNC">             80 : void BasisFunctions::setIntrinsicInterval(const double interval_intrinsic_min_in, const double interval_intrinsic_max_in) {</span></span>
+<span id="L119"><span class="lineNum">     119</span> <span class="tlaGNC">             80 :   interval_intrinsic_min_ = interval_intrinsic_min_in;</span></span>
+<span id="L120"><span class="lineNum">     120</span> <span class="tlaGNC">             80 :   interval_intrinsic_max_ = interval_intrinsic_max_in;</span></span>
+<span id="L121"><span class="lineNum">     121</span> <span class="tlaGNC">             80 :   VesTools::convertDbl2Str(interval_intrinsic_min_,interval_intrinsic_min_str_);</span></span>
+<span id="L122"><span class="lineNum">     122</span> <span class="tlaGNC">             80 :   VesTools::convertDbl2Str(interval_intrinsic_max_,interval_intrinsic_max_str_);</span></span>
+<span id="L123"><span class="lineNum">     123</span> <span class="tlaGNC">             80 :   plumed_massert(interval_intrinsic_min_&lt;interval_intrinsic_max_,&quot;setIntrinsicInterval: intrinsic intervals are not defined correctly&quot;);</span></span>
+<span id="L124"><span class="lineNum">     124</span> <span class="tlaGNC">             80 : }</span></span>
+<span id="L125"><span class="lineNum">     125</span>                 : </span>
+<span id="L126"><span class="lineNum">     126</span>                 : </span>
+<span id="L127"><span class="lineNum">     127</span> <span class="tlaGNC">            182 : void BasisFunctions::setIntrinsicInterval(const std::string&amp; interval_intrinsic_min_str_in, const std::string&amp; interval_intrinsic_max_str_in) {</span></span>
+<span id="L128"><span class="lineNum">     128</span> <span class="tlaGNC">            182 :   interval_intrinsic_min_str_ = interval_intrinsic_min_str_in;</span></span>
+<span id="L129"><span class="lineNum">     129</span> <span class="tlaGNC">            182 :   interval_intrinsic_max_str_ = interval_intrinsic_max_str_in;</span></span>
+<span id="L130"><span class="lineNum">     130</span> <span class="tlaGNC">            182 :   if(!Tools::convertNoexcept(interval_intrinsic_min_str_,interval_intrinsic_min_)) {</span></span>
+<span id="L131"><span class="lineNum">     131</span> <a href="#L134" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     plumed_merror(&quot;setIntrinsicInterval: cannot convert string value given for the minimum of the intrinsic interval to a double&quot;);</span></span>
+<span id="L132"><span class="lineNum">     132</span>                 :   }</span>
+<span id="L133"><span class="lineNum">     133</span> <a href="#L136" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         182 :   if(!Tools::convertNoexcept(interval_intrinsic_max_str_,interval_intrinsic_max_)) {</span></span>
+<span id="L134"><span class="lineNum">     134</span> <a href="#L140" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     plumed_merror(&quot;setIntrinsicInterval: cannot convert string value given for the maximum of the intrinsic interval to a double&quot;);</span></span>
+<span id="L135"><span class="lineNum">     135</span>                 :   }</span>
+<span id="L136"><span class="lineNum">     136</span> <a href="#L149" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         182 :   plumed_massert(interval_intrinsic_min_&lt;interval_intrinsic_max_,&quot;setIntrinsicInterval: intrinsic intervals are not defined correctly&quot;);</span></span>
+<span id="L137"><span class="lineNum">     137</span> <span class="tlaGNC">            182 : }</span></span>
+<span id="L138"><span class="lineNum">     138</span>                 : </span>
+<span id="L139"><span class="lineNum">     139</span>                 : </span>
+<span id="L140"><span class="lineNum">     140</span> <a href="#L153" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 : void BasisFunctions::setInterval(const double interval_min_in, const double interval_max_in) {</span></span>
+<span id="L141"><span class="lineNum">     141</span> <span class="tlaUNC">              0 :   interval_min_ = interval_min_in;</span></span>
+<span id="L142"><span class="lineNum">     142</span> <span class="tlaUNC">              0 :   interval_max_ = interval_max_in;</span></span>
+<span id="L143"><span class="lineNum">     143</span> <span class="tlaUNC">              0 :   VesTools::convertDbl2Str(interval_min_,interval_min_str_);</span></span>
+<span id="L144"><span class="lineNum">     144</span> <span class="tlaUNC">              0 :   VesTools::convertDbl2Str(interval_max_,interval_max_str_);</span></span>
+<span id="L145"><span class="lineNum">     145</span> <span class="tlaUNC">              0 :   plumed_massert(interval_min_&lt;interval_max_,&quot;setInterval: intervals are not defined correctly&quot;);</span></span>
+<span id="L146"><span class="lineNum">     146</span> <span class="tlaUNC">              0 : }</span></span>
+<span id="L147"><span class="lineNum">     147</span>                 : </span>
+<span id="L148"><span class="lineNum">     148</span>                 : </span>
+<span id="L149"><span class="lineNum">     149</span> <a href="#L155" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           2 : void BasisFunctions::setInterval(const std::string&amp; interval_min_str_in, const std::string&amp; interval_max_str_in) {</span></span>
+<span id="L150"><span class="lineNum">     150</span> <span class="tlaGNC">              2 :   interval_min_str_ = interval_min_str_in;</span></span>
+<span id="L151"><span class="lineNum">     151</span> <span class="tlaGNC">              2 :   interval_max_str_ = interval_max_str_in;</span></span>
+<span id="L152"><span class="lineNum">     152</span> <span class="tlaGNC">              2 :   if(!Tools::convertNoexcept(interval_min_str_,interval_min_)) {</span></span>
+<span id="L153"><span class="lineNum">     153</span> <a href="#L156" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     plumed_merror(&quot;setInterval: cannot convert string value given for the minimum of the interval to a double&quot;);</span></span>
+<span id="L154"><span class="lineNum">     154</span>                 :   }</span>
+<span id="L155"><span class="lineNum">     155</span> <a href="#L158" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           2 :   if(!Tools::convertNoexcept(interval_max_str_,interval_max_)) {</span></span>
+<span id="L156"><span class="lineNum">     156</span> <a href="#L188" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     plumed_merror(&quot;setInterval: cannot convert string value given for the maximum of the interval to a double&quot;);</span></span>
+<span id="L157"><span class="lineNum">     157</span>                 :   }</span>
+<span id="L158"><span class="lineNum">     158</span> <a href="#L190" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           2 :   plumed_massert(interval_min_&lt;interval_max_,&quot;setInterval: intervals are not defined correctly&quot;);</span></span>
+<span id="L159"><span class="lineNum">     159</span> <span class="tlaGNC">              2 : }</span></span>
+<span id="L160"><span class="lineNum">     160</span>                 : </span>
+<span id="L161"><span class="lineNum">     161</span>                 : </span>
+<span id="L162"><span class="lineNum">     162</span> <span class="tlaGNC">            262 : void BasisFunctions::setupInterval() {</span></span>
+<span id="L163"><span class="lineNum">     163</span> <span class="tlaGNC">            262 :   interval_intrinsic_range_ = interval_intrinsic_max_-interval_intrinsic_min_;</span></span>
+<span id="L164"><span class="lineNum">     164</span> <span class="tlaGNC">            262 :   interval_intrinsic_mean_  = 0.5*(interval_intrinsic_max_+interval_intrinsic_min_);</span></span>
+<span id="L165"><span class="lineNum">     165</span> <span class="tlaGNC">            262 :   interval_range_ = interval_max_-interval_min_;</span></span>
+<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">            262 :   interval_mean_  = 0.5*(interval_max_+interval_min_);</span></span>
+<span id="L167"><span class="lineNum">     167</span> <span class="tlaGNC">            262 :   argT_derivf_ = interval_intrinsic_range_/interval_range_;</span></span>
+<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">            262 : }</span></span>
+<span id="L169"><span class="lineNum">     169</span>                 : </span>
+<span id="L170"><span class="lineNum">     170</span>                 : </span>
+<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">             83 : void BasisFunctions::setupLabels() {</span></span>
+<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">            909 :   for(unsigned int i=0; i &lt; nbasis_; i++) {</span></span>
+<span id="L173"><span class="lineNum">     173</span>                 :     std::string is;</span>
+<span id="L174"><span class="lineNum">     174</span> <span class="tlaGNC">            826 :     Tools::convert(i,is);</span></span>
+<span id="L175"><span class="lineNum">     175</span> <span class="tlaGNC">           2478 :     bf_labels_[i]=bf_label_prefix_+is+&quot;(s)&quot;;</span></span>
+<span id="L176"><span class="lineNum">     176</span>                 :   }</span>
+<span id="L177"><span class="lineNum">     177</span> <span class="tlaGNC">             83 : }</span></span>
+<span id="L178"><span class="lineNum">     178</span>                 : </span>
+<span id="L179"><span class="lineNum">     179</span>                 : </span>
+<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">             80 : void BasisFunctions::setupUniformIntegrals() {</span></span>
+<span id="L181"><span class="lineNum">     181</span> <span class="tlaGNC">             80 :   numerical_uniform_integrals_=true;</span></span>
+<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">             80 :   numericalUniformIntegrals();</span></span>
+<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">             80 : }</span></span>
+<span id="L184"><span class="lineNum">     184</span>                 : </span>
+<span id="L185"><span class="lineNum">     185</span>                 : </span>
+<span id="L186"><span class="lineNum">     186</span> <span class="tlaGNC">            262 : void BasisFunctions::setupBF() {</span></span>
+<span id="L187"><span class="lineNum">     187</span> <span class="tlaGNC">            262 :   if(interval_intrinsic_min_&gt;interval_intrinsic_max_) {</span></span>
+<span id="L188"><span class="lineNum">     188</span> <a href="#L193" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     plumed_merror(&quot;setupBF: default intervals are not correctly set&quot;);</span></span>
+<span id="L189"><span class="lineNum">     189</span>                 :   }</span>
+<span id="L190"><span class="lineNum">     190</span> <a href="#L195" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         262 :   setupInterval();</span></span>
+<span id="L191"><span class="lineNum">     191</span> <span class="tlaGNC">            262 :   setupLabels();</span></span>
+<span id="L192"><span class="lineNum">     192</span> <span class="tlaGNC">            262 :   if(bf_labels_.size()==1) {</span></span>
+<span id="L193"><span class="lineNum">     193</span> <a href="#L201" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     plumed_merror(&quot;setupBF: the labels of the basis functions are not correct.&quot;);</span></span>
+<span id="L194"><span class="lineNum">     194</span>                 :   }</span>
+<span id="L195"><span class="lineNum">     195</span> <a href="#L203" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         262 :   if(!numerical_uniform_integrals_) {</span></span>
+<span id="L196"><span class="lineNum">     196</span> <span class="tlaGNC">            256 :     setupUniformIntegrals();</span></span>
+<span id="L197"><span class="lineNum">     197</span>                 :   } else {</span>
+<span id="L198"><span class="lineNum">     198</span> <span class="tlaGNC">              6 :     numericalUniformIntegrals();</span></span>
+<span id="L199"><span class="lineNum">     199</span>                 :   }</span>
+<span id="L200"><span class="lineNum">     200</span> <span class="tlaGNC">            262 :   if(uniform_integrals_.size()==1) {</span></span>
+<span id="L201"><span class="lineNum">     201</span> <a href="#L204" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     plumed_merror(&quot;setupBF: the integrals of the basis functions is not correct.&quot;);</span></span>
+<span id="L202"><span class="lineNum">     202</span>                 :   }</span>
+<span id="L203"><span class="lineNum">     203</span> <a href="#L206" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         262 :   if(type_==&quot;Undefined&quot;) {</span></span>
+<span id="L204"><span class="lineNum">     204</span> <a href="#L207" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     plumed_merror(&quot;setupBF: the type of the basis function is not defined.&quot;);</span></span>
+<span id="L205"><span class="lineNum">     205</span>                 :   }</span>
+<span id="L206"><span class="lineNum">     206</span> <a href="#L209" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         262 :   if(description_==&quot;Undefined&quot;) {</span></span>
+<span id="L207"><span class="lineNum">     207</span> <a href="#L216" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     plumed_merror(&quot;setupBF: the description of the basis function is not defined.&quot;);</span></span>
+<span id="L208"><span class="lineNum">     208</span>                 :   }</span>
+<span id="L209"><span class="lineNum">     209</span> <a href="#L218" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         262 :   has_been_set=true;</span></span>
+<span id="L210"><span class="lineNum">     210</span> <span class="tlaGNC">            262 :   printInfo();</span></span>
+<span id="L211"><span class="lineNum">     211</span> <span class="tlaGNC">            262 : }</span></span>
+<span id="L212"><span class="lineNum">     212</span>                 : </span>
+<span id="L213"><span class="lineNum">     213</span>                 : </span>
+<span id="L214"><span class="lineNum">     214</span> <span class="tlaGNC">            262 : void BasisFunctions::printInfo() const {</span></span>
+<span id="L215"><span class="lineNum">     215</span> <span class="tlaGNC">            262 :   if(!has_been_set) {</span></span>
+<span id="L216"><span class="lineNum">     216</span> <a href="#L251" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     plumed_merror(&quot;the basis set has not be setup correctly&quot;);</span></span>
+<span id="L217"><span class="lineNum">     217</span>                 :   }</span>
+<span id="L218"><span class="lineNum">     218</span> <a href="#L262" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         262 :   log.printf(&quot;  One-dimensional basis set\n&quot;);</span></span>
+<span id="L219"><span class="lineNum">     219</span> <span class="tlaGNC">            262 :   log.printf(&quot;   Description: %s\n&quot;,description_.c_str());</span></span>
+<span id="L220"><span class="lineNum">     220</span> <span class="tlaGNC">            262 :   log.printf(&quot;   Type: %s\n&quot;,type_.c_str());</span></span>
+<span id="L221"><span class="lineNum">     221</span> <span class="tlaGNC">            262 :   if(periodic_) {</span></span>
+<span id="L222"><span class="lineNum">     222</span> <span class="tlaGNC">            118 :     log.printf(&quot;   The basis functions are periodic\n&quot;);</span></span>
+<span id="L223"><span class="lineNum">     223</span>                 :   }</span>
+<span id="L224"><span class="lineNum">     224</span> <span class="tlaGNC">            262 :   log.printf(&quot;   Order of basis set: %u\n&quot;,norder_);</span></span>
+<span id="L225"><span class="lineNum">     225</span> <span class="tlaGNC">            262 :   log.printf(&quot;   Number of basis functions: %u\n&quot;,nbasis_);</span></span>
+<span id="L226"><span class="lineNum">     226</span> <span class="tlaGNC">            262 :   log.printf(&quot;   Interval of basis set: %s to %s\n&quot;,interval_min_str_.c_str(),interval_max_str_.c_str());</span></span>
+<span id="L227"><span class="lineNum">     227</span> <span class="tlaGNC">            262 :   log.printf(&quot;   Description of basis functions:\n&quot;);</span></span>
+<span id="L228"><span class="lineNum">     228</span> <span class="tlaGNC">           4435 :   for(unsigned int i=0; i &lt; nbasis_; i++) {</span></span>
+<span id="L229"><span class="lineNum">     229</span> <span class="tlaGNC">           4173 :     log.printf(&quot;    %2u       %10s\n&quot;,i,bf_labels_[i].c_str());</span></span>
+<span id="L230"><span class="lineNum">     230</span>                 :   }</span>
+<span id="L231"><span class="lineNum">     231</span>                 :   //</span>
+<span id="L232"><span class="lineNum">     232</span> <span class="tlaGNC">            262 :   if(print_debug_info_) {</span></span>
+<span id="L233"><span class="lineNum">     233</span> <span class="tlaGNC">             38 :     log.printf(&quot;  Debug information:\n&quot;);</span></span>
+<span id="L234"><span class="lineNum">     234</span> <span class="tlaGNC">             38 :     log.printf(&quot;   Intrinsic interval of basis set: [%s,%s]\n&quot;,interval_intrinsic_min_str_.c_str(),interval_intrinsic_max_str_.c_str());</span></span>
+<span id="L235"><span class="lineNum">     235</span> <span class="tlaGNC">             38 :     log.printf(&quot;   Intrinsic interval of basis set: range=%f,  mean=%f\n&quot;,interval_intrinsic_range_,interval_intrinsic_mean_);</span></span>
+<span id="L236"><span class="lineNum">     236</span> <span class="tlaGNC">             38 :     log.printf(&quot;   Defined interval of basis set: [%s,%s]\n&quot;,interval_min_str_.c_str(),interval_max_str_.c_str());</span></span>
+<span id="L237"><span class="lineNum">     237</span> <span class="tlaGNC">             38 :     log.printf(&quot;   Defined interval of basis set: range=%f,  mean=%f\n&quot;,interval_range_,interval_mean_);</span></span>
+<span id="L238"><span class="lineNum">     238</span> <span class="tlaGNC">             38 :     log.printf(&quot;   Derivative factor due to interval translation: %f\n&quot;,argT_derivf_);</span></span>
+<span id="L239"><span class="lineNum">     239</span> <span class="tlaGNC">             38 :     log.printf(&quot;   Integral of basis functions over the interval:\n&quot;);</span></span>
+<span id="L240"><span class="lineNum">     240</span> <span class="tlaGNC">             38 :     if(numerical_uniform_integrals_) {</span></span>
+<span id="L241"><span class="lineNum">     241</span> <span class="tlaGNC">             22 :       log.printf(&quot;   Note: calculated numerically\n&quot;);</span></span>
+<span id="L242"><span class="lineNum">     242</span>                 :     }</span>
+<span id="L243"><span class="lineNum">     243</span> <span class="tlaGNC">            558 :     for(unsigned int i=0; i &lt; nbasis_; i++) {</span></span>
+<span id="L244"><span class="lineNum">     244</span> <span class="tlaGNC">            520 :       log.printf(&quot;    %2u       %16.10f\n&quot;,i,uniform_integrals_[i]);</span></span>
+<span id="L245"><span class="lineNum">     245</span>                 :     }</span>
+<span id="L246"><span class="lineNum">     246</span> <span class="tlaGNC">             38 :     log.printf(&quot;   --------------------------\n&quot;);</span></span>
+<span id="L247"><span class="lineNum">     247</span>                 :   }</span>
+<span id="L248"><span class="lineNum">     248</span> <span class="tlaGNC">            262 : }</span></span>
+<span id="L249"><span class="lineNum">     249</span>                 : </span>
+<span id="L250"><span class="lineNum">     250</span>                 : </span>
+<span id="L251"><span class="lineNum">     251</span> <a href="#L341" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 : void BasisFunctions::linkVesBias(VesBias* vesbias_pntr_in) {</span></span>
+<span id="L252"><span class="lineNum">     252</span> <span class="tlaUNC">              0 :   vesbias_pntr_ = vesbias_pntr_in;</span></span>
+<span id="L253"><span class="lineNum">     253</span> <span class="tlaUNC">              0 :   action_pntr_ = static_cast&lt;Action*&gt;(vesbias_pntr_in);</span></span>
+<span id="L254"><span class="lineNum">     254</span> <span class="tlaUNC">              0 : }</span></span>
+<span id="L255"><span class="lineNum">     255</span>                 : </span>
+<span id="L256"><span class="lineNum">     256</span>                 : </span>
+<span id="L257"><span class="lineNum">     257</span> <span class="tlaUNC">              0 : void BasisFunctions::linkAction(Action* action_pntr_in) {</span></span>
+<span id="L258"><span class="lineNum">     258</span> <span class="tlaUNC">              0 :   action_pntr_ = action_pntr_in;</span></span>
+<span id="L259"><span class="lineNum">     259</span> <span class="tlaUNC">              0 : }</span></span>
+<span id="L260"><span class="lineNum">     260</span>                 : </span>
+<span id="L261"><span class="lineNum">     261</span>                 : </span>
+<span id="L262"><span class="lineNum">     262</span> <a href="#L358" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          86 : void BasisFunctions::numericalUniformIntegrals() {</span></span>
+<span id="L263"><span class="lineNum">     263</span> <span class="tlaGNC">             86 :   std::vector&lt;std::string&gt; grid_min(1);</span></span>
+<span id="L264"><span class="lineNum">     264</span> <span class="tlaGNC">             86 :   grid_min[0]=intervalMinStr();</span></span>
+<span id="L265"><span class="lineNum">     265</span> <span class="tlaGNC">             86 :   std::vector&lt;std::string&gt; grid_max(1);</span></span>
+<span id="L266"><span class="lineNum">     266</span> <span class="tlaGNC">             86 :   grid_max[0]=intervalMaxStr();</span></span>
+<span id="L267"><span class="lineNum">     267</span> <span class="tlaGNC">             86 :   std::vector&lt;unsigned int&gt; grid_bins(1);</span></span>
+<span id="L268"><span class="lineNum">     268</span> <span class="tlaGNC">             86 :   grid_bins[0]=nbins_;</span></span>
+<span id="L269"><span class="lineNum">     269</span> <span class="tlaGNC">             86 :   std::vector&lt;std::unique_ptr&lt;Value&gt;&gt; arguments(1);</span></span>
+<span id="L270"><span class="lineNum">     270</span> <span class="tlaGNC">            172 :   arguments[0]= Tools::make_unique&lt;Value&gt;(nullptr,&quot;arg&quot;,false);</span></span>
+<span id="L271"><span class="lineNum">     271</span> <span class="tlaGNC">             86 :   if(arePeriodic()) {</span></span>
+<span id="L272"><span class="lineNum">     272</span> <span class="tlaGNC">             20 :     arguments[0]-&gt;setDomain(intervalMinStr(),intervalMaxStr());</span></span>
+<span id="L273"><span class="lineNum">     273</span>                 :   } else {</span>
+<span id="L274"><span class="lineNum">     274</span> <span class="tlaGNC">             76 :     arguments[0]-&gt;setNotPeriodic();</span></span>
+<span id="L275"><span class="lineNum">     275</span>                 :   }</span>
+<span id="L276"><span class="lineNum">     276</span> <span class="tlaGNC">            172 :   auto uniform_grid = Tools::make_unique&lt;Grid&gt;(&quot;uniform&quot;,Tools::unique2raw(arguments),grid_min,grid_max,grid_bins,false,false);</span></span>
+<span id="L277"><span class="lineNum">     277</span>                 :   //</span>
+<span id="L278"><span class="lineNum">     278</span> <span class="tlaGNC">             86 :   double inverse_normalization = 1.0/(intervalMax()-intervalMin());</span></span>
+<span id="L279"><span class="lineNum">     279</span> <span class="tlaGNC">          86248 :   for(Grid::index_t l=0; l&lt;uniform_grid-&gt;getSize(); l++) {</span></span>
+<span id="L280"><span class="lineNum">     280</span> <span class="tlaGNC">          86162 :     uniform_grid-&gt;setValue(l,inverse_normalization);</span></span>
+<span id="L281"><span class="lineNum">     281</span>                 :   }</span>
+<span id="L282"><span class="lineNum">     282</span> <span class="tlaGNC">             86 :   uniform_integrals_ = numericalTargetDistributionIntegralsFromGrid(uniform_grid.get());</span></span>
+<span id="L283"><span class="lineNum">     283</span> <span class="tlaGNC">            172 : }</span></span>
+<span id="L284"><span class="lineNum">     284</span>                 : </span>
+<span id="L285"><span class="lineNum">     285</span>                 : </span>
+<span id="L286"><span class="lineNum">     286</span> <span class="tlaGNC">            262 : std::vector&lt;double&gt; BasisFunctions::numericalTargetDistributionIntegralsFromGrid(const Grid* grid_pntr) const {</span></span>
+<span id="L287"><span class="lineNum">     287</span> <span class="tlaGNC">            262 :   plumed_massert(grid_pntr!=NULL,&quot;the grid is not defined&quot;);</span></span>
+<span id="L288"><span class="lineNum">     288</span> <span class="tlaGNC">            262 :   plumed_massert(grid_pntr-&gt;getDimension()==1,&quot;the target distribution grid should be one dimensional&quot;);</span></span>
+<span id="L289"><span class="lineNum">     289</span>                 :   //</span>
+<span id="L290"><span class="lineNum">     290</span> <span class="tlaGNC">            262 :   std::vector&lt;double&gt; targetdist_integrals(nbasis_,0.0);</span></span>
+<span id="L291"><span class="lineNum">     291</span> <span class="tlaGNC">            524 :   std::vector&lt;double&gt; integration_weights = GridIntegrationWeights::getIntegrationWeights(grid_pntr);</span></span>
+<span id="L292"><span class="lineNum">     292</span>                 : </span>
+<span id="L293"><span class="lineNum">     293</span> <span class="tlaGNC">         139339 :   for(Grid::index_t k=0; k &lt; grid_pntr-&gt;getSize(); k++) {</span></span>
+<span id="L294"><span class="lineNum">     294</span> <span class="tlaGNC">         139077 :     double arg = grid_pntr-&gt;getPoint(k)[0];</span></span>
+<span id="L295"><span class="lineNum">     295</span> <span class="tlaGNC">         139077 :     std::vector&lt;double&gt; bf_values(nbasis_);</span></span>
+<span id="L296"><span class="lineNum">     296</span> <span class="tlaGNC">         139077 :     std::vector&lt;double&gt; bf_derivs(nbasis_);</span></span>
+<span id="L297"><span class="lineNum">     297</span> <span class="tlaGNC">         139077 :     bool inside=true;</span></span>
+<span id="L298"><span class="lineNum">     298</span> <span class="tlaGNC">         139077 :     double argT=0.0;</span></span>
+<span id="L299"><span class="lineNum">     299</span> <span class="tlaGNC">         139077 :     getAllValues(arg,argT,inside,bf_values,bf_derivs);</span></span>
+<span id="L300"><span class="lineNum">     300</span> <span class="tlaGNC">        3367154 :     for(unsigned int i=0; i &lt; nbasis_; i++) {</span></span>
+<span id="L301"><span class="lineNum">     301</span> <span class="tlaGNC">        3228077 :       targetdist_integrals[i] += (integration_weights[k] * grid_pntr-&gt;getValue(k)) * bf_values[i];</span></span>
+<span id="L302"><span class="lineNum">     302</span>                 :     }</span>
+<span id="L303"><span class="lineNum">     303</span>                 :   }</span>
+<span id="L304"><span class="lineNum">     304</span>                 :   // assume that the first function is the constant</span>
+<span id="L305"><span class="lineNum">     305</span> <span class="tlaGNC">            262 :   bool inside=true;</span></span>
+<span id="L306"><span class="lineNum">     306</span> <span class="tlaGNC">            262 :   double argT=0.0;</span></span>
+<span id="L307"><span class="lineNum">     307</span> <span class="tlaGNC">            262 :   targetdist_integrals[0] = getValue(0.0,0,argT,inside);</span></span>
+<span id="L308"><span class="lineNum">     308</span> <span class="tlaGNC">            262 :   return targetdist_integrals;</span></span>
+<span id="L309"><span class="lineNum">     309</span>                 : }</span>
+<span id="L310"><span class="lineNum">     310</span>                 : </span>
+<span id="L311"><span class="lineNum">     311</span>                 : </span>
+<span id="L312"><span class="lineNum">     312</span> <span class="tlaGNC">            248 : std::vector&lt;double&gt; BasisFunctions::getTargetDistributionIntegrals(const TargetDistribution* targetdist_pntr) const {</span></span>
+<span id="L313"><span class="lineNum">     313</span> <span class="tlaGNC">            248 :   if(targetdist_pntr==NULL) {</span></span>
+<span id="L314"><span class="lineNum">     314</span>                 :     return getUniformIntegrals();</span>
+<span id="L315"><span class="lineNum">     315</span>                 :   } else {</span>
+<span id="L316"><span class="lineNum">     316</span>                 :     Grid* targetdist_grid = targetdist_pntr-&gt;getTargetDistGridPntr();</span>
+<span id="L317"><span class="lineNum">     317</span> <span class="tlaGNC">            176 :     return numericalTargetDistributionIntegralsFromGrid(targetdist_grid);</span></span>
+<span id="L318"><span class="lineNum">     318</span>                 :   }</span>
+<span id="L319"><span class="lineNum">     319</span>                 : }</span>
+<span id="L320"><span class="lineNum">     320</span>                 : </span>
+<span id="L321"><span class="lineNum">     321</span>                 : </span>
+<span id="L322"><span class="lineNum">     322</span> <span class="tlaGNC">            144 : std::string BasisFunctions::getKeywordString() const {</span></span>
+<span id="L323"><span class="lineNum">     323</span> <span class="tlaGNC">            144 :   std::string str_keywords=bf_keywords_[0];</span></span>
+<span id="L324"><span class="lineNum">     324</span> <span class="tlaGNC">            774 :   for(unsigned int i=1; i&lt;bf_keywords_.size(); i++) {</span></span>
+<span id="L325"><span class="lineNum">     325</span> <span class="tlaGNC">           1260 :     str_keywords+=&quot; &quot;+bf_keywords_[i];</span></span>
+<span id="L326"><span class="lineNum">     326</span>                 :   }</span>
+<span id="L327"><span class="lineNum">     327</span> <span class="tlaGNC">            144 :   return str_keywords;</span></span>
+<span id="L328"><span class="lineNum">     328</span>                 : }</span>
+<span id="L329"><span class="lineNum">     329</span>                 : </span>
+<span id="L330"><span class="lineNum">     330</span>                 : </span>
+<span id="L331"><span class="lineNum">     331</span> <span class="tlaGNC">            262 : double BasisFunctions::getValue(const double arg, const unsigned int n, double&amp; argT, bool&amp; inside_range) const {</span></span>
+<span id="L332"><span class="lineNum">     332</span> <span class="tlaGNC">            262 :   plumed_massert(n&lt;numberOfBasisFunctions(),&quot;getValue: n is outside range of the defined order of the basis set&quot;);</span></span>
+<span id="L333"><span class="lineNum">     333</span> <span class="tlaGNC">            262 :   inside_range=true;</span></span>
+<span id="L334"><span class="lineNum">     334</span> <span class="tlaGNC">            262 :   std::vector&lt;double&gt; tmp_values(numberOfBasisFunctions());</span></span>
+<span id="L335"><span class="lineNum">     335</span> <span class="tlaGNC">            262 :   std::vector&lt;double&gt; tmp_derivs(numberOfBasisFunctions());</span></span>
+<span id="L336"><span class="lineNum">     336</span> <span class="tlaGNC">            262 :   getAllValues(arg, argT, inside_range, tmp_values, tmp_derivs);</span></span>
+<span id="L337"><span class="lineNum">     337</span> <span class="tlaGNC">            524 :   return tmp_values[n];</span></span>
+<span id="L338"><span class="lineNum">     338</span>                 : }</span>
+<span id="L339"><span class="lineNum">     339</span>                 : </span>
+<span id="L340"><span class="lineNum">     340</span>                 : </span>
+<span id="L341"><span class="lineNum">     341</span> <a href="#L369" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 : void BasisFunctions::getAllValuesNumericalDerivs(const double arg, double&amp; argT, bool&amp; inside_range, std::vector&lt;double&gt;&amp; values, std::vector&lt;double&gt;&amp; derivs) const {</span></span>
+<span id="L342"><span class="lineNum">     342</span>                 :   // use forward difference, unless very close to the boundary</span>
+<span id="L343"><span class="lineNum">     343</span>                 :   double delta = sqrt(epsilon);</span>
+<span id="L344"><span class="lineNum">     344</span> <span class="tlaUNC">              0 :   if((arg+delta)&gt;intervalMax()) {</span></span>
+<span id="L345"><span class="lineNum">     345</span>                 :     delta *= -1.0;</span>
+<span id="L346"><span class="lineNum">     346</span>                 :   }</span>
+<span id="L347"><span class="lineNum">     347</span> <span class="tlaUNC">              0 :   inside_range=true;</span></span>
+<span id="L348"><span class="lineNum">     348</span> <span class="tlaUNC">              0 :   std::vector&lt;double&gt; values_delta(numberOfBasisFunctions());</span></span>
+<span id="L349"><span class="lineNum">     349</span> <span class="tlaUNC">              0 :   std::vector&lt;double&gt; derivs_dummy(numberOfBasisFunctions());</span></span>
+<span id="L350"><span class="lineNum">     350</span> <span class="tlaUNC">              0 :   getAllValues(arg+delta, argT, inside_range, values_delta, derivs_dummy);</span></span>
+<span id="L351"><span class="lineNum">     351</span> <span class="tlaUNC">              0 :   getAllValues(arg, argT, inside_range, values, derivs_dummy);</span></span>
+<span id="L352"><span class="lineNum">     352</span> <span class="tlaUNC">              0 :   for(unsigned int i=0; i&lt;numberOfBasisFunctions(); i++) {</span></span>
+<span id="L353"><span class="lineNum">     353</span> <span class="tlaUNC">              0 :     derivs[i] = (values_delta[i]-values[i])/delta;</span></span>
+<span id="L354"><span class="lineNum">     354</span>                 :   }</span>
+<span id="L355"><span class="lineNum">     355</span> <span class="tlaUNC">              0 : }</span></span>
+<span id="L356"><span class="lineNum">     356</span>                 : </span>
+<span id="L357"><span class="lineNum">     357</span>                 : </span>
+<span id="L358"><span class="lineNum">     358</span> <a href="#L371" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          72 : void BasisFunctions::getMultipleValue(const std::vector&lt;double&gt;&amp; args, std::vector&lt;double&gt;&amp; argsT, std::vector&lt;std::vector&lt;double&gt; &gt;&amp; values, std::vector&lt;std::vector&lt;double&gt; &gt;&amp; derivs, const bool numerical_deriv) const {</span></span>
+<span id="L359"><span class="lineNum">     359</span> <span class="tlaGNC">             72 :   argsT.resize(args.size());</span></span>
+<span id="L360"><span class="lineNum">     360</span> <span class="tlaGNC">             72 :   values.clear();</span></span>
+<span id="L361"><span class="lineNum">     361</span> <span class="tlaGNC">             72 :   derivs.clear();</span></span>
+<span id="L362"><span class="lineNum">     362</span> <span class="tlaGNC">          23059 :   for(unsigned int i=0; i&lt;args.size(); i++) {</span></span>
+<span id="L363"><span class="lineNum">     363</span> <span class="tlaGNC">          22987 :     std::vector&lt;double&gt; tmp_values(getNumberOfBasisFunctions());</span></span>
+<span id="L364"><span class="lineNum">     364</span> <span class="tlaGNC">          22987 :     std::vector&lt;double&gt; tmp_derivs(getNumberOfBasisFunctions());</span></span>
+<span id="L365"><span class="lineNum">     365</span> <span class="tlaGNC">          22987 :     bool inside_interval=true;</span></span>
+<span id="L366"><span class="lineNum">     366</span> <span class="tlaGNC">          22987 :     if(!numerical_deriv) {</span></span>
+<span id="L367"><span class="lineNum">     367</span> <span class="tlaGNC">          22987 :       getAllValues(args[i],argsT[i],inside_interval,tmp_values,tmp_derivs);</span></span>
+<span id="L368"><span class="lineNum">     368</span>                 :     } else {</span>
+<span id="L369"><span class="lineNum">     369</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       getAllValuesNumericalDerivs(args[i],argsT[i],inside_interval,tmp_values,tmp_derivs);</span></span>
+<span id="L370"><span class="lineNum">     370</span>                 :     }</span>
+<span id="L371"><span class="lineNum">     371</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">       22987 :     values.push_back(tmp_values);</span></span>
+<span id="L372"><span class="lineNum">     372</span> <span class="tlaGNC">          22987 :     derivs.push_back(tmp_derivs);</span></span>
+<span id="L373"><span class="lineNum">     373</span>                 :   }</span>
+<span id="L374"><span class="lineNum">     374</span> <span class="tlaGNC">             72 : }</span></span>
+<span id="L375"><span class="lineNum">     375</span>                 : </span>
+<span id="L376"><span class="lineNum">     376</span>                 : </span>
+<span id="L377"><span class="lineNum">     377</span> <span class="tlaGNC">             72 : void BasisFunctions::writeBasisFunctionsToFile(OFile&amp; ofile_values, OFile&amp; ofile_derivs, const std::string&amp; min_in, const std::string&amp; max_in, unsigned int nbins_in, const bool ignore_periodicity, const std::string&amp; output_fmt_values, const std::string&amp; output_fmt_derivs, const bool numerical_deriv) const {</span></span>
+<span id="L378"><span class="lineNum">     378</span> <span class="tlaGNC">             72 :   std::vector&lt;std::string&gt; min(1);</span></span>
+<span id="L379"><span class="lineNum">     379</span>                 :   min[0]=min_in;</span>
+<span id="L380"><span class="lineNum">     380</span> <span class="tlaGNC">             72 :   std::vector&lt;std::string&gt; max(1);</span></span>
+<span id="L381"><span class="lineNum">     381</span>                 :   max[0]=max_in;</span>
+<span id="L382"><span class="lineNum">     382</span> <span class="tlaGNC">             72 :   std::vector&lt;unsigned int&gt; nbins(1);</span></span>
+<span id="L383"><span class="lineNum">     383</span> <span class="tlaGNC">             72 :   nbins[0]=nbins_in;</span></span>
+<span id="L384"><span class="lineNum">     384</span> <span class="tlaGNC">             72 :   std::vector&lt;std::unique_ptr&lt;Value&gt;&gt; value_pntr(1);</span></span>
+<span id="L385"><span class="lineNum">     385</span> <span class="tlaGNC">            144 :   value_pntr[0]= Tools::make_unique&lt;Value&gt;(nullptr,&quot;arg&quot;,false);</span></span>
+<span id="L386"><span class="lineNum">     386</span> <span class="tlaGNC">             72 :   if(arePeriodic() &amp;&amp; !ignore_periodicity) {</span></span>
+<span id="L387"><span class="lineNum">     387</span> <span class="tlaGNC">             46 :     value_pntr[0]-&gt;setDomain(intervalMinStr(),intervalMaxStr());</span></span>
+<span id="L388"><span class="lineNum">     388</span>                 :   } else {</span>
+<span id="L389"><span class="lineNum">     389</span> <span class="tlaGNC">             49 :     value_pntr[0]-&gt;setNotPeriodic();</span></span>
+<span id="L390"><span class="lineNum">     390</span>                 :   }</span>
+<span id="L391"><span class="lineNum">     391</span> <span class="tlaGNC">            144 :   Grid args_grid = Grid(&quot;grid&quot;,Tools::unique2raw(value_pntr),min,max,nbins,false,false);</span></span>
+<span id="L392"><span class="lineNum">     392</span>                 : </span>
+<span id="L393"><span class="lineNum">     393</span> <span class="tlaGNC">             72 :   std::vector&lt;double&gt; args(args_grid.getSize(),0.0);</span></span>
+<span id="L394"><span class="lineNum">     394</span> <span class="tlaGNC">          23059 :   for(unsigned int i=0; i&lt;args.size(); i++) {</span></span>
+<span id="L395"><span class="lineNum">     395</span> <span class="tlaGNC">          22987 :     args[i] = args_grid.getPoint(i)[0];</span></span>
+<span id="L396"><span class="lineNum">     396</span>                 :   }</span>
+<span id="L397"><span class="lineNum">     397</span> <span class="tlaGNC">             72 :   std::vector&lt;double&gt; argsT;</span></span>
+<span id="L398"><span class="lineNum">     398</span> <span class="tlaGNC">             72 :   std::vector&lt;std::vector&lt;double&gt; &gt; values;</span></span>
+<span id="L399"><span class="lineNum">     399</span> <span class="tlaGNC">             72 :   std::vector&lt;std::vector&lt;double&gt; &gt; derivs;</span></span>
+<span id="L400"><span class="lineNum">     400</span>                 : </span>
+<span id="L401"><span class="lineNum">     401</span> <span class="tlaGNC">            288 :   ofile_values.addConstantField(&quot;bf_keywords&quot;).printField(&quot;bf_keywords&quot;,&quot;{&quot;+getKeywordString()+&quot;}&quot;);</span></span>
+<span id="L402"><span class="lineNum">     402</span> <span class="tlaGNC">            288 :   ofile_derivs.addConstantField(&quot;bf_keywords&quot;).printField(&quot;bf_keywords&quot;,&quot;{&quot;+getKeywordString()+&quot;}&quot;);</span></span>
+<span id="L403"><span class="lineNum">     403</span>                 : </span>
+<span id="L404"><span class="lineNum">     404</span> <span class="tlaGNC">            216 :   ofile_values.addConstantField(&quot;min&quot;).printField(&quot;min&quot;,intervalMinStr());</span></span>
+<span id="L405"><span class="lineNum">     405</span> <span class="tlaGNC">            216 :   ofile_values.addConstantField(&quot;max&quot;).printField(&quot;max&quot;,intervalMaxStr());</span></span>
+<span id="L406"><span class="lineNum">     406</span>                 : </span>
+<span id="L407"><span class="lineNum">     407</span> <span class="tlaGNC">            216 :   ofile_derivs.addConstantField(&quot;min&quot;).printField(&quot;min&quot;,intervalMinStr());</span></span>
+<span id="L408"><span class="lineNum">     408</span> <span class="tlaGNC">            216 :   ofile_derivs.addConstantField(&quot;max&quot;).printField(&quot;max&quot;,intervalMaxStr());</span></span>
+<span id="L409"><span class="lineNum">     409</span>                 : </span>
+<span id="L410"><span class="lineNum">     410</span> <span class="tlaGNC">            144 :   ofile_values.addConstantField(&quot;nbins&quot;).printField(&quot;nbins&quot;,static_cast&lt;int&gt;(args_grid.getNbin()[0]));</span></span>
+<span id="L411"><span class="lineNum">     411</span> <span class="tlaGNC">            144 :   ofile_derivs.addConstantField(&quot;nbins&quot;).printField(&quot;nbins&quot;,static_cast&lt;int&gt;(args_grid.getNbin()[0]));</span></span>
+<span id="L412"><span class="lineNum">     412</span>                 : </span>
+<span id="L413"><span class="lineNum">     413</span> <span class="tlaGNC">             72 :   if(arePeriodic()) {</span></span>
+<span id="L414"><span class="lineNum">     414</span> <span class="tlaGNC">             52 :     ofile_values.addConstantField(&quot;periodic&quot;).printField(&quot;periodic&quot;,&quot;true&quot;);</span></span>
+<span id="L415"><span class="lineNum">     415</span> <span class="tlaGNC">             52 :     ofile_derivs.addConstantField(&quot;periodic&quot;).printField(&quot;periodic&quot;,&quot;true&quot;);</span></span>
+<span id="L416"><span class="lineNum">     416</span>                 :   } else {</span>
+<span id="L417"><span class="lineNum">     417</span> <span class="tlaGNC">             92 :     ofile_values.addConstantField(&quot;periodic&quot;).printField(&quot;periodic&quot;,&quot;false&quot;);</span></span>
+<span id="L418"><span class="lineNum">     418</span> <span class="tlaGNC">             92 :     ofile_derivs.addConstantField(&quot;periodic&quot;).printField(&quot;periodic&quot;,&quot;false&quot;);</span></span>
+<span id="L419"><span class="lineNum">     419</span>                 :   }</span>
+<span id="L420"><span class="lineNum">     420</span>                 : </span>
+<span id="L421"><span class="lineNum">     421</span> <span class="tlaGNC">             72 :   getMultipleValue(args,argsT,values,derivs,numerical_deriv);</span></span>
+<span id="L422"><span class="lineNum">     422</span> <span class="tlaGNC">             72 :   ofile_values.fmtField(output_fmt_values);</span></span>
+<span id="L423"><span class="lineNum">     423</span> <span class="tlaGNC">             72 :   ofile_derivs.fmtField(output_fmt_derivs);</span></span>
+<span id="L424"><span class="lineNum">     424</span> <span class="tlaGNC">          23059 :   for(unsigned int i=0; i&lt;args.size(); i++) {</span></span>
+<span id="L425"><span class="lineNum">     425</span> <span class="tlaGNC">          45974 :     ofile_values.printField(&quot;arg&quot;,args[i]);</span></span>
+<span id="L426"><span class="lineNum">     426</span> <span class="tlaGNC">          22987 :     ofile_derivs.printField(&quot;arg&quot;,args[i]);</span></span>
+<span id="L427"><span class="lineNum">     427</span> <span class="tlaGNC">         410921 :     for(unsigned int k=0; k&lt;getNumberOfBasisFunctions(); k++) {</span></span>
+<span id="L428"><span class="lineNum">     428</span> <span class="tlaGNC">         775868 :       ofile_values.printField(getBasisFunctionLabel(k),values[i][k]);</span></span>
+<span id="L429"><span class="lineNum">     429</span> <span class="tlaGNC">         775868 :       ofile_derivs.printField(&quot;d_&quot;+getBasisFunctionLabel(k),derivs[i][k]);</span></span>
+<span id="L430"><span class="lineNum">     430</span>                 :     }</span>
+<span id="L431"><span class="lineNum">     431</span> <span class="tlaGNC">          22987 :     ofile_values.printField();</span></span>
+<span id="L432"><span class="lineNum">     432</span> <span class="tlaGNC">          22987 :     ofile_derivs.printField();</span></span>
+<span id="L433"><span class="lineNum">     433</span>                 :   }</span>
+<span id="L434"><span class="lineNum">     434</span> <span class="tlaGNC">             72 :   ofile_values.fmtField();</span></span>
+<span id="L435"><span class="lineNum">     435</span> <span class="tlaGNC">             72 :   ofile_derivs.fmtField();</span></span>
+<span id="L436"><span class="lineNum">     436</span>                 : </span>
+<span id="L437"><span class="lineNum">     437</span> <span class="tlaGNC">            216 : }</span></span>
+<span id="L438"><span class="lineNum">     438</span>                 : </span>
+<span id="L439"><span class="lineNum">     439</span>                 : </span>
+<span id="L440"><span class="lineNum">     440</span>                 : }</span>
+<span id="L441"><span class="lineNum">     441</span>                 : }</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

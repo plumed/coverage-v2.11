@@ -1,0 +1,252 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - function/Piecewise.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory function">function</a> - Piecewise.cpp<span style="font-size: 80%;"> (source / <a href="Piecewise.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">43</td>
+            <td class="headerCovTableEntry"><a href="#L92" title="goto first Hit line">43</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">3</td>
+            <td class="headerCovTableEntry">3</td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2012-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #include &quot;core/ActionRegister.h&quot;</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #include &quot;FunctionSetup.h&quot;</span>
+<span id="L24"><span class="lineNum">      24</span>                 : #include &quot;FunctionShortcut.h&quot;</span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &quot;FunctionOfScalar.h&quot;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : </span>
+<span id="L27"><span class="lineNum">      27</span>                 : namespace PLMD {</span>
+<span id="L28"><span class="lineNum">      28</span>                 : namespace function {</span>
+<span id="L29"><span class="lineNum">      29</span>                 : </span>
+<span id="L30"><span class="lineNum">      30</span>                 : //+PLUMEDOC FUNCTION PIECEWISE</span>
+<span id="L31"><span class="lineNum">      31</span>                 : /*</span>
+<span id="L32"><span class="lineNum">      32</span>                 : Compute a piece wise straight line through its arguments that passes through a set of ordered control points.</span>
+<span id="L33"><span class="lineNum">      33</span>                 : </span>
+<span id="L34"><span class="lineNum">      34</span>                 : This action can be used to calculate a piecewise linear function of an input argument such as the one given below:</span>
+<span id="L35"><span class="lineNum">      35</span>                 : </span>
+<span id="L36"><span class="lineNum">      36</span>                 : $$</span>
+<span id="L37"><span class="lineNum">      37</span>                 : f(x) = \begin{cases}</span>
+<span id="L38"><span class="lineNum">      38</span>                 : 10 &amp; \textrm{if} \quad x&lt;1 \\</span>
+<span id="L39"><span class="lineNum">      39</span>                 : 10 + \frac{\pi - 10}{2-1}(x-1) &amp; \textrm{if} \quad 1 \le x &lt; 2 \\</span>
+<span id="L40"><span class="lineNum">      40</span>                 : \pi + \frac{10 - \pi}{3-2}(x-2) &amp; \textrm{if} \quad 2 \le x \le 3 \\</span>
+<span id="L41"><span class="lineNum">      41</span>                 : 10 &amp; \textrm{otherwise}</span>
+<span id="L42"><span class="lineNum">      42</span>                 : \end{cases}</span>
+<span id="L43"><span class="lineNum">      43</span>                 : $$</span>
+<span id="L44"><span class="lineNum">      44</span>                 : </span>
+<span id="L45"><span class="lineNum">      45</span>                 : The example shown below illustrates how one can use PLUMED to evaluate the function described above for the distance</span>
+<span id="L46"><span class="lineNum">      46</span>                 : between atom 1 and atom 2.</span>
+<span id="L47"><span class="lineNum">      47</span>                 : </span>
+<span id="L48"><span class="lineNum">      48</span>                 : ```plumed</span>
+<span id="L49"><span class="lineNum">      49</span>                 : dist1: DISTANCE ATOMS=1,10</span>
+<span id="L50"><span class="lineNum">      50</span>                 : pw: PIECEWISE POINT0=1,10 POINT1=2,PI POINT2=3,10 ARG=dist1</span>
+<span id="L51"><span class="lineNum">      51</span>                 : PRINT ARG=pw FILE=colvar</span>
+<span id="L52"><span class="lineNum">      52</span>                 : ```</span>
+<span id="L53"><span class="lineNum">      53</span>                 : </span>
+<span id="L54"><span class="lineNum">      54</span>                 : As you can see from the example above, the control points for the picewise function are passed using the `POINT0=...` `POINT1=...` syntax.</span>
+<span id="L55"><span class="lineNum">      55</span>                 : You can specify as many of these control points as you want.  These control points then serce as the $x_i$ and $y_i$ values in the following expression.</span>
+<span id="L56"><span class="lineNum">      56</span>                 : </span>
+<span id="L57"><span class="lineNum">      57</span>                 : For variables less than the first</span>
+<span id="L58"><span class="lineNum">      58</span>                 : (greater than the last) point, the value of the first (last) point is used.</span>
+<span id="L59"><span class="lineNum">      59</span>                 : </span>
+<span id="L60"><span class="lineNum">      60</span>                 : $$</span>
+<span id="L61"><span class="lineNum">      61</span>                 : \frac{y_{i+1}-y_i}{x_{i+1}-x_i}(s-x_i)+y_i ;  if x_i&lt;s&lt;x_{i+1}</span>
+<span id="L62"><span class="lineNum">      62</span>                 : $$</span>
+<span id="L63"><span class="lineNum">      63</span>                 : </span>
+<span id="L64"><span class="lineNum">      64</span>                 : If the input value of $s$ is smaller than the lowest specified $x_i$ value then this action outputs the $y_i$ value that corresponds to the smallest of the input $x_i$ values.</span>
+<span id="L65"><span class="lineNum">      65</span>                 : Similarly, if the input value of $s$ is larger than the highest specified $x_i$ value the $y_i$ value that corresponds to the largest of the input $x_i$ values is output.</span>
+<span id="L66"><span class="lineNum">      66</span>                 : </span>
+<span id="L67"><span class="lineNum">      67</span>                 : ## Using multiple scalars in input</span>
+<span id="L68"><span class="lineNum">      68</span>                 : </span>
+<span id="L69"><span class="lineNum">      69</span>                 : The following example illustrates what happens when multiple scalar arguments are passed to this action:</span>
+<span id="L70"><span class="lineNum">      70</span>                 : </span>
+<span id="L71"><span class="lineNum">      71</span>                 : ```plumed</span>
+<span id="L72"><span class="lineNum">      72</span>                 : dist1: DISTANCE ATOMS=1,10</span>
+<span id="L73"><span class="lineNum">      73</span>                 : dist2: DISTANCE ATOMS=2,11</span>
+<span id="L74"><span class="lineNum">      74</span>                 : </span>
+<span id="L75"><span class="lineNum">      75</span>                 : ppww: PIECEWISE POINT0=1,10 POINT1=2,PI POINT2=3,10 ARG=dist1,dist2</span>
+<span id="L76"><span class="lineNum">      76</span>                 : PRINT ARG=ppww.dist1_pfunc,ppww.dist2_pfunc</span>
+<span id="L77"><span class="lineNum">      77</span>                 : ```</span>
+<span id="L78"><span class="lineNum">      78</span>                 : </span>
+<span id="L79"><span class="lineNum">      79</span>                 : In essence the piecewise function is applied to each of the input arguments in turn.  Hence, in the example above the PIECEWISE command outputs two values.  The first of</span>
+<span id="L80"><span class="lineNum">      80</span>                 : these `ppww.dist1_pfunc` is the result that is obtained when the piecewise function is applied to the argument `dist1`.  The second is then the result that is obtained when the</span>
+<span id="L81"><span class="lineNum">      81</span>                 : piecewise function is applied to the argument `dist2`.</span>
+<span id="L82"><span class="lineNum">      82</span>                 : </span>
+<span id="L83"><span class="lineNum">      83</span>                 : ## Non rank zero arguments</span>
+<span id="L84"><span class="lineNum">      84</span>                 : </span>
+<span id="L85"><span class="lineNum">      85</span>                 : This argument currently cannot accept non-rank zero arguments.  However, it would be extremely straightforward to add functionality to ensure that if a PIECEWISE command receives</span>
+<span id="L86"><span class="lineNum">      86</span>                 : a vector, matrix or function on grid in input it will output a vector, matrix or function on grid that is obtained by applying the piecewise function elementwise to each of the</span>
+<span id="L87"><span class="lineNum">      87</span>                 : elements of the input vector, matrix or function.</span>
+<span id="L88"><span class="lineNum">      88</span>                 : </span>
+<span id="L89"><span class="lineNum">      89</span>                 : */</span>
+<span id="L90"><span class="lineNum">      90</span>                 : //+ENDPLUMEDOC</span>
+<span id="L91"><span class="lineNum">      91</span>                 : </span>
+<span id="L92"><span class="lineNum">      92</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          10 : class Piecewise {</span></span>
+<span id="L93"><span class="lineNum">      93</span>                 : public:</span>
+<span id="L94"><span class="lineNum">      94</span>                 :   std::vector&lt;std::pair&lt;double,double&gt; &gt; points;</span>
+<span id="L95"><span class="lineNum">      95</span>                 :   static void registerKeywords(Keywords&amp; keys);</span>
+<span id="L96"><span class="lineNum">      96</span>                 :   static void read( Piecewise&amp; func, ActionWithArguments* action, FunctionOptions&amp; options );</span>
+<span id="L97"><span class="lineNum">      97</span>                 :   static void calc( const Piecewise&amp; func, bool noderiv, View&lt;const double&gt; args, FunctionOutput&amp; funcout );</span>
+<span id="L98"><span class="lineNum">      98</span>                 : };</span>
+<span id="L99"><span class="lineNum">      99</span>                 : </span>
+<span id="L100"><span class="lineNum">     100</span>                 : </span>
+<span id="L101"><span class="lineNum">     101</span>                 : typedef FunctionShortcut&lt;Piecewise&gt; PiecewiseShortcut;</span>
+<span id="L102"><span class="lineNum">     102</span>                 : PLUMED_REGISTER_ACTION(PiecewiseShortcut,&quot;PIECEWISE&quot;)</span>
+<span id="L103"><span class="lineNum">     103</span>                 : typedef FunctionOfScalar&lt;Piecewise&gt; ScalarPiecewise;</span>
+<span id="L104"><span class="lineNum">     104</span>                 : PLUMED_REGISTER_ACTION(ScalarPiecewise,&quot;PIECEWISE_SCALAR&quot;)</span>
+<span id="L105"><span class="lineNum">     105</span>                 : </span>
+<span id="L106"><span class="lineNum">     106</span> <span class="tlaGNC">             56 : void Piecewise::registerKeywords(Keywords&amp; keys) {</span></span>
+<span id="L107"><span class="lineNum">     107</span> <span class="tlaGNC">             56 :   keys.add(&quot;numbered&quot;,&quot;POINT&quot;,&quot;This keyword is used to specify the various points in the function above.&quot;);</span></span>
+<span id="L108"><span class="lineNum">     108</span> <span class="tlaGNC">            112 :   keys.reset_style(&quot;POINT&quot;,&quot;compulsory&quot;);</span></span>
+<span id="L109"><span class="lineNum">     109</span> <span class="tlaGNC">            112 :   keys.addOutputComponent(&quot;_pfunc&quot;,&quot;default&quot;,&quot;scalar&quot;,&quot;one or multiple instances of this quantity can be referenced elsewhere &quot;</span></span>
+<span id="L110"><span class="lineNum">     110</span>                 :                           &quot;in the input file.  These quantities will be named with the arguments of the &quot;</span>
+<span id="L111"><span class="lineNum">     111</span>                 :                           &quot;function followed by the character string _pfunc.  These quantities tell the &quot;</span>
+<span id="L112"><span class="lineNum">     112</span>                 :                           &quot;user the values of the piece wise functions of each of the arguments.&quot;);</span>
+<span id="L113"><span class="lineNum">     113</span> <span class="tlaGNC">             56 : }</span></span>
+<span id="L114"><span class="lineNum">     114</span>                 : </span>
+<span id="L115"><span class="lineNum">     115</span> <span class="tlaGNC">              6 : void Piecewise::read( Piecewise&amp; func, ActionWithArguments* action, FunctionOptions&amp; options ) {</span></span>
+<span id="L116"><span class="lineNum">     116</span> <span class="tlaGNC">             10 :   for(int i=0;; i++) {</span></span>
+<span id="L117"><span class="lineNum">     117</span> <span class="tlaGNC">             16 :     std::vector&lt;double&gt; pp;</span></span>
+<span id="L118"><span class="lineNum">     118</span> <span class="tlaGNC">             32 :     if(!action-&gt;parseNumberedVector(&quot;POINT&quot;,i,pp) ) {</span></span>
+<span id="L119"><span class="lineNum">     119</span>                 :       break;</span>
+<span id="L120"><span class="lineNum">     120</span>                 :     }</span>
+<span id="L121"><span class="lineNum">     121</span> <span class="tlaGNC">             12 :     if(pp.size()!=2) {</span></span>
+<span id="L122"><span class="lineNum">     122</span> <span class="tlaGNC">              1 :       action-&gt;error(&quot;points should be in x,y format&quot;);</span></span>
+<span id="L123"><span class="lineNum">     123</span>                 :     }</span>
+<span id="L124"><span class="lineNum">     124</span> <span class="tlaGNC">             11 :     func.points.push_back(std::pair&lt;double,double&gt;(pp[0],pp[1]));</span></span>
+<span id="L125"><span class="lineNum">     125</span> <span class="tlaGNC">             11 :     if(i&gt;0 &amp;&amp; func.points[i].first&lt;=func.points[i-1].first) {</span></span>
+<span id="L126"><span class="lineNum">     126</span> <span class="tlaGNC">              1 :       action-&gt;error(&quot;points abscissas should be monotonously increasing&quot;);</span></span>
+<span id="L127"><span class="lineNum">     127</span>                 :     }</span>
+<span id="L128"><span class="lineNum">     128</span> <span class="tlaGNC">             16 :   }</span></span>
+<span id="L129"><span class="lineNum">     129</span>                 : </span>
+<span id="L130"><span class="lineNum">     130</span> <span class="tlaGNC">              4 :   if( func.points.empty() ) {</span></span>
+<span id="L131"><span class="lineNum">     131</span> <span class="tlaGNC">              1 :     action-&gt;error(&quot;no points found: use POINT0=x,y POINT1=x,y ...&quot;);</span></span>
+<span id="L132"><span class="lineNum">     132</span>                 :   }</span>
+<span id="L133"><span class="lineNum">     133</span> <span class="tlaGNC">              6 :   for(unsigned i=0; i&lt;action-&gt;getNumberOfArguments(); i++) {</span></span>
+<span id="L134"><span class="lineNum">     134</span> <span class="tlaGNC">              4 :     if(action-&gt;getPntrToArgument(i)-&gt;isPeriodic()) {</span></span>
+<span id="L135"><span class="lineNum">     135</span> <span class="tlaGNC">              1 :       action-&gt;error(&quot;Cannot use PIECEWISE on periodic arguments&quot;);</span></span>
+<span id="L136"><span class="lineNum">     136</span>                 :     }</span>
+<span id="L137"><span class="lineNum">     137</span>                 :   }</span>
+<span id="L138"><span class="lineNum">     138</span> <span class="tlaGNC">              2 :   action-&gt;log.printf(&quot;  on points:&quot;);</span></span>
+<span id="L139"><span class="lineNum">     139</span> <span class="tlaGNC">              8 :   for(unsigned i=0; i&lt;func.points.size(); i++) {</span></span>
+<span id="L140"><span class="lineNum">     140</span> <span class="tlaGNC">              6 :     action-&gt;log.printf(&quot;   (%f,%f)&quot;,func.points[i].first,func.points[i].second);</span></span>
+<span id="L141"><span class="lineNum">     141</span>                 :   }</span>
+<span id="L142"><span class="lineNum">     142</span> <span class="tlaGNC">              2 :   action-&gt;log.printf(&quot;\n&quot;);</span></span>
+<span id="L143"><span class="lineNum">     143</span> <span class="tlaGNC">              2 : }</span></span>
+<span id="L144"><span class="lineNum">     144</span>                 : </span>
+<span id="L145"><span class="lineNum">     145</span> <span class="tlaGNC">             10 : void Piecewise::calc( const Piecewise&amp; func, bool noderiv, const View&lt;const double&gt; args, FunctionOutput&amp; funcout ) {</span></span>
+<span id="L146"><span class="lineNum">     146</span> <span class="tlaGNC">             25 :   for(unsigned i=0; i&lt;args.size(); i++) {</span></span>
+<span id="L147"><span class="lineNum">     147</span>                 :     unsigned p=0;</span>
+<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC">             37 :     for(; p&lt;func.points.size(); p++) {</span></span>
+<span id="L149"><span class="lineNum">     149</span> <span class="tlaGNC">             33 :       if(args[i]&lt;func.points[p].first) {</span></span>
+<span id="L150"><span class="lineNum">     150</span>                 :         break;</span>
+<span id="L151"><span class="lineNum">     151</span>                 :       }</span>
+<span id="L152"><span class="lineNum">     152</span>                 :     }</span>
+<span id="L153"><span class="lineNum">     153</span> <span class="tlaGNC">             15 :     if(p==0) {</span></span>
+<span id="L154"><span class="lineNum">     154</span> <span class="tlaGNC">              5 :       funcout.values[i]=func.points[0].second;</span></span>
+<span id="L155"><span class="lineNum">     155</span> <span class="tlaGNC">              5 :       if( !noderiv ) {</span></span>
+<span id="L156"><span class="lineNum">     156</span> <span class="tlaGNC">              5 :         funcout.derivs[i][i]=0.0;</span></span>
+<span id="L157"><span class="lineNum">     157</span>                 :       }</span>
+<span id="L158"><span class="lineNum">     158</span> <span class="tlaGNC">             10 :     } else if(p==func.points.size()) {</span></span>
+<span id="L159"><span class="lineNum">     159</span> <span class="tlaGNC">              4 :       funcout.values[i]=func.points[func.points.size()-1].second;</span></span>
+<span id="L160"><span class="lineNum">     160</span> <span class="tlaGNC">              4 :       if( !noderiv ) {</span></span>
+<span id="L161"><span class="lineNum">     161</span> <span class="tlaGNC">              4 :         funcout.derivs[i][i]=0.0;</span></span>
+<span id="L162"><span class="lineNum">     162</span>                 :       }</span>
+<span id="L163"><span class="lineNum">     163</span>                 :     } else {</span>
+<span id="L164"><span class="lineNum">     164</span> <span class="tlaGNC">              6 :       double m=(func.points[p].second-func.points[p-1].second) / (func.points[p].first-func.points[p-1].first);</span></span>
+<span id="L165"><span class="lineNum">     165</span> <span class="tlaGNC">              6 :       funcout.values[i]=m*(args[i]-func.points[p-1].first)+func.points[p-1].second;</span></span>
+<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">              6 :       if( !noderiv ) {</span></span>
+<span id="L167"><span class="lineNum">     167</span> <span class="tlaGNC">              6 :         funcout.derivs[i][i]=m;</span></span>
+<span id="L168"><span class="lineNum">     168</span>                 :       }</span>
+<span id="L169"><span class="lineNum">     169</span>                 :     }</span>
+<span id="L170"><span class="lineNum">     170</span>                 :   }</span>
+<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">             10 : }</span></span>
+<span id="L172"><span class="lineNum">     172</span>                 : </span>
+<span id="L173"><span class="lineNum">     173</span>                 : }</span>
+<span id="L174"><span class="lineNum">     174</span>                 : }</span>
+<span id="L175"><span class="lineNum">     175</span>                 : </span>
+<span id="L176"><span class="lineNum">     176</span>                 : </span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

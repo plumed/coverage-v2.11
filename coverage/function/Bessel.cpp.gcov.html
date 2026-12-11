@@ -1,0 +1,297 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - function/Bessel.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory function">function</a> - Bessel.cpp<span style="font-size: 80%;"> (source / <a href="Bessel.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">96.9&nbsp;%</td>
+            <td class="headerCovTableEntry">32</td>
+            <td class="headerCovTableEntry"><a href="#L152" title="goto first Hit line">31</a></td>
+            <td class="headerCovTableEntry"><a href="#L201" title="goto first Missed line">1</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">6</td>
+            <td class="headerCovTableEntry">6</td>
+            <td class="headerCovTableEntry"></td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2011-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #include &quot;FunctionSetup.h&quot;</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #include &quot;FunctionShortcut.h&quot;</span>
+<span id="L24"><span class="lineNum">      24</span>                 : #include &quot;FunctionOfScalar.h&quot;</span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &quot;FunctionOfVector.h&quot;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : #include &quot;core/ActionRegister.h&quot;</span>
+<span id="L27"><span class="lineNum">      27</span>                 : #include &lt;array&gt;</span>
+<span id="L28"><span class="lineNum">      28</span>                 : #include &lt;cmath&gt;</span>
+<span id="L29"><span class="lineNum">      29</span>                 : </span>
+<span id="L30"><span class="lineNum">      30</span>                 : namespace PLMD {</span>
+<span id="L31"><span class="lineNum">      31</span>                 : namespace function {</span>
+<span id="L32"><span class="lineNum">      32</span>                 : </span>
+<span id="L33"><span class="lineNum">      33</span>                 : //+PLUMEDOC FUNCTION BESSEL</span>
+<span id="L34"><span class="lineNum">      34</span>                 : /*</span>
+<span id="L35"><span class="lineNum">      35</span>                 : Calculate the value of a Bessel function.</span>
+<span id="L36"><span class="lineNum">      36</span>                 : </span>
+<span id="L37"><span class="lineNum">      37</span>                 : This action can be used to evaluate [Bessel functions](https://en.wikipedia.org/wiki/Bessel_function).</span>
+<span id="L38"><span class="lineNum">      38</span>                 : This was action is needed because the modified Bessel function of the first kind of order 0 is needed in</span>
+<span id="L39"><span class="lineNum">      39</span>                 : order to calculate the [von-Misses distribution](https://en.wikipedia.org/wiki/Von_Mises_distribution)</span>
+<span id="L40"><span class="lineNum">      40</span>                 : that is used in the implementation of [KERNEL](KERNEL.md).  You can thus only use this function to evaluate the</span>
+<span id="L41"><span class="lineNum">      41</span>                 : modified Bessel function of the first kind of order 0.  Notice that the function that is computed is the</span>
+<span id="L42"><span class="lineNum">      42</span>                 : exponentially scaled one, $e^{-|x|} I_0(x)$ (for example, it is equal to 0.4658 at $x=1$, where $I_0(1)=1.2661$),</span>
+<span id="L43"><span class="lineNum">      43</span>                 : which is the quantity needed to normalize the von Mises kernels that are used in [KERNEL](KERNEL.md).</span>
+<span id="L44"><span class="lineNum">      44</span>                 : Derivatives are not implemented, so this action cannot be used in a bias.</span>
+<span id="L45"><span class="lineNum">      45</span>                 : You can evaluate the value of this Bessel function at $x=1$ by using the following input:</span>
+<span id="L46"><span class="lineNum">      46</span>                 : </span>
+<span id="L47"><span class="lineNum">      47</span>                 : ```plumed</span>
+<span id="L48"><span class="lineNum">      48</span>                 : c: CONSTANT VALUE=1</span>
+<span id="L49"><span class="lineNum">      49</span>                 : b: BESSEL ARG=c ORDER=0</span>
+<span id="L50"><span class="lineNum">      50</span>                 : ```</span>
+<span id="L51"><span class="lineNum">      51</span>                 : </span>
+<span id="L52"><span class="lineNum">      52</span>                 : Notice that you can also use a vector in the input for this action as illustrated below:</span>
+<span id="L53"><span class="lineNum">      53</span>                 : </span>
+<span id="L54"><span class="lineNum">      54</span>                 : ```plumed</span>
+<span id="L55"><span class="lineNum">      55</span>                 : c: CONSTANT VALUES=1,1.5,2</span>
+<span id="L56"><span class="lineNum">      56</span>                 : b: BESSEL ARG=c ORDER=0</span>
+<span id="L57"><span class="lineNum">      57</span>                 : ```</span>
+<span id="L58"><span class="lineNum">      58</span>                 : </span>
+<span id="L59"><span class="lineNum">      59</span>                 : The value output by BESSEL in this case is also a vector with three components.  These components give the values</span>
+<span id="L60"><span class="lineNum">      60</span>                 : of the Bessel function at 1.0, 1.5 and 2.0 respectively.</span>
+<span id="L61"><span class="lineNum">      61</span>                 : </span>
+<span id="L62"><span class="lineNum">      62</span>                 : ## The MASK keyword</span>
+<span id="L63"><span class="lineNum">      63</span>                 : </span>
+<span id="L64"><span class="lineNum">      64</span>                 : As this action only takes one argument in input the MASK keyword action works in the way that is described in the documentation for</span>
+<span id="L65"><span class="lineNum">      65</span>                 : [LESS_THAN](LESS_THAN.md).  This keyword is only used if the input argument is a vector.  You pass to it a vector that contains ones</span>
+<span id="L66"><span class="lineNum">      66</span>                 : and zeros and that has the same length as the vector that is passed in the input to ARG. If the $i$th element of the vector that was passed</span>
+<span id="L67"><span class="lineNum">      67</span>                 : in the input to MASK is one then the corresponding element of the output vector is evaluated.  If it is equal to zero then that element is not</span>
+<span id="L68"><span class="lineNum">      68</span>                 : evaluated.  Consequently in the example input shown below only the 1st and 4th element of the output vector are evaluated.</span>
+<span id="L69"><span class="lineNum">      69</span>                 : </span>
+<span id="L70"><span class="lineNum">      70</span>                 : ```plumed</span>
+<span id="L71"><span class="lineNum">      71</span>                 : m: CONSTANT VALUES=1,0,0,1</span>
+<span id="L72"><span class="lineNum">      72</span>                 : c: CONSTANT VALUES=1,1.5,2,5</span>
+<span id="L73"><span class="lineNum">      73</span>                 : b: BESSEL ARG=c MASK=m ORDER=0</span>
+<span id="L74"><span class="lineNum">      74</span>                 : ```</span>
+<span id="L75"><span class="lineNum">      75</span>                 : </span>
+<span id="L76"><span class="lineNum">      76</span>                 : */</span>
+<span id="L77"><span class="lineNum">      77</span>                 : //+ENDPLUMEDOC</span>
+<span id="L78"><span class="lineNum">      78</span>                 : </span>
+<span id="L79"><span class="lineNum">      79</span>                 : class Bessel {</span>
+<span id="L80"><span class="lineNum">      80</span>                 :   static constexpr std::array&lt;double,30&gt; A{-4.41534164647933937950E-18,</span>
+<span id="L81"><span class="lineNum">      81</span>                 :            3.33079451882223809783E-17,</span>
+<span id="L82"><span class="lineNum">      82</span>                 :            -2.43127984654795469359E-16,</span>
+<span id="L83"><span class="lineNum">      83</span>                 :            1.71539128555513303061E-15,</span>
+<span id="L84"><span class="lineNum">      84</span>                 :            -1.16853328779934516808E-14,</span>
+<span id="L85"><span class="lineNum">      85</span>                 :            7.67618549860493561688E-14,</span>
+<span id="L86"><span class="lineNum">      86</span>                 :            -4.85644678311192946090E-13,</span>
+<span id="L87"><span class="lineNum">      87</span>                 :            2.95505266312963983461E-12,</span>
+<span id="L88"><span class="lineNum">      88</span>                 :            -1.72682629144155570723E-11,</span>
+<span id="L89"><span class="lineNum">      89</span>                 :            9.67580903537323691224E-11,</span>
+<span id="L90"><span class="lineNum">      90</span>                 :            -5.18979560163526290666E-10,</span>
+<span id="L91"><span class="lineNum">      91</span>                 :            2.65982372468238665035E-9,</span>
+<span id="L92"><span class="lineNum">      92</span>                 :            -1.30002500998624804212E-8,</span>
+<span id="L93"><span class="lineNum">      93</span>                 :            6.04699502254191894932E-8,</span>
+<span id="L94"><span class="lineNum">      94</span>                 :            -2.67079385394061173391E-7,</span>
+<span id="L95"><span class="lineNum">      95</span>                 :            1.11738753912010371815E-6,</span>
+<span id="L96"><span class="lineNum">      96</span>                 :            -4.41673835845875056359E-6,</span>
+<span id="L97"><span class="lineNum">      97</span>                 :            1.64484480707288970893E-5,</span>
+<span id="L98"><span class="lineNum">      98</span>                 :            -5.75419501008210370398E-5,</span>
+<span id="L99"><span class="lineNum">      99</span>                 :            1.88502885095841655729E-4,</span>
+<span id="L100"><span class="lineNum">     100</span>                 :            -5.76375574538582365885E-4,</span>
+<span id="L101"><span class="lineNum">     101</span>                 :            1.63947561694133579842E-3,</span>
+<span id="L102"><span class="lineNum">     102</span>                 :            -4.32430999505057594430E-3,</span>
+<span id="L103"><span class="lineNum">     103</span>                 :            1.05464603945949983183E-2,</span>
+<span id="L104"><span class="lineNum">     104</span>                 :            -2.37374148058994688156E-2,</span>
+<span id="L105"><span class="lineNum">     105</span>                 :            4.93052842396707084878E-2,</span>
+<span id="L106"><span class="lineNum">     106</span>                 :            -9.49010970480476444210E-2,</span>
+<span id="L107"><span class="lineNum">     107</span>                 :            1.71620901522208775349E-1,</span>
+<span id="L108"><span class="lineNum">     108</span>                 :            -3.04682672343198398683E-1,</span>
+<span id="L109"><span class="lineNum">     109</span>                 :            6.76795274409476084995E-1};</span>
+<span id="L110"><span class="lineNum">     110</span>                 :   static constexpr std::array&lt;double,25&gt;B {-7.23318048787475395456E-18,</span>
+<span id="L111"><span class="lineNum">     111</span>                 :            -4.83050448594418207126E-18,</span>
+<span id="L112"><span class="lineNum">     112</span>                 :            4.46562142029675999901E-17,</span>
+<span id="L113"><span class="lineNum">     113</span>                 :            3.46122286769746109310E-17,</span>
+<span id="L114"><span class="lineNum">     114</span>                 :            -2.82762398051658348494E-16,</span>
+<span id="L115"><span class="lineNum">     115</span>                 :            -3.42548561967721913462E-16,</span>
+<span id="L116"><span class="lineNum">     116</span>                 :            1.77256013305652638360E-15,</span>
+<span id="L117"><span class="lineNum">     117</span>                 :            3.81168066935262242075E-15,</span>
+<span id="L118"><span class="lineNum">     118</span>                 :            -9.55484669882830764870E-15,</span>
+<span id="L119"><span class="lineNum">     119</span>                 :            -4.15056934728722208663E-14,</span>
+<span id="L120"><span class="lineNum">     120</span>                 :            1.54008621752140982691E-14,</span>
+<span id="L121"><span class="lineNum">     121</span>                 :            3.85277838274214270114E-13,</span>
+<span id="L122"><span class="lineNum">     122</span>                 :            7.18012445138366623367E-13,</span>
+<span id="L123"><span class="lineNum">     123</span>                 :            -1.79417853150680611778E-12,</span>
+<span id="L124"><span class="lineNum">     124</span>                 :            -1.32158118404477131188E-11,</span>
+<span id="L125"><span class="lineNum">     125</span>                 :            -3.14991652796324136454E-11,</span>
+<span id="L126"><span class="lineNum">     126</span>                 :            1.18891471078464383424E-11,</span>
+<span id="L127"><span class="lineNum">     127</span>                 :            4.94060238822496958910E-10,</span>
+<span id="L128"><span class="lineNum">     128</span>                 :            3.39623202570838634515E-9,</span>
+<span id="L129"><span class="lineNum">     129</span>                 :            2.26666899049817806459E-8,</span>
+<span id="L130"><span class="lineNum">     130</span>                 :            2.04891858946906374183E-7,</span>
+<span id="L131"><span class="lineNum">     131</span>                 :            2.89137052083475648297E-6,</span>
+<span id="L132"><span class="lineNum">     132</span>                 :            6.88975834691682398426E-5,</span>
+<span id="L133"><span class="lineNum">     133</span>                 :            3.36911647825569408990E-3,</span>
+<span id="L134"><span class="lineNum">     134</span>                 :            8.04490411014108831608E-1};</span>
+<span id="L135"><span class="lineNum">     135</span>                 : public:</span>
+<span id="L136"><span class="lineNum">     136</span>                 :   unsigned order{0};</span>
+<span id="L137"><span class="lineNum">     137</span>                 :   static void registerKeywords( Keywords&amp; keys );</span>
+<span id="L138"><span class="lineNum">     138</span>                 :   explicit Bessel();</span>
+<span id="L139"><span class="lineNum">     139</span>                 :   static void read( Bessel&amp; func, ActionWithArguments* action, FunctionOptions&amp; options );</span>
+<span id="L140"><span class="lineNum">     140</span>                 :   template &lt;size_t N&gt;</span>
+<span id="L141"><span class="lineNum">     141</span>                 :   static double chbevl(double x, const std::array&lt;double,N&gt;&amp; array);</span>
+<span id="L142"><span class="lineNum">     142</span>                 :   static void calc( const Bessel&amp; func, bool noderiv, View&lt;const double&gt; args, FunctionOutput&amp; funcout );</span>
+<span id="L143"><span class="lineNum">     143</span>                 : };</span>
+<span id="L144"><span class="lineNum">     144</span>                 : </span>
+<span id="L145"><span class="lineNum">     145</span>                 : typedef FunctionShortcut&lt;Bessel&gt; BesselShortcut;</span>
+<span id="L146"><span class="lineNum">     146</span>                 : PLUMED_REGISTER_ACTION(BesselShortcut,&quot;BESSEL&quot;)</span>
+<span id="L147"><span class="lineNum">     147</span>                 : typedef FunctionOfScalar&lt;Bessel&gt; ScalarBessel;</span>
+<span id="L148"><span class="lineNum">     148</span>                 : PLUMED_REGISTER_ACTION(ScalarBessel,&quot;BESSEL_SCALAR&quot;)</span>
+<span id="L149"><span class="lineNum">     149</span>                 : typedef FunctionOfVector&lt;Bessel&gt; VectorBessel;</span>
+<span id="L150"><span class="lineNum">     150</span>                 : PLUMED_REGISTER_ACTION(VectorBessel,&quot;BESSEL_VECTOR&quot;)</span>
+<span id="L151"><span class="lineNum">     151</span>                 : </span>
+<span id="L152"><span class="lineNum">     152</span> <a href="#L204" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         103 : void Bessel::registerKeywords(Keywords&amp; keys) {</span></span>
+<span id="L153"><span class="lineNum">     153</span> <span class="tlaGNC">            103 :   keys.add(&quot;compulsory&quot;,&quot;ORDER&quot;,&quot;0&quot;,&quot;the order of Bessel function to use.  Can only be zero at the moment.&quot;);</span></span>
+<span id="L154"><span class="lineNum">     154</span> <span class="tlaGNC">            206 :   keys.setValueDescription(&quot;scalar/vector&quot;,&quot;the value of the exponentially scaled modified bessel function of the first kind, exp(-|x|) I_0(x)&quot;);</span></span>
+<span id="L155"><span class="lineNum">     155</span> <span class="tlaGNC">            103 : }</span></span>
+<span id="L156"><span class="lineNum">     156</span>                 : </span>
+<span id="L157"><span class="lineNum">     157</span> <span class="tlaGNC">             24 : Bessel::Bessel() {</span></span>
+<span id="L158"><span class="lineNum">     158</span> <span class="tlaGNC">             24 : }</span></span>
+<span id="L159"><span class="lineNum">     159</span>                 : </span>
+<span id="L160"><span class="lineNum">     160</span> <span class="tlaGNC">             12 : void Bessel::read( Bessel&amp; func, ActionWithArguments* action, FunctionOptions&amp; options ) {</span></span>
+<span id="L161"><span class="lineNum">     161</span> <span class="tlaGNC">             12 :   if( action-&gt;getNumberOfArguments()!=1 ) {</span></span>
+<span id="L162"><span class="lineNum">     162</span> <span class="tlaGNC">              1 :     ActionWithVector* av = dynamic_cast&lt;ActionWithVector*&gt;( action );</span></span>
+<span id="L163"><span class="lineNum">     163</span> <span class="tlaGNC">              1 :     if( !av || (av &amp;&amp; action-&gt;getNumberOfArguments()-av-&gt;getNumberOfMasks()!=1) ) {</span></span>
+<span id="L164"><span class="lineNum">     164</span> <span class="tlaGNC">              1 :       action-&gt;error(&quot;should only be one argument to this action&quot;);</span></span>
+<span id="L165"><span class="lineNum">     165</span>                 :     }</span>
+<span id="L166"><span class="lineNum">     166</span>                 :   }</span>
+<span id="L167"><span class="lineNum">     167</span> <span class="tlaGNC">             11 :   if( action-&gt;getPntrToArgument(0)-&gt;isPeriodic() ) {</span></span>
+<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">              1 :     action-&gt;error(&quot;cannot use this function on periodic functions&quot;);</span></span>
+<span id="L169"><span class="lineNum">     169</span>                 :   }</span>
+<span id="L170"><span class="lineNum">     170</span> <span class="tlaGNC">             10 :   action-&gt;parse(&quot;ORDER&quot;,func.order);</span></span>
+<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">             10 :   action-&gt;log.printf(&quot;  computing %dth order bessel function \n&quot;, func.order );</span></span>
+<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">             10 :   if( func.order!=0 ) {</span></span>
+<span id="L173"><span class="lineNum">     173</span> <span class="tlaGNC">              1 :     action-&gt;error(&quot;only zero order bessel function is implemented&quot;);</span></span>
+<span id="L174"><span class="lineNum">     174</span>                 :   }</span>
+<span id="L175"><span class="lineNum">     175</span> <span class="tlaGNC">              9 : }</span></span>
+<span id="L176"><span class="lineNum">     176</span>                 : </span>
+<span id="L177"><span class="lineNum">     177</span>                 : template &lt;size_t N&gt;</span>
+<span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">           3372 : double Bessel::chbevl(const double x, const std::array&lt;double,N&gt;&amp; array) {</span></span>
+<span id="L179"><span class="lineNum">     179</span>                 :   double b0, b1, b2;</span>
+<span id="L180"><span class="lineNum">     180</span>                 : </span>
+<span id="L181"><span class="lineNum">     181</span> <span class="tlaGNC">           3372 :   b0 = array[0];</span></span>
+<span id="L182"><span class="lineNum">     182</span>                 :   b1 = 0.0;</span>
+<span id="L183"><span class="lineNum">     183</span>                 :   b2 = b1 ;</span>
+<span id="L184"><span class="lineNum">     184</span>                 : </span>
+<span id="L185"><span class="lineNum">     185</span> <span class="tlaGNC">         101115 :   for(unsigned index = 1 ; index &lt; N ; index++) {</span></span>
+<span id="L186"><span class="lineNum">     186</span>                 :     b2 = b1;</span>
+<span id="L187"><span class="lineNum">     187</span>                 :     b1 = b0;</span>
+<span id="L188"><span class="lineNum">     188</span> <span class="tlaGNC">          97743 :     b0 = x * b1 - b2 + array[index];</span></span>
+<span id="L189"><span class="lineNum">     189</span>                 :   }</span>
+<span id="L190"><span class="lineNum">     190</span> <span class="tlaGNC">           3372 :   return (0.5 * (b0 - b2));</span></span>
+<span id="L191"><span class="lineNum">     191</span>                 : }</span>
+<span id="L192"><span class="lineNum">     192</span>                 : </span>
+<span id="L193"><span class="lineNum">     193</span>                 : </span>
+<span id="L194"><span class="lineNum">     194</span> <span class="tlaGNC">           3372 : void Bessel::calc( const Bessel&amp; func,</span></span>
+<span id="L195"><span class="lineNum">     195</span>                 :                    bool noderiv,</span>
+<span id="L196"><span class="lineNum">     196</span>                 :                    const View&lt;const double&gt; args,</span>
+<span id="L197"><span class="lineNum">     197</span>                 :                    FunctionOutput&amp; funcout ) {</span>
+<span id="L198"><span class="lineNum">     198</span>                 : // NDEBUG seems to be ignored by nvcc...</span>
+<span id="L199"><span class="lineNum">     199</span>                 :   plumed_dbg_assert( args.size()==1 );</span>
+<span id="L200"><span class="lineNum">     200</span> <span class="tlaGNC">           3372 :   if( !noderiv ) {</span></span>
+<span id="L201"><span class="lineNum">     201</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     plumed_merror(&quot;derivatives have not been implemented for this function&quot;);</span></span>
+<span id="L202"><span class="lineNum">     202</span>                 :   }</span>
+<span id="L203"><span class="lineNum">     203</span>                 :   //I trust the parser into avoiding geting here with order!=0</span>
+<span id="L204"><span class="lineNum">     204</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">        3372 :   double x = fabs(args[0]);</span></span>
+<span id="L205"><span class="lineNum">     205</span> <span class="tlaGNC">           3372 :   if (x &lt;= 8.0) {</span></span>
+<span id="L206"><span class="lineNum">     206</span> <span class="tlaGNC">           3363 :     double y = (x / 2.0) - 2.0;</span></span>
+<span id="L207"><span class="lineNum">     207</span> <span class="tlaGNC">           3363 :     funcout.values[0] =  chbevl(y, Bessel::A) ;</span></span>
+<span id="L208"><span class="lineNum">     208</span> <span class="tlaGNC">           3363 :     return;</span></span>
+<span id="L209"><span class="lineNum">     209</span>                 :   }</span>
+<span id="L210"><span class="lineNum">     210</span> <span class="tlaGNC">              9 :   funcout.values[0] = chbevl(32.0 / x - 2.0, Bessel::B) / sqrt(x) ;</span></span>
+<span id="L211"><span class="lineNum">     211</span>                 :   ///TODO: higher order bessel functions</span>
+<span id="L212"><span class="lineNum">     212</span>                 : </span>
+<span id="L213"><span class="lineNum">     213</span>                 : }</span>
+<span id="L214"><span class="lineNum">     214</span>                 : </span>
+<span id="L215"><span class="lineNum">     215</span>                 : }</span>
+<span id="L216"><span class="lineNum">     216</span>                 : }</span>
+<span id="L217"><span class="lineNum">     217</span>                 : </span>
+<span id="L218"><span class="lineNum">     218</span>                 : </span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

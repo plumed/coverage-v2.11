@@ -1,0 +1,296 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - tools/Pbc.h</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory tools">tools</a> - Pbc.h<span style="font-size: 80%;"> (source / <a href="Pbc.h.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">8</td>
+            <td class="headerCovTableEntry"><a href="#L161" title="goto first Hit line">8</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">1</td>
+            <td class="headerCovTableEntry">1</td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2011-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #ifndef __PLUMED_tools_Pbc_h</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #define __PLUMED_tools_Pbc_h</span>
+<span id="L24"><span class="lineNum">      24</span>                 : </span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &quot;Vector.h&quot;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : #include &quot;Tensor.h&quot;</span>
+<span id="L27"><span class="lineNum">      27</span>                 : #include &quot;View.h&quot;</span>
+<span id="L28"><span class="lineNum">      28</span>                 : #include &quot;View2D.h&quot;</span>
+<span id="L29"><span class="lineNum">      29</span>                 : #include &quot;Tools.h&quot;</span>
+<span id="L30"><span class="lineNum">      30</span>                 : #include &lt;vector&gt;</span>
+<span id="L31"><span class="lineNum">      31</span>                 : #include &lt;cstddef&gt;</span>
+<span id="L32"><span class="lineNum">      32</span>                 : #include &lt;cstdint&gt;</span>
+<span id="L33"><span class="lineNum">      33</span>                 : #include &lt;limits&gt;</span>
+<span id="L34"><span class="lineNum">      34</span>                 : </span>
+<span id="L35"><span class="lineNum">      35</span>                 : namespace PLMD {</span>
+<span id="L36"><span class="lineNum">      36</span>                 : </span>
+<span id="L37"><span class="lineNum">      37</span>                 : template &lt;std::size_t N=3&gt;</span>
+<span id="L38"><span class="lineNum">      38</span>                 : using MemoryView=View&lt;double,N&gt;;</span>
+<span id="L39"><span class="lineNum">      39</span>                 : </span>
+<span id="L40"><span class="lineNum">      40</span>                 : template &lt; std::size_t N=helpers::dynamic_extent, std::size_t STRIDE=3&gt;</span>
+<span id="L41"><span class="lineNum">      41</span>                 : using mdMemoryView = View2D&lt;double,N,STRIDE&gt;;</span>
+<span id="L42"><span class="lineNum">      42</span>                 : </span>
+<span id="L43"><span class="lineNum">      43</span>                 : using VectorView = mdMemoryView&lt;helpers::dynamic_extent, 3&gt;;</span>
+<span id="L44"><span class="lineNum">      44</span>                 : </span>
+<span id="L45"><span class="lineNum">      45</span>                 : /*</span>
+<span id="L46"><span class="lineNum">      46</span>                 : Tool to deal with periodic boundary conditions.</span>
+<span id="L47"><span class="lineNum">      47</span>                 : </span>
+<span id="L48"><span class="lineNum">      48</span>                 : This class is useful to apply periodic boundary conditions on interatomic</span>
+<span id="L49"><span class="lineNum">      49</span>                 : distances. It stores privately information about reduced lattice vectors</span>
+<span id="L50"><span class="lineNum">      50</span>                 : */</span>
+<span id="L51"><span class="lineNum">      51</span>                 : class Pbc {</span>
+<span id="L52"><span class="lineNum">      52</span>                 : /// Type of box</span>
+<span id="L53"><span class="lineNum">      53</span>                 :   enum {unset,orthorombic,generic} type;</span>
+<span id="L54"><span class="lineNum">      54</span>                 : /// Maximum number of shifts to be tried for a given octant.</span>
+<span id="L55"><span class="lineNum">      55</span>                 : /// This is an exact bound: buildShifts only keeps shifts whose nonzero</span>
+<span id="L56"><span class="lineNum">      56</span>                 : /// components have the sign opposite to the octant, and with one or two</span>
+<span id="L57"><span class="lineNum">      57</span>                 : /// nonzero components (out of three) there are 3+3=6 such shifts.</span>
+<span id="L58"><span class="lineNum">      58</span>                 :   static constexpr unsigned maxshiftsize=6;</span>
+<span id="L59"><span class="lineNum">      59</span>                 : /// Box</span>
+<span id="L60"><span class="lineNum">      60</span>                 :   Tensor box;</span>
+<span id="L61"><span class="lineNum">      61</span>                 : /// Inverse box</span>
+<span id="L62"><span class="lineNum">      62</span>                 :   Tensor invBox;</span>
+<span id="L63"><span class="lineNum">      63</span>                 : /// Reduced box.</span>
+<span id="L64"><span class="lineNum">      64</span>                 : /// This is a set of lattice vectors generating the same lattice</span>
+<span id="L65"><span class="lineNum">      65</span>                 : /// but &quot;minimally skewed&quot;. Useful to optimize image search.</span>
+<span id="L66"><span class="lineNum">      66</span>                 :   Tensor reduced;</span>
+<span id="L67"><span class="lineNum">      67</span>                 : /// Inverse of the reduced box</span>
+<span id="L68"><span class="lineNum">      68</span>                 :   Tensor invReduced;</span>
+<span id="L69"><span class="lineNum">      69</span>                 : /// List of shifts that should be attempted.</span>
+<span id="L70"><span class="lineNum">      70</span>                 : /// Depending on the sign of the scaled coordinates representing</span>
+<span id="L71"><span class="lineNum">      71</span>                 : /// a distance vector, a different set of shifts must be tried.</span>
+<span id="L72"><span class="lineNum">      72</span>                 : /// Fixed-size arrays (rather than a container with a pointer to its data)</span>
+<span id="L73"><span class="lineNum">      73</span>                 : /// are used so that a bitwise copy of the object, as done by OpenACC,</span>
+<span id="L74"><span class="lineNum">      74</span>                 : /// is also valid on the device.</span>
+<span id="L75"><span class="lineNum">      75</span>                 :   Vector shifts[2][2][2][maxshiftsize];</span>
+<span id="L76"><span class="lineNum">      76</span>                 : /// Number of valid entries in each list of shifts</span>
+<span id="L77"><span class="lineNum">      77</span>                 :   unsigned nShiftsPerOctant[2][2][2];</span>
+<span id="L78"><span class="lineNum">      78</span>                 : /// The two lattices for which the minimum image is found without a search: face centered</span>
+<span id="L79"><span class="lineNum">      79</span>                 : /// cubic (the rhombic dodecahedron box) and body centered cubic (the truncated octahedron box).</span>
+<span id="L80"><span class="lineNum">      80</span>                 : /// They are the most compact boxes for a solute in solution. See fccLatticeVector and bccLatticeVector</span>
+<span id="L81"><span class="lineNum">      81</span>                 :   enum {notCubic,fcc,bcc} cubic=notCubic;</span>
+<span id="L82"><span class="lineNum">      82</span>                 : /// For the fcc and bcc lattices: half of the three edges of the cubic cell (rows), and the inverse.</span>
+<span id="L83"><span class="lineNum">      83</span>                 : /// The lattice vectors are the combinations of the rows with integer coefficients that</span>
+<span id="L84"><span class="lineNum">      84</span>                 : /// have an even sum (fcc) or are all even or all odd (bcc)</span>
+<span id="L85"><span class="lineNum">      85</span>                 :   Tensor cubicHalf;</span>
+<span id="L86"><span class="lineNum">      86</span>                 :   Tensor toCubic;</span>
+<span id="L87"><span class="lineNum">      87</span>                 : /// The largest relative deviation of a lattice from fcc or bcc for which it is taken as such</span>
+<span id="L88"><span class="lineNum">      88</span>                 :   static constexpr double cubicTolerance=1e-5;</span>
+<span id="L89"><span class="lineNum">      89</span>                 : /// fccLatticeVector and bccLatticeVector leave to the general search the vectors for which</span>
+<span id="L90"><span class="lineNum">      90</span>                 : /// another image is longer by less than this (in squared length, units of 2 cubicHalf^2).</span>
+<span id="L91"><span class="lineNum">      91</span>                 : /// It is much larger than cubicTolerance, so the image is the minimum one also for a lattice</span>
+<span id="L92"><span class="lineNum">      92</span>                 : /// that is cubic only within the tolerance, and the vectors with two images at the same</span>
+<span id="L93"><span class="lineNum">      93</span>                 : /// distance are treated as in the other boxes</span>
+<span id="L94"><span class="lineNum">      94</span>                 :   static constexpr double cubicMargin=1e-3;</span>
+<span id="L95"><span class="lineNum">      95</span>                 : /// Finds out if the lattice is fcc or bcc and sets cubic, cubicHalf and toCubic. Called by setBox for generic boxes</span>
+<span id="L96"><span class="lineNum">      96</span>                 :   void findCubic();</span>
+<span id="L97"><span class="lineNum">      97</span>                 : /// Minimum image of a vector d in an fcc lattice, with the algorithm for the closest point</span>
+<span id="L98"><span class="lineNum">      98</span>                 : /// of the lattice D3 (J. H. Conway and N. J. A. Sloane, IEEE Trans. Inf. Theory 28, 227 (1982)):</span>
+<span id="L99"><span class="lineNum">      99</span>                 : /// in the coordinates of the cubic cell, round to the closest integers and, if their sum is</span>
+<span id="L100"><span class="lineNum">     100</span>                 : /// odd, round the other way the coordinate that was farther from an integer. There is no</span>
+<span id="L101"><span class="lineNum">     101</span>                 : /// search, so it is faster than searchImage for the vectors that are not short.</span>
+<span id="L102"><span class="lineNum">     102</span>                 : /// This function finds the lattice vector to be subtracted, as the three coefficients of</span>
+<span id="L103"><span class="lineNum">     103</span>                 : /// the rows of cubicHalf. It returns false in the rare cases that must be left to searchImage</span>
+<span id="L104"><span class="lineNum">     104</span>                 :   template &lt;typename T&gt;</span>
+<span id="L105"><span class="lineNum">     105</span>                 :   bool fccLatticeVector(const VectorTyped&lt;T,3&gt;&amp; d, int&amp; n0, int&amp; n1, int&amp; n2) const;</span>
+<span id="L106"><span class="lineNum">     106</span>                 : /// The same for a bcc lattice, where the closest lattice point is the closer of two:</span>
+<span id="L107"><span class="lineNum">     107</span>                 : /// the one with the closest even integers and the one with the closest odd integers</span>
+<span id="L108"><span class="lineNum">     108</span>                 : /// as coordinates in the cubic cell</span>
+<span id="L109"><span class="lineNum">     109</span>                 :   template &lt;typename T&gt;</span>
+<span id="L110"><span class="lineNum">     110</span>                 :   bool bccLatticeVector(const VectorTyped&lt;T,3&gt;&amp; d, int&amp; n0, int&amp; n1, int&amp; n2) const;</span>
+<span id="L111"><span class="lineNum">     111</span>                 : /// Changes at every setBox, and is unique among all the Pbc objects: a copy of a Pbc</span>
+<span id="L112"><span class="lineNum">     112</span>                 : /// has the same version as the original until one of the two is changed</span>
+<span id="L113"><span class="lineNum">     113</span>                 :   std::uint64_t version=0;</span>
+<span id="L114"><span class="lineNum">     114</span>                 : /// Build list of shifts.</span>
+<span id="L115"><span class="lineNum">     115</span>                 : /// This is expensive, and must be called only when box is</span>
+<span id="L116"><span class="lineNum">     116</span>                 : /// reset. It allows building a minimal set of shifts</span>
+<span id="L117"><span class="lineNum">     117</span>                 : /// depending on the sign of the scaled coordinates representing</span>
+<span id="L118"><span class="lineNum">     118</span>                 : /// a distance vector.</span>
+<span id="L119"><span class="lineNum">     119</span>                 :   void buildShifts();</span>
+<span id="L120"><span class="lineNum">     120</span>                 : /// Minimum image of the vector d in a generic (not orthorhombic) box.</span>
+<span id="L121"><span class="lineNum">     121</span>                 : /// It is the only implementation of the search: all the versions of distance and apply</span>
+<span id="L122"><span class="lineNum">     122</span>                 : /// use it (it is defined and inlined in Pbc.cpp).</span>
+<span id="L123"><span class="lineNum">     123</span>                 : /// If nshifts is not null, the number of attempted shifts is added to it</span>
+<span id="L124"><span class="lineNum">     124</span>                 :   template &lt;typename T&gt;</span>
+<span id="L125"><span class="lineNum">     125</span>                 :   VectorTyped&lt;T,3&gt; searchImage(const VectorTyped&lt;T,3&gt;&amp; d, int* nshifts) const;</span>
+<span id="L126"><span class="lineNum">     126</span>                 : /// Computes v2-v1, using minimal image convention, when the box is not orthorhombic</span>
+<span id="L127"><span class="lineNum">     127</span>                 : /// (generic, or not set): the part of distance that is not inline</span>
+<span id="L128"><span class="lineNum">     128</span>                 : #pragma acc routine seq</span>
+<span id="L129"><span class="lineNum">     129</span>                 :   Vector distanceNotOrthorhombic(const Vector&amp;, const Vector&amp;)const;</span>
+<span id="L130"><span class="lineNum">     130</span>                 : public:</span>
+<span id="L131"><span class="lineNum">     131</span>                 : ///Helper function for moving the class to an openacc device</span>
+<span id="L132"><span class="lineNum">     132</span>                 :   void toACCDevice()const ;</span>
+<span id="L133"><span class="lineNum">     133</span>                 : ///Helper function for cleaning the memory of the class from an openacc device</span>
+<span id="L134"><span class="lineNum">     134</span>                 :   void removeFromACCDevice() const;</span>
+<span id="L135"><span class="lineNum">     135</span>                 : /// Constructor</span>
+<span id="L136"><span class="lineNum">     136</span>                 :   Pbc();</span>
+<span id="L137"><span class="lineNum">     137</span>                 : /// Compute modulo of (v2-v1), using or not pbc depending on bool pbc.</span>
+<span id="L138"><span class="lineNum">     138</span>                 :   double distance( const bool pbc, const Vector&amp; v1, const Vector&amp; v2 ) const;</span>
+<span id="L139"><span class="lineNum">     139</span>                 : /// Computes v2-v1, using minimal image convention.</span>
+<span id="L140"><span class="lineNum">     140</span>                 : /// Orthorhombic boxes, the most common case, are done inline</span>
+<span id="L141"><span class="lineNum">     141</span>                 : #pragma acc routine seq</span>
+<span id="L142"><span class="lineNum">     142</span>                 :   Vector distance(const Vector&amp;, const Vector&amp;)const;</span>
+<span id="L143"><span class="lineNum">     143</span>                 : #pragma acc routine seq</span>
+<span id="L144"><span class="lineNum">     144</span>                 :   Vector3f distance(const Vector3f&amp;, const Vector3f&amp;)const;</span>
+<span id="L145"><span class="lineNum">     145</span>                 : /// Computes v2-v1, using minimal image convention,</span>
+<span id="L146"><span class="lineNum">     146</span>                 : /// and adds to nshifts (if not null) the number of attempted shifts</span>
+<span id="L147"><span class="lineNum">     147</span>                 :   Vector distance(const Vector&amp;, const Vector&amp;,int*nshifts)const;</span>
+<span id="L148"><span class="lineNum">     148</span>                 : /// Apply PBC to a set of positions or distance vectors</span>
+<span id="L149"><span class="lineNum">     149</span>                 : #pragma acc routine seq</span>
+<span id="L150"><span class="lineNum">     150</span>                 :   void apply(VectorView dlist, unsigned max_index=0) const;</span>
+<span id="L151"><span class="lineNum">     151</span>                 : #pragma acc routine seq</span>
+<span id="L152"><span class="lineNum">     152</span>                 :   void apply(std::vector&lt;Vector&gt;&amp;dlist, unsigned max_index=0) const;</span>
+<span id="L153"><span class="lineNum">     153</span>                 : /// Set the lattice vectors.</span>
+<span id="L154"><span class="lineNum">     154</span>                 : /// b[i][j] is the j-th component of the i-th vector</span>
+<span id="L155"><span class="lineNum">     155</span>                 :   void setBox(const Tensor&amp;b);</span>
+<span id="L156"><span class="lineNum">     156</span>                 : /// Returns the box</span>
+<span id="L157"><span class="lineNum">     157</span>                 : #pragma acc routine seq</span>
+<span id="L158"><span class="lineNum">     158</span>                 :   const Tensor&amp; getBox()const;</span>
+<span id="L159"><span class="lineNum">     159</span>                 : /// Version of the box (see version)</span>
+<span id="L160"><span class="lineNum">     160</span>                 :   std::uint64_t getVersion()const {</span>
+<span id="L161"><span class="lineNum">     161</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">     1111972 :     return version;</span></span>
+<span id="L162"><span class="lineNum">     162</span>                 :   }</span>
+<span id="L163"><span class="lineNum">     163</span>                 : /// Returns the inverse matrix of box.</span>
+<span id="L164"><span class="lineNum">     164</span>                 : /// Thus: pbc.getInvBox() == inverse(pbc.getBox()).</span>
+<span id="L165"><span class="lineNum">     165</span>                 : #pragma acc routine seq</span>
+<span id="L166"><span class="lineNum">     166</span>                 :   const Tensor&amp; getInvBox()const;</span>
+<span id="L167"><span class="lineNum">     167</span>                 : /// Transform a vector in real space to a vector in scaled coordinates.</span>
+<span id="L168"><span class="lineNum">     168</span>                 : /// Thus:pbc.realToScaled(v) == matmul(transpose(inverse(pbc.getBox(),v)));</span>
+<span id="L169"><span class="lineNum">     169</span>                 : #pragma acc routine seq</span>
+<span id="L170"><span class="lineNum">     170</span>                 :   Vector realToScaled(const Vector&amp;)const;</span>
+<span id="L171"><span class="lineNum">     171</span>                 : #pragma acc routine seq</span>
+<span id="L172"><span class="lineNum">     172</span>                 :   Vector3f realToScaled(const Vector3f&amp;)const;</span>
+<span id="L173"><span class="lineNum">     173</span>                 : /// Transform a vector in scaled coordinates to a vector in real space.</span>
+<span id="L174"><span class="lineNum">     174</span>                 : /// Thus:pbc.scaledToRead(v) == matmul(transpose(pbc.getBox()),v);</span>
+<span id="L175"><span class="lineNum">     175</span>                 : #pragma acc routine seq</span>
+<span id="L176"><span class="lineNum">     176</span>                 :   Vector scaledToReal(const Vector&amp;)const;</span>
+<span id="L177"><span class="lineNum">     177</span>                 : #pragma acc routine seq</span>
+<span id="L178"><span class="lineNum">     178</span>                 :   Vector3f scaledToReal(const Vector3f&amp;)const;</span>
+<span id="L179"><span class="lineNum">     179</span>                 : /// Returns true if the box vectors are orthogonal</span>
+<span id="L180"><span class="lineNum">     180</span>                 : #pragma acc routine seq</span>
+<span id="L181"><span class="lineNum">     181</span>                 :   bool isOrthorombic()const;</span>
+<span id="L182"><span class="lineNum">     182</span>                 : /// Moves atoms by lattice vectors so that, for each link l in order, atom child[l]</span>
+<span id="L183"><span class="lineNum">     183</span>                 : /// is at its minimum image distance from atom parent[l] (already placed: the parent</span>
+<span id="L184"><span class="lineNum">     184</span>                 : /// of a link is a root or the child of an earlier link). Multiple independent</span>
+<span id="L185"><span class="lineNum">     185</span>                 : /// roots are allowed; atoms not listed as children keep their original images.</span>
+<span id="L186"><span class="lineNum">     186</span>                 : /// The images are the same as with pos[child]=pos[parent]+distance(pos[parent],pos[child]) done link by</span>
+<span id="L187"><span class="lineNum">     187</span>                 : /// link, but the shifts are computed independently for each link and summed as</span>
+<span id="L188"><span class="lineNum">     188</span>                 : /// integers, so most of the work is done with OpenMP threads, and the atoms that do</span>
+<span id="L189"><span class="lineNum">     189</span>                 : /// not move keep their positions exactly. With parent and child null the links are</span>
+<span id="L190"><span class="lineNum">     190</span>                 : /// (l,l+1), and on one thread they are done in a single pass with the same result.</span>
+<span id="L191"><span class="lineNum">     191</span>                 : /// Nothing is done without a box.</span>
+<span id="L192"><span class="lineNum">     192</span>                 :   void makeWhole(std::vector&lt;Vector&gt;&amp; pos, std::size_t nlinks,</span>
+<span id="L193"><span class="lineNum">     193</span>                 :                  const unsigned* parent=nullptr, const unsigned* child=nullptr)const;</span>
+<span id="L194"><span class="lineNum">     194</span>                 : /// Full search (for testing).</span>
+<span id="L195"><span class="lineNum">     195</span>                 : /// Perform a full search on vector</span>
+<span id="L196"><span class="lineNum">     196</span>                 :   void fullSearch(Vector&amp;)const;</span>
+<span id="L197"><span class="lineNum">     197</span>                 : /// Returns true if box is set and non zero</span>
+<span id="L198"><span class="lineNum">     198</span>                 :   bool isSet()const;</span>
+<span id="L199"><span class="lineNum">     199</span>                 : };</span>
+<span id="L200"><span class="lineNum">     200</span>                 : </span>
+<span id="L201"><span class="lineNum">     201</span>                 : inline</span>
+<span id="L202"><span class="lineNum">     202</span> <span class="tlaGNC">      295090259 : Vector Pbc::distance(const Vector&amp;v1,const Vector&amp;v2)const {</span></span>
+<span id="L203"><span class="lineNum">     203</span> <span class="tlaGNC">      295090259 :   if(type==orthorombic) {</span></span>
+<span id="L204"><span class="lineNum">     204</span>                 :     Vector d=delta(v1,v2);</span>
+<span id="L205"><span class="lineNum">     205</span> <span class="tlaGNC">      363001644 :     for(int i=0; i&lt;3; i++) {</span></span>
+<span id="L206"><span class="lineNum">     206</span> <span class="tlaGNC">      272251233 :       d[i]=Tools::pbc(d[i]*invBox(i,i))*box(i,i);</span></span>
+<span id="L207"><span class="lineNum">     207</span>                 :     }</span>
+<span id="L208"><span class="lineNum">     208</span> <span class="tlaGNC">       90750411 :     return d;</span></span>
+<span id="L209"><span class="lineNum">     209</span>                 :   }</span>
+<span id="L210"><span class="lineNum">     210</span> <span class="tlaGNC">      204339848 :   return distanceNotOrthorhombic(v1,v2);</span></span>
+<span id="L211"><span class="lineNum">     211</span>                 : }</span>
+<span id="L212"><span class="lineNum">     212</span>                 : </span>
+<span id="L213"><span class="lineNum">     213</span>                 : inline</span>
+<span id="L214"><span class="lineNum">     214</span>                 : bool Pbc::isSet()const {</span>
+<span id="L215"><span class="lineNum">     215</span> <span class="tlaGNC">          57303 :   return type!=unset;</span></span>
+<span id="L216"><span class="lineNum">     216</span>                 : }</span>
+<span id="L217"><span class="lineNum">     217</span>                 : </span>
+<span id="L218"><span class="lineNum">     218</span>                 : }</span>
+<span id="L219"><span class="lineNum">     219</span>                 : </span>
+<span id="L220"><span class="lineNum">     220</span>                 : #endif</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

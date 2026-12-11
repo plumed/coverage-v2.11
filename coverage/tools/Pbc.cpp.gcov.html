@@ -1,0 +1,801 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - tools/Pbc.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory tools">tools</a> - Pbc.cpp<span style="font-size: 80%;"> (source / <a href="Pbc.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">95.5&nbsp;%</td>
+            <td class="headerCovTableEntry">335</td>
+            <td class="headerCovTableEntry"><a href="#L34" title="goto first Hit line">320</a></td>
+            <td class="headerCovTableEntry"><a href="#L55" title="goto first Missed line">15</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryMed">82.1&nbsp;%</td>
+            <td class="headerCovTableEntry">28</td>
+            <td class="headerCovTableEntry">23</td>
+            <td class="headerCovTableEntry">5</td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2011-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #include &quot;Pbc.h&quot;</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #include &quot;Tools.h&quot;</span>
+<span id="L24"><span class="lineNum">      24</span>                 : #include &quot;Exception.h&quot;</span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &quot;LatticeReduction.h&quot;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : #include &quot;OpenMP.h&quot;</span>
+<span id="L27"><span class="lineNum">      27</span>                 : #include &lt;array&gt;</span>
+<span id="L28"><span class="lineNum">      28</span>                 : #include &lt;atomic&gt;</span>
+<span id="L29"><span class="lineNum">      29</span>                 : #include &lt;cmath&gt;</span>
+<span id="L30"><span class="lineNum">      30</span>                 : #include &lt;limits&gt;</span>
+<span id="L31"><span class="lineNum">      31</span>                 : </span>
+<span id="L32"><span class="lineNum">      32</span>                 : namespace PLMD {</span>
+<span id="L33"><span class="lineNum">      33</span>                 : </span>
+<span id="L34"><span class="lineNum">      34</span> <a href="#L69" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">       39871 : Pbc::Pbc():</span></span>
+<span id="L35"><span class="lineNum">      35</span> <span class="tlaGNC">          39871 :   type(unset),</span></span>
+<span id="L36"><span class="lineNum">      36</span> <span class="tlaGNC">          39871 :   nShiftsPerOctant{} {</span></span>
+<span id="L37"><span class="lineNum">      37</span>                 :   box.zero();</span>
+<span id="L38"><span class="lineNum">      38</span>                 :   invBox.zero();</span>
+<span id="L39"><span class="lineNum">      39</span> <span class="tlaGNC">          39871 : }</span></span>
+<span id="L40"><span class="lineNum">      40</span>                 : </span>
+<span id="L41"><span class="lineNum">      41</span>                 : namespace {</span>
+<span id="L42"><span class="lineNum">      42</span>                 : /// Same value as Tools::pbc in double precision, without the branch on the sign of the</span>
+<span id="L43"><span class="lineNum">      43</span>                 : /// shifted argument: a loop over many values can then be vectorized by the compiler.</span>
+<span id="L44"><span class="lineNum">      44</span>                 : /// In scalar code (e.g. the scaled coordinates of generic boxes) the branch is faster.</span>
+<span id="L45"><span class="lineNum">      45</span> <span class="tlaGNC">      122110758 : inline double pbcNoBranch(double x) {</span></span>
+<span id="L46"><span class="lineNum">      46</span>                 :   if constexpr (std::numeric_limits&lt;int&gt;::round_style == std::round_toward_zero) {</span>
+<span id="L47"><span class="lineNum">      47</span> <span class="tlaGNC">      122110758 :     x+=100.0;</span></span>
+<span id="L48"><span class="lineNum">      48</span> <span class="tlaGNC">      122110758 :     return x-int(x+std::copysign(0.5,x));</span></span>
+<span id="L49"><span class="lineNum">      49</span>                 :   } else {</span>
+<span id="L50"><span class="lineNum">      50</span>                 :     return Tools::pbc(x);</span>
+<span id="L51"><span class="lineNum">      51</span>                 :   }</span>
+<span id="L52"><span class="lineNum">      52</span>                 : }</span>
+<span id="L53"><span class="lineNum">      53</span>                 : }</span>
+<span id="L54"><span class="lineNum">      54</span>                 : </span>
+<span id="L55"><span class="lineNum">      55</span> <a href="#L217" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 : void Pbc::toACCDevice()const  {</span></span>
+<span id="L56"><span class="lineNum">      56</span>                 :   // all the data (including the reduced box and the shifts used for generic</span>
+<span id="L57"><span class="lineNum">      57</span>                 :   // boxes) is stored in fixed-size members, so copying the object is enough</span>
+<span id="L58"><span class="lineNum">      58</span>                 : #pragma acc enter data copyin(this[0:1], type)</span>
+<span id="L59"><span class="lineNum">      59</span>                 :   box.toACCDevice();</span>
+<span id="L60"><span class="lineNum">      60</span>                 :   invBox.toACCDevice();</span>
+<span id="L61"><span class="lineNum">      61</span> <span class="tlaUNC">              0 : }</span></span>
+<span id="L62"><span class="lineNum">      62</span> <span class="tlaUNC">              0 : void Pbc::removeFromACCDevice() const {</span></span>
+<span id="L63"><span class="lineNum">      63</span>                 :   invBox.removeFromACCDevice();</span>
+<span id="L64"><span class="lineNum">      64</span>                 :   box.removeFromACCDevice();</span>
+<span id="L65"><span class="lineNum">      65</span>                 :   // just delete</span>
+<span id="L66"><span class="lineNum">      66</span>                 : #pragma acc exit data delete(type, this[0:1])</span>
+<span id="L67"><span class="lineNum">      67</span> <span class="tlaUNC">              0 : }</span></span>
+<span id="L68"><span class="lineNum">      68</span>                 : </span>
+<span id="L69"><span class="lineNum">      69</span> <a href="#L219" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">       20524 : void Pbc::buildShifts() {</span></span>
+<span id="L70"><span class="lineNum">      70</span>                 :   const double small=1e-28;</span>
+<span id="L71"><span class="lineNum">      71</span>                 : </span>
+<span id="L72"><span class="lineNum">      72</span>                 : // clear all shifts</span>
+<span id="L73"><span class="lineNum">      73</span> <span class="tlaGNC">          61572 :   for(int i=0; i&lt;2; i++)</span></span>
+<span id="L74"><span class="lineNum">      74</span> <span class="tlaGNC">         123144 :     for(int j=0; j&lt;2; j++)</span></span>
+<span id="L75"><span class="lineNum">      75</span> <span class="tlaGNC">         246288 :       for(int k=0; k&lt;2; k++) {</span></span>
+<span id="L76"><span class="lineNum">      76</span> <span class="tlaGNC">         164192 :         nShiftsPerOctant[i][j][k]=0;</span></span>
+<span id="L77"><span class="lineNum">      77</span>                 :       }</span>
+<span id="L78"><span class="lineNum">      78</span>                 : </span>
+<span id="L79"><span class="lineNum">      79</span>                 : // enumerate all possible shifts</span>
+<span id="L80"><span class="lineNum">      80</span>                 : // since box is reduced, only 27 shifts have to be attempted</span>
+<span id="L81"><span class="lineNum">      81</span> <span class="tlaGNC">          82096 :   for(int l=-1; l&lt;=1; l++)</span></span>
+<span id="L82"><span class="lineNum">      82</span> <span class="tlaGNC">         246288 :     for(int m=-1; m&lt;=1; m++)</span></span>
+<span id="L83"><span class="lineNum">      83</span> <span class="tlaGNC">         738864 :       for(int n=-1; n&lt;=1; n++) {</span></span>
+<span id="L84"><span class="lineNum">      84</span>                 : </span>
+<span id="L85"><span class="lineNum">      85</span>                 : // int/double shift vectors</span>
+<span id="L86"><span class="lineNum">      86</span> <span class="tlaGNC">         554148 :         const int ishift[3]= {l,m,n};</span></span>
+<span id="L87"><span class="lineNum">      87</span> <span class="tlaGNC">         554148 :         Vector dshift(l,m,n);</span></span>
+<span id="L88"><span class="lineNum">      88</span>                 : </span>
+<span id="L89"><span class="lineNum">      89</span>                 : // count how many components are != 0</span>
+<span id="L90"><span class="lineNum">      90</span>                 :         unsigned count=0;</span>
+<span id="L91"><span class="lineNum">      91</span> <span class="tlaGNC">        2216592 :         for(int s=0; s&lt;3; s++)</span></span>
+<span id="L92"><span class="lineNum">      92</span> <span class="tlaGNC">        1662444 :           if(ishift[s]!=0) {</span></span>
+<span id="L93"><span class="lineNum">      93</span> <span class="tlaGNC">        1108296 :             count++;</span></span>
+<span id="L94"><span class="lineNum">      94</span>                 :           }</span>
+<span id="L95"><span class="lineNum">      95</span>                 : </span>
+<span id="L96"><span class="lineNum">      96</span>                 : // skips trivial (0,0,0) and cases with three shifts</span>
+<span id="L97"><span class="lineNum">      97</span>                 : // only 18 shifts survive past this point</span>
+<span id="L98"><span class="lineNum">      98</span> <span class="tlaGNC">         554148 :         if(count==0 || count==3) {</span></span>
+<span id="L99"><span class="lineNum">      99</span> <span class="tlaGNC">         425920 :           continue;</span></span>
+<span id="L100"><span class="lineNum">     100</span>                 :         }</span>
+<span id="L101"><span class="lineNum">     101</span>                 : </span>
+<span id="L102"><span class="lineNum">     102</span>                 : // check if that Wigner-Seitz face is perpendicular to the axis.</span>
+<span id="L103"><span class="lineNum">     103</span>                 : // this allows to eliminate shifts in symmetric cells.</span>
+<span id="L104"><span class="lineNum">     104</span>                 : // e.g., if one lactice vector is orthogonal to the plane spanned</span>
+<span id="L105"><span class="lineNum">     105</span>                 : // by the other two vectors, that shift should never be tried</span>
+<span id="L106"><span class="lineNum">     106</span> <span class="tlaGNC">         369432 :         Vector cosdir=matmul(reduced,transpose(reduced),dshift);</span></span>
+<span id="L107"><span class="lineNum">     107</span>                 :         double dp=dotProduct(dshift,cosdir);</span>
+<span id="L108"><span class="lineNum">     108</span> <span class="tlaGNC">         369432 :         double ref=modulo2(dshift)*modulo2(cosdir);</span></span>
+<span id="L109"><span class="lineNum">     109</span> <span class="tlaGNC">         369432 :         if(std::fabs(ref-dp*dp)&lt;small) {</span></span>
+<span id="L110"><span class="lineNum">     110</span> <span class="tlaGNC">         241204 :           continue;</span></span>
+<span id="L111"><span class="lineNum">     111</span>                 :         }</span>
+<span id="L112"><span class="lineNum">     112</span>                 : </span>
+<span id="L113"><span class="lineNum">     113</span>                 : // here we start pruning depending on the sign of the scaled coordinate</span>
+<span id="L114"><span class="lineNum">     114</span> <span class="tlaGNC">         384684 :         for(int i=0; i&lt;2; i++)</span></span>
+<span id="L115"><span class="lineNum">     115</span> <span class="tlaGNC">         769368 :           for(int j=0; j&lt;2; j++)</span></span>
+<span id="L116"><span class="lineNum">     116</span> <span class="tlaGNC">        1538736 :             for(int k=0; k&lt;2; k++) {</span></span>
+<span id="L117"><span class="lineNum">     117</span>                 : </span>
+<span id="L118"><span class="lineNum">     118</span> <span class="tlaGNC">        1025824 :               const int block[3]= {2*i-1,2*j-1,2*k-1};</span></span>
+<span id="L119"><span class="lineNum">     119</span>                 : </span>
+<span id="L120"><span class="lineNum">     120</span>                 : // skip cases where shift would bring too far from origin</span>
+<span id="L121"><span class="lineNum">     121</span>                 :               bool skip=false;</span>
+<span id="L122"><span class="lineNum">     122</span> <span class="tlaGNC">        4103296 :               for(int s=0; s&lt;3; s++)</span></span>
+<span id="L123"><span class="lineNum">     123</span> <span class="tlaGNC">        3077472 :                 if(ishift[s]*block[s]&gt;0) {</span></span>
+<span id="L124"><span class="lineNum">     124</span>                 :                   skip=true;</span>
+<span id="L125"><span class="lineNum">     125</span>                 :                 }</span>
+<span id="L126"><span class="lineNum">     126</span> <span class="tlaGNC">        1025824 :               if(skip) {</span></span>
+<span id="L127"><span class="lineNum">     127</span> <span class="tlaGNC">         831042 :                 continue;</span></span>
+<span id="L128"><span class="lineNum">     128</span>                 :               }</span>
+<span id="L129"><span class="lineNum">     129</span>                 :               skip=true;</span>
+<span id="L130"><span class="lineNum">     130</span> <span class="tlaGNC">        1379360 :               for(int s=0; s&lt;3; s++) {</span></span>
+<span id="L131"><span class="lineNum">     131</span>                 : // check that the components of cosdir along the non-shifted directions</span>
+<span id="L132"><span class="lineNum">     132</span>                 : // have the proper sign</span>
+<span id="L133"><span class="lineNum">     133</span> <span class="tlaGNC">        1034520 :                 if(((1-ishift[s]*ishift[s])*block[s])*cosdir[s]&lt;-small) {</span></span>
+<span id="L134"><span class="lineNum">     134</span>                 :                   skip=false;</span>
+<span id="L135"><span class="lineNum">     135</span>                 :                 }</span>
+<span id="L136"><span class="lineNum">     136</span>                 :               }</span>
+<span id="L137"><span class="lineNum">     137</span> <span class="tlaGNC">         344840 :               if(skip) {</span></span>
+<span id="L138"><span class="lineNum">     138</span> <span class="tlaGNC">         150058 :                 continue;</span></span>
+<span id="L139"><span class="lineNum">     139</span>                 :               }</span>
+<span id="L140"><span class="lineNum">     140</span>                 : </span>
+<span id="L141"><span class="lineNum">     141</span>                 : // if we arrive to this point, shift is eligible and is added to the list</span>
+<span id="L142"><span class="lineNum">     142</span> <span class="tlaGNC">         194782 :               plumed_assert(nShiftsPerOctant[i][j][k]&lt;maxshiftsize) &lt;&lt; &quot;too many shifts for a generic box&quot;;</span></span>
+<span id="L143"><span class="lineNum">     143</span> <span class="tlaGNC">         194782 :               shifts[i][j][k][nShiftsPerOctant[i][j][k]++]=matmul(transpose(reduced),dshift);</span></span>
+<span id="L144"><span class="lineNum">     144</span>                 :             }</span>
+<span id="L145"><span class="lineNum">     145</span>                 :       }</span>
+<span id="L146"><span class="lineNum">     146</span> <span class="tlaGNC">          20524 : }</span></span>
+<span id="L147"><span class="lineNum">     147</span>                 : </span>
+<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC">          20524 : void Pbc::findCubic() {</span></span>
+<span id="L149"><span class="lineNum">     149</span> <span class="tlaGNC">          20524 :   cubic=notCubic;</span></span>
+<span id="L150"><span class="lineNum">     150</span>                 :   // The three shortest vectors of an fcc or bcc lattice (the reduced ones) join nearest neighbours</span>
+<span id="L151"><span class="lineNum">     151</span> <span class="tlaGNC">          20524 :   const double d2=modulo2(reduced.getRow(0));</span></span>
+<span id="L152"><span class="lineNum">     152</span> <span class="tlaGNC">          20524 :   const double tol=cubicTolerance*d2;</span></span>
+<span id="L153"><span class="lineNum">     153</span> <span class="tlaGNC">          37016 :   if(std::fabs(modulo2(reduced.getRow(1))-d2)&gt;tol || std::fabs(modulo2(reduced.getRow(2))-d2)&gt;tol) {</span></span>
+<span id="L154"><span class="lineNum">     154</span> <span class="tlaGNC">          16997 :     return;</span></span>
+<span id="L155"><span class="lineNum">     155</span>                 :   }</span>
+<span id="L156"><span class="lineNum">     156</span>                 :   // The second neighbours are at the ends of the six edges of the cubic cell.</span>
+<span id="L157"><span class="lineNum">     157</span>                 :   // fcc: 12 nearest neighbours, edges sqrt(2) times longer. bcc: 8, edges sqrt(4/3) times longer</span>
+<span id="L158"><span class="lineNum">     158</span>                 :   unsigned nnearest=0, nfcc=0, nbcc=0;</span>
+<span id="L159"><span class="lineNum">     159</span> <span class="tlaGNC">          15854 :   Vector fccEdges[6], bccEdges[6];</span></span>
+<span id="L160"><span class="lineNum">     160</span> <span class="tlaGNC">          95124 :   for(int i=-2; i&lt;=2; ++i)</span></span>
+<span id="L161"><span class="lineNum">     161</span> <span class="tlaGNC">         475620 :     for(int j=-2; j&lt;=2; ++j)</span></span>
+<span id="L162"><span class="lineNum">     162</span> <span class="tlaGNC">        2378100 :       for(int k=-2; k&lt;=2; ++k) {</span></span>
+<span id="L163"><span class="lineNum">     163</span> <span class="tlaGNC">        1981750 :         const Vector v=matmul(Vector(i,j,k),reduced);</span></span>
+<span id="L164"><span class="lineNum">     164</span>                 :         const double v2=modulo2(v);</span>
+<span id="L165"><span class="lineNum">     165</span> <span class="tlaGNC">        1981750 :         if(std::fabs(v2-d2)&lt;=tol) {</span></span>
+<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">         111904 :           ++nnearest;</span></span>
+<span id="L167"><span class="lineNum">     167</span> <span class="tlaGNC">        1869846 :         } else if(std::fabs(v2-2.0*d2)&lt;=2.0*tol) {</span></span>
+<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">         161950 :           if(nfcc&lt;6) {</span></span>
+<span id="L169"><span class="lineNum">     169</span> <span class="tlaGNC">          88302 :             fccEdges[nfcc]=v;</span></span>
+<span id="L170"><span class="lineNum">     170</span>                 :           }</span>
+<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">         161950 :           ++nfcc;</span></span>
+<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">        1707896 :         } else if(std::fabs(v2-4.0/3.0*d2)&lt;=2.0*tol) {</span></span>
+<span id="L173"><span class="lineNum">     173</span> <span class="tlaGNC">           6606 :           if(nbcc&lt;6) {</span></span>
+<span id="L174"><span class="lineNum">     174</span> <span class="tlaGNC">           6606 :             bccEdges[nbcc]=v;</span></span>
+<span id="L175"><span class="lineNum">     175</span>                 :           }</span>
+<span id="L176"><span class="lineNum">     176</span> <span class="tlaGNC">           6606 :           ++nbcc;</span></span>
+<span id="L177"><span class="lineNum">     177</span>                 :         }</span>
+<span id="L178"><span class="lineNum">     178</span>                 :       }</span>
+<span id="L179"><span class="lineNum">     179</span>                 :   const Vector* edges=nullptr;</span>
+<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">          15854 :   if(nnearest==12 &amp;&amp; nfcc==6) {</span></span>
+<span id="L181"><span class="lineNum">     181</span>                 :     edges=fccEdges;</span>
+<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">          13427 :   } else if(nnearest==8 &amp;&amp; nbcc==6) {</span></span>
+<span id="L183"><span class="lineNum">     183</span>                 :     edges=bccEdges;</span>
+<span id="L184"><span class="lineNum">     184</span>                 :   } else {</span>
+<span id="L185"><span class="lineNum">     185</span>                 :     return;</span>
+<span id="L186"><span class="lineNum">     186</span>                 :   }</span>
+<span id="L187"><span class="lineNum">     187</span>                 :   // three orthogonal edges</span>
+<span id="L188"><span class="lineNum">     188</span> <span class="tlaGNC">           3527 :   const Vector a=edges[0];</span></span>
+<span id="L189"><span class="lineNum">     189</span>                 :   unsigned ib=6, ic=6;</span>
+<span id="L190"><span class="lineNum">     190</span> <span class="tlaGNC">           7054 :   for(unsigned i=1; i&lt;6 &amp;&amp; ib==6; ++i) {</span></span>
+<span id="L191"><span class="lineNum">     191</span> <span class="tlaGNC">           3527 :     if(std::fabs(dotProduct(a,edges[i]))&lt;=tol) {</span></span>
+<span id="L192"><span class="lineNum">     192</span>                 :       ib=i;</span>
+<span id="L193"><span class="lineNum">     193</span>                 :     }</span>
+<span id="L194"><span class="lineNum">     194</span>                 :   }</span>
+<span id="L195"><span class="lineNum">     195</span> <span class="tlaGNC">           7054 :   for(unsigned i=ib+1; i&lt;6 &amp;&amp; ic==6; ++i) {</span></span>
+<span id="L196"><span class="lineNum">     196</span> <span class="tlaGNC">           3527 :     if(std::fabs(dotProduct(a,edges[i]))&lt;=tol &amp;&amp; std::fabs(dotProduct(edges[ib],edges[i]))&lt;=tol) {</span></span>
+<span id="L197"><span class="lineNum">     197</span>                 :       ic=i;</span>
+<span id="L198"><span class="lineNum">     198</span>                 :     }</span>
+<span id="L199"><span class="lineNum">     199</span>                 :   }</span>
+<span id="L200"><span class="lineNum">     200</span> <span class="tlaGNC">           3527 :   if(ib==6 || ic==6) {</span></span>
+<span id="L201"><span class="lineNum">     201</span>                 :     return;</span>
+<span id="L202"><span class="lineNum">     202</span>                 :   }</span>
+<span id="L203"><span class="lineNum">     203</span> <span class="tlaGNC">           3527 :   cubicHalf.setRow(0,0.5*a);</span></span>
+<span id="L204"><span class="lineNum">     204</span> <span class="tlaGNC">           3527 :   cubicHalf.setRow(1,0.5*edges[ib]);</span></span>
+<span id="L205"><span class="lineNum">     205</span> <span class="tlaGNC">           3527 :   cubicHalf.setRow(2,0.5*edges[ic]);</span></span>
+<span id="L206"><span class="lineNum">     206</span> <span class="tlaGNC">           3527 :   toCubic=inverse(cubicHalf);</span></span>
+<span id="L207"><span class="lineNum">     207</span>                 :   // The lattice must be the set of the combinations of the half edges with integer</span>
+<span id="L208"><span class="lineNum">     208</span>                 :   // coefficients of even sum (fcc), or all even or all odd (bcc): this is checked on the</span>
+<span id="L209"><span class="lineNum">     209</span>                 :   // reduced vectors and on the volume (one lattice point every 2 or 4 cells of the half edges)</span>
+<span id="L210"><span class="lineNum">     210</span>                 :   const bool isfcc=(edges==fccEdges);</span>
+<span id="L211"><span class="lineNum">     211</span> <span class="tlaGNC">          14108 :   for(unsigned i=0; i&lt;3; ++i) {</span></span>
+<span id="L212"><span class="lineNum">     212</span> <span class="tlaGNC">          10581 :     const Vector u=matmul(reduced.getRow(i),toCubic);</span></span>
+<span id="L213"><span class="lineNum">     213</span>                 :     int n[3];</span>
+<span id="L214"><span class="lineNum">     214</span> <span class="tlaGNC">          42324 :     for(unsigned k=0; k&lt;3; ++k) {</span></span>
+<span id="L215"><span class="lineNum">     215</span> <span class="tlaGNC">          31743 :       const double r=std::round(u[k]);</span></span>
+<span id="L216"><span class="lineNum">     216</span> <span class="tlaGNC">          31743 :       if(std::fabs(u[k]-r)&gt;1e-8) {</span></span>
+<span id="L217"><span class="lineNum">     217</span> <a href="#L312" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :         return;</span></span>
+<span id="L218"><span class="lineNum">     218</span>                 :       }</span>
+<span id="L219"><span class="lineNum">     219</span> <a href="#L333" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">       31743 :       n[k]=static_cast&lt;int&gt;(r);</span></span>
+<span id="L220"><span class="lineNum">     220</span>                 :     }</span>
+<span id="L221"><span class="lineNum">     221</span> <span class="tlaGNC">          10581 :     if(isfcc) {</span></span>
+<span id="L222"><span class="lineNum">     222</span> <span class="tlaGNC">           7281 :       if((n[0]+n[1]+n[2])%2!=0) {</span></span>
+<span id="L223"><span class="lineNum">     223</span>                 :         return;</span>
+<span id="L224"><span class="lineNum">     224</span>                 :       }</span>
+<span id="L225"><span class="lineNum">     225</span> <span class="tlaGNC">           3300 :     } else if((n[0]-n[1])%2!=0 || (n[0]-n[2])%2!=0) {</span></span>
+<span id="L226"><span class="lineNum">     226</span>                 :       return;</span>
+<span id="L227"><span class="lineNum">     227</span>                 :     }</span>
+<span id="L228"><span class="lineNum">     228</span>                 :   }</span>
+<span id="L229"><span class="lineNum">     229</span> <span class="tlaGNC">           3527 :   const double volume=std::fabs(reduced.determinant());</span></span>
+<span id="L230"><span class="lineNum">     230</span> <span class="tlaGNC">           4627 :   if(std::fabs((isfcc?2.0:4.0)*std::fabs(cubicHalf.determinant())-volume)&gt;1e-8*volume) {</span></span>
+<span id="L231"><span class="lineNum">     231</span>                 :     return;</span>
+<span id="L232"><span class="lineNum">     232</span>                 :   }</span>
+<span id="L233"><span class="lineNum">     233</span> <span class="tlaGNC">           4627 :   cubic=(isfcc?fcc:bcc);</span></span>
+<span id="L234"><span class="lineNum">     234</span>                 : }</span>
+<span id="L235"><span class="lineNum">     235</span>                 : </span>
+<span id="L236"><span class="lineNum">     236</span> <span class="tlaGNC">        1080000 : void Pbc::fullSearch(Vector&amp;d)const {</span></span>
+<span id="L237"><span class="lineNum">     237</span> <span class="tlaGNC">        1080000 :   if(type==unset) {</span></span>
+<span id="L238"><span class="lineNum">     238</span> <span class="tlaGNC">          76100 :     return;</span></span>
+<span id="L239"><span class="lineNum">     239</span>                 :   }</span>
+<span id="L240"><span class="lineNum">     240</span> <span class="tlaGNC">        1003900 :   Vector s=matmul(invReduced.transpose(),d);</span></span>
+<span id="L241"><span class="lineNum">     241</span> <span class="tlaGNC">        4015600 :   for(int i=0; i&lt;3; i++) {</span></span>
+<span id="L242"><span class="lineNum">     242</span> <span class="tlaGNC">        3011700 :     s[i]=Tools::pbc(s[i]);</span></span>
+<span id="L243"><span class="lineNum">     243</span>                 :   }</span>
+<span id="L244"><span class="lineNum">     244</span> <span class="tlaGNC">        1003900 :   d=matmul(reduced.transpose(),s);</span></span>
+<span id="L245"><span class="lineNum">     245</span>                 :   const int smax=4;</span>
+<span id="L246"><span class="lineNum">     246</span>                 :   Vector a0(reduced.getRow(0));</span>
+<span id="L247"><span class="lineNum">     247</span>                 :   Vector a1(reduced.getRow(1));</span>
+<span id="L248"><span class="lineNum">     248</span>                 :   Vector a2(reduced.getRow(2));</span>
+<span id="L249"><span class="lineNum">     249</span> <span class="tlaGNC">        1003900 :   Vector best(d);</span></span>
+<span id="L250"><span class="lineNum">     250</span>                 :   double lbest=d.modulo2();</span>
+<span id="L251"><span class="lineNum">     251</span> <span class="tlaGNC">       10039000 :   for(int i=-smax; i&lt;=smax; i++)</span></span>
+<span id="L252"><span class="lineNum">     252</span> <span class="tlaGNC">       90351000 :     for(int j=-smax; j&lt;=smax; j++)</span></span>
+<span id="L253"><span class="lineNum">     253</span> <span class="tlaGNC">      813159000 :       for(int k=-smax; k&lt;=smax; k++) {</span></span>
+<span id="L254"><span class="lineNum">     254</span>                 :         Vector trial=d+i*a0+j*a1+k*a2;</span>
+<span id="L255"><span class="lineNum">     255</span>                 :         double ltrial=trial.modulo2();</span>
+<span id="L256"><span class="lineNum">     256</span> <span class="tlaGNC">      731843100 :         if(ltrial&lt;lbest) {</span></span>
+<span id="L257"><span class="lineNum">     257</span>                 :           best=trial;</span>
+<span id="L258"><span class="lineNum">     258</span>                 :           lbest=ltrial;</span>
+<span id="L259"><span class="lineNum">     259</span>                 :         }</span>
+<span id="L260"><span class="lineNum">     260</span>                 :       }</span>
+<span id="L261"><span class="lineNum">     261</span> <span class="tlaGNC">        1003900 :   d=best;</span></span>
+<span id="L262"><span class="lineNum">     262</span>                 : }</span>
+<span id="L263"><span class="lineNum">     263</span>                 : </span>
+<span id="L264"><span class="lineNum">     264</span> <span class="tlaGNC">          54549 : void Pbc::setBox(const Tensor&amp;b) {</span></span>
+<span id="L265"><span class="lineNum">     265</span>                 :   static std::atomic&lt;std::uint64_t&gt; lastVersion{0};</span>
+<span id="L266"><span class="lineNum">     266</span> <span class="tlaGNC">          54549 :   version=++lastVersion;</span></span>
+<span id="L267"><span class="lineNum">     267</span> <span class="tlaGNC">          54549 :   box=b;</span></span>
+<span id="L268"><span class="lineNum">     268</span>                 : // detect type:</span>
+<span id="L269"><span class="lineNum">     269</span>                 :   constexpr double boxEpsilon=1e-28;</span>
+<span id="L270"><span class="lineNum">     270</span>                 : </span>
+<span id="L271"><span class="lineNum">     271</span> <span class="tlaGNC">          54549 :   type=unset;</span></span>
+<span id="L272"><span class="lineNum">     272</span> <span class="tlaGNC">          54549 :   cubic=notCubic;</span></span>
+<span id="L273"><span class="lineNum">     273</span> <span class="tlaGNC">          54549 :   double det=box.determinant();</span></span>
+<span id="L274"><span class="lineNum">     274</span> <span class="tlaGNC">          54549 :   if(det*det&lt;boxEpsilon) {</span></span>
+<span id="L275"><span class="lineNum">     275</span>                 :     return;</span>
+<span id="L276"><span class="lineNum">     276</span>                 :   }</span>
+<span id="L277"><span class="lineNum">     277</span>                 : </span>
+<span id="L278"><span class="lineNum">     278</span>                 :   bool cxy=false;</span>
+<span id="L279"><span class="lineNum">     279</span>                 :   bool cxz=false;</span>
+<span id="L280"><span class="lineNum">     280</span>                 :   bool cyz=false;</span>
+<span id="L281"><span class="lineNum">     281</span> <span class="tlaGNC">          52284 :   if(box(0,1)*box(0,1)&lt;boxEpsilon &amp;&amp; box(1,0)*box(1,0)&lt;boxEpsilon) {</span></span>
+<span id="L282"><span class="lineNum">     282</span>                 :     cxy=true;</span>
+<span id="L283"><span class="lineNum">     283</span>                 :   }</span>
+<span id="L284"><span class="lineNum">     284</span> <span class="tlaGNC">          52284 :   if(box(0,2)*box(0,2)&lt;boxEpsilon &amp;&amp; box(2,0)*box(2,0)&lt;boxEpsilon) {</span></span>
+<span id="L285"><span class="lineNum">     285</span>                 :     cxz=true;</span>
+<span id="L286"><span class="lineNum">     286</span>                 :   }</span>
+<span id="L287"><span class="lineNum">     287</span> <span class="tlaGNC">          52284 :   if(box(1,2)*box(1,2)&lt;boxEpsilon &amp;&amp; box(2,1)*box(2,1)&lt;boxEpsilon) {</span></span>
+<span id="L288"><span class="lineNum">     288</span>                 :     cyz=true;</span>
+<span id="L289"><span class="lineNum">     289</span>                 :   }</span>
+<span id="L290"><span class="lineNum">     290</span>                 : </span>
+<span id="L291"><span class="lineNum">     291</span> <span class="tlaGNC">          52284 :   invBox=box.inverse();</span></span>
+<span id="L292"><span class="lineNum">     292</span>                 : </span>
+<span id="L293"><span class="lineNum">     293</span> <span class="tlaGNC">          52284 :   if(cxy &amp;&amp; cxz &amp;&amp; cyz) {</span></span>
+<span id="L294"><span class="lineNum">     294</span> <span class="tlaGNC">          31760 :     type=orthorombic;</span></span>
+<span id="L295"><span class="lineNum">     295</span>                 :   } else {</span>
+<span id="L296"><span class="lineNum">     296</span> <span class="tlaGNC">          20524 :     type=generic;</span></span>
+<span id="L297"><span class="lineNum">     297</span>                 :   }</span>
+<span id="L298"><span class="lineNum">     298</span>                 : </span>
+<span id="L299"><span class="lineNum">     299</span> <span class="tlaGNC">          52284 :   if(type==orthorombic) {</span></span>
+<span id="L300"><span class="lineNum">     300</span> <span class="tlaGNC">          31760 :     reduced=box;</span></span>
+<span id="L301"><span class="lineNum">     301</span> <span class="tlaGNC">          31760 :     invReduced=inverse(reduced);</span></span>
+<span id="L302"><span class="lineNum">     302</span>                 :   } else {</span>
+<span id="L303"><span class="lineNum">     303</span> <span class="tlaGNC">          20524 :     reduced=box;</span></span>
+<span id="L304"><span class="lineNum">     304</span> <span class="tlaGNC">          20524 :     LatticeReduction::reduce(reduced);</span></span>
+<span id="L305"><span class="lineNum">     305</span> <span class="tlaGNC">          20524 :     invReduced=inverse(reduced);</span></span>
+<span id="L306"><span class="lineNum">     306</span> <span class="tlaGNC">          20524 :     buildShifts();</span></span>
+<span id="L307"><span class="lineNum">     307</span> <span class="tlaGNC">          20524 :     findCubic();</span></span>
+<span id="L308"><span class="lineNum">     308</span>                 :   }</span>
+<span id="L309"><span class="lineNum">     309</span>                 : </span>
+<span id="L310"><span class="lineNum">     310</span>                 : }</span>
+<span id="L311"><span class="lineNum">     311</span>                 : </span>
+<span id="L312"><span class="lineNum">     312</span> <a href="#L506" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 : double Pbc::distance( const bool pbc, const Vector&amp; v1, const Vector&amp; v2 ) const {</span></span>
+<span id="L313"><span class="lineNum">     313</span> <span class="tlaUNC">              0 :   if(pbc) {</span></span>
+<span id="L314"><span class="lineNum">     314</span> <span class="tlaUNC">              0 :     return ( distance(v1,v2) ).modulo();</span></span>
+<span id="L315"><span class="lineNum">     315</span>                 :   } else {</span>
+<span id="L316"><span class="lineNum">     316</span> <span class="tlaUNC">              0 :     return ( delta(v1,v2) ).modulo();</span></span>
+<span id="L317"><span class="lineNum">     317</span>                 :   }</span>
+<span id="L318"><span class="lineNum">     318</span>                 : }</span>
+<span id="L319"><span class="lineNum">     319</span>                 : </span>
+<span id="L320"><span class="lineNum">     320</span>                 : // The search of the minimum image is written once and used by all the versions of</span>
+<span id="L321"><span class="lineNum">     321</span>                 : // distance and by apply. It must be inlined in them: a call for each vector of apply</span>
+<span id="L322"><span class="lineNum">     322</span>                 : // costs 5-10% (clang does not inline it by itself), and the results do not depend on it.</span>
+<span id="L323"><span class="lineNum">     323</span>                 : #if defined(__GNUC__)</span>
+<span id="L324"><span class="lineNum">     324</span>                 : #define PLUMED_PBC_INLINE inline __attribute__((always_inline))</span>
+<span id="L325"><span class="lineNum">     325</span>                 : #elif defined(_MSC_VER)</span>
+<span id="L326"><span class="lineNum">     326</span>                 : #define PLUMED_PBC_INLINE __forceinline</span>
+<span id="L327"><span class="lineNum">     327</span>                 : #else</span>
+<span id="L328"><span class="lineNum">     328</span>                 : #define PLUMED_PBC_INLINE inline</span>
+<span id="L329"><span class="lineNum">     329</span>                 : #endif</span>
+<span id="L330"><span class="lineNum">     330</span>                 : </span>
+<span id="L331"><span class="lineNum">     331</span>                 : template &lt;typename T&gt;</span>
+<span id="L332"><span class="lineNum">     332</span>                 : PLUMED_PBC_INLINE bool Pbc::fccLatticeVector(const VectorTyped&lt;T,3&gt;&amp; d, int&amp; m0, int&amp; m1, int&amp; m2) const {</span>
+<span id="L333"><span class="lineNum">     333</span> <a href="#L509" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">      194000 :   const VectorTyped&lt;T,3&gt; u=matmul(d,toCubic);</span></span>
+<span id="L334"><span class="lineNum">     334</span>                 :   {</span>
+<span id="L335"><span class="lineNum">     335</span>                 :     // round to nearest without branches or library calls. With this offset the conversion</span>
+<span id="L336"><span class="lineNum">     336</span>                 :     // to int is valid up to 2^30 (as in the other boxes, there is no check: a vector</span>
+<span id="L337"><span class="lineNum">     337</span>                 :     // that is longer than a billion boxes is not expected), and the integer can be wrong</span>
+<span id="L338"><span class="lineNum">     338</span>                 :     // only for values that are within 2e-7 from a half integer, that are not accepted below</span>
+<span id="L339"><span class="lineNum">     339</span>                 :     constexpr double offset=1073741824.0;</span>
+<span id="L340"><span class="lineNum">     340</span> <span class="tlaGNC">        2874482 :     int n0=static_cast&lt;int&gt;(u[0]+(offset+0.5))-1073741824;</span></span>
+<span id="L341"><span class="lineNum">     341</span> <span class="tlaGNC">        2874482 :     int n1=static_cast&lt;int&gt;(u[1]+(offset+0.5))-1073741824;</span></span>
+<span id="L342"><span class="lineNum">     342</span> <span class="tlaGNC">        2874482 :     int n2=static_cast&lt;int&gt;(u[2]+(offset+0.5))-1073741824;</span></span>
+<span id="L343"><span class="lineNum">     343</span> <span class="tlaGNC">        2874482 :     const double f0=u[0]-n0, f1=u[1]-n1, f2=u[2]-n2;</span></span>
+<span id="L344"><span class="lineNum">     344</span> <span class="tlaGNC">        2874482 :     const double a0=std::fabs(f0), a1=std::fabs(f1), a2=std::fabs(f2);</span></span>
+<span id="L345"><span class="lineNum">     345</span>                 :     // The image is accepted if the second closest lattice point is farther by more than</span>
+<span id="L346"><span class="lineNum">     346</span>                 :     // 2*cubicMargin in squared length. No minimum or maximum is used, since compilers</span>
+<span id="L347"><span class="lineNum">     347</span>                 :     // may turn them into branches that cannot be predicted</span>
+<span id="L348"><span class="lineNum">     348</span>                 :     const double limit=1.0-cubicMargin;</span>
+<span id="L349"><span class="lineNum">     349</span>                 :     bool ok;</span>
+<span id="L350"><span class="lineNum">     350</span> <span class="tlaGNC">        2874482 :     if((n0+n1+n2)&amp;1) {</span></span>
+<span id="L351"><span class="lineNum">     351</span>                 :       // odd sum: the worst coordinate is rounded the other way. The second closest point</span>
+<span id="L352"><span class="lineNum">     352</span>                 :       // has another coordinate, or all of them, rounded the other way</span>
+<span id="L353"><span class="lineNum">     353</span> <span class="tlaGNC">        1202561 :       if(a0&gt;=a1 &amp;&amp; a0&gt;=a2) {</span></span>
+<span id="L354"><span class="lineNum">     354</span> <span class="tlaGNC">         421740 :         n0+=(f0&gt;=0?1:-1);</span></span>
+<span id="L355"><span class="lineNum">     355</span> <span class="tlaGNC">         421740 :         ok=(a0-a1&gt;cubicMargin) &amp; (a0-a2&gt;cubicMargin) &amp; (a1+a2&lt;limit);</span></span>
+<span id="L356"><span class="lineNum">     356</span> <span class="tlaGNC">         780821 :       } else if(a1&gt;=a2) {</span></span>
+<span id="L357"><span class="lineNum">     357</span> <span class="tlaGNC">         397720 :         n1+=(f1&gt;=0?1:-1);</span></span>
+<span id="L358"><span class="lineNum">     358</span> <span class="tlaGNC">         397720 :         ok=(a1-a0&gt;cubicMargin) &amp; (a1-a2&gt;cubicMargin) &amp; (a0+a2&lt;limit);</span></span>
+<span id="L359"><span class="lineNum">     359</span>                 :       } else {</span>
+<span id="L360"><span class="lineNum">     360</span> <span class="tlaGNC">         383101 :         n2+=(f2&gt;=0?1:-1);</span></span>
+<span id="L361"><span class="lineNum">     361</span> <span class="tlaGNC">         383101 :         ok=(a2-a0&gt;cubicMargin) &amp; (a2-a1&gt;cubicMargin) &amp; (a0+a1&lt;limit);</span></span>
+<span id="L362"><span class="lineNum">     362</span>                 :       }</span>
+<span id="L363"><span class="lineNum">     363</span>                 :     } else {</span>
+<span id="L364"><span class="lineNum">     364</span>                 :       // even sum: the second closest point has two coordinates rounded the other way</span>
+<span id="L365"><span class="lineNum">     365</span> <span class="tlaGNC">        1671921 :       ok=(a0+a1&lt;limit) &amp; (a0+a2&lt;limit) &amp; (a1+a2&lt;limit);</span></span>
+<span id="L366"><span class="lineNum">     366</span>                 :     }</span>
+<span id="L367"><span class="lineNum">     367</span>                 :     m0=n0;</span>
+<span id="L368"><span class="lineNum">     368</span>                 :     m1=n1;</span>
+<span id="L369"><span class="lineNum">     369</span>                 :     m2=n2;</span>
+<span id="L370"><span class="lineNum">     370</span>                 :     return ok;</span>
+<span id="L371"><span class="lineNum">     371</span>                 :   }</span>
+<span id="L372"><span class="lineNum">     372</span>                 :   return false;</span>
+<span id="L373"><span class="lineNum">     373</span>                 : }</span>
+<span id="L374"><span class="lineNum">     374</span>                 : </span>
+<span id="L375"><span class="lineNum">     375</span>                 : template &lt;typename T&gt;</span>
+<span id="L376"><span class="lineNum">     376</span>                 : PLUMED_PBC_INLINE bool Pbc::bccLatticeVector(const VectorTyped&lt;T,3&gt;&amp; d, int&amp; m0, int&amp; m1, int&amp; m2) const {</span>
+<span id="L377"><span class="lineNum">     377</span> <span class="tlaGNC">         156000 :   const VectorTyped&lt;T,3&gt; u=matmul(d,toCubic);</span></span>
+<span id="L378"><span class="lineNum">     378</span>                 :   // the closest even integers, rounding as in fccLatticeVector</span>
+<span id="L379"><span class="lineNum">     379</span>                 :   constexpr double offset=1073741824.0;</span>
+<span id="L380"><span class="lineNum">     380</span> <span class="tlaGNC">        1443078 :   int n0=2*(static_cast&lt;int&gt;(0.5*u[0]+(offset+0.5))-1073741824);</span></span>
+<span id="L381"><span class="lineNum">     381</span> <span class="tlaGNC">        1443078 :   int n1=2*(static_cast&lt;int&gt;(0.5*u[1]+(offset+0.5))-1073741824);</span></span>
+<span id="L382"><span class="lineNum">     382</span> <span class="tlaGNC">        1443078 :   int n2=2*(static_cast&lt;int&gt;(0.5*u[2]+(offset+0.5))-1073741824);</span></span>
+<span id="L383"><span class="lineNum">     383</span> <span class="tlaGNC">        1443078 :   const double f0=u[0]-n0, f1=u[1]-n1, f2=u[2]-n2;</span></span>
+<span id="L384"><span class="lineNum">     384</span>                 :   // distances from the even integers, between 0 and 1: those from the closest odd integers are 1-a</span>
+<span id="L385"><span class="lineNum">     385</span> <span class="tlaGNC">        1443078 :   const double a0=std::fabs(f0), a1=std::fabs(f1), a2=std::fabs(f2);</span></span>
+<span id="L386"><span class="lineNum">     386</span> <span class="tlaGNC">        1443078 :   const double sum=a0+a1+a2;</span></span>
+<span id="L387"><span class="lineNum">     387</span>                 :   // The squared distance of the odd point is larger than that of the even one by 3-2*sum.</span>
+<span id="L388"><span class="lineNum">     388</span>                 :   // The second closest lattice point is the other of the two, or the chosen one with a</span>
+<span id="L389"><span class="lineNum">     389</span>                 :   // coordinate moved by two: the image is accepted as in fccLatticeVector</span>
+<span id="L390"><span class="lineNum">     390</span>                 :   bool ok;</span>
+<span id="L391"><span class="lineNum">     391</span> <span class="tlaGNC">        1443078 :   if(sum&lt;1.5) {</span></span>
+<span id="L392"><span class="lineNum">     392</span>                 :     const double limit=1.0-0.5*cubicMargin;</span>
+<span id="L393"><span class="lineNum">     393</span> <span class="tlaGNC">         833537 :     ok=(sum&lt;1.5-cubicMargin) &amp; (a0&lt;limit) &amp; (a1&lt;limit) &amp; (a2&lt;limit);</span></span>
+<span id="L394"><span class="lineNum">     394</span>                 :   } else {</span>
+<span id="L395"><span class="lineNum">     395</span> <span class="tlaGNC">         609541 :     n0+=(f0&gt;=0?1:-1);</span></span>
+<span id="L396"><span class="lineNum">     396</span> <span class="tlaGNC">         609541 :     n1+=(f1&gt;=0?1:-1);</span></span>
+<span id="L397"><span class="lineNum">     397</span> <span class="tlaGNC">         609541 :     n2+=(f2&gt;=0?1:-1);</span></span>
+<span id="L398"><span class="lineNum">     398</span>                 :     const double limit=0.5*cubicMargin;</span>
+<span id="L399"><span class="lineNum">     399</span> <span class="tlaGNC">         609541 :     ok=(sum&gt;1.5+cubicMargin) &amp; (a0&gt;limit) &amp; (a1&gt;limit) &amp; (a2&gt;limit);</span></span>
+<span id="L400"><span class="lineNum">     400</span>                 :   }</span>
+<span id="L401"><span class="lineNum">     401</span>                 :   m0=n0;</span>
+<span id="L402"><span class="lineNum">     402</span>                 :   m1=n1;</span>
+<span id="L403"><span class="lineNum">     403</span>                 :   m2=n2;</span>
+<span id="L404"><span class="lineNum">     404</span>                 :   return ok;</span>
+<span id="L405"><span class="lineNum">     405</span>                 : }</span>
+<span id="L406"><span class="lineNum">     406</span>                 : </span>
+<span id="L407"><span class="lineNum">     407</span>                 : template &lt;typename T&gt;</span>
+<span id="L408"><span class="lineNum">     408</span>                 : PLUMED_PBC_INLINE VectorTyped&lt;T,3&gt; Pbc::searchImage(const VectorTyped&lt;T,3&gt;&amp; d, int* nshifts) const {</span>
+<span id="L409"><span class="lineNum">     409</span> <span class="tlaGNC">       88847289 :   if(cubic!=notCubic) {</span></span>
+<span id="L410"><span class="lineNum">     410</span>                 :     int n0, n1, n2;</span>
+<span id="L411"><span class="lineNum">     411</span> <span class="tlaGNC">        8635120 :     if(cubic==fcc ? fccLatticeVector(d,n0,n1,n2) : bccLatticeVector(d,n0,n1,n2)) {</span></span>
+<span id="L412"><span class="lineNum">     412</span>                 :       // a vector that is already the minimum image, as most of the short ones, is not changed</span>
+<span id="L413"><span class="lineNum">     413</span> <span class="tlaGNC">        4002126 :       if((n0|n1|n2)==0) {</span></span>
+<span id="L414"><span class="lineNum">     414</span> <span class="tlaGNC">         249432 :         return d;</span></span>
+<span id="L415"><span class="lineNum">     415</span>                 :       }</span>
+<span id="L416"><span class="lineNum">     416</span> <span class="tlaGNC">        2975764 :       return d-matmul(VectorTyped&lt;T,3&gt;(n0,n1,n2),cubicHalf);</span></span>
+<span id="L417"><span class="lineNum">     417</span>                 :     }</span>
+<span id="L418"><span class="lineNum">     418</span>                 :   }</span>
+<span id="L419"><span class="lineNum">     419</span> <span class="tlaGNC">         307026 :   VectorTyped&lt;T,3&gt; s=matmul(d,invReduced);</span></span>
+<span id="L420"><span class="lineNum">     420</span>                 :   // bring to -0.5,+0.5 region in scaled coordinates</span>
+<span id="L421"><span class="lineNum">     421</span>                 :   // (also the vectors that are already there, and for which no shift is attempted:</span>
+<span id="L422"><span class="lineNum">     422</span>                 :   // skipping them would change the results in the last digits)</span>
+<span id="L423"><span class="lineNum">     423</span> <span class="tlaGNC">      339380652 :   for(int i=0; i&lt;3; ++i) {</span></span>
+<span id="L424"><span class="lineNum">     424</span> <span class="tlaGNC">      254535489 :     s[i]=Tools::pbc(s[i]);</span></span>
+<span id="L425"><span class="lineNum">     425</span>                 :   }</span>
+<span id="L426"><span class="lineNum">     426</span> <span class="tlaGNC">         307026 :   VectorTyped&lt;T,3&gt; best(matmul(s,reduced));</span></span>
+<span id="L427"><span class="lineNum">     427</span>                 :   // check if shifts have to be attempted:</span>
+<span id="L428"><span class="lineNum">     428</span> <span class="tlaGNC">       84845163 :   if((std::fabs(s[0])+std::fabs(s[1])+std::fabs(s[2])&gt;0.5)) {</span></span>
+<span id="L429"><span class="lineNum">     429</span>                 :     // list of shifts is specific for that &quot;octant&quot; (depends on signs of s[i]):</span>
+<span id="L430"><span class="lineNum">     430</span> <span class="tlaGNC">      139187699 :     const unsigned o0=(s[0]&gt;0?1:0), o1=(s[1]&gt;0?1:0), o2=(s[2]&gt;0?1:0);</span></span>
+<span id="L431"><span class="lineNum">     431</span> <span class="tlaGNC">       70014531 :     const Vector* myshifts=shifts[o0][o1][o2];</span></span>
+<span id="L432"><span class="lineNum">     432</span> <span class="tlaGNC">       46977496 :     const unsigned nmyshifts=nShiftsPerOctant[o0][o1][o2];</span></span>
+<span id="L433"><span class="lineNum">     433</span> <span class="tlaGNC">       23037035 :     const VectorTyped&lt;T,3&gt; reference(best);</span></span>
+<span id="L434"><span class="lineNum">     434</span> <span class="tlaGNC">         207205 :     double lbest(modulo2(best));</span></span>
+<span id="L435"><span class="lineNum">     435</span> <span class="tlaGNC">         166252 :     if(nshifts) {</span></span>
+<span id="L436"><span class="lineNum">     436</span> <span class="tlaGNC">         166252 :       *nshifts+=nmyshifts;</span></span>
+<span id="L437"><span class="lineNum">     437</span>                 :     }</span>
+<span id="L438"><span class="lineNum">     438</span>                 :     // loop over possible shifts:</span>
+<span id="L439"><span class="lineNum">     439</span> <span class="tlaGNC">      316102687 :     for(unsigned i=0; i&lt;nmyshifts; ++i) {</span></span>
+<span id="L440"><span class="lineNum">     440</span> <span class="tlaGNC">      246088156 :       const VectorTyped&lt;T,3&gt; trial=sumT(reference,myshifts[i]);</span></span>
+<span id="L441"><span class="lineNum">     441</span> <span class="tlaGNC">         697604 :       const double ltrial=modulo2(trial);</span></span>
+<span id="L442"><span class="lineNum">     442</span> <span class="tlaGNC">      246088156 :       if(ltrial&lt;lbest) {</span></span>
+<span id="L443"><span class="lineNum">     443</span>                 :         lbest=ltrial;</span>
+<span id="L444"><span class="lineNum">     444</span>                 :         best=trial;</span>
+<span id="L445"><span class="lineNum">     445</span>                 :       }</span>
+<span id="L446"><span class="lineNum">     446</span>                 :     }</span>
+<span id="L447"><span class="lineNum">     447</span>                 :   }</span>
+<span id="L448"><span class="lineNum">     448</span> <span class="tlaGNC">       28326428 :   return best;</span></span>
+<span id="L449"><span class="lineNum">     449</span>                 : }</span>
+<span id="L450"><span class="lineNum">     450</span>                 : </span>
+<span id="L451"><span class="lineNum">     451</span> <span class="tlaGNC">      215668329 : Vector Pbc::distanceNotOrthorhombic(const Vector&amp;v1,const Vector&amp;v2) const {</span></span>
+<span id="L452"><span class="lineNum">     452</span>                 :   Vector d=delta(v1,v2);</span>
+<span id="L453"><span class="lineNum">     453</span> <span class="tlaGNC">      215668329 :   if(type==generic) {</span></span>
+<span id="L454"><span class="lineNum">     454</span> <span class="tlaGNC">       58022802 :     d=searchImage(d,nullptr);</span></span>
+<span id="L455"><span class="lineNum">     455</span>                 :   }</span>
+<span id="L456"><span class="lineNum">     456</span> <span class="tlaGNC">      215668329 :   return d;</span></span>
+<span id="L457"><span class="lineNum">     457</span>                 : }</span>
+<span id="L458"><span class="lineNum">     458</span>                 : </span>
+<span id="L459"><span class="lineNum">     459</span> <span class="tlaGNC">          58725 : void Pbc::apply(std::vector&lt;Vector&gt;&amp; dlist, unsigned max_index) const {</span></span>
+<span id="L460"><span class="lineNum">     460</span> <span class="tlaGNC">          58725 :   apply(VectorView(&amp;dlist[0][0],dlist.size()),max_index);</span></span>
+<span id="L461"><span class="lineNum">     461</span> <span class="tlaGNC">          58725 : }</span></span>
+<span id="L462"><span class="lineNum">     462</span>                 : </span>
+<span id="L463"><span class="lineNum">     463</span> <span class="tlaGNC">         685913 : void Pbc::apply(VectorView dlist, unsigned max_index) const {</span></span>
+<span id="L464"><span class="lineNum">     464</span> <span class="tlaGNC">         685913 :   if (max_index==0) {</span></span>
+<span id="L465"><span class="lineNum">     465</span> <span class="tlaGNC">         214986 :     max_index=dlist.size();</span></span>
+<span id="L466"><span class="lineNum">     466</span>                 :   }</span>
+<span id="L467"><span class="lineNum">     467</span> <span class="tlaGNC">         685913 :   if(type==orthorombic) {</span></span>
+<span id="L468"><span class="lineNum">     468</span>                 :     // Keep invariant box values independent of writes through the distance view.</span>
+<span id="L469"><span class="lineNum">     469</span> <span class="tlaGNC">         623182 :     const Vector inverseDiagonal(invBox(0,0),invBox(1,1),invBox(2,2));</span></span>
+<span id="L470"><span class="lineNum">     470</span> <span class="tlaGNC">         623182 :     const Vector diagonal(box(0,0),box(1,1),box(2,2));</span></span>
+<span id="L471"><span class="lineNum">     471</span>                 :     // VectorView has exactly three components per row. Express the fixed</span>
+<span id="L472"><span class="lineNum">     472</span>                 :     // stride directly so the compiler can prove that rows do not overlap.</span>
+<span id="L473"><span class="lineNum">     473</span>                 :     double* const values=dlist.data();</span>
+<span id="L474"><span class="lineNum">     474</span> <span class="tlaGNC">       41326768 :     for(unsigned k=0; k&lt;max_index; ++k) {</span></span>
+<span id="L475"><span class="lineNum">     475</span> <span class="tlaGNC">      162814344 :       for(int i=0; i&lt;3; i++) {</span></span>
+<span id="L476"><span class="lineNum">     476</span> <span class="tlaGNC">      122110758 :         double&amp; value=values[std::size_t(k)*3+i];</span></span>
+<span id="L477"><span class="lineNum">     477</span> <span class="tlaGNC">      122110758 :         value=pbcNoBranch(value*inverseDiagonal[i])*diagonal[i];</span></span>
+<span id="L478"><span class="lineNum">     478</span>                 :       }</span>
+<span id="L479"><span class="lineNum">     479</span>                 :     }</span>
+<span id="L480"><span class="lineNum">     480</span> <span class="tlaGNC">          62731 :   } else if(type==generic) {</span></span>
+<span id="L481"><span class="lineNum">     481</span> <span class="tlaGNC">       29426322 :     for(unsigned k=0; k&lt;max_index; ++k) {</span></span>
+<span id="L482"><span class="lineNum">     482</span> <span class="tlaGNC">       29369787 :       const Vector best=searchImage(Vector{dlist[k][0],dlist[k][1],dlist[k][2]},nullptr);</span></span>
+<span id="L483"><span class="lineNum">     483</span> <span class="tlaGNC">       29369787 :       dlist[k][0]  = best[0];</span></span>
+<span id="L484"><span class="lineNum">     484</span> <span class="tlaGNC">       29369787 :       dlist[k][1]  = best[1];</span></span>
+<span id="L485"><span class="lineNum">     485</span> <span class="tlaGNC">       29369787 :       dlist[k][2]  = best[2];</span></span>
+<span id="L486"><span class="lineNum">     486</span>                 :     }</span>
+<span id="L487"><span class="lineNum">     487</span>                 :   }</span>
+<span id="L488"><span class="lineNum">     488</span>                 :   // nothing to do if the box is not set</span>
+<span id="L489"><span class="lineNum">     489</span> <span class="tlaGNC">         685913 : }</span></span>
+<span id="L490"><span class="lineNum">     490</span>                 : </span>
+<span id="L491"><span class="lineNum">     491</span> <span class="tlaGNC">        1080000 : Vector Pbc::distance(const Vector&amp;v1,const Vector&amp;v2,int*nshifts)const {</span></span>
+<span id="L492"><span class="lineNum">     492</span>                 :   Vector d=delta(v1,v2);</span>
+<span id="L493"><span class="lineNum">     493</span> <span class="tlaGNC">        1080000 :   if(type==orthorombic) {</span></span>
+<span id="L494"><span class="lineNum">     494</span> <span class="tlaGNC">         516800 :     for(int i=0; i&lt;3; i++) {</span></span>
+<span id="L495"><span class="lineNum">     495</span> <span class="tlaGNC">         387600 :       d[i]=Tools::pbc(d[i]*invBox(i,i))*box(i,i);</span></span>
+<span id="L496"><span class="lineNum">     496</span>                 :     }</span>
+<span id="L497"><span class="lineNum">     497</span> <span class="tlaGNC">         950800 :   } else if(type==generic) {</span></span>
+<span id="L498"><span class="lineNum">     498</span> <span class="tlaGNC">         874700 :     d=searchImage(d,nshifts);</span></span>
+<span id="L499"><span class="lineNum">     499</span>                 :   }</span>
+<span id="L500"><span class="lineNum">     500</span> <span class="tlaGNC">        1080000 :   return d;</span></span>
+<span id="L501"><span class="lineNum">     501</span>                 : }</span>
+<span id="L502"><span class="lineNum">     502</span>                 : </span>
+<span id="L503"><span class="lineNum">     503</span> <span class="tlaGNC">         580000 : Vector3f Pbc::distance(const Vector3f&amp;v1,const Vector3f&amp;v2)const {</span></span>
+<span id="L504"><span class="lineNum">     504</span> <span class="tlaGNC">         580000 :   Vector3f d=delta(v1,v2);</span></span>
+<span id="L505"><span class="lineNum">     505</span> <span class="tlaGNC">         580000 :   if(type==orthorombic) {</span></span>
+<span id="L506"><span class="lineNum">     506</span> <a href="#L519" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     for(int i=0; i&lt;3; i++) {</span></span>
+<span id="L507"><span class="lineNum">     507</span> <span class="tlaUNC">              0 :       d[i]=Tools::pbc(d[i]*invBox(i,i))*box(i,i);</span></span>
+<span id="L508"><span class="lineNum">     508</span>                 :     }</span>
+<span id="L509"><span class="lineNum">     509</span> <a href="#L523" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">      580000 :   } else if(type==generic) {</span></span>
+<span id="L510"><span class="lineNum">     510</span> <span class="tlaGNC">         580000 :     d=searchImage(d,nullptr);</span></span>
+<span id="L511"><span class="lineNum">     511</span>                 :   }</span>
+<span id="L512"><span class="lineNum">     512</span> <span class="tlaGNC">         580000 :   return d;</span></span>
+<span id="L513"><span class="lineNum">     513</span>                 : }</span>
+<span id="L514"><span class="lineNum">     514</span>                 : </span>
+<span id="L515"><span class="lineNum">     515</span> <span class="tlaGNC">       78344243 : Vector Pbc::realToScaled(const Vector&amp;d)const {</span></span>
+<span id="L516"><span class="lineNum">     516</span> <span class="tlaGNC">       78344243 :   return matmul(invBox.transpose(),d);</span></span>
+<span id="L517"><span class="lineNum">     517</span>                 : }</span>
+<span id="L518"><span class="lineNum">     518</span>                 : </span>
+<span id="L519"><span class="lineNum">     519</span> <a href="#L526" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 : Vector3f Pbc::realToScaled(const Vector3f&amp;d)const {</span></span>
+<span id="L520"><span class="lineNum">     520</span> <span class="tlaUNC">              0 :   return matmul(invBox.transpose(),d).convert&lt;float&gt;();</span></span>
+<span id="L521"><span class="lineNum">     521</span>                 : }</span>
+<span id="L522"><span class="lineNum">     522</span>                 : </span>
+<span id="L523"><span class="lineNum">     523</span> <a href="#L530" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">      373259 : Vector Pbc::scaledToReal(const Vector&amp;d)const {</span></span>
+<span id="L524"><span class="lineNum">     524</span> <span class="tlaGNC">         373259 :   return matmul(box.transpose(),d);</span></span>
+<span id="L525"><span class="lineNum">     525</span>                 : }</span>
+<span id="L526"><span class="lineNum">     526</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 : Vector3f Pbc::scaledToReal(const Vector3f&amp;d)const {</span></span>
+<span id="L527"><span class="lineNum">     527</span> <span class="tlaUNC">              0 :   return matmul(box.transpose(),d).convert&lt;float&gt;();</span></span>
+<span id="L528"><span class="lineNum">     528</span>                 : }</span>
+<span id="L529"><span class="lineNum">     529</span>                 : </span>
+<span id="L530"><span class="lineNum">     530</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">        9629 : bool Pbc::isOrthorombic()const {</span></span>
+<span id="L531"><span class="lineNum">     531</span> <span class="tlaGNC">           9629 :   return type==orthorombic;</span></span>
+<span id="L532"><span class="lineNum">     532</span>                 : }</span>
+<span id="L533"><span class="lineNum">     533</span>                 : </span>
+<span id="L534"><span class="lineNum">     534</span> <span class="tlaGNC">         692389 : const Tensor&amp; Pbc::getBox()const {</span></span>
+<span id="L535"><span class="lineNum">     535</span> <span class="tlaGNC">         692389 :   return box;</span></span>
+<span id="L536"><span class="lineNum">     536</span>                 : }</span>
+<span id="L537"><span class="lineNum">     537</span>                 : </span>
+<span id="L538"><span class="lineNum">     538</span> <span class="tlaGNC">         344721 : const Tensor&amp; Pbc::getInvBox()const {</span></span>
+<span id="L539"><span class="lineNum">     539</span> <span class="tlaGNC">         344721 :   return invBox;</span></span>
+<span id="L540"><span class="lineNum">     540</span>                 : }</span>
+<span id="L541"><span class="lineNum">     541</span>                 : </span>
+<span id="L542"><span class="lineNum">     542</span>                 : namespace {</span>
+<span id="L543"><span class="lineNum">     543</span>                 : </span>
+<span id="L544"><span class="lineNum">     544</span>                 : /// Pbc::makeWhole for the chain of links (l,l+1), on one thread: one pass with the</span>
+<span id="L545"><span class="lineNum">     545</span>                 : /// running shift. The images and the integer sums are those of Pbc::makeWhole (the</span>
+<span id="L546"><span class="lineNum">     546</span>                 : /// image of each link from the original position of its parent), and so are the</span>
+<span id="L547"><span class="lineNum">     547</span>                 : /// final positions. The loop over the links whose image comes from the rounding</span>
+<span id="L548"><span class="lineNum">     548</span>                 : /// has no calls, so that the constants stay in registers.</span>
+<span id="L549"><span class="lineNum">     549</span>                 : template&lt;bool ortho&gt;</span>
+<span id="L550"><span class="lineNum">     550</span> <span class="tlaGNC">         314723 : void makeChainWhole(const Pbc&amp; pbc,std::vector&lt;Vector&gt;&amp; pos,const std::size_t nlinks,</span></span>
+<span id="L551"><span class="lineNum">     551</span>                 :                     const double rowlen[3],const double safe) {</span>
+<span id="L552"><span class="lineNum">     552</span> <span class="tlaGNC">         314723 :   const Tensor &amp; box=pbc.getBox();</span></span>
+<span id="L553"><span class="lineNum">     553</span> <span class="tlaGNC">         314723 :   const Tensor &amp; invBox=pbc.getInvBox();</span></span>
+<span id="L554"><span class="lineNum">     554</span> <span class="tlaGNC">         314723 :   const double i00=invBox(0,0), i01=invBox(0,1), i02=invBox(0,2);</span></span>
+<span id="L555"><span class="lineNum">     555</span> <span class="tlaGNC">         314723 :   const double i10=invBox(1,0), i11=invBox(1,1), i12=invBox(1,2);</span></span>
+<span id="L556"><span class="lineNum">     556</span> <span class="tlaGNC">         314723 :   const double i20=invBox(2,0), i21=invBox(2,1), i22=invBox(2,2);</span></span>
+<span id="L557"><span class="lineNum">     557</span> <span class="tlaGNC">         314723 :   const double b00=box(0,0), b01=box(0,1), b02=box(0,2);</span></span>
+<span id="L558"><span class="lineNum">     558</span> <span class="tlaGNC">         314723 :   const double b10=box(1,0), b11=box(1,1), b12=box(1,2);</span></span>
+<span id="L559"><span class="lineNum">     559</span> <span class="tlaGNC">         314723 :   const double b20=box(2,0), b21=box(2,1), b22=box(2,2);</span></span>
+<span id="L560"><span class="lineNum">     560</span>                 :   // round to nearest, for |x| &lt; 2^20 (see Pbc::makeWhole)</span>
+<span id="L561"><span class="lineNum">     561</span>                 :   auto rnd=[](const double x) {</span>
+<span id="L562"><span class="lineNum">     562</span> <span class="tlaGNC">        3693554 :     return static_cast&lt;int&gt;(x+1048576.5)-1048576;</span></span>
+<span id="L563"><span class="lineNum">     563</span>                 :   };</span>
+<span id="L564"><span class="lineNum">     564</span> <span class="tlaGNC">         314723 :   Vector a=pos[0]; // original position of the parent</span></span>
+<span id="L565"><span class="lineNum">     565</span> <span class="tlaGNC">         314723 :   int t0=0, t1=0, t2=0; // shift of the child, in lattice vectors</span></span>
+<span id="L566"><span class="lineNum">     566</span> <span class="tlaGNC">        7701867 :   auto move=[&amp;](Vector &amp; p) {</span></span>
+<span id="L567"><span class="lineNum">     567</span> <span class="tlaGNC">        3693572 :     if(t0!=0 || t1!=0 || t2!=0) {</span></span>
+<span id="L568"><span class="lineNum">     568</span>                 :       if(ortho) {</span>
+<span id="L569"><span class="lineNum">     569</span> <span class="tlaGNC">          59341 :         p[0]+=t0*b00;</span></span>
+<span id="L570"><span class="lineNum">     570</span> <span class="tlaGNC">          59341 :         p[1]+=t1*b11;</span></span>
+<span id="L571"><span class="lineNum">     571</span> <span class="tlaGNC">          59341 :         p[2]+=t2*b22;</span></span>
+<span id="L572"><span class="lineNum">     572</span>                 :       } else {</span>
+<span id="L573"><span class="lineNum">     573</span> <span class="tlaGNC">          30961 :         p[0]+=t0*b00+t1*b10+t2*b20;</span></span>
+<span id="L574"><span class="lineNum">     574</span> <span class="tlaGNC">          30961 :         p[1]+=t0*b01+t1*b11+t2*b21;</span></span>
+<span id="L575"><span class="lineNum">     575</span> <span class="tlaGNC">          30961 :         p[2]+=t0*b02+t1*b12+t2*b22;</span></span>
+<span id="L576"><span class="lineNum">     576</span>                 :       }</span>
+<span id="L577"><span class="lineNum">     577</span>                 :     }</span>
+<span id="L578"><span class="lineNum">     578</span>                 :   };</span>
+<span id="L579"><span class="lineNum">     579</span>                 :   std::size_t l=1;</span>
+<span id="L580"><span class="lineNum">     580</span> <span class="tlaGNC">         958971 :   while(l&lt;=nlinks) {</span></span>
+<span id="L581"><span class="lineNum">     581</span> <span class="tlaGNC">        4007885 :     for(; l&lt;=nlinks; ++l) {</span></span>
+<span id="L582"><span class="lineNum">     582</span> <span class="tlaGNC">        3693572 :       const Vector b=pos[l];</span></span>
+<span id="L583"><span class="lineNum">     583</span> <span class="tlaGNC">        3693572 :       const double d0=b[0]-a[0], d1=b[1]-a[1], d2=b[2]-a[2];</span></span>
+<span id="L584"><span class="lineNum">     584</span>                 :       double s0, s1, s2;</span>
+<span id="L585"><span class="lineNum">     585</span>                 :       if(ortho) {</span>
+<span id="L586"><span class="lineNum">     586</span> <span class="tlaGNC">        3173263 :         s0=d0*i00;</span></span>
+<span id="L587"><span class="lineNum">     587</span> <span class="tlaGNC">        3173263 :         s1=d1*i11;</span></span>
+<span id="L588"><span class="lineNum">     588</span> <span class="tlaGNC">        3173263 :         s2=d2*i22;</span></span>
+<span id="L589"><span class="lineNum">     589</span>                 :       } else {</span>
+<span id="L590"><span class="lineNum">     590</span> <span class="tlaGNC">         520309 :         s0=d0*i00+d1*i10+d2*i20;</span></span>
+<span id="L591"><span class="lineNum">     591</span> <span class="tlaGNC">         520309 :         s1=d0*i01+d1*i11+d2*i21;</span></span>
+<span id="L592"><span class="lineNum">     592</span> <span class="tlaGNC">         520309 :         s2=d0*i02+d1*i12+d2*i22;</span></span>
+<span id="L593"><span class="lineNum">     593</span>                 :       }</span>
+<span id="L594"><span class="lineNum">     594</span> <span class="tlaGNC">        3693572 :       if(!(std::fabs(s0)&lt;1e6 &amp;&amp; std::fabs(s1)&lt;1e6 &amp;&amp; std::fabs(s2)&lt;1e6)) {</span></span>
+<span id="L595"><span class="lineNum">     595</span>                 :         break;</span>
+<span id="L596"><span class="lineNum">     596</span>                 :       }</span>
+<span id="L597"><span class="lineNum">     597</span>                 :       const int n0=rnd(s0), n1=rnd(s1), n2=rnd(s2);</span>
+<span id="L598"><span class="lineNum">     598</span> <span class="tlaGNC">         520300 :       if(!ortho &amp;&amp; !(std::fabs(s0-n0)*rowlen[0]+std::fabs(s1-n1)*rowlen[1]+std::fabs(s2-n2)*rowlen[2]&lt;safe)) {</span></span>
+<span id="L599"><span class="lineNum">     599</span>                 :         break;</span>
+<span id="L600"><span class="lineNum">     600</span>                 :       }</span>
+<span id="L601"><span class="lineNum">     601</span> <span class="tlaGNC">        3678360 :       t0-=n0;</span></span>
+<span id="L602"><span class="lineNum">     602</span> <span class="tlaGNC">        3678360 :       t1-=n1;</span></span>
+<span id="L603"><span class="lineNum">     603</span> <span class="tlaGNC">        3678360 :       t2-=n2;</span></span>
+<span id="L604"><span class="lineNum">     604</span> <span class="tlaGNC">        3678360 :       move(pos[l]);</span></span>
+<span id="L605"><span class="lineNum">     605</span> <span class="tlaGNC">        3678360 :       a=b;</span></span>
+<span id="L606"><span class="lineNum">     606</span>                 :     }</span>
+<span id="L607"><span class="lineNum">     607</span> <span class="tlaGNC">         329525 :     if(l&lt;=nlinks) {</span></span>
+<span id="L608"><span class="lineNum">     608</span>                 :       // far from the parent (or not finite): minimum image from distance()</span>
+<span id="L609"><span class="lineNum">     609</span> <span class="tlaGNC">          15212 :       const Vector b=pos[l];</span></span>
+<span id="L610"><span class="lineNum">     610</span> <span class="tlaGNC">          15212 :       const Vector t=matmul(b-(a+pbc.distance(a,b)),invBox);</span></span>
+<span id="L611"><span class="lineNum">     611</span> <span class="tlaGNC">          15212 :       t0-=static_cast&lt;int&gt;(std::nearbyint(t[0]));</span></span>
+<span id="L612"><span class="lineNum">     612</span> <span class="tlaGNC">          15212 :       t1-=static_cast&lt;int&gt;(std::nearbyint(t[1]));</span></span>
+<span id="L613"><span class="lineNum">     613</span> <span class="tlaGNC">          15212 :       t2-=static_cast&lt;int&gt;(std::nearbyint(t[2]));</span></span>
+<span id="L614"><span class="lineNum">     614</span> <span class="tlaGNC">          15212 :       move(pos[l]);</span></span>
+<span id="L615"><span class="lineNum">     615</span> <span class="tlaGNC">          15212 :       a=b;</span></span>
+<span id="L616"><span class="lineNum">     616</span> <span class="tlaGNC">          15212 :       ++l;</span></span>
+<span id="L617"><span class="lineNum">     617</span>                 :     }</span>
+<span id="L618"><span class="lineNum">     618</span>                 :   }</span>
+<span id="L619"><span class="lineNum">     619</span> <span class="tlaGNC">         314723 : }</span></span>
+<span id="L620"><span class="lineNum">     620</span>                 : </span>
+<span id="L621"><span class="lineNum">     621</span>                 : }</span>
+<span id="L622"><span class="lineNum">     622</span>                 : </span>
+<span id="L623"><span class="lineNum">     623</span> <span class="tlaGNC">         320981 : void Pbc::makeWhole(std::vector&lt;Vector&gt;&amp; pos, const std::size_t nlinks,</span></span>
+<span id="L624"><span class="lineNum">     624</span>                 :                     const unsigned* parent, const unsigned* child)const {</span>
+<span id="L625"><span class="lineNum">     625</span> <span class="tlaGNC">         320981 :   if(type==unset || nlinks==0) {</span></span>
+<span id="L626"><span class="lineNum">     626</span> <span class="tlaGNC">         320704 :     return;</span></span>
+<span id="L627"><span class="lineNum">     627</span>                 :   }</span>
+<span id="L628"><span class="lineNum">     628</span>                 :   auto par=[&amp;](std::size_t l) -&gt; std::size_t {</span>
+<span id="L629"><span class="lineNum">     629</span> <span class="tlaGNC">         504184 :     return parent ? parent[l] : l;</span></span>
+<span id="L630"><span class="lineNum">     630</span> <span class="tlaGNC">         315000 :   };</span></span>
+<span id="L631"><span class="lineNum">     631</span>                 :   auto chi=[&amp;](std::size_t l) -&gt; std::size_t {</span>
+<span id="L632"><span class="lineNum">     632</span> <span class="tlaGNC">        1485051 :     return child ? child[l] : l+1;</span></span>
+<span id="L633"><span class="lineNum">     633</span> <span class="tlaGNC">         315000 :   };</span></span>
+<span id="L634"><span class="lineNum">     634</span>                 :   // A vector shorter than half the smallest distance between lattice planes is the</span>
+<span id="L635"><span class="lineNum">     635</span>                 :   // unique minimum image (any other image is longer than that distance minus it).</span>
+<span id="L636"><span class="lineNum">     636</span>                 :   // The length of d-n*box, with s=d*invBox and n=round(s), is at most</span>
+<span id="L637"><span class="lineNum">     637</span>                 :   // sum_k |s_k-n_k| |box row k|.</span>
+<span id="L638"><span class="lineNum">     638</span> <span class="tlaGNC">         315000 :   double hmin=std::numeric_limits&lt;double&gt;::max();</span></span>
+<span id="L639"><span class="lineNum">     639</span>                 :   double rowlen[3];</span>
+<span id="L640"><span class="lineNum">     640</span> <span class="tlaGNC">        1260000 :   for(unsigned k=0; k&lt;3; ++k) {</span></span>
+<span id="L641"><span class="lineNum">     641</span> <span class="tlaGNC">        1293949 :     hmin=std::min(hmin,1.0/std::sqrt(invBox(0,k)*invBox(0,k)+invBox(1,k)*invBox(1,k)+invBox(2,k)*invBox(2,k)));</span></span>
+<span id="L642"><span class="lineNum">     642</span> <span class="tlaGNC">         945000 :     rowlen[k]=std::sqrt(box(k,0)*box(k,0)+box(k,1)*box(k,1)+box(k,2)*box(k,2));</span></span>
+<span id="L643"><span class="lineNum">     643</span>                 :   }</span>
+<span id="L644"><span class="lineNum">     644</span> <span class="tlaGNC">         315000 :   const double safe=0.5*hmin;</span></span>
+<span id="L645"><span class="lineNum">     645</span> <span class="tlaGNC">         315000 :   const bool ortho = type==orthorombic;</span></span>
+<span id="L646"><span class="lineNum">     646</span>                 :   // the scalar code avoids temporaries in memory, which are slow here</span>
+<span id="L647"><span class="lineNum">     647</span> <span class="tlaGNC">         315000 :   const double i00=invBox(0,0), i01=invBox(0,1), i02=invBox(0,2);</span></span>
+<span id="L648"><span class="lineNum">     648</span> <span class="tlaGNC">         315000 :   const double i10=invBox(1,0), i11=invBox(1,1), i12=invBox(1,2);</span></span>
+<span id="L649"><span class="lineNum">     649</span> <span class="tlaGNC">         315000 :   const double i20=invBox(2,0), i21=invBox(2,1), i22=invBox(2,2);</span></span>
+<span id="L650"><span class="lineNum">     650</span>                 :   // round to nearest without branches or library calls, for |x| &lt; 2^20 (checked</span>
+<span id="L651"><span class="lineNum">     651</span>                 :   // below). The conversion to int also works with value-unsafe floating point</span>
+<span id="L652"><span class="lineNum">     652</span>                 :   // optimizations (e.g. the default of the Intel compiler), which would remove</span>
+<span id="L653"><span class="lineNum">     653</span>                 :   // the usual (x+2^52+2^51)-(2^52+2^51).</span>
+<span id="L654"><span class="lineNum">     654</span>                 :   auto rnd=[](const double x) {</span>
+<span id="L655"><span class="lineNum">     655</span> <span class="tlaGNC">         494999 :     return static_cast&lt;double&gt;(static_cast&lt;int&gt;(x+1048576.5)-1048576);</span></span>
+<span id="L656"><span class="lineNum">     656</span>                 :   };</span>
+<span id="L657"><span class="lineNum">     657</span>                 :   // A link costs about 10 nanoseconds: at least 1000 links, about 10 microseconds, per thread</span>
+<span id="L658"><span class="lineNum">     658</span>                 :   // (see OpenMP.h). This is called for every molecule at every step, and most are small.</span>
+<span id="L659"><span class="lineNum">     659</span>                 :   const unsigned nt=OpenMP::getGoodNumThreads(nlinks,1000);</span>
+<span id="L660"><span class="lineNum">     660</span>                 :   // a chain on one thread (CENTER, COM, WHOLEMOLECULES without EMST...) in one pass,</span>
+<span id="L661"><span class="lineNum">     661</span>                 :   // two to three times faster</span>
+<span id="L662"><span class="lineNum">     662</span> <span class="tlaGNC">         315000 :   if(!parent &amp;&amp; !child &amp;&amp; nt==1) {</span></span>
+<span id="L663"><span class="lineNum">     663</span> <span class="tlaGNC">         314723 :     if(ortho) {</span></span>
+<span id="L664"><span class="lineNum">     664</span> <span class="tlaGNC">         279244 :       makeChainWhole&lt;true&gt;(*this,pos,nlinks,rowlen,safe);</span></span>
+<span id="L665"><span class="lineNum">     665</span>                 :     } else {</span>
+<span id="L666"><span class="lineNum">     666</span> <span class="tlaGNC">          35479 :       makeChainWhole&lt;false&gt;(*this,pos,nlinks,rowlen,safe);</span></span>
+<span id="L667"><span class="lineNum">     667</span>                 :     }</span>
+<span id="L668"><span class="lineNum">     668</span> <span class="tlaGNC">         314723 :     return;</span></span>
+<span id="L669"><span class="lineNum">     669</span>                 :   }</span>
+<span id="L670"><span class="lineNum">     670</span>                 :   // shift of each link, in lattice vectors, from the original positions (a shift of the</span>
+<span id="L671"><span class="lineNum">     671</span>                 :   // parent does not change the minimum image); it is stored in the child</span>
+<span id="L672"><span class="lineNum">     672</span> <span class="tlaGNC">            277 :   std::vector&lt;std::array&lt;int,3&gt; &gt; shift(pos.size(), std::array&lt;int,3&gt; {0,0,0});</span></span>
+<span id="L673"><span class="lineNum">     673</span> <span class="tlaGNC">         495017 :   auto linkShift=[&amp;](const std::size_t l) {</span></span>
+<span id="L674"><span class="lineNum">     674</span> <span class="tlaGNC">         495017 :     const Vector &amp; a = pos[par(l)];</span></span>
+<span id="L675"><span class="lineNum">     675</span> <span class="tlaGNC">         495017 :     const Vector &amp; b = pos[chi(l)];</span></span>
+<span id="L676"><span class="lineNum">     676</span> <span class="tlaGNC">         495017 :     const double d0=b[0]-a[0], d1=b[1]-a[1], d2=b[2]-a[2];</span></span>
+<span id="L677"><span class="lineNum">     677</span> <span class="tlaGNC">         495017 :     const double s0=d0*i00+d1*i10+d2*i20;</span></span>
+<span id="L678"><span class="lineNum">     678</span> <span class="tlaGNC">         495017 :     const double s1=d0*i01+d1*i11+d2*i21;</span></span>
+<span id="L679"><span class="lineNum">     679</span> <span class="tlaGNC">         495017 :     const double s2=d0*i02+d1*i12+d2*i22;</span></span>
+<span id="L680"><span class="lineNum">     680</span> <span class="tlaGNC">         495017 :     const bool small=std::fabs(s0)&lt;1e6 &amp;&amp; std::fabs(s1)&lt;1e6 &amp;&amp; std::fabs(s2)&lt;1e6;</span></span>
+<span id="L681"><span class="lineNum">     681</span>                 :     double n0=0.0, n1=0.0, n2=0.0;</span>
+<span id="L682"><span class="lineNum">     682</span>                 :     bool ok=false;</span>
+<span id="L683"><span class="lineNum">     683</span>                 :     if(small) {</span>
+<span id="L684"><span class="lineNum">     684</span>                 :       n0=rnd(s0);</span>
+<span id="L685"><span class="lineNum">     685</span>                 :       n1=rnd(s1);</span>
+<span id="L686"><span class="lineNum">     686</span>                 :       n2=rnd(s2);</span>
+<span id="L687"><span class="lineNum">     687</span>                 :       // in an orthorhombic box the rounding is the minimum image at any distance</span>
+<span id="L688"><span class="lineNum">     688</span> <span class="tlaGNC">         494999 :       ok=ortho || std::fabs(s0-n0)*rowlen[0]+std::fabs(s1-n1)*rowlen[1]+std::fabs(s2-n2)*rowlen[2]&lt;safe;</span></span>
+<span id="L689"><span class="lineNum">     689</span>                 :     }</span>
+<span id="L690"><span class="lineNum">     690</span> <span class="tlaGNC">         495017 :     if(!ok) {</span></span>
+<span id="L691"><span class="lineNum">     691</span>                 :       // far from the parent (or not finite): minimum image from distance()</span>
+<span id="L692"><span class="lineNum">     692</span> <span class="tlaGNC">            908 :       const Vector t=matmul(b-(a+distance(a,b)),invBox);</span></span>
+<span id="L693"><span class="lineNum">     693</span> <span class="tlaGNC">            908 :       n0=std::nearbyint(t[0]);</span></span>
+<span id="L694"><span class="lineNum">     694</span> <span class="tlaGNC">            908 :       n1=std::nearbyint(t[1]);</span></span>
+<span id="L695"><span class="lineNum">     695</span> <span class="tlaGNC">            908 :       n2=std::nearbyint(t[2]);</span></span>
+<span id="L696"><span class="lineNum">     696</span>                 :     }</span>
+<span id="L697"><span class="lineNum">     697</span> <span class="tlaGNC">         495017 :     auto &amp; sh = shift[chi(l)];</span></span>
+<span id="L698"><span class="lineNum">     698</span> <span class="tlaGNC">         495017 :     sh[0]=-static_cast&lt;int&gt;(n0);</span></span>
+<span id="L699"><span class="lineNum">     699</span> <span class="tlaGNC">         495017 :     sh[1]=-static_cast&lt;int&gt;(n1);</span></span>
+<span id="L700"><span class="lineNum">     700</span> <span class="tlaGNC">         495017 :     sh[2]=-static_cast&lt;int&gt;(n2);</span></span>
+<span id="L701"><span class="lineNum">     701</span> <span class="tlaGNC">         495294 :   };</span></span>
+<span id="L702"><span class="lineNum">     702</span> <span class="tlaGNC">            277 :   OpenMP::parallelFor(nlinks,nt,linkShift);</span></span>
+<span id="L703"><span class="lineNum">     703</span>                 :   // total shift of each atom: exact integer sums, parents before children</span>
+<span id="L704"><span class="lineNum">     704</span> <span class="tlaGNC">         495294 :   for(std::size_t l=0; l&lt;nlinks; ++l) {</span></span>
+<span id="L705"><span class="lineNum">     705</span>                 :     const auto &amp; sp = shift[par(l)];</span>
+<span id="L706"><span class="lineNum">     706</span>                 :     auto &amp; sc = shift[chi(l)];</span>
+<span id="L707"><span class="lineNum">     707</span> <span class="tlaGNC">         495017 :     sc[0]+=sp[0];</span></span>
+<span id="L708"><span class="lineNum">     708</span> <span class="tlaGNC">         495017 :     sc[1]+=sp[1];</span></span>
+<span id="L709"><span class="lineNum">     709</span> <span class="tlaGNC">         495017 :     sc[2]+=sp[2];</span></span>
+<span id="L710"><span class="lineNum">     710</span>                 :   }</span>
+<span id="L711"><span class="lineNum">     711</span> <span class="tlaGNC">         495376 :   auto move=[&amp;](const std::size_t i) {</span></span>
+<span id="L712"><span class="lineNum">     712</span> <span class="tlaGNC">         495376 :     const auto &amp; t = shift[i];</span></span>
+<span id="L713"><span class="lineNum">     713</span> <span class="tlaGNC">         495376 :     if(t[0]!=0 || t[1]!=0 || t[2]!=0) {</span></span>
+<span id="L714"><span class="lineNum">     714</span> <span class="tlaGNC">          19240 :       for(unsigned k=0; k&lt;3; ++k) {</span></span>
+<span id="L715"><span class="lineNum">     715</span> <span class="tlaGNC">          14430 :         pos[i][k]+=t[0]*box(0,k)+t[1]*box(1,k)+t[2]*box(2,k);</span></span>
+<span id="L716"><span class="lineNum">     716</span>                 :       }</span>
+<span id="L717"><span class="lineNum">     717</span>                 :     }</span>
+<span id="L718"><span class="lineNum">     718</span> <span class="tlaGNC">            277 :   };</span></span>
+<span id="L719"><span class="lineNum">     719</span> <span class="tlaGNC">            277 :   OpenMP::parallelFor(pos.size(),nt,move);</span></span>
+<span id="L720"><span class="lineNum">     720</span>                 : }</span>
+<span id="L721"><span class="lineNum">     721</span>                 : </span>
+<span id="L722"><span class="lineNum">     722</span>                 : }</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

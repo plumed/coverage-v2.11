@@ -1,0 +1,597 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - cltools/GenExample.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory cltools">cltools</a> - GenExample.cpp<span style="font-size: 80%;"> (source / <a href="GenExample.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryMed">82.5&nbsp;%</td>
+            <td class="headerCovTableEntry">308</td>
+            <td class="headerCovTableEntry"><a href="#L76" title="goto first Hit line">254</a></td>
+            <td class="headerCovTableEntry"><a href="#L107" title="goto first Missed line">54</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">9</td>
+            <td class="headerCovTableEntry">9</td>
+            <td class="headerCovTableEntry"></td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2019-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #include &quot;CLTool.h&quot;</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #include &quot;core/CLToolRegister.h&quot;</span>
+<span id="L24"><span class="lineNum">      24</span>                 : #include &quot;tools/Tools.h&quot;</span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &quot;config/Config.h&quot;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : #include &quot;core/ActionWithValue.h&quot;</span>
+<span id="L27"><span class="lineNum">      27</span>                 : #include &quot;core/ActionWithVirtualAtom.h&quot;</span>
+<span id="L28"><span class="lineNum">      28</span>                 : #include &quot;core/ActionShortcut.h&quot;</span>
+<span id="L29"><span class="lineNum">      29</span>                 : #include &quot;core/ActionSet.h&quot;</span>
+<span id="L30"><span class="lineNum">      30</span>                 : #include &quot;core/PlumedMain.h&quot;</span>
+<span id="L31"><span class="lineNum">      31</span>                 : #include &quot;tools/Communicator.h&quot;</span>
+<span id="L32"><span class="lineNum">      32</span>                 : #include &quot;tools/IFile.h&quot;</span>
+<span id="L33"><span class="lineNum">      33</span>                 : #include &quot;tools/Keywords.h&quot;</span>
+<span id="L34"><span class="lineNum">      34</span>                 : #include &lt;cstdio&gt;</span>
+<span id="L35"><span class="lineNum">      35</span>                 : #include &lt;string&gt;</span>
+<span id="L36"><span class="lineNum">      36</span>                 : #include &lt;vector&gt;</span>
+<span id="L37"><span class="lineNum">      37</span>                 : #include &lt;iostream&gt;</span>
+<span id="L38"><span class="lineNum">      38</span>                 : #include &lt;fstream&gt;</span>
+<span id="L39"><span class="lineNum">      39</span>                 : </span>
+<span id="L40"><span class="lineNum">      40</span>                 : namespace PLMD {</span>
+<span id="L41"><span class="lineNum">      41</span>                 : namespace cltools {</span>
+<span id="L42"><span class="lineNum">      42</span>                 : </span>
+<span id="L43"><span class="lineNum">      43</span>                 : //+PLUMEDOC TOOLS gen_example</span>
+<span id="L44"><span class="lineNum">      44</span>                 : /*</span>
+<span id="L45"><span class="lineNum">      45</span>                 : gen_example is a tool that you can use to construct an example for the manual that users can interact with to understand</span>
+<span id="L46"><span class="lineNum">      46</span>                 : </span>
+<span id="L47"><span class="lineNum">      47</span>                 : The example constructed by this action is in html. In all probability you will never need to use this</span>
+<span id="L48"><span class="lineNum">      48</span>                 : tool. However, it is used within the scripts that generate the html manual for PLUMED.  If you need to use this</span>
+<span id="L49"><span class="lineNum">      49</span>                 : tool outside those scripts the input is specified using the following command line arguments.</span>
+<span id="L50"><span class="lineNum">      50</span>                 : </span>
+<span id="L51"><span class="lineNum">      51</span>                 : THIS COMMAND WILL LIKELY BE DELETED SOON AS IT HAS BEEN SUPERCEDED BY PLUMEDTOHTML.</span>
+<span id="L52"><span class="lineNum">      52</span>                 : </span>
+<span id="L53"><span class="lineNum">      53</span>                 : ## Examples</span>
+<span id="L54"><span class="lineNum">      54</span>                 : </span>
+<span id="L55"><span class="lineNum">      55</span>                 : The following generates an example based on the contents of the plumed file plumed.dat</span>
+<span id="L56"><span class="lineNum">      56</span>                 : </span>
+<span id="L57"><span class="lineNum">      57</span>                 : ```plumed</span>
+<span id="L58"><span class="lineNum">      58</span>                 : plumed gen_example --plumed plumed.dat --status working</span>
+<span id="L59"><span class="lineNum">      59</span>                 : ```</span>
+<span id="L60"><span class="lineNum">      60</span>                 : </span>
+<span id="L61"><span class="lineNum">      61</span>                 : </span>
+<span id="L62"><span class="lineNum">      62</span>                 : */</span>
+<span id="L63"><span class="lineNum">      63</span>                 : //+ENDPLUMEDOC</span>
+<span id="L64"><span class="lineNum">      64</span>                 : </span>
+<span id="L65"><span class="lineNum">      65</span>                 : class GenExample:</span>
+<span id="L66"><span class="lineNum">      66</span>                 :   public CLTool {</span>
+<span id="L67"><span class="lineNum">      67</span>                 : private:</span>
+<span id="L68"><span class="lineNum">      68</span>                 :   int multi;</span>
+<span id="L69"><span class="lineNum">      69</span>                 :   std::string status, version;</span>
+<span id="L70"><span class="lineNum">      70</span>                 :   Communicator intracomm;</span>
+<span id="L71"><span class="lineNum">      71</span>                 :   Communicator intercomm;</span>
+<span id="L72"><span class="lineNum">      72</span>                 : public:</span>
+<span id="L73"><span class="lineNum">      73</span>                 :   static void registerKeywords( Keywords&amp; keys );</span>
+<span id="L74"><span class="lineNum">      74</span>                 :   explicit GenExample(const CLToolOptions&amp; co );</span>
+<span id="L75"><span class="lineNum">      75</span>                 :   int main(FILE* in, FILE*out,Communicator&amp; pc) override;</span>
+<span id="L76"><span class="lineNum">      76</span> <a href="#L115" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          19 :   std::string description()const override {</span></span>
+<span id="L77"><span class="lineNum">      77</span> <span class="tlaGNC">             19 :     return &quot;construct an example for the manual that users can interact with&quot;;</span></span>
+<span id="L78"><span class="lineNum">      78</span>                 :   }</span>
+<span id="L79"><span class="lineNum">      79</span>                 :   void printExampleInput( const std::vector&lt;std::vector&lt;std::string&gt; &gt;&amp; input, const std::string&amp; egname, const std::string&amp; divname, std::ofstream&amp; ofile );</span>
+<span id="L80"><span class="lineNum">      80</span>                 :   std::vector&lt;std::vector&lt;std::string&gt; &gt; createLongInput( const std::vector&lt;std::vector&lt;std::string&gt; &gt;&amp; input );</span>
+<span id="L81"><span class="lineNum">      81</span>                 : };</span>
+<span id="L82"><span class="lineNum">      82</span>                 : </span>
+<span id="L83"><span class="lineNum">      83</span> <span class="tlaGNC">          39166 : PLUMED_REGISTER_CLTOOL(GenExample,&quot;gen_example&quot;)</span></span>
+<span id="L84"><span class="lineNum">      84</span>                 : </span>
+<span id="L85"><span class="lineNum">      85</span> <span class="tlaGNC">          13048 : void GenExample::registerKeywords( Keywords&amp; keys ) {</span></span>
+<span id="L86"><span class="lineNum">      86</span> <span class="tlaGNC">          13048 :   CLTool::registerKeywords( keys );</span></span>
+<span id="L87"><span class="lineNum">      87</span> <span class="tlaGNC">          13048 :   keys.add(&quot;compulsory&quot;,&quot;--plumed/-p&quot;,&quot;plumed.dat&quot;,&quot;convert the input in this file to the html manual&quot;);</span></span>
+<span id="L88"><span class="lineNum">      88</span> <span class="tlaGNC">          13048 :   keys.add(&quot;compulsory&quot;,&quot;--out/-o&quot;,&quot;example.html&quot;,&quot;the file on which to output the example in html&quot;);</span></span>
+<span id="L89"><span class="lineNum">      89</span> <span class="tlaGNC">          13048 :   keys.add(&quot;compulsory&quot;,&quot;--name&quot;,&quot;ppp&quot;,&quot;the name to use for this particular input&quot;);</span></span>
+<span id="L90"><span class="lineNum">      90</span> <span class="tlaGNC">          13048 :   keys.add(&quot;compulsory&quot;,&quot;--status&quot;,&quot;nobadge&quot;,&quot;whether or not the input file works&quot;);</span></span>
+<span id="L91"><span class="lineNum">      91</span> <span class="tlaGNC">          13048 :   keys.add(&quot;compulsory&quot;,&quot;--multi&quot;,&quot;0&quot;,&quot;set number of replicas for multi environment (needs MPI)&quot;);</span></span>
+<span id="L92"><span class="lineNum">      92</span> <span class="tlaGNC">          13048 : }</span></span>
+<span id="L93"><span class="lineNum">      93</span>                 : </span>
+<span id="L94"><span class="lineNum">      94</span> <span class="tlaGNC">             22 : GenExample::GenExample(const CLToolOptions&amp; co ):</span></span>
+<span id="L95"><span class="lineNum">      95</span>                 :   CLTool(co),</span>
+<span id="L96"><span class="lineNum">      96</span> <span class="tlaGNC">             22 :   multi(0),</span></span>
+<span id="L97"><span class="lineNum">      97</span> <span class="tlaGNC">             44 :   status(&quot;nobadge&quot;),</span></span>
+<span id="L98"><span class="lineNum">      98</span> <span class="tlaGNC">             22 :   version(&quot;master&quot;) {</span></span>
+<span id="L99"><span class="lineNum">      99</span> <span class="tlaGNC">             22 :   inputdata=inputType::commandline;</span></span>
+<span id="L100"><span class="lineNum">     100</span> <span class="tlaGNC">             22 : }</span></span>
+<span id="L101"><span class="lineNum">     101</span>                 : </span>
+<span id="L102"><span class="lineNum">     102</span> <span class="tlaGNC">              2 : int GenExample::main(FILE* in, FILE*out,Communicator&amp; pc) {</span></span>
+<span id="L103"><span class="lineNum">     103</span>                 : </span>
+<span id="L104"><span class="lineNum">     104</span>                 : // set up for multi replica driver:</span>
+<span id="L105"><span class="lineNum">     105</span> <span class="tlaGNC">              2 :   parse(&quot;--multi&quot;,multi);</span></span>
+<span id="L106"><span class="lineNum">     106</span> <span class="tlaGNC">              2 :   if(multi) {</span></span>
+<span id="L107"><span class="lineNum">     107</span> <a href="#L119" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     int ntot=pc.Get_size();</span></span>
+<span id="L108"><span class="lineNum">     108</span> <span class="tlaUNC">              0 :     int nintra=ntot/multi;</span></span>
+<span id="L109"><span class="lineNum">     109</span> <span class="tlaUNC">              0 :     if(multi*nintra!=ntot) {</span></span>
+<span id="L110"><span class="lineNum">     110</span> <span class="tlaUNC">              0 :       error(&quot;invalid number of processes for multi environment&quot;);</span></span>
+<span id="L111"><span class="lineNum">     111</span>                 :     }</span>
+<span id="L112"><span class="lineNum">     112</span> <span class="tlaUNC">              0 :     pc.Split(pc.Get_rank()/nintra,pc.Get_rank(),intracomm);</span></span>
+<span id="L113"><span class="lineNum">     113</span> <span class="tlaUNC">              0 :     pc.Split(pc.Get_rank()%nintra,pc.Get_rank(),intercomm);</span></span>
+<span id="L114"><span class="lineNum">     114</span>                 :   } else {</span>
+<span id="L115"><span class="lineNum">     115</span> <a href="#L122" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           2 :     intracomm.Set_comm(pc.Get_comm());</span></span>
+<span id="L116"><span class="lineNum">     116</span>                 :   }</span>
+<span id="L117"><span class="lineNum">     117</span>                 : </span>
+<span id="L118"><span class="lineNum">     118</span> <span class="tlaGNC">              4 :   if( config::getVersionLong().find(&quot;dev&quot;)==std::string::npos ) {</span></span>
+<span id="L119"><span class="lineNum">     119</span> <a href="#L177" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     version=&quot;v&quot;+config::getVersion();</span></span>
+<span id="L120"><span class="lineNum">     120</span>                 :   }</span>
+<span id="L121"><span class="lineNum">     121</span>                 :   std::string fname, egname, outfile;</span>
+<span id="L122"><span class="lineNum">     122</span> <a href="#L178" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           2 :   parse(&quot;--plumed&quot;,fname);</span></span>
+<span id="L123"><span class="lineNum">     123</span> <span class="tlaGNC">              2 :   parse(&quot;--name&quot;,egname);</span></span>
+<span id="L124"><span class="lineNum">     124</span> <span class="tlaGNC">              2 :   parse(&quot;--out&quot;,outfile);</span></span>
+<span id="L125"><span class="lineNum">     125</span> <span class="tlaGNC">              2 :   parse(&quot;--status&quot;,status);</span></span>
+<span id="L126"><span class="lineNum">     126</span>                 : </span>
+<span id="L127"><span class="lineNum">     127</span> <span class="tlaGNC">              2 :   int r=0;</span></span>
+<span id="L128"><span class="lineNum">     128</span> <span class="tlaGNC">              2 :   if(intracomm.Get_rank()==0) {</span></span>
+<span id="L129"><span class="lineNum">     129</span> <span class="tlaGNC">              2 :     r=intercomm.Get_rank();</span></span>
+<span id="L130"><span class="lineNum">     130</span>                 :   }</span>
+<span id="L131"><span class="lineNum">     131</span> <span class="tlaGNC">              2 :   intracomm.Bcast(r,0);</span></span>
+<span id="L132"><span class="lineNum">     132</span> <span class="tlaGNC">              2 :   if(r&gt;0) {</span></span>
+<span id="L133"><span class="lineNum">     133</span>                 :     outfile=&quot;/dev/null&quot;;</span>
+<span id="L134"><span class="lineNum">     134</span>                 :   }</span>
+<span id="L135"><span class="lineNum">     135</span>                 : </span>
+<span id="L136"><span class="lineNum">     136</span> <span class="tlaGNC">              2 :   IFile ifile;</span></span>
+<span id="L137"><span class="lineNum">     137</span> <span class="tlaGNC">              2 :   ifile.open(fname);</span></span>
+<span id="L138"><span class="lineNum">     138</span> <span class="tlaGNC">              2 :   ifile.allowNoEOL();</span></span>
+<span id="L139"><span class="lineNum">     139</span> <span class="tlaGNC">              2 :   std::ofstream ofile;</span></span>
+<span id="L140"><span class="lineNum">     140</span> <span class="tlaGNC">              2 :   ofile.open(outfile);</span></span>
+<span id="L141"><span class="lineNum">     141</span> <span class="tlaGNC">              2 :   std::vector&lt;bool&gt; shortcuts;</span></span>
+<span id="L142"><span class="lineNum">     142</span>                 :   bool hasshortcuts=false, endplumed=false;</span>
+<span id="L143"><span class="lineNum">     143</span> <span class="tlaGNC">              2 :   PlumedMain keywordsContext;</span></span>
+<span id="L144"><span class="lineNum">     144</span> <span class="tlaGNC">              2 :   std::vector&lt;std::vector&lt;std::string&gt; &gt; input;</span></span>
+<span id="L145"><span class="lineNum">     145</span> <span class="tlaGNC">              2 :   std::vector&lt;std::string&gt; words;</span></span>
+<span id="L146"><span class="lineNum">     146</span> <span class="tlaGNC">             20 :   while( Tools::getParsedLine(ifile, words, false) ) {</span></span>
+<span id="L147"><span class="lineNum">     147</span> <span class="tlaGNC">             18 :     input.push_back( words );</span></span>
+<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC">             18 :     shortcuts.push_back( false );</span></span>
+<span id="L149"><span class="lineNum">     149</span> <span class="tlaGNC">             18 :     if( words.empty() || words[0].find(&quot;#&quot;)!=std::string::npos || endplumed ) {</span></span>
+<span id="L150"><span class="lineNum">     150</span> <span class="tlaGNC">              6 :       continue;</span></span>
+<span id="L151"><span class="lineNum">     151</span>                 :     }</span>
+<span id="L152"><span class="lineNum">     152</span> <span class="tlaGNC">             14 :     std::vector&lt;std::string&gt; interpreted( words );</span></span>
+<span id="L153"><span class="lineNum">     153</span> <span class="tlaGNC">             14 :     Tools::interpretLabel(interpreted);</span></span>
+<span id="L154"><span class="lineNum">     154</span> <span class="tlaGNC">             14 :     if( interpreted[0]==&quot;ENDPLUMED&quot; ) {</span></span>
+<span id="L155"><span class="lineNum">     155</span>                 :       endplumed=true;</span>
+<span id="L156"><span class="lineNum">     156</span>                 :       continue;</span>
+<span id="L157"><span class="lineNum">     157</span>                 :     }</span>
+<span id="L158"><span class="lineNum">     158</span> <span class="tlaGNC">             12 :     Keywords keys;</span></span>
+<span id="L159"><span class="lineNum">     159</span> <span class="tlaGNC">             12 :     keywordsContext.resolveAction( interpreted[0] );</span></span>
+<span id="L160"><span class="lineNum">     160</span> <span class="tlaGNC">             12 :     keywordsContext.getKeywordsForAction( interpreted[0], keys );</span></span>
+<span id="L161"><span class="lineNum">     161</span> <span class="tlaGNC">             12 :     if( status==&quot;working&quot; &amp;&amp; keys.exists(&quot;IS_SHORTCUT&quot;) ) {</span></span>
+<span id="L162"><span class="lineNum">     162</span> <span class="tlaGNC">              2 :       hasshortcuts=shortcuts[shortcuts.size()-1]=true;</span></span>
+<span id="L163"><span class="lineNum">     163</span>                 :     }</span>
+<span id="L164"><span class="lineNum">     164</span> <span class="tlaGNC">             14 :   }</span></span>
+<span id="L165"><span class="lineNum">     165</span> <span class="tlaGNC">              2 :   ifile.close();</span></span>
+<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">              2 :   if( hasshortcuts ) {</span></span>
+<span id="L167"><span class="lineNum">     167</span> <span class="tlaGNC">              2 :     ofile&lt;&lt;&quot;&lt;div style=\&quot;width: 80%; float:left\&quot; id=\&quot;value_details_&quot;&lt;&lt;egname&lt;&lt;&quot;\&quot;&gt; Click on the labels of the actions for more information on what each action computes &lt;/div&gt;\n&quot;;</span></span>
+<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">              3 :     ofile&lt;&lt;&quot;&lt;div style=\&quot;width: 10%; float:left\&quot;&gt;&lt;button type=\&quot;button\&quot; id=\&quot;&quot;&lt;&lt;egname&lt;&lt;&quot;_button\&quot; onclick=\'swapInput(\&quot;&quot;&lt;&lt;egname&lt;&lt;&quot;\&quot;)\'&gt;contract shortcuts&lt;/button&gt;&lt;/div&gt;&quot;;</span></span>
+<span id="L169"><span class="lineNum">     169</span>                 :   } else {</span>
+<span id="L170"><span class="lineNum">     170</span> <span class="tlaGNC">              2 :     ofile&lt;&lt;&quot;&lt;div style=\&quot;width: 90%; float:left\&quot; id=\&quot;value_details_&quot;&lt;&lt;egname&lt;&lt;&quot;\&quot;&gt; Click on the labels of the actions for more information on what each action computes &lt;/div&gt;\n&quot;;</span></span>
+<span id="L171"><span class="lineNum">     171</span>                 :   }</span>
+<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">              2 :   ofile&lt;&lt;&quot;&lt;div style=\&quot;width: 10%; float:left\&quot;&gt;&quot;;</span></span>
+<span id="L173"><span class="lineNum">     173</span> <span class="tlaGNC">              2 :   ofile&lt;&lt;&quot;&lt;img src=\&quot;https://img.shields.io/badge/&quot;;</span></span>
+<span id="L174"><span class="lineNum">     174</span> <span class="tlaGNC">              2 :   if(status==&quot;working&quot;) {</span></span>
+<span id="L175"><span class="lineNum">     175</span> <span class="tlaGNC">              1 :     ofile&lt;&lt;version&lt;&lt;&quot;-passing-green&quot;;</span></span>
+<span id="L176"><span class="lineNum">     176</span> <span class="tlaGNC">              1 :   } else if(status==&quot;broken&quot;) {</span></span>
+<span id="L177"><span class="lineNum">     177</span> <a href="#L179" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     ofile&lt;&lt;version&lt;&lt;&quot;-failed-red&quot;;</span></span>
+<span id="L178"><span class="lineNum">     178</span> <a href="#L180" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           1 :   } else if(status==&quot;loads&quot;) {</span></span>
+<span id="L179"><span class="lineNum">     179</span> <a href="#L181" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     ofile&lt;&lt;&quot;with-LOAD-yellow&quot;;</span></span>
+<span id="L180"><span class="lineNum">     180</span> <a href="#L182" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           1 :   } else if(status==&quot;incomplete&quot;) {</span></span>
+<span id="L181"><span class="lineNum">     181</span> <a href="#L185" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     ofile&lt;&lt;version&lt;&lt;&quot;-incomplete-yellow&quot;;</span></span>
+<span id="L182"><span class="lineNum">     182</span> <a href="#L187" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           1 :   } else if ( status==&quot;nobadge&quot; ) {</span></span>
+<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">              1 :     ofile&lt;&lt;&quot;nobadge-36454F&quot;;</span></span>
+<span id="L184"><span class="lineNum">     184</span>                 :   } else {</span>
+<span id="L185"><span class="lineNum">     185</span> <a href="#L226" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     error(&quot;unknown status: &quot;+status);</span></span>
+<span id="L186"><span class="lineNum">     186</span>                 :   }</span>
+<span id="L187"><span class="lineNum">     187</span> <a href="#L236" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           4 :   ofile&lt;&lt;&quot;.svg\&quot; alt=\&quot;tested on &quot;&lt;&lt;version&lt;&lt;&quot;\&quot; /&gt;&lt;/div&gt;&quot;;</span></span>
+<span id="L188"><span class="lineNum">     188</span> <span class="tlaGNC">              2 :   ofile.flush();</span></span>
+<span id="L189"><span class="lineNum">     189</span> <span class="tlaGNC">              2 :   if( hasshortcuts ) {</span></span>
+<span id="L190"><span class="lineNum">     190</span>                 :     // Write out the short version of the input</span>
+<span id="L191"><span class="lineNum">     191</span> <span class="tlaGNC">              2 :     ofile&lt;&lt;&quot;&lt;div style=\&quot;width: 100%; float:left\&quot; id=\&quot;input_&quot;&lt;&lt;egname&lt;&lt;&quot;\&quot;&gt;&lt;/div&gt;&quot;&lt;&lt;std::endl;</span></span>
+<span id="L192"><span class="lineNum">     192</span>                 :     // Write an extra pre to make sure the html after the example is put in the right place on the page</span>
+<span id="L193"><span class="lineNum">     193</span> <span class="tlaGNC">              1 :     ofile&lt;&lt;&quot;&lt;pre style=\&quot;width: 97%;\&quot; class=\&quot;fragment\&quot;&gt;&lt;/pre&gt;&quot;&lt;&lt;std::endl;</span></span>
+<span id="L194"><span class="lineNum">     194</span> <span class="tlaGNC">              1 :     ofile&lt;&lt;&quot;&lt;script type=\&quot;text/javascript\&quot;&gt;&quot;&lt;&lt;std::endl;</span></span>
+<span id="L195"><span class="lineNum">     195</span> <span class="tlaGNC">              1 :     ofile&lt;&lt;&quot;if (window.addEventListener) { // Mozilla, Netscape, Firefox&quot;&lt;&lt;std::endl;</span></span>
+<span id="L196"><span class="lineNum">     196</span> <span class="tlaGNC">              2 :     ofile&lt;&lt;&quot;    window.addEventListener('load', &quot;&lt;&lt;egname&lt;&lt;&quot;Load, false);&quot;&lt;&lt;std::endl;</span></span>
+<span id="L197"><span class="lineNum">     197</span> <span class="tlaGNC">              1 :     ofile&lt;&lt;&quot;} else if (window.attachEvent) { // IE&quot;&lt;&lt;std::endl;</span></span>
+<span id="L198"><span class="lineNum">     198</span> <span class="tlaGNC">              2 :     ofile&lt;&lt;&quot;    window.attachEvent('onload', &quot;&lt;&lt;egname&lt;&lt;&quot;Load);&quot;&lt;&lt;std::endl;</span></span>
+<span id="L199"><span class="lineNum">     199</span> <span class="tlaGNC">              1 :     ofile&lt;&lt;&quot;}&quot;&lt;&lt;std::endl;</span></span>
+<span id="L200"><span class="lineNum">     200</span> <span class="tlaGNC">              2 :     ofile&lt;&lt;&quot;function &quot;&lt;&lt;egname&lt;&lt;&quot;Load(event) {&quot;&lt;&lt;std::endl;</span></span>
+<span id="L201"><span class="lineNum">     201</span> <span class="tlaGNC">              2 :     ofile&lt;&lt;&quot;       swapInput(\&quot;&quot;&lt;&lt;egname&lt;&lt;&quot;\&quot;);&quot;&lt;&lt;std::endl;</span></span>
+<span id="L202"><span class="lineNum">     202</span> <span class="tlaGNC">              1 :     ofile&lt;&lt;&quot;}&quot;&lt;&lt;std::endl;</span></span>
+<span id="L203"><span class="lineNum">     203</span> <span class="tlaGNC">              1 :     ofile&lt;&lt;&quot;&lt;/script&gt;&quot;&lt;&lt;std::endl;</span></span>
+<span id="L204"><span class="lineNum">     204</span> <span class="tlaGNC">              2 :     ofile&lt;&lt;&quot;&lt;div style=\&quot;display:none;\&quot; id=\&quot;&quot;&lt;&lt;egname&lt;&lt;&quot;short\&quot;&gt;&quot;&lt;&lt;std::endl;</span></span>
+<span id="L205"><span class="lineNum">     205</span> <span class="tlaGNC">              1 :     printExampleInput( input, egname + &quot;short&quot;, egname, ofile );</span></span>
+<span id="L206"><span class="lineNum">     206</span> <span class="tlaGNC">              1 :     ofile&lt;&lt;&quot;&lt;/div&gt;&quot;&lt;&lt;std::endl;</span></span>
+<span id="L207"><span class="lineNum">     207</span>                 :     // Write out long version of the input</span>
+<span id="L208"><span class="lineNum">     208</span> <span class="tlaGNC">              2 :     ofile&lt;&lt;&quot;&lt;div style=\&quot;display:none;\&quot; id=\&quot;&quot;&lt;&lt;egname&lt;&lt;&quot;long\&quot;&gt;&quot;;</span></span>
+<span id="L209"><span class="lineNum">     209</span> <span class="tlaGNC">              1 :     std::vector&lt;std::vector&lt;std::string&gt; &gt; long_input = createLongInput( input );</span></span>
+<span id="L210"><span class="lineNum">     210</span> <span class="tlaGNC">              1 :     printExampleInput( long_input, egname + &quot;long&quot;, egname, ofile );</span></span>
+<span id="L211"><span class="lineNum">     211</span> <span class="tlaGNC">              1 :     ofile&lt;&lt;&quot;&lt;/div&gt;&quot;&lt;&lt;std::endl;</span></span>
+<span id="L212"><span class="lineNum">     212</span> <span class="tlaGNC">              1 :   } else {</span></span>
+<span id="L213"><span class="lineNum">     213</span> <span class="tlaGNC">              1 :     printExampleInput( input, egname, egname, ofile );</span></span>
+<span id="L214"><span class="lineNum">     214</span>                 :   }</span>
+<span id="L215"><span class="lineNum">     215</span> <span class="tlaGNC">              2 :   ofile.close();</span></span>
+<span id="L216"><span class="lineNum">     216</span> <span class="tlaGNC">              2 :   return 0;</span></span>
+<span id="L217"><span class="lineNum">     217</span> <span class="tlaGNC">              4 : }</span></span>
+<span id="L218"><span class="lineNum">     218</span>                 : </span>
+<span id="L219"><span class="lineNum">     219</span> <span class="tlaGNC">              1 : std::vector&lt;std::vector&lt;std::string&gt; &gt; GenExample::createLongInput( const std::vector&lt;std::vector&lt;std::string&gt; &gt;&amp; input ) {</span></span>
+<span id="L220"><span class="lineNum">     220</span> <span class="tlaGNC">              1 :   std::vector&lt;std::vector&lt;std::string&gt; &gt; long_input;</span></span>
+<span id="L221"><span class="lineNum">     221</span> <span class="tlaGNC">              1 :   PlumedMain myplumed;</span></span>
+<span id="L222"><span class="lineNum">     222</span> <span class="tlaGNC">              1 :   int rr=sizeof(double), natoms=10000000;</span></span>
+<span id="L223"><span class="lineNum">     223</span> <span class="tlaGNC">              1 :   double kt=2.49;</span></span>
+<span id="L224"><span class="lineNum">     224</span> <span class="tlaGNC">              1 :   myplumed.cmd(&quot;setRealPrecision&quot;,&amp;rr);</span></span>
+<span id="L225"><span class="lineNum">     225</span> <span class="tlaGNC">              1 :   if(Communicator::initialized()) {</span></span>
+<span id="L226"><span class="lineNum">     226</span> <a href="#L267" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     if(multi) {</span></span>
+<span id="L227"><span class="lineNum">     227</span> <span class="tlaUNC">              0 :       if(intracomm.Get_rank()==0) {</span></span>
+<span id="L228"><span class="lineNum">     228</span> <span class="tlaUNC">              0 :         myplumed.cmd(&quot;GREX setMPIIntercomm&quot;,&amp;intercomm.Get_comm());</span></span>
+<span id="L229"><span class="lineNum">     229</span>                 :       }</span>
+<span id="L230"><span class="lineNum">     230</span> <span class="tlaUNC">              0 :       myplumed.cmd(&quot;GREX setMPIIntracomm&quot;,&amp;intracomm.Get_comm());</span></span>
+<span id="L231"><span class="lineNum">     231</span> <span class="tlaUNC">              0 :       myplumed.cmd(&quot;GREX init&quot;);</span></span>
+<span id="L232"><span class="lineNum">     232</span>                 :     }</span>
+<span id="L233"><span class="lineNum">     233</span> <span class="tlaUNC">              0 :     myplumed.cmd(&quot;setMPIComm&quot;,&amp;intracomm.Get_comm());</span></span>
+<span id="L234"><span class="lineNum">     234</span>                 :   }</span>
+<span id="L235"><span class="lineNum">     235</span>                 :   bool endplumed=false;</span>
+<span id="L236"><span class="lineNum">     236</span> <a href="#L269" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           1 :   myplumed.cmd(&quot;setNatoms&quot;,&amp;natoms);</span></span>
+<span id="L237"><span class="lineNum">     237</span> <span class="tlaGNC">              1 :   myplumed.cmd(&quot;setKbT&quot;,&amp;kt);</span></span>
+<span id="L238"><span class="lineNum">     238</span> <span class="tlaGNC">              1 :   myplumed.cmd(&quot;init&quot;);</span></span>
+<span id="L239"><span class="lineNum">     239</span> <span class="tlaGNC">             10 :   for(unsigned ll=0; ll&lt;input.size(); ++ll) {</span></span>
+<span id="L240"><span class="lineNum">     240</span> <span class="tlaGNC">              9 :     if( input[ll].empty() || endplumed ) {</span></span>
+<span id="L241"><span class="lineNum">     241</span> <span class="tlaGNC">              1 :       long_input.push_back( input[ll] );</span></span>
+<span id="L242"><span class="lineNum">     242</span> <span class="tlaGNC">              3 :       continue;</span></span>
+<span id="L243"><span class="lineNum">     243</span>                 :     }</span>
+<span id="L244"><span class="lineNum">     244</span> <span class="tlaGNC">              8 :     if( input[ll][0].find(&quot;#&quot;)!=std::string::npos ) {</span></span>
+<span id="L245"><span class="lineNum">     245</span> <span class="tlaGNC">              1 :       long_input.push_back( input[ll] );</span></span>
+<span id="L246"><span class="lineNum">     246</span> <span class="tlaGNC">              1 :       continue;</span></span>
+<span id="L247"><span class="lineNum">     247</span>                 :     }</span>
+<span id="L248"><span class="lineNum">     248</span> <span class="tlaGNC">              7 :     std::vector&lt;std::string&gt; interpreted( input[ll] );</span></span>
+<span id="L249"><span class="lineNum">     249</span> <span class="tlaGNC">              7 :     Tools::interpretLabel(interpreted);</span></span>
+<span id="L250"><span class="lineNum">     250</span> <span class="tlaGNC">              7 :     if( interpreted[0]==&quot;ENDPLUMED&quot; ) {</span></span>
+<span id="L251"><span class="lineNum">     251</span>                 :       endplumed=true;</span>
+<span id="L252"><span class="lineNum">     252</span> <span class="tlaGNC">              1 :       long_input.push_back( input[ll] );</span></span>
+<span id="L253"><span class="lineNum">     253</span>                 :       continue;</span>
+<span id="L254"><span class="lineNum">     254</span>                 :     }</span>
+<span id="L255"><span class="lineNum">     255</span> <span class="tlaGNC">              6 :     Keywords keys;</span></span>
+<span id="L256"><span class="lineNum">     256</span> <span class="tlaGNC">              6 :     myplumed.resolveAction( interpreted[0] );</span></span>
+<span id="L257"><span class="lineNum">     257</span> <span class="tlaGNC">              6 :     myplumed.getKeywordsForAction( interpreted[0], keys );</span></span>
+<span id="L258"><span class="lineNum">     258</span>                 :     std::string lab, myinputline;</span>
+<span id="L259"><span class="lineNum">     259</span> <span class="tlaGNC">             12 :     if( Tools::parse(interpreted, &quot;LABEL&quot;, lab ) ) {</span></span>
+<span id="L260"><span class="lineNum">     260</span> <span class="tlaGNC">             10 :       myinputline = lab + &quot;: &quot;;</span></span>
+<span id="L261"><span class="lineNum">     261</span>                 :     }</span>
+<span id="L262"><span class="lineNum">     262</span> <span class="tlaGNC">              6 :     myinputline += interpreted[0] + &quot; &quot;;</span></span>
+<span id="L263"><span class="lineNum">     263</span>                 :     bool trailingcomment=false;</span>
+<span id="L264"><span class="lineNum">     264</span> <span class="tlaGNC">             22 :     for(unsigned i=1; i&lt;interpreted.size(); ++i) {</span></span>
+<span id="L265"><span class="lineNum">     265</span> <span class="tlaGNC">             16 :       if( trailingcomment &amp;&amp; interpreted[i]==&quot;@newline&quot;) {</span></span>
+<span id="L266"><span class="lineNum">     266</span>                 :         trailingcomment=false;</span>
+<span id="L267"><span class="lineNum">     267</span> <a href="#L282" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :         continue;</span></span>
+<span id="L268"><span class="lineNum">     268</span>                 :       }</span>
+<span id="L269"><span class="lineNum">     269</span> <a href="#L285" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          16 :       if( interpreted[i].find(&quot;#&quot;)!=std::string::npos ) {</span></span>
+<span id="L270"><span class="lineNum">     270</span>                 :         trailingcomment=true;</span>
+<span id="L271"><span class="lineNum">     271</span> <span class="tlaGNC">              1 :         continue;</span></span>
+<span id="L272"><span class="lineNum">     272</span>                 :       }</span>
+<span id="L273"><span class="lineNum">     273</span>                 :       // the words of a trailing comment are not part of the input</span>
+<span id="L274"><span class="lineNum">     274</span> <span class="tlaGNC">             15 :       if( trailingcomment ) {</span></span>
+<span id="L275"><span class="lineNum">     275</span> <span class="tlaGNC">              2 :         continue;</span></span>
+<span id="L276"><span class="lineNum">     276</span>                 :       }</span>
+<span id="L277"><span class="lineNum">     277</span> <span class="tlaGNC">             13 :       if( interpreted[i]==&quot;@newline&quot; || interpreted[i]==&quot;...&quot; ) {</span></span>
+<span id="L278"><span class="lineNum">     278</span> <span class="tlaGNC">              3 :         continue;</span></span>
+<span id="L279"><span class="lineNum">     279</span>                 :       }</span>
+<span id="L280"><span class="lineNum">     280</span>                 :       std::size_t pos = 0;</span>
+<span id="L281"><span class="lineNum">     281</span> <span class="tlaGNC">             10 :       while ((pos = interpreted[i].find(&quot;@newline&quot;,pos)) != std::string::npos) {</span></span>
+<span id="L282"><span class="lineNum">     282</span> <a href="#L297" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :         interpreted[i].replace(pos, 8, &quot;\n&quot;);</span></span>
+<span id="L283"><span class="lineNum">     283</span> <span class="tlaUNC">              0 :         pos++;</span></span>
+<span id="L284"><span class="lineNum">     284</span>                 :       }</span>
+<span id="L285"><span class="lineNum">     285</span> <a href="#L301" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          20 :       myinputline += interpreted[i] + &quot; &quot;;</span></span>
+<span id="L286"><span class="lineNum">     286</span>                 :     }</span>
+<span id="L287"><span class="lineNum">     287</span> <span class="tlaGNC">              6 :     if( status==&quot;working&quot; &amp;&amp; keys.exists(&quot;IS_SHORTCUT&quot;) ) {</span></span>
+<span id="L288"><span class="lineNum">     288</span> <span class="tlaGNC">              2 :       myplumed.readInputLine( myinputline );</span></span>
+<span id="L289"><span class="lineNum">     289</span> <span class="tlaGNC">              2 :       ActionShortcut* as=dynamic_cast&lt;ActionShortcut*&gt;( myplumed.getActionSet()[myplumed.getActionSet().size()-1].get() );</span></span>
+<span id="L290"><span class="lineNum">     290</span> <span class="tlaGNC">              2 :       plumed_assert( as );</span></span>
+<span id="L291"><span class="lineNum">     291</span> <span class="tlaGNC">              2 :       const auto &amp; shortcut_commands = as-&gt;getSavedInputLines();</span></span>
+<span id="L292"><span class="lineNum">     292</span>                 :       // some shortcuts do not save their expansion: keep the original line</span>
+<span id="L293"><span class="lineNum">     293</span> <span class="tlaGNC">              2 :       if( shortcut_commands.size()==0 ) {</span></span>
+<span id="L294"><span class="lineNum">     294</span> <span class="tlaGNC">              2 :         long_input.push_back( input[ll] );</span></span>
+<span id="L295"><span class="lineNum">     295</span>                 :       }</span>
+<span id="L296"><span class="lineNum">     296</span> <span class="tlaGNC">              2 :       for(unsigned i=0; i&lt;shortcut_commands.size(); ++i) {</span></span>
+<span id="L297"><span class="lineNum">     297</span> <a href="#L314" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :         std::vector&lt;std::string&gt; words = Tools::getWords( shortcut_commands[i] );</span></span>
+<span id="L298"><span class="lineNum">     298</span> <span class="tlaUNC">              0 :         long_input.push_back( words );</span></span>
+<span id="L299"><span class="lineNum">     299</span> <span class="tlaUNC">              0 :       }</span></span>
+<span id="L300"><span class="lineNum">     300</span>                 :     } else {</span>
+<span id="L301"><span class="lineNum">     301</span> <a href="#L323" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           4 :       long_input.push_back( input[ll] );</span></span>
+<span id="L302"><span class="lineNum">     302</span> <span class="tlaGNC">              4 :       myplumed.readInputLine( myinputline );</span></span>
+<span id="L303"><span class="lineNum">     303</span>                 :     }</span>
+<span id="L304"><span class="lineNum">     304</span> <span class="tlaGNC">              7 :   }</span></span>
+<span id="L305"><span class="lineNum">     305</span> <span class="tlaGNC">              1 :   return long_input;</span></span>
+<span id="L306"><span class="lineNum">     306</span> <span class="tlaGNC">              6 : }</span></span>
+<span id="L307"><span class="lineNum">     307</span>                 : </span>
+<span id="L308"><span class="lineNum">     308</span> <span class="tlaGNC">              3 : void GenExample::printExampleInput( const std::vector&lt;std::vector&lt;std::string&gt; &gt;&amp; input, const std::string&amp; egname, const std::string&amp; divname, std::ofstream&amp; ofile ) {</span></span>
+<span id="L309"><span class="lineNum">     309</span> <span class="tlaGNC">              3 :   PlumedMain myplumed;</span></span>
+<span id="L310"><span class="lineNum">     310</span> <span class="tlaGNC">              3 :   int rr=sizeof(double), natoms=10000000;</span></span>
+<span id="L311"><span class="lineNum">     311</span> <span class="tlaGNC">              3 :   double kt=2.49;</span></span>
+<span id="L312"><span class="lineNum">     312</span> <span class="tlaGNC">              3 :   myplumed.cmd(&quot;setRealPrecision&quot;,&amp;rr);</span></span>
+<span id="L313"><span class="lineNum">     313</span> <span class="tlaGNC">              3 :   if(Communicator::initialized()) {</span></span>
+<span id="L314"><span class="lineNum">     314</span> <a href="#L332" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     if(multi) {</span></span>
+<span id="L315"><span class="lineNum">     315</span> <span class="tlaUNC">              0 :       if(intracomm.Get_rank()==0) {</span></span>
+<span id="L316"><span class="lineNum">     316</span> <span class="tlaUNC">              0 :         myplumed.cmd(&quot;GREX setMPIIntercomm&quot;,&amp;intercomm.Get_comm());</span></span>
+<span id="L317"><span class="lineNum">     317</span>                 :       }</span>
+<span id="L318"><span class="lineNum">     318</span> <span class="tlaUNC">              0 :       myplumed.cmd(&quot;GREX setMPIIntracomm&quot;,&amp;intracomm.Get_comm());</span></span>
+<span id="L319"><span class="lineNum">     319</span> <span class="tlaUNC">              0 :       myplumed.cmd(&quot;GREX init&quot;);</span></span>
+<span id="L320"><span class="lineNum">     320</span>                 :     }</span>
+<span id="L321"><span class="lineNum">     321</span> <span class="tlaUNC">              0 :     myplumed.cmd(&quot;setMPIComm&quot;,&amp;intracomm.Get_comm());</span></span>
+<span id="L322"><span class="lineNum">     322</span>                 :   }</span>
+<span id="L323"><span class="lineNum">     323</span> <a href="#L334" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           3 :   myplumed.cmd(&quot;setNatoms&quot;,&amp;natoms);</span></span>
+<span id="L324"><span class="lineNum">     324</span> <span class="tlaGNC">              3 :   myplumed.cmd(&quot;setKbT&quot;,&amp;kt);</span></span>
+<span id="L325"><span class="lineNum">     325</span> <span class="tlaGNC">              3 :   myplumed.cmd(&quot;init&quot;);</span></span>
+<span id="L326"><span class="lineNum">     326</span> <span class="tlaGNC">              3 :   std::vector&lt;std::string&gt; labellist;</span></span>
+<span id="L327"><span class="lineNum">     327</span>                 :   bool endplumed=false;</span>
+<span id="L328"><span class="lineNum">     328</span> <span class="tlaGNC">              3 :   ofile&lt;&lt;&quot;&lt;pre style=\&quot;width: 97%;\&quot; class=\&quot;fragment\&quot;&gt;&quot;&lt;&lt;std::endl;</span></span>
+<span id="L329"><span class="lineNum">     329</span> <span class="tlaGNC">             30 :   for(unsigned ll=0; ll&lt;input.size(); ++ll) {</span></span>
+<span id="L330"><span class="lineNum">     330</span> <span class="tlaGNC">             27 :     if( input[ll].empty() ) {</span></span>
+<span id="L331"><span class="lineNum">     331</span>                 :       ofile&lt;&lt;std::endl;</span>
+<span id="L332"><span class="lineNum">     332</span> <a href="#L370" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       continue;</span></span>
+<span id="L333"><span class="lineNum">     333</span>                 :     }</span>
+<span id="L334"><span class="lineNum">     334</span> <a href="#L381" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          27 :     if( input[ll][0].find(&quot;#&quot;)!=std::string::npos || endplumed ) {</span></span>
+<span id="L335"><span class="lineNum">     335</span> <span class="tlaGNC">              6 :       ofile&lt;&lt;&quot;&lt;span style=\&quot;color:blue\&quot;&gt;&quot;&lt;&lt;input[ll][0];</span></span>
+<span id="L336"><span class="lineNum">     336</span> <span class="tlaGNC">             18 :       for(unsigned i=1; i&lt;input[ll].size(); ++i) {</span></span>
+<span id="L337"><span class="lineNum">     337</span> <span class="tlaGNC">             12 :         ofile&lt;&lt;&quot; &quot;&lt;&lt;input[ll][i];</span></span>
+<span id="L338"><span class="lineNum">     338</span>                 :       }</span>
+<span id="L339"><span class="lineNum">     339</span> <span class="tlaGNC">              6 :       ofile&lt;&lt;&quot;&lt;/span&gt;&quot;&lt;&lt;std::endl;;</span></span>
+<span id="L340"><span class="lineNum">     340</span>                 :     } else {</span>
+<span id="L341"><span class="lineNum">     341</span>                 :       // Interpret the label if this needs to be done</span>
+<span id="L342"><span class="lineNum">     342</span> <span class="tlaGNC">             21 :       std::vector&lt;std::string&gt; interpreted( input[ll] );</span></span>
+<span id="L343"><span class="lineNum">     343</span> <span class="tlaGNC">             21 :       Tools::interpretLabel(interpreted);</span></span>
+<span id="L344"><span class="lineNum">     344</span>                 :       std::string lab, myinputline;</span>
+<span id="L345"><span class="lineNum">     345</span>                 :       // Now read in the label</span>
+<span id="L346"><span class="lineNum">     346</span> <span class="tlaGNC">             42 :       if( Tools::parse(interpreted,&quot;LABEL&quot;,lab) ) {</span></span>
+<span id="L347"><span class="lineNum">     347</span> <span class="tlaGNC">             75 :         ofile&lt;&lt;&quot;&lt;b name=\&quot;&quot;&lt;&lt;egname&lt;&lt;lab&lt;&lt;&quot;\&quot; onclick=\'showPath(\&quot;&quot;&lt;&lt;divname&lt;&lt;&quot;\&quot;,\&quot;&quot;&lt;&lt;egname&lt;&lt;lab&lt;&lt;&quot;\&quot;)\'&gt;&quot;&lt;&lt;lab&lt;&lt;&quot;: &lt;/b&gt;&quot;;</span></span>
+<span id="L348"><span class="lineNum">     348</span> <span class="tlaGNC">             15 :         labellist.push_back(lab);</span></span>
+<span id="L349"><span class="lineNum">     349</span> <span class="tlaGNC">             30 :         myinputline = lab + &quot;: &quot;;</span></span>
+<span id="L350"><span class="lineNum">     350</span>                 :       }</span>
+<span id="L351"><span class="lineNum">     351</span>                 :       // Print the keyword in use in the action</span>
+<span id="L352"><span class="lineNum">     352</span> <span class="tlaGNC">             21 :       std::string action = interpreted[0];</span></span>
+<span id="L353"><span class="lineNum">     353</span> <span class="tlaGNC">             21 :       myinputline += interpreted[0] + &quot; &quot;;</span></span>
+<span id="L354"><span class="lineNum">     354</span> <span class="tlaGNC">             21 :       if( action==&quot;ENDPLUMED&quot; ) {</span></span>
+<span id="L355"><span class="lineNum">     355</span>                 :         endplumed=true;</span>
+<span id="L356"><span class="lineNum">     356</span>                 :       }</span>
+<span id="L357"><span class="lineNum">     357</span> <span class="tlaGNC">             21 :       Keywords keys;</span></span>
+<span id="L358"><span class="lineNum">     358</span> <span class="tlaGNC">             21 :       myplumed.resolveAction( interpreted[0] );</span></span>
+<span id="L359"><span class="lineNum">     359</span> <span class="tlaGNC">             21 :       myplumed.getKeywordsForAction( interpreted[0], keys );</span></span>
+<span id="L360"><span class="lineNum">     360</span>                 :       // Handle conversion of action names to links</span>
+<span id="L361"><span class="lineNum">     361</span> <span class="tlaGNC">             21 :       std::transform(action.begin(), action.end(), action.begin(), [](unsigned char c) {</span></span>
+<span id="L362"><span class="lineNum">     362</span> <span class="tlaGNC">            150 :         return std::tolower(c);</span></span>
+<span id="L363"><span class="lineNum">     363</span>                 :       });</span>
+<span id="L364"><span class="lineNum">     364</span> <span class="tlaGNC">             42 :       ofile&lt;&lt;&quot;&lt;a href=\&quot;https://www.plumed.org/doc-&quot;&lt;&lt;version&lt;&lt;&quot;/user-doc/html/&quot;;</span></span>
+<span id="L365"><span class="lineNum">     365</span>                 :       while(true) {</span>
+<span id="L366"><span class="lineNum">     366</span> <span class="tlaGNC">             21 :         std::size_t und=action.find_first_of(&quot;_&quot;);</span></span>
+<span id="L367"><span class="lineNum">     367</span> <span class="tlaGNC">             21 :         if( und==std::string::npos ) {</span></span>
+<span id="L368"><span class="lineNum">     368</span>                 :           break;</span>
+<span id="L369"><span class="lineNum">     369</span>                 :         }</span>
+<span id="L370"><span class="lineNum">     370</span> <a href="#L383" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :         std::string first=action.substr(0,und);</span></span>
+<span id="L371"><span class="lineNum">     371</span> <span class="tlaUNC">              0 :         for(auto c : first ) {</span></span>
+<span id="L372"><span class="lineNum">     372</span> <span class="tlaUNC">              0 :           if( isdigit(c) ) {</span></span>
+<span id="L373"><span class="lineNum">     373</span> <span class="tlaUNC">              0 :             ofile&lt;&lt;c;</span></span>
+<span id="L374"><span class="lineNum">     374</span>                 :           } else {</span>
+<span id="L375"><span class="lineNum">     375</span> <span class="tlaUNC">              0 :             ofile&lt;&lt;&quot;_&quot;&lt;&lt;c;</span></span>
+<span id="L376"><span class="lineNum">     376</span>                 :           }</span>
+<span id="L377"><span class="lineNum">     377</span>                 :         }</span>
+<span id="L378"><span class="lineNum">     378</span> <span class="tlaUNC">              0 :         ofile&lt;&lt;&quot;_&quot;;</span></span>
+<span id="L379"><span class="lineNum">     379</span> <span class="tlaUNC">              0 :         action=action.substr(und+1);</span></span>
+<span id="L380"><span class="lineNum">     380</span> <span class="tlaUNC">              0 :       }</span></span>
+<span id="L381"><span class="lineNum">     381</span> <a href="#L385" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         171 :       for(auto c : action ) {</span></span>
+<span id="L382"><span class="lineNum">     382</span> <span class="tlaGNC">            150 :         if( isdigit(c) ) {</span></span>
+<span id="L383"><span class="lineNum">     383</span> <a href="#L397" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :           ofile&lt;&lt;c;</span></span>
+<span id="L384"><span class="lineNum">     384</span>                 :         } else {</span>
+<span id="L385"><span class="lineNum">     385</span> <a href="#L400" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         150 :           ofile&lt;&lt;&quot;_&quot;&lt;&lt;c;</span></span>
+<span id="L386"><span class="lineNum">     386</span>                 :         }</span>
+<span id="L387"><span class="lineNum">     387</span>                 :       }</span>
+<span id="L388"><span class="lineNum">     388</span> <span class="tlaGNC">             42 :       ofile&lt;&lt;&quot;.html\&quot; style=\&quot;color:green\&quot;&gt;&quot;&lt;&lt;interpreted[0]&lt;&lt;&quot;&lt;/a&gt; &quot;;</span></span>
+<span id="L389"><span class="lineNum">     389</span>                 :       // And write out everything else in the input line</span>
+<span id="L390"><span class="lineNum">     390</span>                 :       bool trailingcomment=false;</span>
+<span id="L391"><span class="lineNum">     391</span> <span class="tlaGNC">             69 :       for(unsigned i=1; i&lt;interpreted.size(); ++i) {</span></span>
+<span id="L392"><span class="lineNum">     392</span> <span class="tlaGNC">             48 :         if( interpreted[i]==&quot;@newline&quot; &amp;&amp; i==1 ) {</span></span>
+<span id="L393"><span class="lineNum">     393</span> <span class="tlaGNC">              6 :           ofile&lt;&lt;&quot;...&quot;&lt;&lt;std::endl&lt;&lt;&quot;   &quot;;</span></span>
+<span id="L394"><span class="lineNum">     394</span> <span class="tlaGNC">              3 :           continue;</span></span>
+<span id="L395"><span class="lineNum">     395</span> <span class="tlaGNC">             45 :         } else if( interpreted[i]==&quot;@newline&quot; ) {</span></span>
+<span id="L396"><span class="lineNum">     396</span> <span class="tlaGNC">              3 :           if( trailingcomment ) {</span></span>
+<span id="L397"><span class="lineNum">     397</span> <a href="#L403" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :             ofile&lt;&lt;&quot;&lt;/span&gt;&quot;;</span></span>
+<span id="L398"><span class="lineNum">     398</span>                 :             trailingcomment=false;</span>
+<span id="L399"><span class="lineNum">     399</span>                 :           }</span>
+<span id="L400"><span class="lineNum">     400</span> <a href="#L405" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           3 :           if( i+1&lt;interpreted.size() &amp;&amp; interpreted[i+1]==&quot;...&quot; ) {</span></span>
+<span id="L401"><span class="lineNum">     401</span>                 :             ofile&lt;&lt;std::endl;</span>
+<span id="L402"><span class="lineNum">     402</span>                 :           } else {</span>
+<span id="L403"><span class="lineNum">     403</span> <a href="#L407" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :             ofile&lt;&lt;std::endl&lt;&lt;&quot;   &quot;;</span></span>
+<span id="L404"><span class="lineNum">     404</span>                 :           }</span>
+<span id="L405"><span class="lineNum">     405</span> <a href="#L412" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           3 :           continue;</span></span>
+<span id="L406"><span class="lineNum">     406</span> <span class="tlaGNC">             42 :         } else if( interpreted[i]==&quot;__FILL__&quot; ) {</span></span>
+<span id="L407"><span class="lineNum">     407</span> <a href="#L413" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :           if( status!=&quot;incomplete&quot; ) {</span></span>
+<span id="L408"><span class="lineNum">     408</span> <span class="tlaUNC">              0 :             error(&quot;found __FILL__ statement but status is &quot; + status);</span></span>
+<span id="L409"><span class="lineNum">     409</span>                 :           }</span>
+<span id="L410"><span class="lineNum">     410</span> <span class="tlaUNC">              0 :           ofile&lt;&lt;&quot;&lt;span style=\&quot;background-color:yellow\&quot;&gt;__FILL__&lt;/span&gt;&quot;;</span></span>
+<span id="L411"><span class="lineNum">     411</span> <span class="tlaUNC">              0 :           continue;</span></span>
+<span id="L412"><span class="lineNum">     412</span> <a href="#L415" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          42 :         } else if( interpreted[i]==action ) {</span></span>
+<span id="L413"><span class="lineNum">     413</span> <a href="#L426" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :           continue;</span></span>
+<span id="L414"><span class="lineNum">     414</span>                 :         }</span>
+<span id="L415"><span class="lineNum">     415</span> <a href="#L430" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          42 :         if( interpreted[i].find(&quot;#&quot;)!=std::string::npos ) {</span></span>
+<span id="L416"><span class="lineNum">     416</span>                 :           trailingcomment=true;</span>
+<span id="L417"><span class="lineNum">     417</span> <span class="tlaGNC">              3 :           ofile&lt;&lt;&quot;&lt;span style=\&quot;color:blue\&quot;&gt;&quot;;</span></span>
+<span id="L418"><span class="lineNum">     418</span>                 :         }</span>
+<span id="L419"><span class="lineNum">     419</span>                 : </span>
+<span id="L420"><span class="lineNum">     420</span> <span class="tlaGNC">             39 :         if( !trailingcomment ) {</span></span>
+<span id="L421"><span class="lineNum">     421</span> <span class="tlaGNC">             33 :           std::size_t eq=interpreted[i].find_first_of(&quot;=&quot;);</span></span>
+<span id="L422"><span class="lineNum">     422</span> <span class="tlaGNC">             33 :           if( eq!=std::string::npos ) {</span></span>
+<span id="L423"><span class="lineNum">     423</span> <span class="tlaGNC">             27 :             std::string keyword=interpreted[i].substr(0,eq), rest=interpreted[i].substr(eq+1);</span></span>
+<span id="L424"><span class="lineNum">     424</span> <span class="tlaGNC">             81 :             ofile&lt;&lt;&quot;&lt;span class=\&quot;tooltip\&quot;&gt;&quot;&lt;&lt;keyword&lt;&lt;&quot;&lt;span class=\&quot;right\&quot;&gt;&quot;&lt;&lt;keys.getTooltip(keyword)&lt;&lt;&quot;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/span&gt;&quot;;</span></span>
+<span id="L425"><span class="lineNum">     425</span> <span class="tlaGNC">             27 :             if( rest==&quot;__FILL__&quot; ) {</span></span>
+<span id="L426"><span class="lineNum">     426</span> <a href="#L432" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :               if( status!=&quot;incomplete&quot; ) {</span></span>
+<span id="L427"><span class="lineNum">     427</span> <span class="tlaUNC">              0 :                 error(&quot;found __FILL__ statement but status is &quot; + status);</span></span>
+<span id="L428"><span class="lineNum">     428</span>                 :               }</span>
+<span id="L429"><span class="lineNum">     429</span> <span class="tlaUNC">              0 :               ofile&lt;&lt;&quot;=&lt;span style=\&quot;background-color:yellow\&quot;&gt;__FILL__&lt;/span&gt;&quot;;</span></span>
+<span id="L430"><span class="lineNum">     430</span> <a href="#L439" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          27 :             } else if( rest.find_first_of(&quot;{&quot;)!=std::string::npos ) {</span></span>
+<span id="L431"><span class="lineNum">     431</span>                 :               std::size_t pos = 0;</span>
+<span id="L432"><span class="lineNum">     432</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :               while ((pos = rest.find(&quot;@newline&quot;,pos)) != std::string::npos) {</span></span>
+<span id="L433"><span class="lineNum">     433</span> <span class="tlaUNC">              0 :                 rest.replace(pos, 8, &quot;\n&quot;);</span></span>
+<span id="L434"><span class="lineNum">     434</span> <span class="tlaUNC">              0 :                 pos++;</span></span>
+<span id="L435"><span class="lineNum">     435</span>                 :               }</span>
+<span id="L436"><span class="lineNum">     436</span> <span class="tlaUNC">              0 :               ofile&lt;&lt;&quot;=&quot;&lt;&lt;rest&lt;&lt;&quot; &quot;;</span></span>
+<span id="L437"><span class="lineNum">     437</span> <span class="tlaUNC">              0 :               myinputline += keyword + &quot;=&quot; + rest + &quot; &quot;;</span></span>
+<span id="L438"><span class="lineNum">     438</span>                 :             } else {</span>
+<span id="L439"><span class="lineNum">     439</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          27 :               std::vector&lt;std::string&gt; args=Tools::getWords(rest,&quot;\t\n ,&quot;);</span></span>
+<span id="L440"><span class="lineNum">     440</span> <span class="tlaGNC">             27 :               ofile&lt;&lt;&quot;=&quot;;</span></span>
+<span id="L441"><span class="lineNum">     441</span> <span class="tlaGNC">             66 :               for(unsigned ii=0; ii&lt;args.size(); ++ii) {</span></span>
+<span id="L442"><span class="lineNum">     442</span>                 :                 bool islabel=false;</span>
+<span id="L443"><span class="lineNum">     443</span>                 :                 std::string thislab;</span>
+<span id="L444"><span class="lineNum">     444</span> <span class="tlaGNC">            126 :                 for(unsigned j=0; j&lt;labellist.size(); ++j) {</span></span>
+<span id="L445"><span class="lineNum">     445</span> <span class="tlaGNC">             99 :                   std::size_t dot=args[ii].find_first_of(&quot;.&quot;);</span></span>
+<span id="L446"><span class="lineNum">     446</span> <span class="tlaGNC">             99 :                   std::string lll=args[ii].substr(0,dot);</span></span>
+<span id="L447"><span class="lineNum">     447</span> <span class="tlaGNC">             99 :                   if( lll==labellist[j] ) {</span></span>
+<span id="L448"><span class="lineNum">     448</span>                 :                     islabel=true;</span>
+<span id="L449"><span class="lineNum">     449</span>                 :                     thislab=labellist[j];</span>
+<span id="L450"><span class="lineNum">     450</span>                 :                     break;</span>
+<span id="L451"><span class="lineNum">     451</span>                 :                   }</span>
+<span id="L452"><span class="lineNum">     452</span>                 :                 }</span>
+<span id="L453"><span class="lineNum">     453</span>                 :                 if( islabel ) {</span>
+<span id="L454"><span class="lineNum">     454</span> <span class="tlaGNC">             36 :                   ofile&lt;&lt;&quot;&lt;b name=\&quot;&quot;&lt;&lt;egname&lt;&lt;thislab&lt;&lt;&quot;\&quot;&gt;&quot;&lt;&lt;args[ii]&lt;&lt;&quot;&lt;/b&gt;&quot;;</span></span>
+<span id="L455"><span class="lineNum">     455</span>                 :                 } else {</span>
+<span id="L456"><span class="lineNum">     456</span>                 :                   ofile&lt;&lt;args[ii];</span>
+<span id="L457"><span class="lineNum">     457</span>                 :                 }</span>
+<span id="L458"><span class="lineNum">     458</span> <span class="tlaGNC">             39 :                 if( ii!=args.size()-1 ) {</span></span>
+<span id="L459"><span class="lineNum">     459</span> <span class="tlaGNC">             12 :                   ofile&lt;&lt;&quot;,&quot;;</span></span>
+<span id="L460"><span class="lineNum">     460</span>                 :                 }</span>
+<span id="L461"><span class="lineNum">     461</span>                 :               }</span>
+<span id="L462"><span class="lineNum">     462</span> <span class="tlaGNC">             27 :               myinputline += interpreted[i] + &quot; &quot;;</span></span>
+<span id="L463"><span class="lineNum">     463</span> <span class="tlaGNC">             27 :             }</span></span>
+<span id="L464"><span class="lineNum">     464</span> <span class="tlaGNC">             27 :             ofile&lt;&lt;&quot; &quot;;</span></span>
+<span id="L465"><span class="lineNum">     465</span> <span class="tlaGNC">              6 :           } else if( interpreted[i]!=&quot;@newline&quot; &amp;&amp; interpreted[i]!=&quot;...&quot; ) {</span></span>
+<span id="L466"><span class="lineNum">     466</span> <span class="tlaGNC">              3 :             myinputline += interpreted[i] + &quot; &quot;;</span></span>
+<span id="L467"><span class="lineNum">     467</span> <span class="tlaGNC">             12 :             ofile&lt;&lt;&quot;&lt;span class=\&quot;tooltip\&quot;&gt;&quot;&lt;&lt;interpreted[i]&lt;&lt;&quot;&lt;span class=\&quot;right\&quot;&gt;&quot;&lt;&lt;keys.getTooltip(interpreted[i])&lt;&lt;&quot;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;&lt;/span&gt; &quot;;</span></span>
+<span id="L468"><span class="lineNum">     468</span> <span class="tlaGNC">              3 :           } else if( interpreted[i]==&quot;...&quot; ) {</span></span>
+<span id="L469"><span class="lineNum">     469</span> <span class="tlaGNC">              3 :             ofile&lt;&lt;&quot;...&quot;;</span></span>
+<span id="L470"><span class="lineNum">     470</span>                 :           }</span>
+<span id="L471"><span class="lineNum">     471</span>                 :         } else {</span>
+<span id="L472"><span class="lineNum">     472</span> <span class="tlaGNC">              9 :           ofile&lt;&lt;interpreted[i]&lt;&lt;&quot; &quot;;</span></span>
+<span id="L473"><span class="lineNum">     473</span>                 :         }</span>
+<span id="L474"><span class="lineNum">     474</span>                 :       }</span>
+<span id="L475"><span class="lineNum">     475</span> <span class="tlaGNC">             21 :       if( trailingcomment ) {</span></span>
+<span id="L476"><span class="lineNum">     476</span> <span class="tlaGNC">              3 :         ofile&lt;&lt;&quot;&lt;/span&gt;&quot;;</span></span>
+<span id="L477"><span class="lineNum">     477</span>                 :       }</span>
+<span id="L478"><span class="lineNum">     478</span>                 :       // This builds the hidden content that tells the user about what is calculated</span>
+<span id="L479"><span class="lineNum">     479</span> <span class="tlaGNC">             21 :       if( status==&quot;working&quot; ) {</span></span>
+<span id="L480"><span class="lineNum">     480</span> <span class="tlaGNC">             28 :         ofile&lt;&lt;&quot;&lt;span style=\&quot;display:none;\&quot; id=\&quot;&quot;&lt;&lt;egname&lt;&lt;lab&lt;&lt;&quot;\&quot;&gt;&quot;;</span></span>
+<span id="L481"><span class="lineNum">     481</span> <span class="tlaGNC">             42 :         ofile&lt;&lt;&quot;The &quot;&lt;&lt;interpreted[0]&lt;&lt;&quot; action with label &lt;b&gt;&quot;&lt;&lt;lab&lt;&lt;&quot;&lt;/b&gt;&quot;;</span></span>
+<span id="L482"><span class="lineNum">     482</span> <span class="tlaGNC">             14 :         myplumed.readInputLine( myinputline );</span></span>
+<span id="L483"><span class="lineNum">     483</span> <span class="tlaGNC">             14 :         ActionWithValue* av=myplumed.getActionSet().selectWithLabel&lt;ActionWithValue*&gt;(lab);</span></span>
+<span id="L484"><span class="lineNum">     484</span>                 :         // virtual atoms are also ActionWithValue, but their components are not documented</span>
+<span id="L485"><span class="lineNum">     485</span> <span class="tlaGNC">             14 :         ActionWithVirtualAtom* avv=myplumed.getActionSet().selectWithLabel&lt;ActionWithVirtualAtom*&gt;(lab);</span></span>
+<span id="L486"><span class="lineNum">     486</span> <span class="tlaGNC">             14 :         if( avv ) {</span></span>
+<span id="L487"><span class="lineNum">     487</span> <span class="tlaGNC">              2 :           ofile&lt;&lt;&quot; calculates the position of a virtual atom&quot;;</span></span>
+<span id="L488"><span class="lineNum">     488</span> <span class="tlaGNC">             12 :         } else if( av ) {</span></span>
+<span id="L489"><span class="lineNum">     489</span> <span class="tlaGNC">              6 :           if( av-&gt;getNumberOfComponents()==1 ) {</span></span>
+<span id="L490"><span class="lineNum">     490</span> <span class="tlaGNC">              2 :             ofile&lt;&lt;&quot; calculates a single scalar value&quot;;</span></span>
+<span id="L491"><span class="lineNum">     491</span> <span class="tlaGNC">              4 :           } else if( av-&gt;getNumberOfComponents()&gt;0 ) {</span></span>
+<span id="L492"><span class="lineNum">     492</span> <span class="tlaGNC">              4 :             ofile&lt;&lt;&quot; calculates the following quantities:&quot;&lt;&lt;std::endl;</span></span>
+<span id="L493"><span class="lineNum">     493</span> <span class="tlaGNC">              4 :             ofile&lt;&lt;&quot;&lt;table  align=\&quot;center\&quot; frame=\&quot;void\&quot; width=\&quot;95%\&quot; cellpadding=\&quot;5%\&quot;&gt;&quot;&lt;&lt;std::endl;</span></span>
+<span id="L494"><span class="lineNum">     494</span> <span class="tlaGNC">              4 :             ofile&lt;&lt;&quot;&lt;tr&gt;&lt;td width=\&quot;5%\&quot;&gt;&lt;b&gt; Quantity &lt;/b&gt;  &lt;/td&gt;&lt;td&gt;&lt;b&gt; Description &lt;/b&gt; &lt;/td&gt;&lt;/tr&gt;&quot;&lt;&lt;std::endl;</span></span>
+<span id="L495"><span class="lineNum">     495</span> <span class="tlaGNC">              4 :             unsigned ncomp = av-&gt;getNumberOfComponents();</span></span>
+<span id="L496"><span class="lineNum">     496</span> <span class="tlaGNC">             14 :             for(unsigned k=0; k&lt;ncomp; ++k ) {</span></span>
+<span id="L497"><span class="lineNum">     497</span> <span class="tlaGNC">             10 :               std::string myname = av-&gt;copyOutput(k)-&gt;getName();</span></span>
+<span id="L498"><span class="lineNum">     498</span> <span class="tlaGNC">             10 :               std::size_t dot=myname.find_first_of(&quot;.&quot;);</span></span>
+<span id="L499"><span class="lineNum">     499</span> <span class="tlaGNC">             10 :               std::string tname=myname.substr(dot+1);</span></span>
+<span id="L500"><span class="lineNum">     500</span> <span class="tlaGNC">             40 :               ofile&lt;&lt;&quot;&lt;tr&gt;&lt;td width=\&quot;5%\&quot;&gt;&quot;&lt;&lt;myname&lt;&lt;&quot;&lt;/td&gt;&lt;td&gt;&quot;&lt;&lt;av-&gt;getOutputComponentDescription(tname,keys)&lt;&lt;&quot;&lt;/td&gt;&lt;/tr&gt;&quot;&lt;&lt;std::endl;</span></span>
+<span id="L501"><span class="lineNum">     501</span>                 :             }</span>
+<span id="L502"><span class="lineNum">     502</span> <span class="tlaGNC">              4 :             ofile&lt;&lt;&quot;&lt;/table&gt;&quot;&lt;&lt;std::endl;</span></span>
+<span id="L503"><span class="lineNum">     503</span>                 :           }</span>
+<span id="L504"><span class="lineNum">     504</span> <span class="tlaGNC">              6 :         } else if( interpreted[0]==&quot;GROUP&quot; ) {</span></span>
+<span id="L505"><span class="lineNum">     505</span> <span class="tlaGNC">              2 :           ofile&lt;&lt;&quot; defines a group of atoms so that they can be referred to later in the input&quot;;</span></span>
+<span id="L506"><span class="lineNum">     506</span>                 :         }</span>
+<span id="L507"><span class="lineNum">     507</span> <span class="tlaGNC">             14 :         ofile&lt;&lt;&quot;&lt;/span&gt;&quot;&lt;&lt;std::endl;</span></span>
+<span id="L508"><span class="lineNum">     508</span>                 :       } else {</span>
+<span id="L509"><span class="lineNum">     509</span> <span class="tlaGNC">             14 :         ofile&lt;&lt;&quot;&lt;span style=\&quot;display:none;\&quot; id=\&quot;&quot;&lt;&lt;egname&lt;&lt;lab&lt;&lt;&quot;\&quot;&gt; You cannot view the components that are calculated by each action for this input file. Sorry &lt;/span&gt;&quot;&lt;&lt;std::endl;</span></span>
+<span id="L510"><span class="lineNum">     510</span>                 :       }</span>
+<span id="L511"><span class="lineNum">     511</span> <span class="tlaGNC">             42 :     }</span></span>
+<span id="L512"><span class="lineNum">     512</span> <span class="tlaGNC">             27 :     ofile.flush();</span></span>
+<span id="L513"><span class="lineNum">     513</span>                 :   }</span>
+<span id="L514"><span class="lineNum">     514</span> <span class="tlaGNC">              3 :   ofile&lt;&lt;&quot;&lt;/pre&gt;&quot;&lt;&lt;std::endl;</span></span>
+<span id="L515"><span class="lineNum">     515</span> <span class="tlaGNC">              3 : }</span></span>
+<span id="L516"><span class="lineNum">     516</span>                 : </span>
+<span id="L517"><span class="lineNum">     517</span>                 : } // End of namespace</span>
+<span id="L518"><span class="lineNum">     518</span>                 : }</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

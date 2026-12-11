@@ -1,0 +1,462 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - tools/Keywords.h</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory tools">tools</a> - Keywords.h<span style="font-size: 80%;"> (source / <a href="Keywords.h.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryMed">88.9&nbsp;%</td>
+            <td class="headerCovTableEntry">18</td>
+            <td class="headerCovTableEntry"><a href="#L47" title="goto first Hit line">16</a></td>
+            <td class="headerCovTableEntry"><a href="#L79" title="goto first Missed line">2</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">2</td>
+            <td class="headerCovTableEntry">2</td>
+            <td class="headerCovTableEntry"></td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2012-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #ifndef __PLUMED_tools_Keywords_h</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #define __PLUMED_tools_Keywords_h</span>
+<span id="L24"><span class="lineNum">      24</span>                 : #include &lt;vector&gt;</span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &lt;string&gt;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : #include &lt;string_view&gt;</span>
+<span id="L27"><span class="lineNum">      27</span>                 : #include &lt;map&gt;</span>
+<span id="L28"><span class="lineNum">      28</span>                 : #include &lt;variant&gt;</span>
+<span id="L29"><span class="lineNum">      29</span>                 : </span>
+<span id="L30"><span class="lineNum">      30</span>                 : #include &quot;Exception.h&quot;</span>
+<span id="L31"><span class="lineNum">      31</span>                 : #include &quot;BitmaskEnum.h&quot;</span>
+<span id="L32"><span class="lineNum">      32</span>                 : </span>
+<span id="L33"><span class="lineNum">      33</span>                 : namespace PLMD {</span>
+<span id="L34"><span class="lineNum">      34</span>                 : </span>
+<span id="L35"><span class="lineNum">      35</span>                 : </span>
+<span id="L36"><span class="lineNum">      36</span>                 : /// This class holds the keywords and their documentation</span>
+<span id="L37"><span class="lineNum">      37</span>                 : class Keywords {</span>
+<span id="L38"><span class="lineNum">      38</span>                 : /// This class lets me pass keyword types easily</span>
+<span id="L39"><span class="lineNum">      39</span>                 :   struct KeyType {</span>
+<span id="L40"><span class="lineNum">      40</span>                 :     enum class keyStyle {hidden,compulsory,flag,optional,atoms,deprecated,unknown};</span>
+<span id="L41"><span class="lineNum">      41</span>                 :     keyStyle style;</span>
+<span id="L42"><span class="lineNum">      42</span>                 :     static keyStyle keyStyleFromString(std::string_view type );</span>
+<span id="L43"><span class="lineNum">      43</span>                 :     explicit KeyType( keyStyle type );</span>
+<span id="L44"><span class="lineNum">      44</span>                 :     explicit KeyType( std::string_view type );</span>
+<span id="L45"><span class="lineNum">      45</span>                 :     void setStyle( std::string_view type );</span>
+<span id="L46"><span class="lineNum">      46</span>                 :     bool isCompulsory() const {</span>
+<span id="L47"><span class="lineNum">      47</span> <a href="#L168" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">     1328239 :       return (style==keyStyle::compulsory);</span></span>
+<span id="L48"><span class="lineNum">      48</span>                 :     }</span>
+<span id="L49"><span class="lineNum">      49</span>                 :     bool isFlag() const {</span>
+<span id="L50"><span class="lineNum">      50</span> <span class="tlaGNC">        3115774 :       return (style==keyStyle::flag);</span></span>
+<span id="L51"><span class="lineNum">      51</span>                 :     }</span>
+<span id="L52"><span class="lineNum">      52</span>                 :     bool isOptional() const {</span>
+<span id="L53"><span class="lineNum">      53</span> <span class="tlaGNC">         183789 :       return (style==keyStyle::optional);</span></span>
+<span id="L54"><span class="lineNum">      54</span>                 :     }</span>
+<span id="L55"><span class="lineNum">      55</span>                 :     bool isAtomList() const {</span>
+<span id="L56"><span class="lineNum">      56</span> <span class="tlaGNC">        3611249 :       return (style==keyStyle::atoms);</span></span>
+<span id="L57"><span class="lineNum">      57</span>                 :     }</span>
+<span id="L58"><span class="lineNum">      58</span>                 :     bool isHidden() const {</span>
+<span id="L59"><span class="lineNum">      59</span>                 :       return (style==keyStyle::hidden);</span>
+<span id="L60"><span class="lineNum">      60</span>                 :     }</span>
+<span id="L61"><span class="lineNum">      61</span>                 :     bool isDeprecated() const {</span>
+<span id="L62"><span class="lineNum">      62</span> <span class="tlaGNC">        1103930 :       return (style==keyStyle::deprecated);</span></span>
+<span id="L63"><span class="lineNum">      63</span>                 :     }</span>
+<span id="L64"><span class="lineNum">      64</span> <span class="tlaGNC">        4280406 :     std::string toString() const {</span></span>
+<span id="L65"><span class="lineNum">      65</span>                 :       //if you add a style and you forget to update this function the compiler will refuse to compile</span>
+<span id="L66"><span class="lineNum">      66</span> <span class="tlaGNC">        4280406 :       switch(style) {</span></span>
+<span id="L67"><span class="lineNum">      67</span>                 :       case keyStyle::compulsory:</span>
+<span id="L68"><span class="lineNum">      68</span> <span class="tlaGNC">         413151 :         return &quot;compulsory&quot;;</span></span>
+<span id="L69"><span class="lineNum">      69</span>                 :       case keyStyle::optional:</span>
+<span id="L70"><span class="lineNum">      70</span> <span class="tlaGNC">        1140649 :         return &quot;optional&quot;;</span></span>
+<span id="L71"><span class="lineNum">      71</span>                 :       case keyStyle::atoms:</span>
+<span id="L72"><span class="lineNum">      72</span> <span class="tlaGNC">        1081935 :         return &quot;atoms&quot;;</span></span>
+<span id="L73"><span class="lineNum">      73</span>                 :       case keyStyle::flag:</span>
+<span id="L74"><span class="lineNum">      74</span> <span class="tlaGNC">        1165429 :         return &quot;flag&quot;;</span></span>
+<span id="L75"><span class="lineNum">      75</span>                 :       case keyStyle::hidden:</span>
+<span id="L76"><span class="lineNum">      76</span> <span class="tlaGNC">         309007 :         return &quot;hidden&quot;;</span></span>
+<span id="L77"><span class="lineNum">      77</span>                 :       case keyStyle::deprecated:</span>
+<span id="L78"><span class="lineNum">      78</span> <span class="tlaGNC">         170235 :         return &quot;deprecated&quot;;</span></span>
+<span id="L79"><span class="lineNum">      79</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       default:</span></span>
+<span id="L80"><span class="lineNum">      80</span> <span class="tlaUNC">              0 :         plumed_massert(false,&quot;unknown keyword type&quot;);</span></span>
+<span id="L81"><span class="lineNum">      81</span>                 :       }</span>
+<span id="L82"><span class="lineNum">      82</span>                 :       return &quot;unknown&quot;;</span>
+<span id="L83"><span class="lineNum">      83</span>                 :     }</span>
+<span id="L84"><span class="lineNum">      84</span>                 :   };</span>
+<span id="L85"><span class="lineNum">      85</span>                 : </span>
+<span id="L86"><span class="lineNum">      86</span>                 : public:</span>
+<span id="L87"><span class="lineNum">      87</span>                 :   enum class argType {scalar=1,vector=1&lt;&lt;2,matrix=1&lt;&lt;3,grid=1&lt;&lt;4};</span>
+<span id="L88"><span class="lineNum">      88</span>                 :   enum class componentType {scalar=1,vector=1&lt;&lt;2,matrix=1&lt;&lt;3,grid=1&lt;&lt;4,atoms=1&lt;&lt;5,atom=1&lt;&lt;6};</span>
+<span id="L89"><span class="lineNum">      89</span>                 : private:</span>
+<span id="L90"><span class="lineNum">      90</span>                 : /// Is this an action or driver (this bool affects what style==atoms does in print)</span>
+<span id="L91"><span class="lineNum">      91</span>                 :   bool isaction=true;</span>
+<span id="L92"><span class="lineNum">      92</span>                 : /// This allows us to overwrite the behavior of the atoms type in analysis actions</span>
+<span id="L93"><span class="lineNum">      93</span>                 :   bool isatoms=true;</span>
+<span id="L94"><span class="lineNum">      94</span>                 : /// The name of the action that has this set of keywords</span>
+<span id="L95"><span class="lineNum">      95</span>                 :   std::string thisactname;</span>
+<span id="L96"><span class="lineNum">      96</span>                 : /// The action to use in place of this deprecated action</span>
+<span id="L97"><span class="lineNum">      97</span>                 :   std::string replaceaction=&quot;none&quot;;</span>
+<span id="L98"><span class="lineNum">      98</span>                 : </span>
+<span id="L99"><span class="lineNum">      99</span>                 :   struct keyInfo {</span>
+<span id="L100"><span class="lineNum">     100</span>                 :     /// Whether the keyword is compulsory, optional...</span>
+<span id="L101"><span class="lineNum">     101</span>                 :     KeyType type{KeyType::keyStyle::unknown};</span>
+<span id="L102"><span class="lineNum">     102</span>                 :     /// The documentation for the keyword</span>
+<span id="L103"><span class="lineNum">     103</span>                 :     std::string docstring;</span>
+<span id="L104"><span class="lineNum">     104</span>                 :     /// The default values (if there are default values) for compulsory keywords or flags</span>
+<span id="L105"><span class="lineNum">     105</span>                 :     std::variant&lt;std::monostate,std::string,bool&gt; defaultValue;</span>
+<span id="L106"><span class="lineNum">     106</span>                 :     ///The type of the argument if this keywords accepts arguments</span>
+<span id="L107"><span class="lineNum">     107</span>                 :     std::variant&lt;std::monostate,argType&gt;argument_type;</span>
+<span id="L108"><span class="lineNum">     108</span>                 :     /// The tags for atoms - we use this so the manual can differentiate between different ways of specifying atoms</span>
+<span id="L109"><span class="lineNum">     109</span>                 :     std::string atomtag;//no noeed for optional, since the type will state if this is needed</span>
+<span id="L110"><span class="lineNum">     110</span>                 :     ///This stores any action documentation that we should link to</span>
+<span id="L111"><span class="lineNum">     111</span>                 :     std::string linkaction;</span>
+<span id="L112"><span class="lineNum">     112</span>                 :     ///This stores any pages of doucmentation that we should link to</span>
+<span id="L113"><span class="lineNum">     113</span>                 :     std::string linkpage;</span>
+<span id="L114"><span class="lineNum">     114</span>                 :     /// For a deprecated keyword: the keyword that replaces it (empty if there is none)</span>
+<span id="L115"><span class="lineNum">     115</span>                 :     std::string replacement;</span>
+<span id="L116"><span class="lineNum">     116</span>                 :     /// Do we allow stuff like key1, key2 etc</span>
+<span id="L117"><span class="lineNum">     117</span>                 :     bool allowmultiple;</span>
+<span id="L118"><span class="lineNum">     118</span>                 :     keyInfo();</span>
+<span id="L119"><span class="lineNum">     119</span>                 :     //these functions are not needed (this is a struct), but are useful in constructing the key</span>
+<span id="L120"><span class="lineNum">     120</span>                 :     keyInfo&amp; setType(KeyType t);</span>
+<span id="L121"><span class="lineNum">     121</span>                 :     keyInfo&amp; setDocString(std::string_view d);</span>
+<span id="L122"><span class="lineNum">     122</span>                 :     keyInfo&amp; setDefaultValue(std::string_view d);</span>
+<span id="L123"><span class="lineNum">     123</span>                 :     keyInfo&amp; setDefaultFlag(bool a);</span>
+<span id="L124"><span class="lineNum">     124</span>                 :     keyInfo&amp; setArgumentType(argType a);</span>
+<span id="L125"><span class="lineNum">     125</span>                 :     keyInfo&amp; setAllowMultiple(bool a);</span>
+<span id="L126"><span class="lineNum">     126</span>                 :     keyInfo&amp; setLinkedAction(std::string_view a);</span>
+<span id="L127"><span class="lineNum">     127</span>                 :     keyInfo&amp; setLinkedPage(std::string_view p);</span>
+<span id="L128"><span class="lineNum">     128</span>                 :     bool isArgument() const;</span>
+<span id="L129"><span class="lineNum">     129</span>                 :   };</span>
+<span id="L130"><span class="lineNum">     130</span>                 :   ///Add o reserve a new keyword (internal tool)</span>
+<span id="L131"><span class="lineNum">     131</span>                 :   void addOrReserve( std::string_view keytype, std::string_view key, std::string_view docstring, bool reserve );</span>
+<span id="L132"><span class="lineNum">     132</span>                 :   //std::less&lt;void&gt; make some magic and makes find and [] work with string_view</span>
+<span id="L133"><span class="lineNum">     133</span>                 : /// Stores the keywords along with their settings</span>
+<span id="L134"><span class="lineNum">     134</span>                 :   std::map&lt;std::string,keyInfo,std::less&lt;void&gt;&gt; keywords;</span>
+<span id="L135"><span class="lineNum">     135</span>                 : /// The names of the allowed keywords, in order of declaration</span>
+<span id="L136"><span class="lineNum">     136</span>                 :   std::vector&lt;std::string&gt; keys;</span>
+<span id="L137"><span class="lineNum">     137</span>                 : /// The names of the reserved keywords, in order of declaration</span>
+<span id="L138"><span class="lineNum">     138</span>                 :   std::vector&lt;std::string&gt; reserved_keys;</span>
+<span id="L139"><span class="lineNum">     139</span>                 :   struct component {</span>
+<span id="L140"><span class="lineNum">     140</span>                 :     /// The keyword that turns on this component</span>
+<span id="L141"><span class="lineNum">     141</span>                 :     std::string key;</span>
+<span id="L142"><span class="lineNum">     142</span>                 :     /// The documentation for the component</span>
+<span id="L143"><span class="lineNum">     143</span>                 :     std::string docstring;</span>
+<span id="L144"><span class="lineNum">     144</span>                 :     /// The type of the component</span>
+<span id="L145"><span class="lineNum">     145</span>                 :     componentType type;</span>
+<span id="L146"><span class="lineNum">     146</span>                 :     component();</span>
+<span id="L147"><span class="lineNum">     147</span>                 :     //these functions are not needed (this is a struct), but are useful in constructing the component</span>
+<span id="L148"><span class="lineNum">     148</span>                 :     component&amp; setKey(std::string_view k);</span>
+<span id="L149"><span class="lineNum">     149</span>                 :     component&amp; setDocstring(std::string_view d);</span>
+<span id="L150"><span class="lineNum">     150</span>                 :     component&amp; setType(componentType t);</span>
+<span id="L151"><span class="lineNum">     151</span>                 :   };</span>
+<span id="L152"><span class="lineNum">     152</span>                 :   //the &quot;exists component&quot; is stored in the map keys</span>
+<span id="L153"><span class="lineNum">     153</span>                 :   std::map&lt;std::string,component,std::less&lt;void&gt;&gt; components;</span>
+<span id="L154"><span class="lineNum">     154</span>                 : /// The string that should be printed out to describe how the components work for this particular action</span>
+<span id="L155"><span class="lineNum">     155</span>                 :   std::string cstring;</span>
+<span id="L156"><span class="lineNum">     156</span>                 : /// The names of all the possible components for an action, in order of their (first) declaration</span>
+<span id="L157"><span class="lineNum">     157</span>                 :   std::vector&lt;std::string&gt; cnames;</span>
+<span id="L158"><span class="lineNum">     158</span>                 : /// The list of actions that are needed by this action</span>
+<span id="L159"><span class="lineNum">     159</span>                 :   std::vector&lt;std::string&gt; neededActions;</span>
+<span id="L160"><span class="lineNum">     160</span>                 : /// List of suffixes that can be used with this action</span>
+<span id="L161"><span class="lineNum">     161</span>                 :   std::vector&lt;std::string&gt; actionNameSuffixes;</span>
+<span id="L162"><span class="lineNum">     162</span>                 : /// List of doi's that should appear in the manual</span>
+<span id="L163"><span class="lineNum">     163</span>                 :   std::vector&lt;std::string&gt; doilist;</span>
+<span id="L164"><span class="lineNum">     164</span>                 : /// Print the documentation for the named keyword in html</span>
+<span id="L165"><span class="lineNum">     165</span>                 :   void print_html_item( const std::string&amp; ) const;</span>
+<span id="L166"><span class="lineNum">     166</span>                 : public:</span>
+<span id="L167"><span class="lineNum">     167</span>                 : /// Constructor</span>
+<span id="L168"><span class="lineNum">     168</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">      464310 :   Keywords() {}</span></span>
+<span id="L169"><span class="lineNum">     169</span>                 : ///</span>
+<span id="L170"><span class="lineNum">     170</span>                 :   void isDriver() {</span>
+<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">          26095 :     isaction=false;</span></span>
+<span id="L172"><span class="lineNum">     172</span>                 :   }</span>
+<span id="L173"><span class="lineNum">     173</span>                 : ///</span>
+<span id="L174"><span class="lineNum">     174</span>                 :   void isAnalysis() {</span>
+<span id="L175"><span class="lineNum">     175</span>                 :     isatoms=false;</span>
+<span id="L176"><span class="lineNum">     176</span>                 :   }</span>
+<span id="L177"><span class="lineNum">     177</span>                 : /// find out whether flag key is on or off by default.</span>
+<span id="L178"><span class="lineNum">     178</span>                 :   bool getLogicalDefault(const std::string &amp; key, bool&amp; def ) const ;</span>
+<span id="L179"><span class="lineNum">     179</span>                 : /// Get the value of the default for the keyword named key</span>
+<span id="L180"><span class="lineNum">     180</span>                 :   bool getDefaultValue(const std::string &amp; key, std::string&amp; def ) const ;</span>
+<span id="L181"><span class="lineNum">     181</span>                 : /// Return the number of defined keywords</span>
+<span id="L182"><span class="lineNum">     182</span>                 :   unsigned size() const;</span>
+<span id="L183"><span class="lineNum">     183</span>                 : /// Check if numbered keywords are allowed for this action</span>
+<span id="L184"><span class="lineNum">     184</span>                 :   bool numbered( const std::string &amp; k ) const;</span>
+<span id="L185"><span class="lineNum">     185</span>                 :   /// Check whether this keyword explicitly accepts numbered input variants.</span>
+<span id="L186"><span class="lineNum">     186</span>                 :   /// Unlike numbered(), this reports the allowmultiple registration used by</span>
+<span id="L187"><span class="lineNum">     187</span>                 :   /// print_vim(); atom-list parsing permission alone does not enable it.</span>
+<span id="L188"><span class="lineNum">     188</span>                 :   /// \param k Name of a registered keyword.</span>
+<span id="L189"><span class="lineNum">     189</span>                 :   /// \return True if the keyword was explicitly registered as numbered.</span>
+<span id="L190"><span class="lineNum">     190</span>                 :   /// \throws Exception If the keyword is not registered.</span>
+<span id="L191"><span class="lineNum">     191</span>                 :   bool explicitlyNumbered( const std::string &amp; k ) const;</span>
+<span id="L192"><span class="lineNum">     192</span>                 :   /// Get the ordered list of active keywords (not the reserved ones)</span>
+<span id="L193"><span class="lineNum">     193</span>                 :   const std::vector&lt;std::string&gt;&amp; getKeys() const {</span>
+<span id="L194"><span class="lineNum">     194</span>                 :     return keys;</span>
+<span id="L195"><span class="lineNum">     195</span>                 :   }</span>
+<span id="L196"><span class="lineNum">     196</span>                 :   //Get the ordered list of arguments</span>
+<span id="L197"><span class="lineNum">     197</span>                 :   std::vector&lt;std::string&gt; getArgumentKeys() const;</span>
+<span id="L198"><span class="lineNum">     198</span>                 : /// Return the ith keyword</span>
+<span id="L199"><span class="lineNum">     199</span>                 :   std::string getKeyword( const unsigned i ) const;</span>
+<span id="L200"><span class="lineNum">     200</span>                 : /// Get the documentation for a particular keyword</span>
+<span id="L201"><span class="lineNum">     201</span>                 :   std::string getKeywordDocs( const std::string&amp; key ) const;</span>
+<span id="L202"><span class="lineNum">     202</span>                 : /// Print the documentation to a file (use by PLUMED::CLTool::readCommandLineArgs)</span>
+<span id="L203"><span class="lineNum">     203</span>                 :   void print( FILE* out ) const ;</span>
+<span id="L204"><span class="lineNum">     204</span>                 : /// Get the help string</span>
+<span id="L205"><span class="lineNum">     205</span>                 :   std::string getHelpString() const ;</span>
+<span id="L206"><span class="lineNum">     206</span>                 : /// Print a file containing the list of keywords for a particular action (used for spell checking)</span>
+<span id="L207"><span class="lineNum">     207</span>                 :   void print_spelling() const ;</span>
+<span id="L208"><span class="lineNum">     208</span>                 : /// Reserve a keyword</span>
+<span id="L209"><span class="lineNum">     209</span>                 :   void reserve( std::string_view keytype, std::string_view key, std::string_view docstring );</span>
+<span id="L210"><span class="lineNum">     210</span>                 : /// Reserve a flag</span>
+<span id="L211"><span class="lineNum">     211</span>                 :   void reserveFlag( const std::string &amp; key, bool defaultValue, const std::string &amp; docstring );</span>
+<span id="L212"><span class="lineNum">     212</span>                 : /// Use one of the reserved keywords</span>
+<span id="L213"><span class="lineNum">     213</span>                 :   void use( std::string_view k );</span>
+<span id="L214"><span class="lineNum">     214</span>                 : /// Add a new keyword of type t with name k and description d</span>
+<span id="L215"><span class="lineNum">     215</span>                 :   void add( std::string_view keytype, std::string_view key, std::string_view docstring );</span>
+<span id="L216"><span class="lineNum">     216</span>                 : /// Add a keyword that was used in older versions of the code and that has now been replaced</span>
+<span id="L217"><span class="lineNum">     217</span>                 :   void addDeprecatedKeyword( std::string_view key, const std::string&amp; replacement );</span>
+<span id="L218"><span class="lineNum">     218</span>                 : /// Add a flag that was used in older versions of the code that has now been replaced</span>
+<span id="L219"><span class="lineNum">     219</span>                 :   void addDeprecatedFlag( const std::string&amp; key, const std::string&amp; replacement );</span>
+<span id="L220"><span class="lineNum">     220</span>                 : /// Add a new compulsory keyword (t must equal compulsory) with name k, default value def and description d</span>
+<span id="L221"><span class="lineNum">     221</span>                 :   void add( std::string_view keytype, std::string_view key, std::string_view defaultValue, std::string_view docstring );</span>
+<span id="L222"><span class="lineNum">     222</span>                 : /// Add a falg with name k that is by default on if def is true and off if def is false.  d should provide a description of the flag</span>
+<span id="L223"><span class="lineNum">     223</span>                 :   void addFlag(std::string_view key, bool defaultValue, std::string_view docstring);</span>
+<span id="L224"><span class="lineNum">     224</span>                 : /// Remove the keyword with name k</span>
+<span id="L225"><span class="lineNum">     225</span>                 :   void remove( const std::string &amp; k );</span>
+<span id="L226"><span class="lineNum">     226</span>                 : /// Check if there is a keyword with name k</span>
+<span id="L227"><span class="lineNum">     227</span>                 :   bool exists( std::string_view k ) const ;</span>
+<span id="L228"><span class="lineNum">     228</span>                 : /// Check the keyword k has been reserved</span>
+<span id="L229"><span class="lineNum">     229</span>                 :   bool reserved( std::string_view k ) const ;</span>
+<span id="L230"><span class="lineNum">     230</span>                 : /// Get the type for the keyword with string k</span>
+<span id="L231"><span class="lineNum">     231</span>                 :   std::string getStyle(const std::string &amp; k ) const ;</span>
+<span id="L232"><span class="lineNum">     232</span>                 : /// The keyword that replaces the deprecated keyword k (empty if k is not deprecated or has no replacement)</span>
+<span id="L233"><span class="lineNum">     233</span>                 :   std::string getDeprecatedReplacement( std::string_view k ) const ;</span>
+<span id="L234"><span class="lineNum">     234</span>                 : /// Check if the keyword with name k has style t</span>
+<span id="L235"><span class="lineNum">     235</span>                 :   bool style( const std::string &amp; k, const std::string &amp; t ) const ;</span>
+<span id="L236"><span class="lineNum">     236</span>                 : /// Print an html version of the documentation</span>
+<span id="L237"><span class="lineNum">     237</span>                 :   void print_html() const ;</span>
+<span id="L238"><span class="lineNum">     238</span>                 : /// Print keywords in form readable by vim</span>
+<span id="L239"><span class="lineNum">     239</span>                 :   void print_vim() const ;</span>
+<span id="L240"><span class="lineNum">     240</span>                 : /// Print the template version for the documentation</span>
+<span id="L241"><span class="lineNum">     241</span>                 :   void print_template( const std::string&amp; actionname, bool include_optional) const ;</span>
+<span id="L242"><span class="lineNum">     242</span>                 : /// Change part of the style of a keyword</span>
+<span id="L243"><span class="lineNum">     243</span>                 : ///</span>
+<span id="L244"><span class="lineNum">     244</span>                 : /// The standard usecase for this method is creating a compulsory or an atom(s) numbered keyword.</span>
+<span id="L245"><span class="lineNum">     245</span>                 : /// For example:</span>
+<span id="L246"><span class="lineNum">     246</span>                 : /// @code{.cpp}</span>
+<span id="L247"><span class="lineNum">     247</span>                 : ///  keys.add(&quot;numbered&quot;,&quot;ATOMS&quot;,&quot;the atoms involved in each of the contacts you wish to calculate. &quot;</span>
+<span id="L248"><span class="lineNum">     248</span>                 : ///           &quot;Keywords like ATOMS1, ATOMS2, ATOMS3,... should be listed and one contact will be &quot;</span>
+<span id="L249"><span class="lineNum">     249</span>                 : ///           &quot;calculated for each ATOM keyword you specify.&quot;);</span>
+<span id="L250"><span class="lineNum">     250</span>                 : ///  keys.reset_style(&quot;ATOMS&quot;,&quot;atoms&quot;);</span>
+<span id="L251"><span class="lineNum">     251</span>                 : ///  keys.add(&quot;numbered&quot;,&quot;SWITCH&quot;,&quot;The switching functions to use for each of the contacts in your map. &quot;</span>
+<span id="L252"><span class="lineNum">     252</span>                 : ///           &quot;You can either specify a global switching function using SWITCH or one &quot;</span>
+<span id="L253"><span class="lineNum">     253</span>                 : ///           &quot;switching function for each contact. Details of the various switching &quot;</span>
+<span id="L254"><span class="lineNum">     254</span>                 : ///           &quot;functions you can use are provided on \\ref switchingfunction.&quot;);</span>
+<span id="L255"><span class="lineNum">     255</span>                 : ///  keys.reset_style(&quot;SWITCH&quot;,&quot;compulsory&quot;);</span>
+<span id="L256"><span class="lineNum">     256</span>                 : /// @endcode</span>
+<span id="L257"><span class="lineNum">     257</span>                 : /// @note Note that some option of the selected keyword may not change. In particular:</span>
+<span id="L258"><span class="lineNum">     258</span>                 : /// - A numbered keyword will change the style but the keyInfo::allowmultiple</span>
+<span id="L259"><span class="lineNum">     259</span>                 : ///   will remain set to `true`</span>
+<span id="L260"><span class="lineNum">     260</span>                 : /// - An eventual keyInfo::atomtag will not be changed unless the style is set to</span>
+<span id="L261"><span class="lineNum">     261</span>                 : ///   an atomlist</span>
+<span id="L262"><span class="lineNum">     262</span>                 :   void reset_style( const std::string &amp; k, const std::string &amp; style );</span>
+<span id="L263"><span class="lineNum">     263</span>                 : /// Set the text that introduces how the components for this action are introduced</span>
+<span id="L264"><span class="lineNum">     264</span>                 :   void setComponentsIntroduction( const std::string&amp; instr );</span>
+<span id="L265"><span class="lineNum">     265</span>                 : /// Add the description of the value</span>
+<span id="L266"><span class="lineNum">     266</span>                 :   void setValueDescription( const std::string&amp; type, const std::string&amp; descr );</span>
+<span id="L267"><span class="lineNum">     267</span>                 : /// @todo prepend[[deprecated(&quot;Please specify the data type for the argument from scalar/vector/matrix/grid with the Keywords::argType enum&quot;)]]</span>
+<span id="L268"><span class="lineNum">     268</span>                 :   void setValueDescription( componentType type, const std::string&amp; descr );</span>
+<span id="L269"><span class="lineNum">     269</span>                 : /// Add a potential component which can be output by this particular action</span>
+<span id="L270"><span class="lineNum">     270</span>                 :   [[deprecated(&quot;Use addOutputComponent with four argument and specify valid types for value from scalar/vector/matrix/grid&quot;)]]</span>
+<span id="L271"><span class="lineNum">     271</span>                 :   void addOutputComponent( const std::string&amp; name, const std::string&amp; key, const std::string&amp; descr );</span>
+<span id="L272"><span class="lineNum">     272</span>                 : /// @todo prepend[[deprecated(&quot;Please specify the data type for the argument from scalar/vector/matrix/grid with the Keywords::argType enum&quot;)]]</span>
+<span id="L273"><span class="lineNum">     273</span>                 :   void addOutputComponent( const std::string&amp; name, const std::string&amp; key, const std::string&amp; type, const std::string&amp; descr );</span>
+<span id="L274"><span class="lineNum">     274</span>                 : /// Add a potential component which can be output by this particular action</span>
+<span id="L275"><span class="lineNum">     275</span>                 :   void addOutputComponent( const std::string&amp; name, const std::string&amp; key, componentType type, const std::string&amp; descr );</span>
+<span id="L276"><span class="lineNum">     276</span>                 : /// Remove a component that can be output by this particular action</span>
+<span id="L277"><span class="lineNum">     277</span>                 :   void removeOutputComponent( const std::string&amp; name );</span>
+<span id="L278"><span class="lineNum">     278</span>                 : /// Has a component with this name been added?</span>
+<span id="L279"><span class="lineNum">     279</span>                 :   bool outputComponentExists( const std::string&amp; name ) const ;</span>
+<span id="L280"><span class="lineNum">     280</span>                 : /// Check that type for component has been documented correctly</span>
+<span id="L281"><span class="lineNum">     281</span>                 :   bool componentHasCorrectType( const std::string&amp; name, const std::size_t&amp; rank, const bool&amp; hasderiv ) const ;</span>
+<span id="L282"><span class="lineNum">     282</span>                 : /// Create the documentation for a keyword that reads arguments</span>
+<span id="L283"><span class="lineNum">     283</span>                 : /// @todo prepend [[deprecated(&quot;Please specify the data type for the argument from scalar/vector/matrix/grid with the Keywords::argType enum&quot;)]]</span>
+<span id="L284"><span class="lineNum">     284</span>                 :   void addInputKeyword( const std::string &amp; keyType, const std::string &amp; key, const std::string &amp; dataType, const std::string &amp; docstring );</span>
+<span id="L285"><span class="lineNum">     285</span>                 :   /// Create the documentation for a keyword that reads arguments</span>
+<span id="L286"><span class="lineNum">     286</span>                 :   void addInputKeyword( const std::string &amp; keyType, const std::string &amp; key, argType dataType, const std::string &amp; docstring );</span>
+<span id="L287"><span class="lineNum">     287</span>                 :   /// Create the documentation for a keyword that reads arguments</span>
+<span id="L288"><span class="lineNum">     288</span>                 :   /// @todo prepend[[deprecated(&quot;Please specify the data type for the argument from scalar/vector/matrix/grid with the Keywords::argType enum&quot;)]]</span>
+<span id="L289"><span class="lineNum">     289</span>                 :   void addInputKeyword( const std::string &amp; keyType, const std::string &amp; key, const std::string &amp; dataType, const std::string&amp; defaultValue, const std::string &amp; docstring );</span>
+<span id="L290"><span class="lineNum">     290</span>                 :   /// Create the documentation for a keyword that reads arguments</span>
+<span id="L291"><span class="lineNum">     291</span>                 :   void addInputKeyword( const std::string &amp; keyType, const std::string &amp; key, argType dataType, const std::string&amp; defaultValue, const std::string &amp; docstring );</span>
+<span id="L292"><span class="lineNum">     292</span>                 : /// Check that a value of this rank (with or without derivatives) is accepted by at least one of the keywords that read arguments</span>
+<span id="L293"><span class="lineNum">     293</span>                 :   bool checkArgumentType( const std::size_t&amp; rank, const bool&amp; hasderiv ) const ;</span>
+<span id="L294"><span class="lineNum">     294</span>                 : /// Get the valid types that can be used as argument for this keyword</span>
+<span id="L295"><span class="lineNum">     295</span>                 :   std::string getArgumentType( const std::string&amp; name ) const ;</span>
+<span id="L296"><span class="lineNum">     296</span>                 : /// Get the flag that forces thie named component to be calculated</span>
+<span id="L297"><span class="lineNum">     297</span>                 :   std::string getOutputComponentFlag( const std::string&amp; name ) const ;</span>
+<span id="L298"><span class="lineNum">     298</span>                 : /// Get the type for the named output component</span>
+<span id="L299"><span class="lineNum">     299</span>                 :   std::string getOutputComponentType( const std::string&amp; name ) const ;</span>
+<span id="L300"><span class="lineNum">     300</span>                 : /// Get the description of the named component</span>
+<span id="L301"><span class="lineNum">     301</span>                 :   std::string getOutputComponentDescription( const std::string&amp; name ) const ;</span>
+<span id="L302"><span class="lineNum">     302</span>                 : /// Get the full ordered list of output components</span>
+<span id="L303"><span class="lineNum">     303</span>                 :   const std::vector&lt;std::string&gt;&amp; getOutputComponents() const {</span>
+<span id="L304"><span class="lineNum">     304</span> <span class="tlaGNC">           6060 :     return cnames;</span></span>
+<span id="L305"><span class="lineNum">     305</span>                 :   }</span>
+<span id="L306"><span class="lineNum">     306</span>                 : /// Get the description of a particular keyword</span>
+<span id="L307"><span class="lineNum">     307</span>                 :   std::string getKeywordDescription( const std::string&amp; name ) const ;</span>
+<span id="L308"><span class="lineNum">     308</span>                 : /// Get the description of a particular keyword</span>
+<span id="L309"><span class="lineNum">     309</span>                 :   std::string getTooltip( const std::string&amp; name ) const ;</span>
+<span id="L310"><span class="lineNum">     310</span>                 : /// Note that another actions is required to create this shortcut</span>
+<span id="L311"><span class="lineNum">     311</span>                 :   void needsAction( const std::string&amp; name );</span>
+<span id="L312"><span class="lineNum">     312</span>                 : /// Check if the requested action is in the list of the needed actions</span>
+<span id="L313"><span class="lineNum">     313</span>                 :   bool isActionNeeded( std::string_view name ) const ;</span>
+<span id="L314"><span class="lineNum">     314</span>                 : /// Add a suffix to the list of possible action name suffixes</span>
+<span id="L315"><span class="lineNum">     315</span>                 :   void addActionNameSuffix( const std::string&amp; suffix );</span>
+<span id="L316"><span class="lineNum">     316</span>                 :   /** @brief checks that name is a composition of basename and one of the possible suffixes</span>
+<span id="L317"><span class="lineNum">     317</span>                 : </span>
+<span id="L318"><span class="lineNum">     318</span>                 :   Cycles on the registered suffixed and return true if the combination</span>
+<span id="L319"><span class="lineNum">     319</span>                 :   `basename+suffix` equals to the passed name</span>
+<span id="L320"><span class="lineNum">     320</span>                 :   */</span>
+<span id="L321"><span class="lineNum">     321</span>                 :   bool isActionSuffixed( std::string_view name, std::string_view basename) const ;</span>
+<span id="L322"><span class="lineNum">     322</span>                 : /// Get the list of keywords that are needed by this action</span>
+<span id="L323"><span class="lineNum">     323</span>                 :   const std::vector&lt;std::string&gt;&amp; getNeededKeywords() const ;</span>
+<span id="L324"><span class="lineNum">     324</span>                 : /// Return the name of the action that has this set of keywords</span>
+<span id="L325"><span class="lineNum">     325</span>                 :   std::string getDisplayName() const ;</span>
+<span id="L326"><span class="lineNum">     326</span>                 : /// Set the display name</span>
+<span id="L327"><span class="lineNum">     327</span>                 :   void setDisplayName( const std::string&amp; name );</span>
+<span id="L328"><span class="lineNum">     328</span>                 : /// Get the action that should be used to replace this one if action has been deprecated</span>
+<span id="L329"><span class="lineNum">     329</span>                 :   std::string getReplacementAction() const ;</span>
+<span id="L330"><span class="lineNum">     330</span>                 : /// Note that this action has been deprecated</span>
+<span id="L331"><span class="lineNum">     331</span>                 :   void setDeprecated( const std::string&amp; name );</span>
+<span id="L332"><span class="lineNum">     332</span>                 : /// Add a DOI to the list in the manual page for this action</span>
+<span id="L333"><span class="lineNum">     333</span>                 :   void addDOI( const std::string&amp; doi );</span>
+<span id="L334"><span class="lineNum">     334</span>                 : /// Get the list of DOI</span>
+<span id="L335"><span class="lineNum">     335</span>                 :   const std::vector&lt;std::string&gt;&amp; getDOIList() const ;</span>
+<span id="L336"><span class="lineNum">     336</span>                 : /// Create a link to this action in the documentation for it</span>
+<span id="L337"><span class="lineNum">     337</span>                 :   void linkActionInDocs( const std::string&amp; k, const std::string&amp; action );</span>
+<span id="L338"><span class="lineNum">     338</span>                 : /// Create a link to this page in the documentation for a keyword</span>
+<span id="L339"><span class="lineNum">     339</span>                 :   void addLinkInDocForFlag( const std::string&amp; k, const std::string&amp; page );</span>
+<span id="L340"><span class="lineNum">     340</span>                 : /// Get any actions that are linked to this keyword</span>
+<span id="L341"><span class="lineNum">     341</span>                 :   std::string getLinkedActions( const std::string&amp; key ) const ;</span>
+<span id="L342"><span class="lineNum">     342</span>                 : /// Get any pages that are linked to this keyword</span>
+<span id="L343"><span class="lineNum">     343</span>                 :   std::string getLinkedPages( const std::string&amp; key ) const ;</span>
+<span id="L344"><span class="lineNum">     344</span>                 : };</span>
+<span id="L345"><span class="lineNum">     345</span>                 : </span>
+<span id="L346"><span class="lineNum">     346</span>                 : //the following templates specializations make the bitmask enum work with the</span>
+<span id="L347"><span class="lineNum">     347</span>                 : // bitwise operators `|`, `&amp;` and the &quot;valid&quot; function (valid converts to bool the result of a &quot;mask operation&quot;)</span>
+<span id="L348"><span class="lineNum">     348</span>                 : template&lt;&gt;</span>
+<span id="L349"><span class="lineNum">     349</span>                 : struct enum_traits::BitmaskEnum&lt; Keywords::componentType &gt; {</span>
+<span id="L350"><span class="lineNum">     350</span>                 :   static constexpr bool has_valid = true;</span>
+<span id="L351"><span class="lineNum">     351</span>                 :   static constexpr bool has_bit_or = true;</span>
+<span id="L352"><span class="lineNum">     352</span>                 :   static constexpr bool has_bit_and = true;</span>
+<span id="L353"><span class="lineNum">     353</span>                 : };</span>
+<span id="L354"><span class="lineNum">     354</span>                 : </span>
+<span id="L355"><span class="lineNum">     355</span>                 : template&lt;&gt;</span>
+<span id="L356"><span class="lineNum">     356</span>                 : struct enum_traits::BitmaskEnum&lt; Keywords::argType &gt; {</span>
+<span id="L357"><span class="lineNum">     357</span>                 :   static constexpr bool has_valid = true;</span>
+<span id="L358"><span class="lineNum">     358</span>                 :   static constexpr bool has_bit_or = true;</span>
+<span id="L359"><span class="lineNum">     359</span>                 :   static constexpr bool has_bit_and = true;</span>
+<span id="L360"><span class="lineNum">     360</span>                 : };</span>
+<span id="L361"><span class="lineNum">     361</span>                 : </span>
+<span id="L362"><span class="lineNum">     362</span>                 : std::string toString(Keywords::argType at);</span>
+<span id="L363"><span class="lineNum">     363</span>                 : /**</span>
+<span id="L364"><span class="lineNum">     364</span>                 :  * Converts a string to the corresponding Keywords::argType.</span>
+<span id="L365"><span class="lineNum">     365</span>                 :  *</span>
+<span id="L366"><span class="lineNum">     366</span>                 :  * @param str The string to convert.</span>
+<span id="L367"><span class="lineNum">     367</span>                 :  * @return The Keywords::argType corresponding to the string.</span>
+<span id="L368"><span class="lineNum">     368</span>                 :  * @throws std::invalid_argument If the string does not match any enum value.</span>
+<span id="L369"><span class="lineNum">     369</span>                 :  */</span>
+<span id="L370"><span class="lineNum">     370</span>                 : Keywords::argType stoat(std::string_view str);</span>
+<span id="L371"><span class="lineNum">     371</span>                 : std::string toString(Keywords::componentType at);</span>
+<span id="L372"><span class="lineNum">     372</span>                 : </span>
+<span id="L373"><span class="lineNum">     373</span>                 : /**</span>
+<span id="L374"><span class="lineNum">     374</span>                 :  * Converts a string to the corresponding Keywords::componentType.</span>
+<span id="L375"><span class="lineNum">     375</span>                 :  * @param str The string to convert.</span>
+<span id="L376"><span class="lineNum">     376</span>                 :  * @return The Keywords::componentType corresponding to the string.</span>
+<span id="L377"><span class="lineNum">     377</span>                 :  * @throws std::invalid_argument if the string does not match any enum value.</span>
+<span id="L378"><span class="lineNum">     378</span>                 :  */</span>
+<span id="L379"><span class="lineNum">     379</span>                 : Keywords::componentType stoct(std::string_view str) ;</span>
+<span id="L380"><span class="lineNum">     380</span>                 : </span>
+<span id="L381"><span class="lineNum">     381</span>                 : } // namespace PLMD</span>
+<span id="L382"><span class="lineNum">     382</span>                 : </span>
+<span id="L383"><span class="lineNum">     383</span>                 : #endif</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

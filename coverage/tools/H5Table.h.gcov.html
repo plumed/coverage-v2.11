@@ -1,0 +1,223 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - tools/H5Table.h</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory tools">tools</a> - H5Table.h</td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">2</td>
+            <td class="headerCovTableEntry"><a href="#L87" title="goto first Hit line">2</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">-</td>
+            <td class="headerCovTableEntry">0</td>
+            <td class="headerCovTableEntry"></td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #ifndef __PLUMED_tools_H5Table_h</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #define __PLUMED_tools_H5Table_h</span>
+<span id="L24"><span class="lineNum">      24</span>                 : </span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &lt;cstddef&gt;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : #include &lt;memory&gt;</span>
+<span id="L27"><span class="lineNum">      27</span>                 : #include &lt;string&gt;</span>
+<span id="L28"><span class="lineNum">      28</span>                 : #include &lt;vector&gt;</span>
+<span id="L29"><span class="lineNum">      29</span>                 : </span>
+<span id="L30"><span class="lineNum">      30</span>                 : namespace PLMD {</span>
+<span id="L31"><span class="lineNum">      31</span>                 : /// (not &quot;h5&quot;: libraries such as ITensor use a global namespace h5)</span>
+<span id="L32"><span class="lineNum">      32</span>                 : namespace h5table {</span>
+<span id="L33"><span class="lineNum">      33</span>                 : </span>
+<span id="L34"><span class="lineNum">      34</span>                 : /**</span>
+<span id="L35"><span class="lineNum">      35</span>                 : \ingroup TOOLBOX</span>
+<span id="L36"><span class="lineNum">      36</span>                 : Tables of fields (the files written with OFile::printField) stored in HDF5 files.</span>
+<span id="L37"><span class="lineNum">      37</span>                 : </span>
+<span id="L38"><span class="lineNum">      38</span>                 : Simulations write them as archives of tables (`.hpa`, see below); a single HDF5 file (`.h5`)</span>
+<span id="L39"><span class="lineNum">      39</span>                 : is read, and written only from scratch (by h5convert), never appended to: HDF5 updates it in place,</span>
+<span id="L40"><span class="lineNum">      40</span>                 : so that an interrupted run could damage it. Requires libhdf5 (`./configure --enable-libhdf5`).</span>
+<span id="L41"><span class="lineNum">      41</span>                 : Layout of a table, version 1:</span>
+<span id="L42"><span class="lineNum">      42</span>                 : - the root group has the attribute `plumed_format` = &quot;plumed-table&quot; and `plumed_format_version` = 1;</span>
+<span id="L43"><span class="lineNum">      43</span>                 : - the table is made of blocks, `block_0`, `block_1`, ...: a new block starts when the fields</span>
+<span id="L44"><span class="lineNum">      44</span>                 :   change (where a text file would print a new `#! FIELDS` header), i.e. when the names or the</span>
+<span id="L45"><span class="lineNum">      45</span>                 :   types of the columns or the values of the constant fields change;</span>
+<span id="L46"><span class="lineNum">      46</span>                 : - every column of a block is a 1-D dataset with the name of the field (doubles,</span>
+<span id="L47"><span class="lineNum">      47</span>                 :   64-bit integers, or strings), in the order given by the attribute `plumed_columns` of the block</span>
+<span id="L48"><span class="lineNum">      48</span>                 :   (names separated by spaces);</span>
+<span id="L49"><span class="lineNum">      49</span>                 : - the constant fields (`#! SET` in text files) are attributes of the block, listed in order in</span>
+<span id="L50"><span class="lineNum">      50</span>                 :   the attribute `plumed_constants`.</span>
+<span id="L51"><span class="lineNum">      51</span>                 : Values are stored with full precision, whatever FMT says.</span>
+<span id="L52"><span class="lineNum">      52</span>                 : </span>
+<span id="L53"><span class="lineNum">      53</span>                 : The reader (Reader) presents the table as the lines of the equivalent text file, with the numbers</span>
+<span id="L54"><span class="lineNum">      54</span>                 : written with all their digits, so that everything that reads text files (IFile) reads HDF5 files too.</span>
+<span id="L55"><span class="lineNum">      55</span>                 : </span>
+<span id="L56"><span class="lineNum">      56</span>                 : A file whose name ends with `.hpa` (also `.h5.tar`) is an archive of tables: an uncompressed POSIX (ustar) TAR file</span>
+<span id="L57"><span class="lineNum">      57</span>                 : whose members (`batch_00000001.h5`, ...) are complete tables with the layout above, and nothing else</span>
+<span id="L58"><span class="lineNum">      58</span>                 : (no metadata in the TAR headers). Rows are buffered and every flush (or every 4096 rows, or a change of</span>
+<span id="L59"><span class="lineNum">      59</span>                 : the fields) appends a new member at the end of the file: its data, synchronized to the disk behind a</span>
+<span id="L60"><span class="lineNum">      60</span>                 : header of zeros, then its header, synchronized too. The members already written are never modified</span>
+<span id="L61"><span class="lineNum">      61</span>                 : (but by trimming at a restart). An interruption can only leave a last member not published, or with</span>
+<span id="L62"><span class="lineNum">      62</span>                 : its header written in part: the readers ignore it and the writer removes it when it appends to the</span>
+<span id="L63"><span class="lineNum">      63</span>                 : archive. The table is the concatenation of the members, where consecutive blocks with the same</span>
+<span id="L64"><span class="lineNum">      64</span>                 : signature are the same block. Unlike a single HDF5 file (which HDF5 updates in place, and keeps locked</span>
+<span id="L65"><span class="lineNum">      65</span>                 : while it is written), an archive can be read while it is written, and what has been flushed survives</span>
+<span id="L66"><span class="lineNum">      66</span>                 : an interruption. Existing files are recognized by their content (an archive before an HDF5 file:</span>
+<span id="L67"><span class="lineNum">      67</span>                 : HDF5 would read an archive as its first member).</span>
+<span id="L68"><span class="lineNum">      68</span>                 : */</span>
+<span id="L69"><span class="lineNum">      69</span>                 : </span>
+<span id="L70"><span class="lineNum">      70</span>                 : /// True if PLUMED was compiled with libhdf5</span>
+<span id="L71"><span class="lineNum">      71</span>                 : bool available();</span>
+<span id="L72"><span class="lineNum">      72</span>                 : </span>
+<span id="L73"><span class="lineNum">      73</span>                 : /// True if the file is an HDF5 table (by its extension, .h5) or an archive of tables (.hpa or .h5.tar):</span>
+<span id="L74"><span class="lineNum">      74</span>                 : /// for the files that are written</span>
+<span id="L75"><span class="lineNum">      75</span>                 : bool isH5(const std::string&amp; path);</span>
+<span id="L76"><span class="lineNum">      76</span>                 : </span>
+<span id="L77"><span class="lineNum">      77</span>                 : /// True if the file is an archive of tables: by its content if it exists, otherwise by its extension (.hpa or .h5.tar)</span>
+<span id="L78"><span class="lineNum">      78</span>                 : bool isArchive(const std::string&amp; path);</span>
+<span id="L79"><span class="lineNum">      79</span>                 : </span>
+<span id="L80"><span class="lineNum">      80</span>                 : /// True if the name of the file ends with .hpa or .h5.tar</span>
+<span id="L81"><span class="lineNum">      81</span>                 : bool isArchiveName(const std::string&amp; path);</span>
+<span id="L82"><span class="lineNum">      82</span>                 : </span>
+<span id="L83"><span class="lineNum">      83</span>                 : /// True if the file is an HDF5 table or an archive, by its extension or by its content: for the files that are read</span>
+<span id="L84"><span class="lineNum">      84</span>                 : bool isTable(const std::string&amp; path);</span>
+<span id="L85"><span class="lineNum">      85</span>                 : </span>
+<span id="L86"><span class="lineNum">      86</span>                 : /// A value of a field</span>
+<span id="L87"><span class="lineNum">      87</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">   163514417 : struct Value {</span></span>
+<span id="L88"><span class="lineNum">      88</span>                 :   enum Type {Double,Int,String};</span>
+<span id="L89"><span class="lineNum">      89</span>                 :   Type type=String;</span>
+<span id="L90"><span class="lineNum">      90</span>                 :   double d=0.0;</span>
+<span id="L91"><span class="lineNum">      91</span>                 :   long long i=0;</span>
+<span id="L92"><span class="lineNum">      92</span>                 :   std::string s;</span>
+<span id="L93"><span class="lineNum">      93</span>                 :   /// the value as written in a text file, with all the digits for the numbers</span>
+<span id="L94"><span class="lineNum">      94</span>                 :   std::string text() const;</span>
+<span id="L95"><span class="lineNum">      95</span>                 :   bool operator==(const Value&amp; v) const;</span>
+<span id="L96"><span class="lineNum">      96</span>                 : };</span>
+<span id="L97"><span class="lineNum">      97</span>                 : </span>
+<span id="L98"><span class="lineNum">      98</span>                 : /// A field: name and value</span>
+<span id="L99"><span class="lineNum">      99</span> <span class="tlaGNC">         349745 : struct Field {</span></span>
+<span id="L100"><span class="lineNum">     100</span>                 :   std::string name;</span>
+<span id="L101"><span class="lineNum">     101</span>                 :   Value value;</span>
+<span id="L102"><span class="lineNum">     102</span>                 : };</span>
+<span id="L103"><span class="lineNum">     103</span>                 : </span>
+<span id="L104"><span class="lineNum">     104</span>                 : /// Writes a table: rows are buffered and written in chunks (flush() writes them all)</span>
+<span id="L105"><span class="lineNum">     105</span>                 : class Writer {</span>
+<span id="L106"><span class="lineNum">     106</span>                 :   struct Impl;</span>
+<span id="L107"><span class="lineNum">     107</span>                 :   std::unique_ptr&lt;Impl&gt; impl;</span>
+<span id="L108"><span class="lineNum">     108</span>                 : public:</span>
+<span id="L109"><span class="lineNum">     109</span>                 : /// Create the file, or open it to append to it (append, only for an archive); rows are written</span>
+<span id="L110"><span class="lineNum">     110</span>                 : /// every batch rows (in an archive, a member every batch rows at most)</span>
+<span id="L111"><span class="lineNum">     111</span>                 :   Writer(const std::string&amp; path,bool append,std::size_t batch=4096);</span>
+<span id="L112"><span class="lineNum">     112</span>                 :   ~Writer();</span>
+<span id="L113"><span class="lineNum">     113</span>                 :   Writer(const Writer&amp;)=delete;</span>
+<span id="L114"><span class="lineNum">     114</span>                 :   Writer&amp; operator=(const Writer&amp;)=delete;</span>
+<span id="L115"><span class="lineNum">     115</span>                 : /// Add a row with these fields and constants (a new block starts if they changed)</span>
+<span id="L116"><span class="lineNum">     116</span>                 :   void addRow(const std::vector&lt;Field&gt;&amp; fields,const std::vector&lt;Field&gt;&amp; constants);</span>
+<span id="L117"><span class="lineNum">     117</span>                 : /// Write the buffered rows and flush the file</span>
+<span id="L118"><span class="lineNum">     118</span>                 :   void flush();</span>
+<span id="L119"><span class="lineNum">     119</span>                 : };</span>
+<span id="L120"><span class="lineNum">     120</span>                 : </span>
+<span id="L121"><span class="lineNum">     121</span>                 : /// Reads a table as the lines of the equivalent text file</span>
+<span id="L122"><span class="lineNum">     122</span>                 : class Reader {</span>
+<span id="L123"><span class="lineNum">     123</span>                 :   struct Impl;</span>
+<span id="L124"><span class="lineNum">     124</span>                 :   std::unique_ptr&lt;Impl&gt; impl;</span>
+<span id="L125"><span class="lineNum">     125</span>                 : public:</span>
+<span id="L126"><span class="lineNum">     126</span>                 :   explicit Reader(const std::string&amp; path);</span>
+<span id="L127"><span class="lineNum">     127</span>                 :   ~Reader();</span>
+<span id="L128"><span class="lineNum">     128</span>                 :   Reader(const Reader&amp;)=delete;</span>
+<span id="L129"><span class="lineNum">     129</span>                 :   Reader&amp; operator=(const Reader&amp;)=delete;</span>
+<span id="L130"><span class="lineNum">     130</span>                 : /// The next line; false at the end of the table</span>
+<span id="L131"><span class="lineNum">     131</span>                 :   bool getline(std::string&amp; line);</span>
+<span id="L132"><span class="lineNum">     132</span>                 : };</span>
+<span id="L133"><span class="lineNum">     133</span>                 : </span>
+<span id="L134"><span class="lineNum">     134</span>                 : /// Copy a table (or archive) into a new table (or archive), with the values as they are</span>
+<span id="L135"><span class="lineNum">     135</span>                 : /// (an archive with members of batch rows at most)</span>
+<span id="L136"><span class="lineNum">     136</span>                 : void copy(const std::string&amp; input,const std::string&amp; output,std::size_t batch=4096);</span>
+<span id="L137"><span class="lineNum">     137</span>                 : </span>
+<span id="L138"><span class="lineNum">     138</span>                 : /// Trim an archive at a restart: remove the rows from the last one with time&lt;tcut on, moving them to</span>
+<span id="L139"><span class="lineNum">     139</span>                 : /// backup (if not empty). Only the members after that row are read and rewritten. Nothing is done if</span>
+<span id="L140"><span class="lineNum">     140</span>                 : /// there is no time field (hasTime), or if the times of the rows removed would not be increasing.</span>
+<span id="L141"><span class="lineNum">     141</span>                 : /// Returns the number of rows removed.</span>
+<span id="L142"><span class="lineNum">     142</span>                 : unsigned long long trimArchive(const std::string&amp; path,double tcut,const std::string&amp; backup,bool&amp; hasTime,bool&amp; increasing);</span>
+<span id="L143"><span class="lineNum">     143</span>                 : </span>
+<span id="L144"><span class="lineNum">     144</span>                 : }</span>
+<span id="L145"><span class="lineNum">     145</span>                 : }</span>
+<span id="L146"><span class="lineNum">     146</span>                 : </span>
+<span id="L147"><span class="lineNum">     147</span>                 : #endif</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - adjmat/BridgeMatrix.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory adjmat">adjmat</a> - BridgeMatrix.cpp<span style="font-size: 80%;"> (source / <a href="BridgeMatrix.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">95.7&nbsp;%</td>
+            <td class="headerCovTableEntry">47</td>
+            <td class="headerCovTableEntry"><a href="#L105" title="goto first Hit line">45</a></td>
+            <td class="headerCovTableEntry"><a href="#L137" title="goto first Missed line">2</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">2</td>
+            <td class="headerCovTableEntry">2</td>
+            <td class="headerCovTableEntry"></td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2013-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #include &quot;core/ActionShortcut.h&quot;</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #include &quot;core/ActionRegister.h&quot;</span>
+<span id="L24"><span class="lineNum">      24</span>                 : </span>
+<span id="L25"><span class="lineNum">      25</span>                 : namespace PLMD {</span>
+<span id="L26"><span class="lineNum">      26</span>                 : namespace adjmat {</span>
+<span id="L27"><span class="lineNum">      27</span>                 : </span>
+<span id="L28"><span class="lineNum">      28</span>                 : //+PLUMEDOC MCOLVAR BRIDGE_MATRIX</span>
+<span id="L29"><span class="lineNum">      29</span>                 : /*</span>
+<span id="L30"><span class="lineNum">      30</span>                 : Calculate the number of atoms that bridge two parts of a structure</span>
+<span id="L31"><span class="lineNum">      31</span>                 : </span>
+<span id="L32"><span class="lineNum">      32</span>                 : This adjacency matrix is used to implement the [BRIDGE](BRIDGE.md) shortcut. The action outputs a adjacency matrix</span>
+<span id="L33"><span class="lineNum">      33</span>                 : in the same way as [CONTACT_MATRIX](CONTACT_MATRIX.md).  However, the  $j,k$ element of the adjacency matrix is calculated</span>
+<span id="L34"><span class="lineNum">      34</span>                 : using:</span>
+<span id="L35"><span class="lineNum">      35</span>                 : </span>
+<span id="L36"><span class="lineNum">      36</span>                 : $$</span>
+<span id="L37"><span class="lineNum">      37</span>                 : M_{jk} = \sum_i s_A(r_{ij})s_B(r_{ik})</span>
+<span id="L38"><span class="lineNum">      38</span>                 : $$</span>
+<span id="L39"><span class="lineNum">      39</span>                 : </span>
+<span id="L40"><span class="lineNum">      40</span>                 : In this expression, the sum runs over all the atoms that were specified using the `BRIDGING_ATOMS` keyword, $s_A$ and</span>
+<span id="L41"><span class="lineNum">      41</span>                 : $s_B$ are switching functions, and $r_{ij}$ and $r_{ik}$ are the distances between atom $i$ and $j$ and between atoms</span>
+<span id="L42"><span class="lineNum">      42</span>                 : $i$ and $k$.  Less formally, this formula ensures that $j,k$ element of the output matrix is one if there is a bridging</span>
+<span id="L43"><span class="lineNum">      43</span>                 : atom between atom $j$ and $k$.</span>
+<span id="L44"><span class="lineNum">      44</span>                 : </span>
+<span id="L45"><span class="lineNum">      45</span>                 : Notice that the BRIDGE_MATRIX action is also a shortcut. If we have a single group of non-bridging atoms then we can compute</span>
+<span id="L46"><span class="lineNum">      46</span>                 : the contact matrix $\mathbf{C}$ between the non-bridging and bridging atoms. The BRIDGE_MATRIX, $\mathbf{M}$, can by calculated</span>
+<span id="L47"><span class="lineNum">      47</span>                 : from $\mathbf{C}$ by multiplying $\mathbf{C}$ by its transpose.  Similarly, if we have two groups of non-bridging atoms</span>
+<span id="L48"><span class="lineNum">      48</span>                 : we can calculate the BRIDGE_MATRIX by calculating a [CONTACT_MATRIX](CONTACT_MATRIX.md) between the first set of non-bridging atoms and</span>
+<span id="L49"><span class="lineNum">      49</span>                 : a second [CONTACT_MATRIX](CONTACT_MATRIX.md) between the bridging atoms and the bridging atoms and the second set of non-bridging atoms.</span>
+<span id="L50"><span class="lineNum">      50</span>                 : The bridge matrix is the product of these two matrices.</span>
+<span id="L51"><span class="lineNum">      51</span>                 : </span>
+<span id="L52"><span class="lineNum">      52</span>                 : In the following example input atoms 100-200 can serve as bridging atoms between the atoms in GROUPA and GROUPB and the</span>
+<span id="L53"><span class="lineNum">      53</span>                 : two switching functions $s_A$ and $s_B$ in the formula above are identical.</span>
+<span id="L54"><span class="lineNum">      54</span>                 : </span>
+<span id="L55"><span class="lineNum">      55</span>                 : ```plumed</span>
+<span id="L56"><span class="lineNum">      56</span>                 : w1: BRIDGE_MATRIX ...</span>
+<span id="L57"><span class="lineNum">      57</span>                 :    BRIDGING_ATOMS=100-200</span>
+<span id="L58"><span class="lineNum">      58</span>                 :    GROUPA=1-10 GROUPB=11-20</span>
+<span id="L59"><span class="lineNum">      59</span>                 :    SWITCH={RATIONAL R_0=0.2}</span>
+<span id="L60"><span class="lineNum">      60</span>                 : ...</span>
+<span id="L61"><span class="lineNum">      61</span>                 : ```</span>
+<span id="L62"><span class="lineNum">      62</span>                 : </span>
+<span id="L63"><span class="lineNum">      63</span>                 : If you use a single GROUP keyword as in the input below as a single SWITCH keyword the output matrix is symmetric.</span>
+<span id="L64"><span class="lineNum">      64</span>                 : </span>
+<span id="L65"><span class="lineNum">      65</span>                 : ```plumed</span>
+<span id="L66"><span class="lineNum">      66</span>                 : w2: BRIDGE_MATRIX ...</span>
+<span id="L67"><span class="lineNum">      67</span>                 :    BRIDGING_ATOMS=100-200 GROUP=1-10</span>
+<span id="L68"><span class="lineNum">      68</span>                 :    SWITCH={RATIONAL R_0=0.2}</span>
+<span id="L69"><span class="lineNum">      69</span>                 : ...</span>
+<span id="L70"><span class="lineNum">      70</span>                 : ```</span>
+<span id="L71"><span class="lineNum">      71</span>                 : </span>
+<span id="L72"><span class="lineNum">      72</span>                 : However, if the two switching functions are not identical, as in the following example, then the output matrix is __not__ symmetric</span>
+<span id="L73"><span class="lineNum">      73</span>                 : even if GROUP is used rather than GROUPA/GROUPB.</span>
+<span id="L74"><span class="lineNum">      74</span>                 : </span>
+<span id="L75"><span class="lineNum">      75</span>                 : ```plumed</span>
+<span id="L76"><span class="lineNum">      76</span>                 : w2: BRIDGE_MATRIX ...</span>
+<span id="L77"><span class="lineNum">      77</span>                 :    BRIDGING_ATOMS=100-200 GROUP=1-10</span>
+<span id="L78"><span class="lineNum">      78</span>                 :    SWITCHA={RATIONAL R_0=0.2}</span>
+<span id="L79"><span class="lineNum">      79</span>                 :    SWITCHB={RATIONAL R_0=0.4}</span>
+<span id="L80"><span class="lineNum">      80</span>                 : ...</span>
+<span id="L81"><span class="lineNum">      81</span>                 : ```</span>
+<span id="L82"><span class="lineNum">      82</span>                 : </span>
+<span id="L83"><span class="lineNum">      83</span>                 : Notice that in all the inputs above the $r_{ij}$ and $r_{ik}$ values that enter the formula above are calculated in a way that takes the</span>
+<span id="L84"><span class="lineNum">      84</span>                 : periodic boundary conditions into account.  If you want to ignore the periodic boundary conditions you can use the NOPBC flag as shown below.</span>
+<span id="L85"><span class="lineNum">      85</span>                 : </span>
+<span id="L86"><span class="lineNum">      86</span>                 : ```plumed</span>
+<span id="L87"><span class="lineNum">      87</span>                 : w2: BRIDGE_MATRIX ...</span>
+<span id="L88"><span class="lineNum">      88</span>                 :    BRIDGING_ATOMS=100-200 GROUP=1-10</span>
+<span id="L89"><span class="lineNum">      89</span>                 :    SWITCH={RATIONAL R_0=0.2}</span>
+<span id="L90"><span class="lineNum">      90</span>                 :    NOPBC</span>
+<span id="L91"><span class="lineNum">      91</span>                 : ...</span>
+<span id="L92"><span class="lineNum">      92</span>                 : ```</span>
+<span id="L93"><span class="lineNum">      93</span>                 : </span>
+<span id="L94"><span class="lineNum">      94</span>                 : */</span>
+<span id="L95"><span class="lineNum">      95</span>                 : //+ENDPLUMEDOC</span>
+<span id="L96"><span class="lineNum">      96</span>                 : </span>
+<span id="L97"><span class="lineNum">      97</span>                 : class BridgeMatrix : public ActionShortcut {</span>
+<span id="L98"><span class="lineNum">      98</span>                 : public:</span>
+<span id="L99"><span class="lineNum">      99</span>                 :   static void registerKeywords( Keywords&amp; keys );</span>
+<span id="L100"><span class="lineNum">     100</span>                 :   BridgeMatrix(const ActionOptions&amp;);</span>
+<span id="L101"><span class="lineNum">     101</span>                 : };</span>
+<span id="L102"><span class="lineNum">     102</span>                 : </span>
+<span id="L103"><span class="lineNum">     103</span>                 : PLUMED_REGISTER_ACTION(BridgeMatrix,&quot;BRIDGE_MATRIX&quot;)</span>
+<span id="L104"><span class="lineNum">     104</span>                 : </span>
+<span id="L105"><span class="lineNum">     105</span> <a href="#L139" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          41 : void BridgeMatrix::registerKeywords( Keywords&amp; keys ) {</span></span>
+<span id="L106"><span class="lineNum">     106</span> <span class="tlaGNC">             41 :   ActionShortcut::registerKeywords( keys );</span></span>
+<span id="L107"><span class="lineNum">     107</span> <span class="tlaGNC">             41 :   keys.add(&quot;atoms&quot;,&quot;GROUP&quot;,&quot;the atoms for which you would like to calculate the adjacency matrix&quot;);</span></span>
+<span id="L108"><span class="lineNum">     108</span> <span class="tlaGNC">             41 :   keys.add(&quot;atoms&quot;,&quot;GROUPA&quot;,&quot;when you are calculating the adjacency matrix between two sets of atoms this keyword is used to specify the atoms along with the keyword GROUPB&quot;);</span></span>
+<span id="L109"><span class="lineNum">     109</span> <span class="tlaGNC">             41 :   keys.add(&quot;atoms&quot;,&quot;GROUPB&quot;,&quot;when you are calculating the adjacency matrix between two sets of atoms this keyword is used to specify the atoms along with the keyword GROUPA&quot;);</span></span>
+<span id="L110"><span class="lineNum">     110</span> <span class="tlaGNC">             41 :   keys.add(&quot;atoms&quot;,&quot;BRIDGING_ATOMS&quot;,&quot;The list of atoms that can form the bridge between the two interesting parts &quot;</span></span>
+<span id="L111"><span class="lineNum">     111</span>                 :            &quot;of the structure.&quot;);</span>
+<span id="L112"><span class="lineNum">     112</span> <span class="tlaGNC">             41 :   keys.add(&quot;optional&quot;,&quot;SWITCH&quot;,&quot;The parameters of the two switching functions in the above formula&quot;);</span></span>
+<span id="L113"><span class="lineNum">     113</span> <span class="tlaGNC">             82 :   keys.linkActionInDocs(&quot;SWITCH&quot;,&quot;LESS_THAN&quot;);</span></span>
+<span id="L114"><span class="lineNum">     114</span> <span class="tlaGNC">             41 :   keys.add(&quot;optional&quot;,&quot;SWITCHA&quot;,&quot;The switching function on the distance between bridging atoms and the atoms in &quot;</span></span>
+<span id="L115"><span class="lineNum">     115</span>                 :            &quot;group A&quot;);</span>
+<span id="L116"><span class="lineNum">     116</span> <span class="tlaGNC">             82 :   keys.linkActionInDocs(&quot;SWITCHA&quot;,&quot;LESS_THAN&quot;);</span></span>
+<span id="L117"><span class="lineNum">     117</span> <span class="tlaGNC">             82 :   keys.setValueDescription(&quot;matrix&quot;,&quot;a matrix containing the weights for the bonds between each pair of atoms&quot;);</span></span>
+<span id="L118"><span class="lineNum">     118</span> <span class="tlaGNC">             41 :   keys.add(&quot;optional&quot;,&quot;SWITCHB&quot;,&quot;The switching function on the distance between the bridging atoms and the atoms in &quot;</span></span>
+<span id="L119"><span class="lineNum">     119</span>                 :            &quot;group B&quot;);</span>
+<span id="L120"><span class="lineNum">     120</span> <span class="tlaGNC">             41 :   keys.addFlag(&quot;NOPBC&quot;, false, &quot;don't use periodic boundary conditions&quot;);</span></span>
+<span id="L121"><span class="lineNum">     121</span> <span class="tlaGNC">             82 :   keys.linkActionInDocs(&quot;SWITCHB&quot;,&quot;LESS_THAN&quot;);</span></span>
+<span id="L122"><span class="lineNum">     122</span> <span class="tlaGNC">             41 :   keys.needsAction(&quot;CONTACT_MATRIX&quot;);</span></span>
+<span id="L123"><span class="lineNum">     123</span> <span class="tlaGNC">             41 :   keys.needsAction(&quot;TRANSPOSE&quot;);</span></span>
+<span id="L124"><span class="lineNum">     124</span> <span class="tlaGNC">             41 :   keys.needsAction(&quot;MATRIX_PRODUCT&quot;);</span></span>
+<span id="L125"><span class="lineNum">     125</span> <span class="tlaGNC">             41 : }</span></span>
+<span id="L126"><span class="lineNum">     126</span>                 : </span>
+<span id="L127"><span class="lineNum">     127</span> <span class="tlaGNC">             12 : BridgeMatrix::BridgeMatrix(const ActionOptions&amp;ao):</span></span>
+<span id="L128"><span class="lineNum">     128</span>                 :   Action(ao),</span>
+<span id="L129"><span class="lineNum">     129</span> <span class="tlaGNC">             12 :   ActionShortcut(ao) {</span></span>
+<span id="L130"><span class="lineNum">     130</span>                 :   std::string b_atoms;</span>
+<span id="L131"><span class="lineNum">     131</span> <span class="tlaGNC">             24 :   parse(&quot;BRIDGING_ATOMS&quot;,b_atoms);</span></span>
+<span id="L132"><span class="lineNum">     132</span>                 :   std::string swstr, swA_str, swB_str;</span>
+<span id="L133"><span class="lineNum">     133</span> <span class="tlaGNC">             24 :   parse(&quot;SWITCH&quot;,swstr);</span></span>
+<span id="L134"><span class="lineNum">     134</span> <span class="tlaGNC">             12 :   if( swstr.length()==0 ) {</span></span>
+<span id="L135"><span class="lineNum">     135</span> <span class="tlaGNC">              4 :     parse(&quot;SWITCHA&quot;,swA_str);</span></span>
+<span id="L136"><span class="lineNum">     136</span> <span class="tlaGNC">              2 :     if( swA_str.length()==0 ) {</span></span>
+<span id="L137"><span class="lineNum">     137</span> <a href="#L141" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       error(&quot;must set either SWITCH or SWITCHA+SWITCHB&quot;);</span></span>
+<span id="L138"><span class="lineNum">     138</span>                 :     }</span>
+<span id="L139"><span class="lineNum">     139</span> <a href="#L145" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           4 :     parse(&quot;SWITCHB&quot;,swB_str);</span></span>
+<span id="L140"><span class="lineNum">     140</span> <span class="tlaGNC">              2 :     if( swB_str.length()==0 ) {</span></span>
+<span id="L141"><span class="lineNum">     141</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       error(&quot;found SWITCHA but no SWITCHB&quot;);</span></span>
+<span id="L142"><span class="lineNum">     142</span>                 :     }</span>
+<span id="L143"><span class="lineNum">     143</span>                 :   }</span>
+<span id="L144"><span class="lineNum">     144</span>                 :   bool nopbc;</span>
+<span id="L145"><span class="lineNum">     145</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          12 :   std::string pbcstr=&quot;&quot;;</span></span>
+<span id="L146"><span class="lineNum">     146</span> <span class="tlaGNC">             12 :   parseFlag(&quot;NOPBC&quot;,nopbc);</span></span>
+<span id="L147"><span class="lineNum">     147</span> <span class="tlaGNC">             12 :   if( nopbc ) {</span></span>
+<span id="L148"><span class="lineNum">     148</span>                 :     pbcstr = &quot; NOPBC&quot;;</span>
+<span id="L149"><span class="lineNum">     149</span>                 :   }</span>
+<span id="L150"><span class="lineNum">     150</span>                 : </span>
+<span id="L151"><span class="lineNum">     151</span>                 :   std::string grp_str;</span>
+<span id="L152"><span class="lineNum">     152</span> <span class="tlaGNC">             24 :   parse(&quot;GROUP&quot;,grp_str);</span></span>
+<span id="L153"><span class="lineNum">     153</span> <span class="tlaGNC">             12 :   if( grp_str.length()&gt;0 ) {</span></span>
+<span id="L154"><span class="lineNum">     154</span> <span class="tlaGNC">              2 :     if( swstr.length()&gt;0 ) {</span></span>
+<span id="L155"><span class="lineNum">     155</span> <span class="tlaGNC">              4 :       readInputLine( getShortcutLabel() + &quot;_cmat: CONTACT_MATRIX GROUPA=&quot; + grp_str + &quot; GROUPB=&quot; + b_atoms + &quot; SWITCH={&quot; + swstr + &quot;}&quot; + pbcstr );</span></span>
+<span id="L156"><span class="lineNum">     156</span> <span class="tlaGNC">              3 :       readInputLine( getShortcutLabel() + &quot;_cmatT: TRANSPOSE ARG=&quot; + getShortcutLabel() + &quot;_cmat&quot; );</span></span>
+<span id="L157"><span class="lineNum">     157</span>                 :     } else {</span>
+<span id="L158"><span class="lineNum">     158</span> <span class="tlaGNC">              4 :       readInputLine( getShortcutLabel() + &quot;_cmat: CONTACT_MATRIX GROUPA=&quot; + grp_str + &quot; GROUPB=&quot; + b_atoms + &quot; SWITCH={&quot; + swA_str + &quot;}&quot; + pbcstr );</span></span>
+<span id="L159"><span class="lineNum">     159</span> <span class="tlaGNC">              5 :       readInputLine( getShortcutLabel() + &quot;_cmatT: CONTACT_MATRIX GROUPA=&quot; + b_atoms + &quot; GROUPB=&quot; + grp_str + &quot; SWITCH={&quot; + swB_str + &quot;}&quot; + pbcstr );</span></span>
+<span id="L160"><span class="lineNum">     160</span>                 :     }</span>
+<span id="L161"><span class="lineNum">     161</span> <span class="tlaGNC">              8 :     readInputLine( getShortcutLabel() + &quot;: MATRIX_PRODUCT ARG=&quot; + getShortcutLabel() + &quot;_cmat,&quot; + getShortcutLabel() + &quot;_cmatT&quot;);</span></span>
+<span id="L162"><span class="lineNum">     162</span>                 :   } else {</span>
+<span id="L163"><span class="lineNum">     163</span> <span class="tlaGNC">             10 :     if( swA_str.length()==0 ) {</span></span>
+<span id="L164"><span class="lineNum">     164</span>                 :       swA_str = swB_str = swstr;</span>
+<span id="L165"><span class="lineNum">     165</span>                 :     }</span>
+<span id="L166"><span class="lineNum">     166</span>                 :     std::string grpA_str, grpB_str;</span>
+<span id="L167"><span class="lineNum">     167</span> <span class="tlaGNC">             10 :     parse(&quot;GROUPA&quot;,grpA_str);</span></span>
+<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">             10 :     parse(&quot;GROUPB&quot;,grpB_str);</span></span>
+<span id="L169"><span class="lineNum">     169</span> <span class="tlaGNC">             40 :     readInputLine( getShortcutLabel() + &quot;_cmat: CONTACT_MATRIX GROUPA=&quot; + grpA_str + &quot; GROUPB=&quot; + b_atoms + &quot; SWITCH={&quot; + swA_str + &quot;}&quot; + pbcstr );</span></span>
+<span id="L170"><span class="lineNum">     170</span> <span class="tlaGNC">             40 :     readInputLine( getShortcutLabel() + &quot;_cmatT: CONTACT_MATRIX GROUPA=&quot; + b_atoms + &quot; GROUPB=&quot; + grpB_str + &quot; SWITCH={&quot; + swB_str + &quot;}&quot; + pbcstr );</span></span>
+<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">             40 :     readInputLine( getShortcutLabel() + &quot;: MATRIX_PRODUCT ARG=&quot; + getShortcutLabel() + &quot;_cmat,&quot; + getShortcutLabel() + &quot;_cmatT&quot;);</span></span>
+<span id="L172"><span class="lineNum">     172</span>                 :   }</span>
+<span id="L173"><span class="lineNum">     173</span> <span class="tlaGNC">             12 : }</span></span>
+<span id="L174"><span class="lineNum">     174</span>                 : </span>
+<span id="L175"><span class="lineNum">     175</span>                 : }</span>
+<span id="L176"><span class="lineNum">     176</span>                 : }</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

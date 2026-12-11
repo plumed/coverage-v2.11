@@ -1,0 +1,146 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - tools/NeighborListSkin.h</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory tools">tools</a> - NeighborListSkin.h</td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">1</td>
+            <td class="headerCovTableEntry"><a href="#L46" title="goto first Hit line">1</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">-</td>
+            <td class="headerCovTableEntry">0</td>
+            <td class="headerCovTableEntry"></td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #ifndef __PLUMED_tools_NeighborListSkin_h</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #define __PLUMED_tools_NeighborListSkin_h</span>
+<span id="L24"><span class="lineNum">      24</span>                 : </span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &quot;Vector.h&quot;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : #include &quot;Tensor.h&quot;</span>
+<span id="L27"><span class="lineNum">      27</span>                 : </span>
+<span id="L28"><span class="lineNum">      28</span>                 : #include &lt;vector&gt;</span>
+<span id="L29"><span class="lineNum">      29</span>                 : </span>
+<span id="L30"><span class="lineNum">      30</span>                 : namespace PLMD {</span>
+<span id="L31"><span class="lineNum">      31</span>                 : </span>
+<span id="L32"><span class="lineNum">      32</span>                 : class Pbc;</span>
+<span id="L33"><span class="lineNum">      33</span>                 : </span>
+<span id="L34"><span class="lineNum">      34</span>                 : /// \ingroup TOOLBOX</span>
+<span id="L35"><span class="lineNum">      35</span>                 : /// Decides when a neighbor list built with a skin must be rebuilt.</span>
+<span id="L36"><span class="lineNum">      36</span>                 : ///</span>
+<span id="L37"><span class="lineNum">      37</span>                 : /// A list of the pairs closer than the interaction cutoff plus a skin is exact as long as no pair</span>
+<span id="L38"><span class="lineNum">      38</span>                 : /// got closer by more than the skin since the list was built. Through the periodic image n of a pair</span>
+<span id="L39"><span class="lineNum">      39</span>                 : /// (each component -1, 0 or 1 for a cutoff smaller than half the box), a pair at distance r was at most at</span>
+<span id="L40"><span class="lineNum">      40</span>                 : /// r + |dx_i| + |dx_j| + |n.dB| &lt;= r + 2 max|dx| + sum_k |dB_k| when the list was built,</span>
+<span id="L41"><span class="lineNum">      41</span>                 : /// where dx are the displacements of the atoms and dB_k the changes of the box vectors (e.g. with pressure coupling).</span>
+<span id="L42"><span class="lineNum">      42</span>                 : /// The list is thus exact as long as max|dx| &lt; (skin - sum_k |dB_k|)/2.</span>
+<span id="L43"><span class="lineNum">      43</span>                 : ///</span>
+<span id="L44"><span class="lineNum">      44</span>                 : /// The positions must be those used to build the list, in the same order.</span>
+<span id="L45"><span class="lineNum">      45</span>                 : /// The result is the same on all the MPI processes when they have the same positions.</span>
+<span id="L46"><span class="lineNum">      46</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">        8583 : class NeighborListSkin {</span></span>
+<span id="L47"><span class="lineNum">      47</span>                 :   double skin_=0.0;</span>
+<span id="L48"><span class="lineNum">      48</span>                 :   bool hasReference_=false;</span>
+<span id="L49"><span class="lineNum">      49</span>                 :   std::vector&lt;Vector&gt; reference_;</span>
+<span id="L50"><span class="lineNum">      50</span>                 :   Tensor referenceBox_;</span>
+<span id="L51"><span class="lineNum">      51</span>                 : public:</span>
+<span id="L52"><span class="lineNum">      52</span>                 : /// Set the skin, the difference between the cutoff of the list and the cutoff of the interactions.</span>
+<span id="L53"><span class="lineNum">      53</span>                 : /// With a skin that is not positive the list must be rebuilt at every step.</span>
+<span id="L54"><span class="lineNum">      54</span>                 :   void setSkin(double skin);</span>
+<span id="L55"><span class="lineNum">      55</span>                 :   double getSkin() const {</span>
+<span id="L56"><span class="lineNum">      56</span>                 :     return skin_;</span>
+<span id="L57"><span class="lineNum">      57</span>                 :   }</span>
+<span id="L58"><span class="lineNum">      58</span>                 : /// Store the positions (and the box, with pbc) used to build the list</span>
+<span id="L59"><span class="lineNum">      59</span>                 :   void save(const std::vector&lt;Vector&gt;&amp; positions,const Pbc* pbc);</span>
+<span id="L60"><span class="lineNum">      60</span>                 : /// Forget the stored positions: the list must be rebuilt</span>
+<span id="L61"><span class="lineNum">      61</span>                 :   void reset() {</span>
+<span id="L62"><span class="lineNum">      62</span>                 :     hasReference_=false;</span>
+<span id="L63"><span class="lineNum">      63</span>                 :   }</span>
+<span id="L64"><span class="lineNum">      64</span>                 : /// True if the list must be rebuilt (pbc is nullptr without periodic boundary conditions)</span>
+<span id="L65"><span class="lineNum">      65</span>                 :   bool exceeded(const std::vector&lt;Vector&gt;&amp; positions,const Pbc* pbc) const;</span>
+<span id="L66"><span class="lineNum">      66</span>                 : };</span>
+<span id="L67"><span class="lineNum">      67</span>                 : </span>
+<span id="L68"><span class="lineNum">      68</span>                 : }</span>
+<span id="L69"><span class="lineNum">      69</span>                 : </span>
+<span id="L70"><span class="lineNum">      70</span>                 : #endif</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

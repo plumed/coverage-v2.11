@@ -1,0 +1,387 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage (other modules) - asmjit/func.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory asmjit">asmjit</a> - func.cpp<span style="font-size: 80%;"> (source / <a href="func.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage (other modules)</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryMed">87.5&nbsp;%</td>
+            <td class="headerCovTableEntry">96</td>
+            <td class="headerCovTableEntry"><a href="#L46" title="goto first Hit line">84</a></td>
+            <td class="headerCovTableEntry"><a href="#L55" title="goto first Missed line">12</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:48</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">5</td>
+            <td class="headerCovTableEntry">5</td>
+            <td class="headerCovTableEntry"></td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 : Copyright (c) 2008-2017, Petr Kobalicek</span>
+<span id="L3"><span class="lineNum">       3</span>                 : </span>
+<span id="L4"><span class="lineNum">       4</span>                 : This software is provided 'as-is', without any express or implied</span>
+<span id="L5"><span class="lineNum">       5</span>                 : warranty. In no event will the authors be held liable for any damages</span>
+<span id="L6"><span class="lineNum">       6</span>                 : arising from the use of this software.</span>
+<span id="L7"><span class="lineNum">       7</span>                 : </span>
+<span id="L8"><span class="lineNum">       8</span>                 : Permission is granted to anyone to use this software for any purpose,</span>
+<span id="L9"><span class="lineNum">       9</span>                 : including commercial applications, and to alter it and redistribute it</span>
+<span id="L10"><span class="lineNum">      10</span>                 : freely, subject to the following restrictions:</span>
+<span id="L11"><span class="lineNum">      11</span>                 : </span>
+<span id="L12"><span class="lineNum">      12</span>                 : 1. The origin of this software must not be misrepresented; you must not</span>
+<span id="L13"><span class="lineNum">      13</span>                 :    claim that you wrote the original software. If you use this software</span>
+<span id="L14"><span class="lineNum">      14</span>                 :    in a product, an acknowledgment in the product documentation would be</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    appreciated but is not required.</span>
+<span id="L16"><span class="lineNum">      16</span>                 : 2. Altered source versions must be plainly marked as such, and must not be</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    misrepresented as being the original software.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : 3. This notice may not be removed or altered from any source distribution.</span>
+<span id="L19"><span class="lineNum">      19</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L20"><span class="lineNum">      20</span>                 : #ifdef __PLUMED_HAS_ASMJIT</span>
+<span id="L21"><span class="lineNum">      21</span>                 : // This file is part of AsmJit project &lt;https://asmjit.com&gt;</span>
+<span id="L22"><span class="lineNum">      22</span>                 : //</span>
+<span id="L23"><span class="lineNum">      23</span>                 : // See asmjit.h or LICENSE.md for license and copyright information</span>
+<span id="L24"><span class="lineNum">      24</span>                 : // SPDX-License-Identifier: Zlib</span>
+<span id="L25"><span class="lineNum">      25</span>                 : </span>
+<span id="L26"><span class="lineNum">      26</span>                 : #include &quot;api-build_p.h&quot;</span>
+<span id="L27"><span class="lineNum">      27</span>                 : #include &quot;archtraits.h&quot;</span>
+<span id="L28"><span class="lineNum">      28</span>                 : #include &quot;func.h&quot;</span>
+<span id="L29"><span class="lineNum">      29</span>                 : #include &quot;operand.h&quot;</span>
+<span id="L30"><span class="lineNum">      30</span>                 : #include &quot;type.h&quot;</span>
+<span id="L31"><span class="lineNum">      31</span>                 : #include &quot;funcargscontext_p.h&quot;</span>
+<span id="L32"><span class="lineNum">      32</span>                 : </span>
+<span id="L33"><span class="lineNum">      33</span>                 : #if !defined(ASMJIT_NO_X86)</span>
+<span id="L34"><span class="lineNum">      34</span>                 :   #include &quot;x86func_p.h&quot;</span>
+<span id="L35"><span class="lineNum">      35</span>                 : #endif</span>
+<span id="L36"><span class="lineNum">      36</span>                 : </span>
+<span id="L37"><span class="lineNum">      37</span>                 : #if !defined(ASMJIT_NO_AARCH64)</span>
+<span id="L38"><span class="lineNum">      38</span>                 :   #include &quot;a64func_p.h&quot;</span>
+<span id="L39"><span class="lineNum">      39</span>                 : #endif</span>
+<span id="L40"><span class="lineNum">      40</span>                 : </span>
+<span id="L41"><span class="lineNum">      41</span>                 : ASMJIT_BEGIN_NAMESPACE</span>
+<span id="L42"><span class="lineNum">      42</span>                 : </span>
+<span id="L43"><span class="lineNum">      43</span>                 : // CallConv - Init &amp; Reset</span>
+<span id="L44"><span class="lineNum">      44</span>                 : // =======================</span>
+<span id="L45"><span class="lineNum">      45</span>                 : </span>
+<span id="L46"><span class="lineNum">      46</span> <a href="#L65" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">       48826 : ASMJIT_FAVOR_SIZE Error CallConv::init(CallConvId ccId, const Environment&amp; environment) noexcept {</span></span>
+<span id="L47"><span class="lineNum">      47</span> <span class="tlaGNC">          48826 :   reset();</span></span>
+<span id="L48"><span class="lineNum">      48</span>                 : </span>
+<span id="L49"><span class="lineNum">      49</span>                 : #if !defined(ASMJIT_NO_X86)</span>
+<span id="L50"><span class="lineNum">      50</span> <span class="tlaGNC">          48826 :   if (environment.isFamilyX86())</span></span>
+<span id="L51"><span class="lineNum">      51</span> <span class="tlaGNC">          48826 :     return x86::FuncInternal::initCallConv(*this, ccId, environment);</span></span>
+<span id="L52"><span class="lineNum">      52</span>                 : #endif</span>
+<span id="L53"><span class="lineNum">      53</span>                 : </span>
+<span id="L54"><span class="lineNum">      54</span>                 : #if !defined(ASMJIT_NO_AARCH64)</span>
+<span id="L55"><span class="lineNum">      55</span> <a href="#L97" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :   if (environment.isFamilyAArch64())</span></span>
+<span id="L56"><span class="lineNum">      56</span> <span class="tlaUNC">              0 :     return a64::FuncInternal::initCallConv(*this, ccId, environment);</span></span>
+<span id="L57"><span class="lineNum">      57</span>                 : #endif</span>
+<span id="L58"><span class="lineNum">      58</span>                 : </span>
+<span id="L59"><span class="lineNum">      59</span>                 :   return DebugUtils::errored(kErrorInvalidArgument);</span>
+<span id="L60"><span class="lineNum">      60</span>                 : }</span>
+<span id="L61"><span class="lineNum">      61</span>                 : </span>
+<span id="L62"><span class="lineNum">      62</span>                 : // FuncDetail - Init / Reset</span>
+<span id="L63"><span class="lineNum">      63</span>                 : // =========================</span>
+<span id="L64"><span class="lineNum">      64</span>                 : </span>
+<span id="L65"><span class="lineNum">      65</span> <a href="#L109" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">       48826 : ASMJIT_FAVOR_SIZE Error FuncDetail::init(const FuncSignature&amp; signature, const Environment&amp; environment) noexcept {</span></span>
+<span id="L66"><span class="lineNum">      66</span>                 :   CallConvId ccId = signature.callConvId();</span>
+<span id="L67"><span class="lineNum">      67</span>                 :   uint32_t argCount = signature.argCount();</span>
+<span id="L68"><span class="lineNum">      68</span>                 : </span>
+<span id="L69"><span class="lineNum">      69</span> <span class="tlaGNC">          48826 :   if (ASMJIT_UNLIKELY(argCount &gt; Globals::kMaxFuncArgs))</span></span>
+<span id="L70"><span class="lineNum">      70</span>                 :     return DebugUtils::errored(kErrorInvalidArgument);</span>
+<span id="L71"><span class="lineNum">      71</span>                 : </span>
+<span id="L72"><span class="lineNum">      72</span> <span class="tlaGNC">          48826 :   CallConv&amp; cc = _callConv;</span></span>
+<span id="L73"><span class="lineNum">      73</span> <span class="tlaGNC">          48826 :   ASMJIT_PROPAGATE(cc.init(ccId, environment));</span></span>
+<span id="L74"><span class="lineNum">      74</span>                 : </span>
+<span id="L75"><span class="lineNum">      75</span>                 :   uint32_t registerSize = Environment::registerSizeFromArch(cc.arch());</span>
+<span id="L76"><span class="lineNum">      76</span>                 :   uint32_t deabstractDelta = TypeUtils::deabstractDeltaOfSize(registerSize);</span>
+<span id="L77"><span class="lineNum">      77</span>                 : </span>
+<span id="L78"><span class="lineNum">      78</span>                 :   const TypeId* signatureArgs = signature.args();</span>
+<span id="L79"><span class="lineNum">      79</span> <span class="tlaGNC">          59282 :   for (uint32_t argIndex = 0; argIndex &lt; argCount; argIndex++) {</span></span>
+<span id="L80"><span class="lineNum">      80</span>                 :     FuncValuePack&amp; argPack = _args[argIndex];</span>
+<span id="L81"><span class="lineNum">      81</span> <span class="tlaGNC">          10456 :     argPack[0].initTypeId(TypeUtils::deabstract(signatureArgs[argIndex], deabstractDelta));</span></span>
+<span id="L82"><span class="lineNum">      82</span>                 :   }</span>
+<span id="L83"><span class="lineNum">      83</span>                 : </span>
+<span id="L84"><span class="lineNum">      84</span> <span class="tlaGNC">          48826 :   _argCount = uint8_t(argCount);</span></span>
+<span id="L85"><span class="lineNum">      85</span> <span class="tlaGNC">          48826 :   _vaIndex = uint8_t(signature.vaIndex());</span></span>
+<span id="L86"><span class="lineNum">      86</span>                 : </span>
+<span id="L87"><span class="lineNum">      87</span>                 :   TypeId ret = signature.ret();</span>
+<span id="L88"><span class="lineNum">      88</span> <span class="tlaGNC">          48826 :   if (ret != TypeId::kVoid)</span></span>
+<span id="L89"><span class="lineNum">      89</span> <span class="tlaGNC">          48826 :     _rets[0].initTypeId(TypeUtils::deabstract(ret, deabstractDelta));</span></span>
+<span id="L90"><span class="lineNum">      90</span>                 : </span>
+<span id="L91"><span class="lineNum">      91</span>                 : #if !defined(ASMJIT_NO_X86)</span>
+<span id="L92"><span class="lineNum">      92</span> <span class="tlaGNC">          48826 :   if (environment.isFamilyX86())</span></span>
+<span id="L93"><span class="lineNum">      93</span> <span class="tlaGNC">          48826 :     return x86::FuncInternal::initFuncDetail(*this, signature, registerSize);</span></span>
+<span id="L94"><span class="lineNum">      94</span>                 : #endif</span>
+<span id="L95"><span class="lineNum">      95</span>                 : </span>
+<span id="L96"><span class="lineNum">      96</span>                 : #if !defined(ASMJIT_NO_AARCH64)</span>
+<span id="L97"><span class="lineNum">      97</span> <a href="#L137" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :   if (environment.isFamilyAArch64())</span></span>
+<span id="L98"><span class="lineNum">      98</span> <span class="tlaUNC">              0 :     return a64::FuncInternal::initFuncDetail(*this, signature, registerSize);</span></span>
+<span id="L99"><span class="lineNum">      99</span>                 : #endif</span>
+<span id="L100"><span class="lineNum">     100</span>                 : </span>
+<span id="L101"><span class="lineNum">     101</span>                 :   // We should never bubble here as if `cc.init()` succeeded then there has to be an implementation for the current</span>
+<span id="L102"><span class="lineNum">     102</span>                 :   // architecture. However, stay safe.</span>
+<span id="L103"><span class="lineNum">     103</span>                 :   return DebugUtils::errored(kErrorInvalidArgument);</span>
+<span id="L104"><span class="lineNum">     104</span>                 : }</span>
+<span id="L105"><span class="lineNum">     105</span>                 : </span>
+<span id="L106"><span class="lineNum">     106</span>                 : // FuncFrame - Init</span>
+<span id="L107"><span class="lineNum">     107</span>                 : // ================</span>
+<span id="L108"><span class="lineNum">     108</span>                 : </span>
+<span id="L109"><span class="lineNum">     109</span> <a href="#L141" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">       38616 : ASMJIT_FAVOR_SIZE Error FuncFrame::init(const FuncDetail&amp; func) noexcept {</span></span>
+<span id="L110"><span class="lineNum">     110</span>                 :   Arch arch = func.callConv().arch();</span>
+<span id="L111"><span class="lineNum">     111</span> <span class="tlaGNC">          38616 :   if (!Environment::isValidArch(arch))</span></span>
+<span id="L112"><span class="lineNum">     112</span>                 :     return DebugUtils::errored(kErrorInvalidArch);</span>
+<span id="L113"><span class="lineNum">     113</span>                 : </span>
+<span id="L114"><span class="lineNum">     114</span>                 :   const ArchTraits&amp; archTraits = ArchTraits::byArch(arch);</span>
+<span id="L115"><span class="lineNum">     115</span>                 : </span>
+<span id="L116"><span class="lineNum">     116</span>                 :   // Initializing FuncFrame means making a copy of some properties of `func`. Properties like `_localStackSize` will</span>
+<span id="L117"><span class="lineNum">     117</span>                 :   // be set by the user before the frame is finalized.</span>
+<span id="L118"><span class="lineNum">     118</span> <span class="tlaGNC">          38616 :   reset();</span></span>
+<span id="L119"><span class="lineNum">     119</span>                 : </span>
+<span id="L120"><span class="lineNum">     120</span> <span class="tlaGNC">          38616 :   _arch = arch;</span></span>
+<span id="L121"><span class="lineNum">     121</span> <span class="tlaGNC">          38616 :   _spRegId = uint8_t(archTraits.spRegId());</span></span>
+<span id="L122"><span class="lineNum">     122</span> <span class="tlaGNC">          38616 :   _saRegId = uint8_t(BaseReg::kIdBad);</span></span>
+<span id="L123"><span class="lineNum">     123</span>                 : </span>
+<span id="L124"><span class="lineNum">     124</span>                 :   uint32_t naturalStackAlignment = func.callConv().naturalStackAlignment();</span>
+<span id="L125"><span class="lineNum">     125</span>                 :   uint32_t minDynamicAlignment = Support::max&lt;uint32_t&gt;(naturalStackAlignment, 16);</span>
+<span id="L126"><span class="lineNum">     126</span>                 : </span>
+<span id="L127"><span class="lineNum">     127</span> <span class="tlaGNC">          38616 :   if (minDynamicAlignment == naturalStackAlignment)</span></span>
+<span id="L128"><span class="lineNum">     128</span> <span class="tlaGNC">          38616 :     minDynamicAlignment &lt;&lt;= 1;</span></span>
+<span id="L129"><span class="lineNum">     129</span>                 : </span>
+<span id="L130"><span class="lineNum">     130</span> <span class="tlaGNC">          38616 :   _naturalStackAlignment = uint8_t(naturalStackAlignment);</span></span>
+<span id="L131"><span class="lineNum">     131</span> <span class="tlaGNC">          38616 :   _minDynamicAlignment = uint8_t(minDynamicAlignment);</span></span>
+<span id="L132"><span class="lineNum">     132</span> <span class="tlaGNC">          38616 :   _redZoneSize = uint8_t(func.redZoneSize());</span></span>
+<span id="L133"><span class="lineNum">     133</span> <span class="tlaGNC">          38616 :   _spillZoneSize = uint8_t(func.spillZoneSize());</span></span>
+<span id="L134"><span class="lineNum">     134</span> <span class="tlaGNC">          38616 :   _finalStackAlignment = uint8_t(_naturalStackAlignment);</span></span>
+<span id="L135"><span class="lineNum">     135</span>                 : </span>
+<span id="L136"><span class="lineNum">     136</span> <span class="tlaGNC">          38616 :   if (func.hasFlag(CallConvFlags::kCalleePopsStack)) {</span></span>
+<span id="L137"><span class="lineNum">     137</span> <a href="#L184" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     _calleeStackCleanup = uint16_t(func.argStackSize());</span></span>
+<span id="L138"><span class="lineNum">     138</span>                 :   }</span>
+<span id="L139"><span class="lineNum">     139</span>                 : </span>
+<span id="L140"><span class="lineNum">     140</span>                 :   // Initial masks of dirty and preserved registers.</span>
+<span id="L141"><span class="lineNum">     141</span> <a href="#L193" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">      193080 :   for (RegGroup group : RegGroupVirtValues{}) {</span></span>
+<span id="L142"><span class="lineNum">     142</span> <span class="tlaGNC">         154464 :     _dirtyRegs[group] = func.usedRegs(group);</span></span>
+<span id="L143"><span class="lineNum">     143</span> <span class="tlaGNC">         154464 :     _preservedRegs[group] = func.preservedRegs(group);</span></span>
+<span id="L144"><span class="lineNum">     144</span>                 :   }</span>
+<span id="L145"><span class="lineNum">     145</span>                 : </span>
+<span id="L146"><span class="lineNum">     146</span>                 :   // Exclude stack pointer - this register is never included in saved GP regs.</span>
+<span id="L147"><span class="lineNum">     147</span> <span class="tlaGNC">          38616 :   _preservedRegs[RegGroup::kGp] &amp;= ~Support::bitMask(archTraits.spRegId());</span></span>
+<span id="L148"><span class="lineNum">     148</span>                 : </span>
+<span id="L149"><span class="lineNum">     149</span>                 :   // The size and alignment of save/restore area of registers for each virtual register group</span>
+<span id="L150"><span class="lineNum">     150</span> <span class="tlaGNC">          38616 :   _saveRestoreRegSize = func.callConv()._saveRestoreRegSize;</span></span>
+<span id="L151"><span class="lineNum">     151</span> <span class="tlaGNC">          38616 :   _saveRestoreAlignment = func.callConv()._saveRestoreAlignment;</span></span>
+<span id="L152"><span class="lineNum">     152</span>                 : </span>
+<span id="L153"><span class="lineNum">     153</span> <span class="tlaGNC">          38616 :   return kErrorOk;</span></span>
+<span id="L154"><span class="lineNum">     154</span>                 : }</span>
+<span id="L155"><span class="lineNum">     155</span>                 : </span>
+<span id="L156"><span class="lineNum">     156</span>                 : // FuncFrame - Finalize</span>
+<span id="L157"><span class="lineNum">     157</span>                 : // ====================</span>
+<span id="L158"><span class="lineNum">     158</span>                 : </span>
+<span id="L159"><span class="lineNum">     159</span> <span class="tlaGNC">          38616 : ASMJIT_FAVOR_SIZE Error FuncFrame::finalize() noexcept {</span></span>
+<span id="L160"><span class="lineNum">     160</span> <span class="tlaGNC">          38616 :   if (!Environment::isValidArch(arch()))</span></span>
+<span id="L161"><span class="lineNum">     161</span>                 :     return DebugUtils::errored(kErrorInvalidArch);</span>
+<span id="L162"><span class="lineNum">     162</span>                 : </span>
+<span id="L163"><span class="lineNum">     163</span>                 :   const ArchTraits&amp; archTraits = ArchTraits::byArch(arch());</span>
+<span id="L164"><span class="lineNum">     164</span>                 : </span>
+<span id="L165"><span class="lineNum">     165</span> <span class="tlaGNC">          38616 :   uint32_t registerSize = _saveRestoreRegSize[RegGroup::kGp];</span></span>
+<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">          38616 :   uint32_t vectorSize = _saveRestoreRegSize[RegGroup::kVec];</span></span>
+<span id="L167"><span class="lineNum">     167</span> <span class="tlaGNC">          38616 :   uint32_t returnAddressSize = archTraits.hasLinkReg() ? 0u : registerSize;</span></span>
+<span id="L168"><span class="lineNum">     168</span>                 : </span>
+<span id="L169"><span class="lineNum">     169</span>                 :   // The final stack alignment must be updated accordingly to call and local stack alignments.</span>
+<span id="L170"><span class="lineNum">     170</span> <span class="tlaGNC">          38616 :   uint32_t stackAlignment = _finalStackAlignment;</span></span>
+<span id="L171"><span class="lineNum">     171</span>                 :   ASMJIT_ASSERT(stackAlignment == Support::max(_naturalStackAlignment,</span>
+<span id="L172"><span class="lineNum">     172</span>                 :                                                _callStackAlignment,</span>
+<span id="L173"><span class="lineNum">     173</span>                 :                                                _localStackAlignment));</span>
+<span id="L174"><span class="lineNum">     174</span>                 : </span>
+<span id="L175"><span class="lineNum">     175</span>                 :   bool hasFP = hasPreservedFP();</span>
+<span id="L176"><span class="lineNum">     176</span>                 :   bool hasDA = hasDynamicAlignment();</span>
+<span id="L177"><span class="lineNum">     177</span>                 : </span>
+<span id="L178"><span class="lineNum">     178</span>                 :   uint32_t kSp = archTraits.spRegId();</span>
+<span id="L179"><span class="lineNum">     179</span>                 :   uint32_t kFp = archTraits.fpRegId();</span>
+<span id="L180"><span class="lineNum">     180</span>                 :   uint32_t kLr = archTraits.linkRegId();</span>
+<span id="L181"><span class="lineNum">     181</span>                 : </span>
+<span id="L182"><span class="lineNum">     182</span>                 :   // Make frame pointer dirty if the function uses it.</span>
+<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">          38616 :   if (hasFP) {</span></span>
+<span id="L184"><span class="lineNum">     184</span> <a href="#L204" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     _dirtyRegs[RegGroup::kGp] |= Support::bitMask(kFp);</span></span>
+<span id="L185"><span class="lineNum">     185</span>                 : </span>
+<span id="L186"><span class="lineNum">     186</span>                 :     // Currently required by ARM, if this works differently across architectures we would have to generalize most</span>
+<span id="L187"><span class="lineNum">     187</span>                 :     // likely in CallConv.</span>
+<span id="L188"><span class="lineNum">     188</span> <span class="tlaUNC">              0 :     if (kLr != BaseReg::kIdBad)</span></span>
+<span id="L189"><span class="lineNum">     189</span> <span class="tlaUNC">              0 :       _dirtyRegs[RegGroup::kGp] |= Support::bitMask(kLr);</span></span>
+<span id="L190"><span class="lineNum">     190</span>                 :   }</span>
+<span id="L191"><span class="lineNum">     191</span>                 : </span>
+<span id="L192"><span class="lineNum">     192</span>                 :   // These two are identical if the function doesn't align its stack dynamically.</span>
+<span id="L193"><span class="lineNum">     193</span> <a href="#L206" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">       38616 :   uint32_t saRegId = _saRegId;</span></span>
+<span id="L194"><span class="lineNum">     194</span> <span class="tlaGNC">          38616 :   if (saRegId == BaseReg::kIdBad)</span></span>
+<span id="L195"><span class="lineNum">     195</span>                 :     saRegId = kSp;</span>
+<span id="L196"><span class="lineNum">     196</span>                 : </span>
+<span id="L197"><span class="lineNum">     197</span>                 :   // Fix stack arguments base-register from SP to FP in case it was not picked before and the function performs</span>
+<span id="L198"><span class="lineNum">     198</span>                 :   // dynamic stack alignment.</span>
+<span id="L199"><span class="lineNum">     199</span> <span class="tlaGNC">          38616 :   if (hasDA &amp;&amp; saRegId == kSp)</span></span>
+<span id="L200"><span class="lineNum">     200</span>                 :     saRegId = kFp;</span>
+<span id="L201"><span class="lineNum">     201</span>                 : </span>
+<span id="L202"><span class="lineNum">     202</span>                 :   // Mark as dirty any register but SP if used as SA pointer.</span>
+<span id="L203"><span class="lineNum">     203</span> <span class="tlaGNC">          38616 :   if (saRegId != kSp)</span></span>
+<span id="L204"><span class="lineNum">     204</span> <a href="#L237" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     _dirtyRegs[RegGroup::kGp] |= Support::bitMask(saRegId);</span></span>
+<span id="L205"><span class="lineNum">     205</span>                 : </span>
+<span id="L206"><span class="lineNum">     206</span> <a href="#L241" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">       38616 :   _spRegId = uint8_t(kSp);</span></span>
+<span id="L207"><span class="lineNum">     207</span> <span class="tlaGNC">          38616 :   _saRegId = uint8_t(saRegId);</span></span>
+<span id="L208"><span class="lineNum">     208</span>                 : </span>
+<span id="L209"><span class="lineNum">     209</span>                 :   // Setup stack size used to save preserved registers.</span>
+<span id="L210"><span class="lineNum">     210</span> <span class="tlaGNC">          38616 :   uint32_t saveRestoreSizes[2] {};</span></span>
+<span id="L211"><span class="lineNum">     211</span> <span class="tlaGNC">         193080 :   for (RegGroup group : RegGroupVirtValues{})</span></span>
+<span id="L212"><span class="lineNum">     212</span> <span class="tlaGNC">         154464 :     saveRestoreSizes[size_t(!archTraits.hasInstPushPop(group))]</span></span>
+<span id="L213"><span class="lineNum">     213</span> <span class="tlaGNC">         154464 :       += Support::alignUp(Support::popcnt(savedRegs(group)) * saveRestoreRegSize(group), saveRestoreAlignment(group));</span></span>
+<span id="L214"><span class="lineNum">     214</span>                 : </span>
+<span id="L215"><span class="lineNum">     215</span> <span class="tlaGNC">          38616 :   _pushPopSaveSize  = uint16_t(saveRestoreSizes[0]);</span></span>
+<span id="L216"><span class="lineNum">     216</span> <span class="tlaGNC">          38616 :   _extraRegSaveSize = uint16_t(saveRestoreSizes[1]);</span></span>
+<span id="L217"><span class="lineNum">     217</span>                 : </span>
+<span id="L218"><span class="lineNum">     218</span>                 :   uint32_t v = 0;                            // The beginning of the stack frame relative to SP after prolog.</span>
+<span id="L219"><span class="lineNum">     219</span>                 :   v += callStackSize();                      // Count 'callStackSize'      &lt;- This is used to call functions.</span>
+<span id="L220"><span class="lineNum">     220</span>                 :   v  = Support::alignUp(v, stackAlignment);  // Align to function's stack alignment.</span>
+<span id="L221"><span class="lineNum">     221</span>                 : </span>
+<span id="L222"><span class="lineNum">     222</span> <span class="tlaGNC">          38616 :   _localStackOffset = v;                     // Store 'localStackOffset'   &lt;- Function's local stack starts here.</span></span>
+<span id="L223"><span class="lineNum">     223</span> <span class="tlaGNC">          38616 :   v += localStackSize();                     // Count 'localStackSize'     &lt;- Function's local stack ends here.</span></span>
+<span id="L224"><span class="lineNum">     224</span>                 : </span>
+<span id="L225"><span class="lineNum">     225</span>                 :   // If the function's stack must be aligned, calculate the alignment necessary to store vector registers, and set</span>
+<span id="L226"><span class="lineNum">     226</span>                 :   // `FuncAttributes::kAlignedVecSR` to inform PEI that it can use instructions that perform aligned stores/loads.</span>
+<span id="L227"><span class="lineNum">     227</span> <span class="tlaGNC">          38616 :   if (stackAlignment &gt;= vectorSize &amp;&amp; _extraRegSaveSize) {</span></span>
+<span id="L228"><span class="lineNum">     228</span>                 :     addAttributes(FuncAttributes::kAlignedVecSR);</span>
+<span id="L229"><span class="lineNum">     229</span>                 :     v = Support::alignUp(v, vectorSize);     // Align 'extraRegSaveOffset'.</span>
+<span id="L230"><span class="lineNum">     230</span>                 :   }</span>
+<span id="L231"><span class="lineNum">     231</span>                 : </span>
+<span id="L232"><span class="lineNum">     232</span> <span class="tlaGNC">          38616 :   _extraRegSaveOffset = v;                   // Store 'extraRegSaveOffset' &lt;- Non-GP save/restore starts here.</span></span>
+<span id="L233"><span class="lineNum">     233</span> <span class="tlaGNC">          38616 :   v += _extraRegSaveSize;                    // Count 'extraRegSaveSize'   &lt;- Non-GP save/restore ends here.</span></span>
+<span id="L234"><span class="lineNum">     234</span>                 : </span>
+<span id="L235"><span class="lineNum">     235</span>                 :   // Calculate if dynamic alignment (DA) slot (stored as offset relative to SP) is required and its offset.</span>
+<span id="L236"><span class="lineNum">     236</span> <span class="tlaGNC">          38616 :   if (hasDA &amp;&amp; !hasFP) {</span></span>
+<span id="L237"><span class="lineNum">     237</span> <a href="#L273" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     _daOffset = v;                           // Store 'daOffset'           &lt;- DA pointer would be stored here.</span></span>
+<span id="L238"><span class="lineNum">     238</span> <span class="tlaUNC">              0 :     v += registerSize;                       // Count 'daOffset'.</span></span>
+<span id="L239"><span class="lineNum">     239</span>                 :   }</span>
+<span id="L240"><span class="lineNum">     240</span>                 :   else {</span>
+<span id="L241"><span class="lineNum">     241</span> <a href="#L276" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">       38616 :     _daOffset = FuncFrame::kTagInvalidOffset;</span></span>
+<span id="L242"><span class="lineNum">     242</span>                 :   }</span>
+<span id="L243"><span class="lineNum">     243</span>                 : </span>
+<span id="L244"><span class="lineNum">     244</span>                 :   // Link Register</span>
+<span id="L245"><span class="lineNum">     245</span>                 :   // -------------</span>
+<span id="L246"><span class="lineNum">     246</span>                 :   //</span>
+<span id="L247"><span class="lineNum">     247</span>                 :   // The stack is aligned after the function call as the return address is stored in a link register. Some</span>
+<span id="L248"><span class="lineNum">     248</span>                 :   // architectures may require to always have aligned stack after PUSH/POP operation, which is represented</span>
+<span id="L249"><span class="lineNum">     249</span>                 :   // by ArchTraits::stackAlignmentConstraint().</span>
+<span id="L250"><span class="lineNum">     250</span>                 :   //</span>
+<span id="L251"><span class="lineNum">     251</span>                 :   // No Link Register (X86/X64)</span>
+<span id="L252"><span class="lineNum">     252</span>                 :   // --------------------------</span>
+<span id="L253"><span class="lineNum">     253</span>                 :   //</span>
+<span id="L254"><span class="lineNum">     254</span>                 :   // The return address should be stored after GP save/restore regs. It has the same size as `registerSize`</span>
+<span id="L255"><span class="lineNum">     255</span>                 :   // (basically the native register/pointer size). We don't adjust it now as `v` now contains the exact size</span>
+<span id="L256"><span class="lineNum">     256</span>                 :   // that the function requires to adjust (call frame + stack frame, vec stack size). The stack (if we consider</span>
+<span id="L257"><span class="lineNum">     257</span>                 :   // this size) is misaligned now, as it's always aligned before the function call - when `call()` is executed</span>
+<span id="L258"><span class="lineNum">     258</span>                 :   // it pushes the current EIP|RIP onto the stack, and misaligns it by 12 or 8 bytes (depending on the</span>
+<span id="L259"><span class="lineNum">     259</span>                 :   // architecture). So count number of bytes needed to align it up to the function's CallFrame (the beginning).</span>
+<span id="L260"><span class="lineNum">     260</span> <span class="tlaGNC">          38616 :   if (v || hasFuncCalls() || !returnAddressSize)</span></span>
+<span id="L261"><span class="lineNum">     261</span> <span class="tlaGNC">           5806 :     v += Support::alignUpDiff(v + pushPopSaveSize() + returnAddressSize, stackAlignment);</span></span>
+<span id="L262"><span class="lineNum">     262</span>                 : </span>
+<span id="L263"><span class="lineNum">     263</span> <span class="tlaGNC">          38616 :   _pushPopSaveOffset = v;                    // Store 'pushPopSaveOffset'  &lt;- Function's push/pop save/restore starts here.</span></span>
+<span id="L264"><span class="lineNum">     264</span> <span class="tlaGNC">          38616 :   _stackAdjustment = v;                      // Store 'stackAdjustment'    &lt;- SA used by 'add SP, SA' and 'sub SP, SA'.</span></span>
+<span id="L265"><span class="lineNum">     265</span> <span class="tlaGNC">          38616 :   v += _pushPopSaveSize;                     // Count 'pushPopSaveSize'    &lt;- Function's push/pop save/restore ends here.</span></span>
+<span id="L266"><span class="lineNum">     266</span> <span class="tlaGNC">          38616 :   _finalStackSize = v;                       // Store 'finalStackSize'     &lt;- Final stack used by the function.</span></span>
+<span id="L267"><span class="lineNum">     267</span>                 : </span>
+<span id="L268"><span class="lineNum">     268</span> <span class="tlaGNC">          38616 :   if (!archTraits.hasLinkReg())</span></span>
+<span id="L269"><span class="lineNum">     269</span> <span class="tlaGNC">          38616 :     v += registerSize;                       // Count 'ReturnAddress'      &lt;- As CALL pushes onto stack.</span></span>
+<span id="L270"><span class="lineNum">     270</span>                 : </span>
+<span id="L271"><span class="lineNum">     271</span>                 :   // If the function performs dynamic stack alignment then the stack-adjustment must be aligned.</span>
+<span id="L272"><span class="lineNum">     272</span> <span class="tlaGNC">          38616 :   if (hasDA)</span></span>
+<span id="L273"><span class="lineNum">     273</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     _stackAdjustment = Support::alignUp(_stackAdjustment, stackAlignment);</span></span>
+<span id="L274"><span class="lineNum">     274</span>                 : </span>
+<span id="L275"><span class="lineNum">     275</span>                 :   // Calculate where the function arguments start relative to SP.</span>
+<span id="L276"><span class="lineNum">     276</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">       38616 :   _saOffsetFromSP = hasDA ? FuncFrame::kTagInvalidOffset : v;</span></span>
+<span id="L277"><span class="lineNum">     277</span>                 : </span>
+<span id="L278"><span class="lineNum">     278</span>                 :   // Calculate where the function arguments start relative to FP or user-provided register.</span>
+<span id="L279"><span class="lineNum">     279</span> <span class="tlaGNC">          38616 :   _saOffsetFromSA = hasFP ? returnAddressSize + registerSize      // Return address + frame pointer.</span></span>
+<span id="L280"><span class="lineNum">     280</span>                 :                           : returnAddressSize + _pushPopSaveSize; // Return address + all push/pop regs.</span>
+<span id="L281"><span class="lineNum">     281</span>                 : </span>
+<span id="L282"><span class="lineNum">     282</span> <span class="tlaGNC">          38616 :   return kErrorOk;</span></span>
+<span id="L283"><span class="lineNum">     283</span>                 : }</span>
+<span id="L284"><span class="lineNum">     284</span>                 : </span>
+<span id="L285"><span class="lineNum">     285</span>                 : // FuncArgsAssignment - UpdateFuncFrame</span>
+<span id="L286"><span class="lineNum">     286</span>                 : // ====================================</span>
+<span id="L287"><span class="lineNum">     287</span>                 : </span>
+<span id="L288"><span class="lineNum">     288</span> <span class="tlaGNC">          38616 : ASMJIT_FAVOR_SIZE Error FuncArgsAssignment::updateFuncFrame(FuncFrame&amp; frame) const noexcept {</span></span>
+<span id="L289"><span class="lineNum">     289</span>                 :   Arch arch = frame.arch();</span>
+<span id="L290"><span class="lineNum">     290</span>                 :   const FuncDetail* func = funcDetail();</span>
+<span id="L291"><span class="lineNum">     291</span>                 : </span>
+<span id="L292"><span class="lineNum">     292</span> <span class="tlaGNC">          38616 :   if (!func)</span></span>
+<span id="L293"><span class="lineNum">     293</span>                 :     return DebugUtils::errored(kErrorInvalidState);</span>
+<span id="L294"><span class="lineNum">     294</span>                 : </span>
+<span id="L295"><span class="lineNum">     295</span> <span class="tlaGNC">          38616 :   RAConstraints constraints;</span></span>
+<span id="L296"><span class="lineNum">     296</span> <span class="tlaGNC">          38616 :   ASMJIT_PROPAGATE(constraints.init(arch));</span></span>
+<span id="L297"><span class="lineNum">     297</span>                 : </span>
+<span id="L298"><span class="lineNum">     298</span> <span class="tlaGNC">          38616 :   FuncArgsContext ctx;</span></span>
+<span id="L299"><span class="lineNum">     299</span> <span class="tlaGNC">          38616 :   ASMJIT_PROPAGATE(ctx.initWorkData(frame, *this, &amp;constraints));</span></span>
+<span id="L300"><span class="lineNum">     300</span> <span class="tlaGNC">          38616 :   ASMJIT_PROPAGATE(ctx.markDstRegsDirty(frame));</span></span>
+<span id="L301"><span class="lineNum">     301</span> <span class="tlaGNC">          38616 :   ASMJIT_PROPAGATE(ctx.markScratchRegs(frame));</span></span>
+<span id="L302"><span class="lineNum">     302</span> <span class="tlaGNC">          38616 :   ASMJIT_PROPAGATE(ctx.markStackArgsReg(frame));</span></span>
+<span id="L303"><span class="lineNum">     303</span>                 :   return kErrorOk;</span>
+<span id="L304"><span class="lineNum">     304</span>                 : }</span>
+<span id="L305"><span class="lineNum">     305</span>                 : </span>
+<span id="L306"><span class="lineNum">     306</span>                 : ASMJIT_END_NAMESPACE</span>
+<span id="L307"><span class="lineNum">     307</span>                 : </span>
+<span id="L308"><span class="lineNum">     308</span>                 : #endif // __PLUMED_HAS_ASMJIT</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

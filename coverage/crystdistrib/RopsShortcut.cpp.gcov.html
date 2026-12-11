@@ -1,0 +1,265 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - crystdistrib/RopsShortcut.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory crystdistrib">crystdistrib</a> - RopsShortcut.cpp<span style="font-size: 80%;"> (source / <a href="RopsShortcut.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">91.9&nbsp;%</td>
+            <td class="headerCovTableEntry">74</td>
+            <td class="headerCovTableEntry"><a href="#L64" title="goto first Hit line">68</a></td>
+            <td class="headerCovTableEntry"><a href="#L99" title="goto first Missed line">6</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">2</td>
+            <td class="headerCovTableEntry">2</td>
+            <td class="headerCovTableEntry"></td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) crystdistrib 2023-2023 The code team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE-crystdistrib file at the root of this folder for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    This file is part of crystdistrib code module.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    The crystdistrib code module is free software: you can redistribute it and/or modify</span>
+<span id="L8"><span class="lineNum">       8</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L9"><span class="lineNum">       9</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    (at your option) any later version.</span>
+<span id="L11"><span class="lineNum">      11</span>                 : </span>
+<span id="L12"><span class="lineNum">      12</span>                 :    The crystdistrib code module is distributed in the hope that it will be useful,</span>
+<span id="L13"><span class="lineNum">      13</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L14"><span class="lineNum">      14</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L16"><span class="lineNum">      16</span>                 : </span>
+<span id="L17"><span class="lineNum">      17</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L18"><span class="lineNum">      18</span>                 :    along with the crystdistrib code module.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L19"><span class="lineNum">      19</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L20"><span class="lineNum">      20</span>                 : #include &quot;core/ActionShortcut.h&quot;</span>
+<span id="L21"><span class="lineNum">      21</span>                 : #include &quot;core/ActionRegister.h&quot;</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #include &quot;core/PlumedMain.h&quot;</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #include &quot;core/ActionSet.h&quot;</span>
+<span id="L24"><span class="lineNum">      24</span>                 : #include &quot;core/ActionWithValue.h&quot;</span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &quot;tools/IFile.h&quot;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : </span>
+<span id="L27"><span class="lineNum">      27</span>                 : namespace PLMD {</span>
+<span id="L28"><span class="lineNum">      28</span>                 : namespace crystdistrib {</span>
+<span id="L29"><span class="lineNum">      29</span>                 : </span>
+<span id="L30"><span class="lineNum">      30</span>                 : //+PLUMEDOC COLVAR ROPS</span>
+<span id="L31"><span class="lineNum">      31</span>                 : /*</span>
+<span id="L32"><span class="lineNum">      32</span>                 : Calculate the ROPS order parameter</span>
+<span id="L33"><span class="lineNum">      33</span>                 : </span>
+<span id="L34"><span class="lineNum">      34</span>                 : ROPS is a shortcut to calculate the Relative-Orientational Order Parameters that are described in the paper that is referenced below. As arguments, ROPS takes a list of atoms (corresponding to molecules), a vector of quaternions, a cutoff distance, and two kernel files detailing the means, variances, and normalization factors of the probability distributions. ROPS returns a vector of order parameters.</span>
+<span id="L35"><span class="lineNum">      35</span>                 : </span>
+<span id="L36"><span class="lineNum">      36</span>                 : The DOPS kernel file has FIELDS height, mu, and sigma corresponding to the normalization factor, mean, and variance of the gaussian distributions used in the order parameters. The SET kerneltype is gaussian.</span>
+<span id="L37"><span class="lineNum">      37</span>                 : The ROPS kernel file has FIELDS height, kappa, mu\_w, mu\_i, mu\_j, and mu\_k, which correspond to the normalization factor, reciprocal variance, and components of the mean quaternion frame of the Bipolar Watson distribution used in the order parameters. The SET kerneltype is gaussian.</span>
+<span id="L38"><span class="lineNum">      38</span>                 : </span>
+<span id="L39"><span class="lineNum">      39</span>                 : ROPS returns one order parameter per atom given, evaluated over each atom's neighbors within the cutoff. The distribution defined by the kernel files, analogous to a radial distribution function, defined over all possible spatial orientations two molecules could take relative to one another. The domain is the set of all unit quaternions. The order parameter is obtained by evaluating the distribution at each neighbor's unit quaternion, and summing them.</span>
+<span id="L40"><span class="lineNum">      40</span>                 : </span>
+<span id="L41"><span class="lineNum">      41</span>                 : This example file calculates the ROPS for a system of 3 molecules.</span>
+<span id="L42"><span class="lineNum">      42</span>                 : </span>
+<span id="L43"><span class="lineNum">      43</span>                 : ```plumed</span>
+<span id="L44"><span class="lineNum">      44</span>                 : #SETTINGS INPUTFILES=regtest/crystdistrib/rt-rops-shortcut/kernels.dat,regtest/crystdistrib/rt-rops-shortcut/kernels2.dat</span>
+<span id="L45"><span class="lineNum">      45</span>                 : quat: QUATERNION ATOMS1=1,2,3 ATOMS2=4,5,6 ATOMS3=7,8,9</span>
+<span id="L46"><span class="lineNum">      46</span>                 : bops: ROPS ...</span>
+<span id="L47"><span class="lineNum">      47</span>                 :    SPECIES=1,4,7 QUATERNIONS=quat CUTOFF=100.0</span>
+<span id="L48"><span class="lineNum">      48</span>                 :    KERNELFILE_DOPS=regtest/crystdistrib/rt-rops-shortcut/kernels.dat</span>
+<span id="L49"><span class="lineNum">      49</span>                 :    KERNELFILE_ROPS=regtest/crystdistrib/rt-rops-shortcut/kernels2.dat</span>
+<span id="L50"><span class="lineNum">      50</span>                 : ...</span>
+<span id="L51"><span class="lineNum">      51</span>                 : ```</span>
+<span id="L52"><span class="lineNum">      52</span>                 : </span>
+<span id="L53"><span class="lineNum">      53</span>                 : */</span>
+<span id="L54"><span class="lineNum">      54</span>                 : //+ENDPLUMEDOC</span>
+<span id="L55"><span class="lineNum">      55</span>                 : </span>
+<span id="L56"><span class="lineNum">      56</span>                 : class RopsShortcut : public ActionShortcut {</span>
+<span id="L57"><span class="lineNum">      57</span>                 : public:</span>
+<span id="L58"><span class="lineNum">      58</span>                 :   static void registerKeywords( Keywords&amp; keys );</span>
+<span id="L59"><span class="lineNum">      59</span>                 :   explicit RopsShortcut(const ActionOptions&amp;);</span>
+<span id="L60"><span class="lineNum">      60</span>                 : };</span>
+<span id="L61"><span class="lineNum">      61</span>                 : </span>
+<span id="L62"><span class="lineNum">      62</span>                 : PLUMED_REGISTER_ACTION(RopsShortcut,&quot;ROPS&quot;)</span>
+<span id="L63"><span class="lineNum">      63</span>                 : </span>
+<span id="L64"><span class="lineNum">      64</span> <a href="#L101" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          22 : void RopsShortcut::registerKeywords( Keywords&amp; keys ) {</span></span>
+<span id="L65"><span class="lineNum">      65</span> <span class="tlaGNC">             22 :   ActionShortcut::registerKeywords( keys );</span></span>
+<span id="L66"><span class="lineNum">      66</span> <span class="tlaGNC">             22 :   keys.add(&quot;atoms&quot;,&quot;SPECIES&quot;,&quot;the list of atoms for which the ROPS are being calculated and the atoms that can be in the environments&quot;);</span></span>
+<span id="L67"><span class="lineNum">      67</span> <span class="tlaGNC">             22 :   keys.add(&quot;compulsory&quot;,&quot;QUATERNIONS&quot;,&quot;the label of the action that computes the quaternions that should be used&quot;);</span></span>
+<span id="L68"><span class="lineNum">      68</span> <span class="tlaGNC">             22 :   keys.add(&quot;compulsory&quot;,&quot;KERNELFILE_DOPS&quot;,&quot;the file containing the list of kernel parameters.  We expect h, mu and sigma parameters for a 1D Gaussian kernel of the form h*exp(-(x-mu)^2/2sigma^2)&quot;);</span></span>
+<span id="L69"><span class="lineNum">      69</span> <span class="tlaGNC">             22 :   keys.add(&quot;compulsory&quot;,&quot;KERNELFILE_ROPS&quot;,&quot;the file containing the list of kernel parameters.  We expect the normalization factor (height), concentration parameter (kappa), and 4 quaternion pieces of the mean for a bipolar watson distribution (mu_w,mu_i,mu_j,mu_k)): (h*exp(kappa*dot(q_mean,q))), where dot is the dot product &quot;);</span></span>
+<span id="L70"><span class="lineNum">      70</span> <span class="tlaGNC">             22 :   keys.add(&quot;compulsory&quot;, &quot;CUTOFF&quot;, &quot;cutoff for the distance matrix&quot;);</span></span>
+<span id="L71"><span class="lineNum">      71</span> <span class="tlaGNC">             44 :   keys.setValueDescription(&quot;vector&quot;,&quot;the values of the ROPS order parameters&quot;);</span></span>
+<span id="L72"><span class="lineNum">      72</span> <span class="tlaGNC">             22 :   keys.needsAction(&quot;DISTANCE_MATRIX&quot;);</span></span>
+<span id="L73"><span class="lineNum">      73</span> <span class="tlaGNC">             22 :   keys.needsAction(&quot;QUATERNION_PRODUCT_MATRIX&quot;);</span></span>
+<span id="L74"><span class="lineNum">      74</span> <span class="tlaGNC">             22 :   keys.needsAction(&quot;ONES&quot;);</span></span>
+<span id="L75"><span class="lineNum">      75</span> <span class="tlaGNC">             22 :   keys.needsAction(&quot;CUSTOM&quot;);</span></span>
+<span id="L76"><span class="lineNum">      76</span> <span class="tlaGNC">             22 :   keys.needsAction(&quot;MATRIX_VECTOR_PRODUCT&quot;);</span></span>
+<span id="L77"><span class="lineNum">      77</span> <span class="tlaGNC">             22 :   keys.addDOI(&quot;10.1063/1.3548889&quot;);</span></span>
+<span id="L78"><span class="lineNum">      78</span> <span class="tlaGNC">             22 : }</span></span>
+<span id="L79"><span class="lineNum">      79</span>                 : </span>
+<span id="L80"><span class="lineNum">      80</span> <span class="tlaGNC">              1 : RopsShortcut::RopsShortcut(const ActionOptions&amp;ao):</span></span>
+<span id="L81"><span class="lineNum">      81</span>                 :   Action(ao),</span>
+<span id="L82"><span class="lineNum">      82</span> <span class="tlaGNC">              1 :   ActionShortcut(ao) {</span></span>
+<span id="L83"><span class="lineNum">      83</span>                 :   // Open a file and read in the kernels</span>
+<span id="L84"><span class="lineNum">      84</span>                 :   double h_dops,h_rops;</span>
+<span id="L85"><span class="lineNum">      85</span>                 :   std::string kfunc, kfunc_dops,kfunc_rops,fname_dops,fname_rops;</span>
+<span id="L86"><span class="lineNum">      86</span> <span class="tlaGNC">              1 :   parse(&quot;KERNELFILE_DOPS&quot;,fname_dops);</span></span>
+<span id="L87"><span class="lineNum">      87</span> <span class="tlaGNC">              1 :   parse(&quot;KERNELFILE_ROPS&quot;,fname_rops);</span></span>
+<span id="L88"><span class="lineNum">      88</span> <span class="tlaGNC">              1 :   IFile ifile_dops, ifile_rops;</span></span>
+<span id="L89"><span class="lineNum">      89</span> <span class="tlaGNC">              1 :   ifile_dops.open(fname_dops);</span></span>
+<span id="L90"><span class="lineNum">      90</span> <span class="tlaGNC">              1 :   ifile_rops.open(fname_rops);</span></span>
+<span id="L91"><span class="lineNum">      91</span> <span class="tlaGNC">             10 :   for(unsigned k=0;; ++k) {</span></span>
+<span id="L92"><span class="lineNum">      92</span> <span class="tlaGNC">             21 :     if( !ifile_dops.scanField(&quot;height&quot;,h_dops) || !ifile_rops.scanField(&quot;height&quot;,h_rops) ) {</span></span>
+<span id="L93"><span class="lineNum">      93</span>                 :       break;  //checks eof</span>
+<span id="L94"><span class="lineNum">      94</span>                 :     }</span>
+<span id="L95"><span class="lineNum">      95</span>                 :     std::string ktype_dops, ktype_rops;</span>
+<span id="L96"><span class="lineNum">      96</span> <span class="tlaGNC">             10 :     ifile_dops.scanField(&quot;kerneltype&quot;,ktype_dops);</span></span>
+<span id="L97"><span class="lineNum">      97</span> <span class="tlaGNC">             10 :     ifile_rops.scanField(&quot;kerneltype&quot;,ktype_rops);</span></span>
+<span id="L98"><span class="lineNum">      98</span> <span class="tlaGNC">             10 :     if( ktype_dops!=&quot;gaussian&quot; ) {</span></span>
+<span id="L99"><span class="lineNum">      99</span> <a href="#L102" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       error(&quot;cannot process kernels of type &quot; + ktype_dops );  //straightup error</span></span>
+<span id="L100"><span class="lineNum">     100</span>                 :     }</span>
+<span id="L101"><span class="lineNum">     101</span> <a href="#L109" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          10 :     if( ktype_rops!=&quot;gaussian&quot; ) {</span></span>
+<span id="L102"><span class="lineNum">     102</span> <a href="#L150" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       error(&quot;cannot process kernels of type &quot; + ktype_rops );</span></span>
+<span id="L103"><span class="lineNum">     103</span>                 :     }</span>
+<span id="L104"><span class="lineNum">     104</span>                 : </span>
+<span id="L105"><span class="lineNum">     105</span>                 :     double mu_dops,mu_w, mu_i, mu_j, mu_k;</span>
+<span id="L106"><span class="lineNum">     106</span>                 :     std::string hstr_dops, hstr_rops, smu_dops,smu_w, smu_i, smu_j, smu_k, sigmastr,kappastr;</span>
+<span id="L107"><span class="lineNum">     107</span>                 : </span>
+<span id="L108"><span class="lineNum">     108</span>                 : </span>
+<span id="L109"><span class="lineNum">     109</span> <a href="#L156" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          10 :     Tools::convert( h_dops, hstr_dops );</span></span>
+<span id="L110"><span class="lineNum">     110</span> <span class="tlaGNC">             10 :     Tools::convert( h_rops, hstr_rops );</span></span>
+<span id="L111"><span class="lineNum">     111</span>                 : </span>
+<span id="L112"><span class="lineNum">     112</span> <span class="tlaGNC">             10 :     ifile_dops.scanField(&quot;mu&quot;,mu_dops);</span></span>
+<span id="L113"><span class="lineNum">     113</span> <span class="tlaGNC">             10 :     Tools::convert( mu_dops, smu_dops );</span></span>
+<span id="L114"><span class="lineNum">     114</span> <span class="tlaGNC">             10 :     ifile_rops.scanField(&quot;mu_w&quot;,mu_w);</span></span>
+<span id="L115"><span class="lineNum">     115</span> <span class="tlaGNC">             10 :     Tools::convert( mu_w, smu_w );</span></span>
+<span id="L116"><span class="lineNum">     116</span> <span class="tlaGNC">             10 :     ifile_rops.scanField(&quot;mu_i&quot;,mu_i);</span></span>
+<span id="L117"><span class="lineNum">     117</span> <span class="tlaGNC">             10 :     Tools::convert( mu_i, smu_i );</span></span>
+<span id="L118"><span class="lineNum">     118</span> <span class="tlaGNC">             10 :     ifile_rops.scanField(&quot;mu_j&quot;,mu_j);</span></span>
+<span id="L119"><span class="lineNum">     119</span> <span class="tlaGNC">             10 :     Tools::convert( mu_j, smu_j );</span></span>
+<span id="L120"><span class="lineNum">     120</span> <span class="tlaGNC">             10 :     ifile_rops.scanField(&quot;mu_k&quot;,mu_k);</span></span>
+<span id="L121"><span class="lineNum">     121</span> <span class="tlaGNC">             10 :     Tools::convert( mu_k, smu_k );</span></span>
+<span id="L122"><span class="lineNum">     122</span>                 : </span>
+<span id="L123"><span class="lineNum">     123</span>                 : </span>
+<span id="L124"><span class="lineNum">     124</span>                 :     double sigma,kappa;</span>
+<span id="L125"><span class="lineNum">     125</span> <span class="tlaGNC">             10 :     ifile_dops.scanField(&quot;sigma&quot;,sigma);</span></span>
+<span id="L126"><span class="lineNum">     126</span> <span class="tlaGNC">             10 :     Tools::convert( sigma, sigmastr );</span></span>
+<span id="L127"><span class="lineNum">     127</span> <span class="tlaGNC">             10 :     ifile_rops.scanField(&quot;kappa&quot;,kappa);</span></span>
+<span id="L128"><span class="lineNum">     128</span> <span class="tlaGNC">             10 :     Tools::convert( kappa, kappastr );</span></span>
+<span id="L129"><span class="lineNum">     129</span>                 : </span>
+<span id="L130"><span class="lineNum">     130</span>                 : </span>
+<span id="L131"><span class="lineNum">     131</span>                 : </span>
+<span id="L132"><span class="lineNum">     132</span> <span class="tlaGNC">             10 :     ifile_dops.scanField(); /*if( k==0 )*/ kfunc_dops =  hstr_dops; //else kfunc_dops += &quot;+&quot; + hstr;</span></span>
+<span id="L133"><span class="lineNum">     133</span> <span class="tlaGNC">             10 :     ifile_rops.scanField(); /*if( k==0 )*/ kfunc_rops =  hstr_rops; //else kfunc_rops += &quot;+&quot; + hstr;</span></span>
+<span id="L134"><span class="lineNum">     134</span>                 : </span>
+<span id="L135"><span class="lineNum">     135</span> <span class="tlaGNC">             40 :     kfunc_rops += &quot;*exp(&quot; + kappastr + &quot;*(w*&quot; + smu_w + &quot;+i*&quot; + smu_i + &quot;+j*&quot; + smu_j + &quot;+k*&quot; + smu_k + &quot;)^2)&quot;;</span></span>
+<span id="L136"><span class="lineNum">     136</span> <span class="tlaGNC">             20 :     kfunc_dops += &quot;*exp(-(x-&quot; + smu_dops +&quot;)^2/&quot; + &quot;(2*&quot; + sigmastr +&quot;*&quot; +sigmastr + &quot;))&quot;;</span></span>
+<span id="L137"><span class="lineNum">     137</span> <span class="tlaGNC">             10 :     if (k==0) {</span></span>
+<span id="L138"><span class="lineNum">     138</span> <span class="tlaGNC">              2 :       kfunc = kfunc_dops + &quot;*&quot; + kfunc_rops;</span></span>
+<span id="L139"><span class="lineNum">     139</span>                 :     } else {</span>
+<span id="L140"><span class="lineNum">     140</span> <span class="tlaGNC">             18 :       kfunc+= &quot;+&quot; + kfunc_dops + &quot;*&quot; + kfunc_rops;</span></span>
+<span id="L141"><span class="lineNum">     141</span>                 :     }</span>
+<span id="L142"><span class="lineNum">     142</span> <span class="tlaGNC">             10 :   }</span></span>
+<span id="L143"><span class="lineNum">     143</span>                 :   std::string sp_str, specA, specB, grpinfo;</span>
+<span id="L144"><span class="lineNum">     144</span>                 :   double cutoff;</span>
+<span id="L145"><span class="lineNum">     145</span> <span class="tlaGNC">              1 :   parse(&quot;SPECIES&quot;,sp_str);</span></span>
+<span id="L146"><span class="lineNum">     146</span> <span class="tlaGNC">              2 :   parse(&quot;CUTOFF&quot;,cutoff);</span></span>
+<span id="L147"><span class="lineNum">     147</span> <span class="tlaGNC">              1 :   if( sp_str.length()&gt;0 ) {</span></span>
+<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC">              2 :     grpinfo=&quot;GROUP=&quot; + sp_str;</span></span>
+<span id="L149"><span class="lineNum">     149</span>                 :   } else {//not sure how to use this</span>
+<span id="L150"><span class="lineNum">     150</span> <a href="#L166" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     if( specA.length()==0 || specB.length()==0 ) {</span></span>
+<span id="L151"><span class="lineNum">     151</span> <span class="tlaUNC">              0 :       error(&quot;no atoms were specified in input use either SPECIES or SPECIESA + SPECIESB&quot;);</span></span>
+<span id="L152"><span class="lineNum">     152</span>                 :     }</span>
+<span id="L153"><span class="lineNum">     153</span> <span class="tlaUNC">              0 :     grpinfo=&quot;GROUPA=&quot; + specA + &quot; GROUPB=&quot; + specB;</span></span>
+<span id="L154"><span class="lineNum">     154</span>                 :   }</span>
+<span id="L155"><span class="lineNum">     155</span>                 :   std::string cutstr;</span>
+<span id="L156"><span class="lineNum">     156</span> <a href="#L169" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           1 :   Tools::convert( cutoff, cutstr );</span></span>
+<span id="L157"><span class="lineNum">     157</span>                 :   // Setup the contact matrix</span>
+<span id="L158"><span class="lineNum">     158</span>                 : //  std::string switchstr; parse(&quot;SWITCH&quot;,switchstr);</span>
+<span id="L159"><span class="lineNum">     159</span> <span class="tlaGNC">              3 :   readInputLine( getShortcutLabel() + &quot;_cmat: DISTANCE_MATRIX  &quot; + grpinfo + &quot; LINKCELL_CUTOFF=&quot; + cutstr);</span></span>
+<span id="L160"><span class="lineNum">     160</span>                 : </span>
+<span id="L161"><span class="lineNum">     161</span> <span class="tlaGNC">              1 :   if( specA.length()==0 ) {</span></span>
+<span id="L162"><span class="lineNum">     162</span>                 :     std::string quatstr;</span>
+<span id="L163"><span class="lineNum">     163</span> <span class="tlaGNC">              1 :     parse(&quot;QUATERNIONS&quot;,quatstr);</span></span>
+<span id="L164"><span class="lineNum">     164</span> <span class="tlaGNC">              5 :     readInputLine( getShortcutLabel() + &quot;_quatprod: QUATERNION_PRODUCT_MATRIX MASK=&quot; +  getShortcutLabel() + &quot;_cmat ARG=&quot; + quatstr + &quot;.*,&quot; + quatstr + &quot;.*&quot; );</span></span>
+<span id="L165"><span class="lineNum">     165</span>                 :   }  else {</span>
+<span id="L166"><span class="lineNum">     166</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     plumed_error();</span></span>
+<span id="L167"><span class="lineNum">     167</span>                 :   }</span>
+<span id="L168"><span class="lineNum">     168</span>                 :   //</span>
+<span id="L169"><span class="lineNum">     169</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           4 :   readInputLine( getShortcutLabel() + &quot;_kfunc: CUSTOM MASK=&quot; +  getShortcutLabel() + &quot;_cmat ARG=&quot; + getShortcutLabel() + &quot;_cmat,&quot;+ getShortcutLabel() + &quot;_quatprod.* &quot; + &quot;VAR=x,w,i,j,k PERIODIC=NO FUNC=&quot; + kfunc );</span></span>
+<span id="L170"><span class="lineNum">     170</span>                 :   // Element wise product of cmat and kfunc</span>
+<span id="L171"><span class="lineNum">     171</span>                 : //  readInputLine( getShortcutLabel() + &quot;_kdmat: CUSTOM ARG=&quot; + getShortcutLabel() + &quot;_cmat.w,&quot; + getShortcutLabel() + &quot;_kfunc FUNC=x*y PERIODIC=NO&quot;);</span>
+<span id="L172"><span class="lineNum">     172</span>                 :   // Find the number of ones we need to multiply by</span>
+<span id="L173"><span class="lineNum">     173</span> <span class="tlaGNC">              1 :   ActionWithValue* av = plumed.getActionSet().selectWithLabel&lt;ActionWithValue*&gt;( getShortcutLabel() + &quot;_cmat&quot;);</span></span>
+<span id="L174"><span class="lineNum">     174</span> <span class="tlaGNC">              1 :   plumed_assert( av &amp;&amp; av-&gt;getNumberOfComponents()&gt;0 &amp;&amp; (av-&gt;copyOutput(0))-&gt;getRank()==2 );</span></span>
+<span id="L175"><span class="lineNum">     175</span>                 :   std::string size;</span>
+<span id="L176"><span class="lineNum">     176</span> <span class="tlaGNC">              1 :   Tools::convert( (av-&gt;copyOutput(0))-&gt;getShape()[1], size );</span></span>
+<span id="L177"><span class="lineNum">     177</span> <span class="tlaGNC">              1 :   readInputLine( getShortcutLabel() + &quot;_ones: ONES SIZE=&quot; + size );</span></span>
+<span id="L178"><span class="lineNum">     178</span>                 :   //</span>
+<span id="L179"><span class="lineNum">     179</span> <span class="tlaGNC">              4 :   readInputLine( getShortcutLabel() + &quot;: MATRIX_VECTOR_PRODUCT ARG=&quot; + getShortcutLabel() + &quot;_kfunc,&quot; + getShortcutLabel() + &quot;_ones&quot;);</span></span>
+<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">             33 : }</span></span>
+<span id="L181"><span class="lineNum">     181</span>                 : </span>
+<span id="L182"><span class="lineNum">     182</span>                 : }</span>
+<span id="L183"><span class="lineNum">     183</span>                 : }</span>
+<span id="L184"><span class="lineNum">     184</span>                 : </span>
+<span id="L185"><span class="lineNum">     185</span>                 : </span>
+<span id="L186"><span class="lineNum">     186</span>                 : </span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

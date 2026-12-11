@@ -1,0 +1,513 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - symfunc/CoordinationNumbers.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory symfunc">symfunc</a> - CoordinationNumbers.cpp<span style="font-size: 80%;"> (source / <a href="CoordinationNumbers.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">94.1&nbsp;%</td>
+            <td class="headerCovTableEntry">118</td>
+            <td class="headerCovTableEntry"><a href="#L255" title="goto first Hit line">111</a></td>
+            <td class="headerCovTableEntry"><a href="#L299" title="goto first Missed line">7</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">6</td>
+            <td class="headerCovTableEntry">6</td>
+            <td class="headerCovTableEntry"></td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2012-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #include &quot;CoordinationNumbers.h&quot;</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #include &quot;multicolvar/MultiColvarShortcuts.h&quot;</span>
+<span id="L24"><span class="lineNum">      24</span>                 : #include &quot;core/ActionWithValue.h&quot;</span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &quot;core/ActionRegister.h&quot;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : #include &quot;core/PlumedMain.h&quot;</span>
+<span id="L27"><span class="lineNum">      27</span>                 : #include &quot;core/ActionSet.h&quot;</span>
+<span id="L28"><span class="lineNum">      28</span>                 : </span>
+<span id="L29"><span class="lineNum">      29</span>                 : #include &lt;string&gt;</span>
+<span id="L30"><span class="lineNum">      30</span>                 : #include &lt;cmath&gt;</span>
+<span id="L31"><span class="lineNum">      31</span>                 : </span>
+<span id="L32"><span class="lineNum">      32</span>                 : namespace PLMD {</span>
+<span id="L33"><span class="lineNum">      33</span>                 : namespace symfunc {</span>
+<span id="L34"><span class="lineNum">      34</span>                 : </span>
+<span id="L35"><span class="lineNum">      35</span>                 : //+PLUMEDOC MCOLVAR COORDINATIONNUMBER</span>
+<span id="L36"><span class="lineNum">      36</span>                 : /*</span>
+<span id="L37"><span class="lineNum">      37</span>                 : Calculate the coordination numbers of atoms so that you can then calculate functions of the distribution of</span>
+<span id="L38"><span class="lineNum">      38</span>                 :  coordination numbers such as the minimum, the number less than a certain quantity and so on.</span>
+<span id="L39"><span class="lineNum">      39</span>                 : </span>
+<span id="L40"><span class="lineNum">      40</span>                 : The coordination number of a atom $i$ is the number of atoms that are within a certain cutoff distance of it.</span>
+<span id="L41"><span class="lineNum">      41</span>                 : This quantity can be calculated as follows:</span>
+<span id="L42"><span class="lineNum">      42</span>                 : </span>
+<span id="L43"><span class="lineNum">      43</span>                 : $$</span>
+<span id="L44"><span class="lineNum">      44</span>                 : s_i = \sum_j \sigma(r_{ij})</span>
+<span id="L45"><span class="lineNum">      45</span>                 : $$</span>
+<span id="L46"><span class="lineNum">      46</span>                 : </span>
+<span id="L47"><span class="lineNum">      47</span>                 : where $r_{ij}$ is the distance between atoms $i$ and $j$ and $\sigma$ is a switching function. The typical switching</span>
+<span id="L48"><span class="lineNum">      48</span>                 : function that is used in metadynamics is this one:</span>
+<span id="L49"><span class="lineNum">      49</span>                 : </span>
+<span id="L50"><span class="lineNum">      50</span>                 : $$</span>
+<span id="L51"><span class="lineNum">      51</span>                 : s(r) = \frac{ 1 - \left(\frac{r-d_0}{r_0}\right)^n } { 1 - \left(\frac{r-d_0}{r_0}\right)^m }</span>
+<span id="L52"><span class="lineNum">      52</span>                 : $$</span>
+<span id="L53"><span class="lineNum">      53</span>                 : </span>
+<span id="L54"><span class="lineNum">      54</span>                 : The following example shows how you can use this shortcut action to calculate and print the coordination numbers of</span>
+<span id="L55"><span class="lineNum">      55</span>                 : one hundred atoms with themselves:</span>
+<span id="L56"><span class="lineNum">      56</span>                 : </span>
+<span id="L57"><span class="lineNum">      57</span>                 : ```plumed</span>
+<span id="L58"><span class="lineNum">      58</span>                 : c: COORDINATIONNUMBER SPECIES=1-100 R_0=1.0</span>
+<span id="L59"><span class="lineNum">      59</span>                 : DUMPATOMS ATOMS=c ARG=c FILE=coords.xyz</span>
+<span id="L60"><span class="lineNum">      60</span>                 : ```</span>
+<span id="L61"><span class="lineNum">      61</span>                 : </span>
+<span id="L62"><span class="lineNum">      62</span>                 : This input will produce an output file called coords that contains the coordination numbers of the 100 input atoms.  The cutoff</span>
+<span id="L63"><span class="lineNum">      63</span>                 : that is used to calculate the coordination number in this case is 1.0.  In the input above we use a rational [switching function](LESS_THAN.md)</span>
+<span id="L64"><span class="lineNum">      64</span>                 : with the parameters above. We would recommend using SWITCH syntax</span>
+<span id="L65"><span class="lineNum">      65</span>                 : rather than the syntax above when giving the parameters for the switching function as you can then use any of the switching functions described</span>
+<span id="L66"><span class="lineNum">      66</span>                 : in the documentation for [LESS_THAN](LESS_THAN.md).  More importantly, however, using this syntax allows you to set the D_MAX parameter for the</span>
+<span id="L67"><span class="lineNum">      67</span>                 : switching function as demonstrated below:</span>
+<span id="L68"><span class="lineNum">      68</span>                 : </span>
+<span id="L69"><span class="lineNum">      69</span>                 : ```plumed</span>
+<span id="L70"><span class="lineNum">      70</span>                 : c: COORDINATIONNUMBER SPECIES=1-100 SWITCH={RATIONAL R_0=1.0}</span>
+<span id="L71"><span class="lineNum">      71</span>                 : DUMPATOMS ATOMS=c ARG=c FILE=coords.xyz</span>
+<span id="L72"><span class="lineNum">      72</span>                 : ```</span>
+<span id="L73"><span class="lineNum">      73</span>                 : </span>
+<span id="L74"><span class="lineNum">      74</span>                 : Setting the `D_MAX` can substantially improve PLUMED performance as it turns on the linked list algorithm that is discussed in the optimisation details part</span>
+<span id="L75"><span class="lineNum">      75</span>                 : of the documentation for [CONTACT_MATRIX](CONTACT_MATRIX.md).</span>
+<span id="L76"><span class="lineNum">      76</span>                 : </span>
+<span id="L77"><span class="lineNum">      77</span>                 : When SPECIESA has only a few atoms and SPECIESB many (one site against the solvent), the linked lists are not used:</span>
+<span id="L78"><span class="lineNum">      78</span>                 : the atoms of SPECIESB are shared between the threads and one distance is computed per pair, which costs less than sorting</span>
+<span id="L79"><span class="lineNum">      79</span>                 : all of them into cells. If you only need the sum of these coordination numbers, [COORDINATION](COORDINATION.md) with a</span>
+<span id="L80"><span class="lineNum">      80</span>                 : neighbor list (NLIST) is faster still, as between the updates of the list only the atoms in the list are used.</span>
+<span id="L81"><span class="lineNum">      81</span>                 : </span>
+<span id="L82"><span class="lineNum">      82</span>                 : The vectors that are output by the COORDINATIONNUMBER shortcut can be used in the input for many other functions that are within</span>
+<span id="L83"><span class="lineNum">      83</span>                 : PLUMED. In addition, in order to ensure compatibility with older versions of PLUMED you can add additional keywords on the input</span>
+<span id="L84"><span class="lineNum">      84</span>                 : line for COORDINATIONNUMBER in order to calculate various functions of the input.  For example, the following input tells plumed</span>
+<span id="L85"><span class="lineNum">      85</span>                 : ato calculate the coordination numbers of atoms 1-100 with themselves.  The minimum coordination number is then calculated.</span>
+<span id="L86"><span class="lineNum">      86</span>                 : </span>
+<span id="L87"><span class="lineNum">      87</span>                 : ```plumed</span>
+<span id="L88"><span class="lineNum">      88</span>                 : c: COORDINATIONNUMBER SPECIES=1-100 R_0=1.0 MIN={BETA=0.1}</span>
+<span id="L89"><span class="lineNum">      89</span>                 : ```</span>
+<span id="L90"><span class="lineNum">      90</span>                 : </span>
+<span id="L91"><span class="lineNum">      91</span>                 : By constrast, this input tells plumed to calculate how many atoms from 1-100 are within 3.0 of each of the atoms</span>
+<span id="L92"><span class="lineNum">      92</span>                 : from 101-110.  In the first 101 is the central atom, in the second 102 is the central atom and so on.  The</span>
+<span id="L93"><span class="lineNum">      93</span>                 : number of coordination numbers that are more than 6 is then computed.</span>
+<span id="L94"><span class="lineNum">      94</span>                 : </span>
+<span id="L95"><span class="lineNum">      95</span>                 : ```plumed</span>
+<span id="L96"><span class="lineNum">      96</span>                 : c: COORDINATIONNUMBER SPECIESA=101-110 SPECIESB=1-100 R_0=3.0</span>
+<span id="L97"><span class="lineNum">      97</span>                 : mt: MORE_THAN ARG=c SWITCH={RATIONAL R_0=6.0 NN=6 MM=12 D_0=0}</span>
+<span id="L98"><span class="lineNum">      98</span>                 : s: SUM ARG=mt PERIODIC=NO</span>
+<span id="L99"><span class="lineNum">      99</span>                 : ```</span>
+<span id="L100"><span class="lineNum">     100</span>                 : </span>
+<span id="L101"><span class="lineNum">     101</span>                 : ## The MASK keyword</span>
+<span id="L102"><span class="lineNum">     102</span>                 : </span>
+<span id="L103"><span class="lineNum">     103</span>                 : Supppose that you want to calculate the average coordination number for the atoms that are within a sphere in the center of your simulation box. You can do so by exploiting an input similar to the one shown</span>
+<span id="L104"><span class="lineNum">     104</span>                 : below:</span>
+<span id="L105"><span class="lineNum">     105</span>                 : </span>
+<span id="L106"><span class="lineNum">     106</span>                 : ```plumed</span>
+<span id="L107"><span class="lineNum">     107</span>                 : # Fixed virtual atom which serves as the probe volume's center (pos. in nm)</span>
+<span id="L108"><span class="lineNum">     108</span>                 : center: FIXEDATOM AT=2.5,2.5,2.5</span>
+<span id="L109"><span class="lineNum">     109</span>                 : # Vector in which element i is one if atom i is in sphere of interest and zero otherwise</span>
+<span id="L110"><span class="lineNum">     110</span>                 : sphere: INSPHERE ATOMS=1-400 CENTER=center RADIUS={GAUSSIAN D_0=0.5 R_0=0.01 D_MAX=0.52}</span>
+<span id="L111"><span class="lineNum">     111</span>                 : # Calculate the coordination numbers</span>
+<span id="L112"><span class="lineNum">     112</span>                 : cc: COORDINATIONNUMBER SPECIES=1-400 SWITCH={RATIONAL D_0=3.0 R_0=1.5 D_MAX=6.0}</span>
+<span id="L113"><span class="lineNum">     113</span>                 : # Multiply fccubic parameters numbers by sphere vector</span>
+<span id="L114"><span class="lineNum">     114</span>                 : prod: CUSTOM ARG=cc,sphere FUNC=x*y PERIODIC=NO</span>
+<span id="L115"><span class="lineNum">     115</span>                 : # Sum of coordination numbers for atoms that are in the sphere of interest</span>
+<span id="L116"><span class="lineNum">     116</span>                 : numer: SUM ARG=prod PERIODIC=NO</span>
+<span id="L117"><span class="lineNum">     117</span>                 : # Number of atoms that are in sphere of interest</span>
+<span id="L118"><span class="lineNum">     118</span>                 : denom: SUM ARG=sphere PERIODIC=NO</span>
+<span id="L119"><span class="lineNum">     119</span>                 : # Average coordination number for atoms in sphere of interest</span>
+<span id="L120"><span class="lineNum">     120</span>                 : av: CUSTOM ARG=numer,denom FUNC=x/y PERIODIC=NO</span>
+<span id="L121"><span class="lineNum">     121</span>                 : # And print out final CV to a file</span>
+<span id="L122"><span class="lineNum">     122</span>                 : PRINT ARG=av FILE=colvar STRIDE=1</span>
+<span id="L123"><span class="lineNum">     123</span>                 : ```</span>
+<span id="L124"><span class="lineNum">     124</span>                 : </span>
+<span id="L125"><span class="lineNum">     125</span>                 : This calculation is slow because you have to calculate the coordination numbers of all the atoms even though only a small subset of these quanitties are required to compute the average coordination number in the</span>
+<span id="L126"><span class="lineNum">     126</span>                 : sphere.  To avoid all these unnecessary calculations you use the `MASK` keyword as shown below:</span>
+<span id="L127"><span class="lineNum">     127</span>                 : </span>
+<span id="L128"><span class="lineNum">     128</span>                 : ```plumed</span>
+<span id="L129"><span class="lineNum">     129</span>                 : # Fixed virtual atom which serves as the probe volume's center (pos. in nm)</span>
+<span id="L130"><span class="lineNum">     130</span>                 : center: FIXEDATOM AT=2.5,2.5,2.5</span>
+<span id="L131"><span class="lineNum">     131</span>                 : # Vector in which element i is one if atom i is in sphere of interest and zero otherwise</span>
+<span id="L132"><span class="lineNum">     132</span>                 : sphere: INSPHERE ATOMS=1-400 CENTER=center RADIUS={GAUSSIAN D_0=0.5 R_0=0.01 D_MAX=0.52}</span>
+<span id="L133"><span class="lineNum">     133</span>                 : # Calculate the coordination numbers</span>
+<span id="L134"><span class="lineNum">     134</span>                 : cc: COORDINATIONNUMBER SPECIES=1-400 MASK=sphere SWITCH={RATIONAL D_0=3.0 R_0=1.5 D_MAX=6.0}</span>
+<span id="L135"><span class="lineNum">     135</span>                 : # Multiply fccubic parameters numbers by sphere vector</span>
+<span id="L136"><span class="lineNum">     136</span>                 : prod: CUSTOM ARG=cc,sphere FUNC=x*y PERIODIC=NO</span>
+<span id="L137"><span class="lineNum">     137</span>                 : # Sum of coordination numbers for atoms that are in the sphere of interest</span>
+<span id="L138"><span class="lineNum">     138</span>                 : numer: SUM ARG=prod PERIODIC=NO</span>
+<span id="L139"><span class="lineNum">     139</span>                 : # Number of atoms that are in sphere of interest</span>
+<span id="L140"><span class="lineNum">     140</span>                 : denom: SUM ARG=sphere PERIODIC=NO</span>
+<span id="L141"><span class="lineNum">     141</span>                 : # Average coordination number for atoms in sphere of interest</span>
+<span id="L142"><span class="lineNum">     142</span>                 : av: CUSTOM ARG=numer,denom FUNC=x/y PERIODIC=NO</span>
+<span id="L143"><span class="lineNum">     143</span>                 : # And print out final CV to a file</span>
+<span id="L144"><span class="lineNum">     144</span>                 : PRINT ARG=av FILE=colvar STRIDE=1</span>
+<span id="L145"><span class="lineNum">     145</span>                 : ```</span>
+<span id="L146"><span class="lineNum">     146</span>                 : </span>
+<span id="L147"><span class="lineNum">     147</span>                 : Adding the instruction `MASK=sphere` to the CONTACT_MATRIX line in this input tells PLUMED to only calculate the $i$th row in the adjacency matrix if the $i$th element of the vector `sphere` is non-zero.</span>
+<span id="L148"><span class="lineNum">     148</span>                 : In other words, by adding this command we have ensured that we are not calculating coordination numbers for atoms that are not in the sphere that is of interest.  In this way we can thus reduce the computational</span>
+<span id="L149"><span class="lineNum">     149</span>                 : expense of the calculation enormously.</span>
+<span id="L150"><span class="lineNum">     150</span>                 : </span>
+<span id="L151"><span class="lineNum">     151</span>                 : Notice, that there are other places where we can use this same trick.  Some further examples are given in the documentation for [CONTACT_MATRIX](CONTACT_MATRIX.md).</span>
+<span id="L152"><span class="lineNum">     152</span>                 : </span>
+<span id="L153"><span class="lineNum">     153</span>                 : */</span>
+<span id="L154"><span class="lineNum">     154</span>                 : //+ENDPLUMEDOC</span>
+<span id="L155"><span class="lineNum">     155</span>                 : </span>
+<span id="L156"><span class="lineNum">     156</span>                 : //+PLUMEDOC MCOLVAR COORDINATION_MOMENTS</span>
+<span id="L157"><span class="lineNum">     157</span>                 : /*</span>
+<span id="L158"><span class="lineNum">     158</span>                 : Calculate moments of the distribution of distances in the first coordination sphere</span>
+<span id="L159"><span class="lineNum">     159</span>                 : </span>
+<span id="L160"><span class="lineNum">     160</span>                 : This is the CV that was developed by White and Voth and is described in the paper in the bibliograhy below. This action provides a way of indirectly biasing radial distribution functions and computes the following function</span>
+<span id="L161"><span class="lineNum">     161</span>                 : </span>
+<span id="L162"><span class="lineNum">     162</span>                 : $$</span>
+<span id="L163"><span class="lineNum">     163</span>                 : s_i = \sum_j \sigma(r_{ij})r_{ij}^k</span>
+<span id="L164"><span class="lineNum">     164</span>                 : $$</span>
+<span id="L165"><span class="lineNum">     165</span>                 : </span>
+<span id="L166"><span class="lineNum">     166</span>                 : where $k$ is the value that is input using the R_POWER keyword, $r_{ij}$ is the distance between atoms $i$ and $j$ and $\sigma$ is a switching function.</span>
+<span id="L167"><span class="lineNum">     167</span>                 : </span>
+<span id="L168"><span class="lineNum">     168</span>                 : The following example shows how this action can be used.</span>
+<span id="L169"><span class="lineNum">     169</span>                 : </span>
+<span id="L170"><span class="lineNum">     170</span>                 : ```plumed</span>
+<span id="L171"><span class="lineNum">     171</span>                 : cn1: COORDINATION_MOMENTS SPECIES=1-10 R_0=1.0 R_POWER=1</span>
+<span id="L172"><span class="lineNum">     172</span>                 : cn1_mean: MEAN ARG=cn1 PERIODIC=NO</span>
+<span id="L173"><span class="lineNum">     173</span>                 : PRINT ARG=cn1_mean FILE=colvar</span>
+<span id="L174"><span class="lineNum">     174</span>                 : ```</span>
+<span id="L175"><span class="lineNum">     175</span>                 : </span>
+<span id="L176"><span class="lineNum">     176</span>                 : As you can see, the action works similarlly to [COORDINATIONNUMBER](COORDINATIONNUMBER.md).</span>
+<span id="L177"><span class="lineNum">     177</span>                 : </span>
+<span id="L178"><span class="lineNum">     178</span>                 : In the input above we use a rational [switching function](LESS_THAN.md)</span>
+<span id="L179"><span class="lineNum">     179</span>                 : with the parameters above. We would recommend using SWITCH syntax</span>
+<span id="L180"><span class="lineNum">     180</span>                 : rather than the syntax above when giving the parameters for the switching function as you can then use any of the switching functions described</span>
+<span id="L181"><span class="lineNum">     181</span>                 : in the documentation for [LESS_THAN](LESS_THAN.md).  More importantly, however, using this syntax allows you to set the D_MAX parameter for the</span>
+<span id="L182"><span class="lineNum">     182</span>                 : switching function as demonstrated below:</span>
+<span id="L183"><span class="lineNum">     183</span>                 : </span>
+<span id="L184"><span class="lineNum">     184</span>                 : </span>
+<span id="L185"><span class="lineNum">     185</span>                 : ```plumed</span>
+<span id="L186"><span class="lineNum">     186</span>                 : cn0: COORDINATIONNUMBER SPECIES=1-10 SWITCH={RATIONAL R_0=1.0 D_MAX=8}</span>
+<span id="L187"><span class="lineNum">     187</span>                 : cn0_mean: MEAN ARG=cn0 PERIODIC=NO</span>
+<span id="L188"><span class="lineNum">     188</span>                 : cn1: COORDINATION_MOMENTS SPECIES=1-10 SWITCH={RATIONAL R_0=1.0 D_MAX=8} R_POWER=1</span>
+<span id="L189"><span class="lineNum">     189</span>                 : cn1_mean: MEAN ARG=cn1 PERIODIC=NO</span>
+<span id="L190"><span class="lineNum">     190</span>                 : cn2: COORDINATION_MOMENTS SPECIES=1-10 SWITCH={RATIONAL R_0=1.0 D_MAX=8} R_POWER=2</span>
+<span id="L191"><span class="lineNum">     191</span>                 : cn2_mean: MEAN ARG=cn2 PERIODIC=NO</span>
+<span id="L192"><span class="lineNum">     192</span>                 : PRINT ARG=cn0_mean,cn1_mean,cn2_mean STRIDE=1 FILE=cn_out</span>
+<span id="L193"><span class="lineNum">     193</span>                 : ```</span>
+<span id="L194"><span class="lineNum">     194</span>                 : </span>
+<span id="L195"><span class="lineNum">     195</span>                 : Setting the `D_MAX` can substantially improve PLUMED performance as it turns on the linked list algorithm that is discussed in the optimisation details part</span>
+<span id="L196"><span class="lineNum">     196</span>                 : of the documentation for [CONTACT_MATRIX](CONTACT_MATRIX.md).</span>
+<span id="L197"><span class="lineNum">     197</span>                 : </span>
+<span id="L198"><span class="lineNum">     198</span>                 : ## Working with two types of atom</span>
+<span id="L199"><span class="lineNum">     199</span>                 : </span>
+<span id="L200"><span class="lineNum">     200</span>                 : If you would like a way of indirectly biasing the radial distribution function that describes how the atoms in GROUPB are arranged around the atoms in GROUPA you use an input like the one</span>
+<span id="L201"><span class="lineNum">     201</span>                 : shown below:</span>
+<span id="L202"><span class="lineNum">     202</span>                 : </span>
+<span id="L203"><span class="lineNum">     203</span>                 : ```plumed</span>
+<span id="L204"><span class="lineNum">     204</span>                 : d: COORDINATION_MOMENTS ...</span>
+<span id="L205"><span class="lineNum">     205</span>                 :    SPECIESA=1-64 SPECIESB=65-200 R_POWER=1</span>
+<span id="L206"><span class="lineNum">     206</span>                 :    SWITCH={RATIONAL D_0=3.0 R_0=1.5 D_MAX=6.0}</span>
+<span id="L207"><span class="lineNum">     207</span>                 : ...</span>
+<span id="L208"><span class="lineNum">     208</span>                 : s: MEAN ARG=d PERIODIC=NO</span>
+<span id="L209"><span class="lineNum">     209</span>                 : PRINT ARG=s FILE=colv</span>
+<span id="L210"><span class="lineNum">     210</span>                 : ```</span>
+<span id="L211"><span class="lineNum">     211</span>                 : </span>
+<span id="L212"><span class="lineNum">     212</span>                 : ## The MASK keyword</span>
+<span id="L213"><span class="lineNum">     213</span>                 : </span>
+<span id="L214"><span class="lineNum">     214</span>                 : You can use the MASK keyword with this action in the same way that it is used with [COORDINATIONNUMBER](COORDINATIONNUMBER.md).  This keyword thus expects a vector in</span>
+<span id="L215"><span class="lineNum">     215</span>                 : input, which tells COORDINATION_MOMENTS that it is safe not to calculate the COORDINATION_MOMENTS parameter for some of the atoms.  As illustrated below, this is useful if you are using functionality</span>
+<span id="L216"><span class="lineNum">     216</span>                 : from the [volumes module](module_volumes.md) to calculate the average value of the COORDINATION_MOMENTS parameter for only those atoms that lie in a certain part of the simulation box.</span>
+<span id="L217"><span class="lineNum">     217</span>                 : </span>
+<span id="L218"><span class="lineNum">     218</span>                 : ```plumed</span>
+<span id="L219"><span class="lineNum">     219</span>                 : # Fixed virtual atom which serves as the probe volume's center (pos. in nm)</span>
+<span id="L220"><span class="lineNum">     220</span>                 : center: FIXEDATOM AT=2.5,2.5,2.5</span>
+<span id="L221"><span class="lineNum">     221</span>                 : # Vector in which element i is one if atom i is in sphere of interest and zero otherwise</span>
+<span id="L222"><span class="lineNum">     222</span>                 : sphere: INSPHERE ATOMS=1-400 CENTER=center RADIUS={GAUSSIAN D_0=0.5 R_0=0.01 D_MAX=0.52}</span>
+<span id="L223"><span class="lineNum">     223</span>                 : # Calculate the coordination moments of the atoms</span>
+<span id="L224"><span class="lineNum">     224</span>                 : cc: COORDINATION_MOMENTS ...</span>
+<span id="L225"><span class="lineNum">     225</span>                 :   SPECIES=1-400 MASK=sphere R_POWER=1</span>
+<span id="L226"><span class="lineNum">     226</span>                 :   SWITCH={RATIONAL D_0=3.0 R_0=1.5 D_MAX=6.0}</span>
+<span id="L227"><span class="lineNum">     227</span>                 : ...</span>
+<span id="L228"><span class="lineNum">     228</span>                 : # Multiply coordination moments by sphere vector</span>
+<span id="L229"><span class="lineNum">     229</span>                 : prod: CUSTOM ARG=cc,sphere FUNC=x*y PERIODIC=NO</span>
+<span id="L230"><span class="lineNum">     230</span>                 : # Sum of coordination numbers for atoms that are in the sphere of interest</span>
+<span id="L231"><span class="lineNum">     231</span>                 : numer: SUM ARG=prod PERIODIC=NO</span>
+<span id="L232"><span class="lineNum">     232</span>                 : # Number of atoms that are in sphere of interest</span>
+<span id="L233"><span class="lineNum">     233</span>                 : denom: SUM ARG=sphere PERIODIC=NO</span>
+<span id="L234"><span class="lineNum">     234</span>                 : # Average coordination number for atoms in sphere of interest</span>
+<span id="L235"><span class="lineNum">     235</span>                 : av: CUSTOM ARG=numer,denom FUNC=x/y PERIODIC=NO</span>
+<span id="L236"><span class="lineNum">     236</span>                 : # And print out final CV to a file</span>
+<span id="L237"><span class="lineNum">     237</span>                 : PRINT ARG=av FILE=colvar STRIDE=1</span>
+<span id="L238"><span class="lineNum">     238</span>                 : ```</span>
+<span id="L239"><span class="lineNum">     239</span>                 : </span>
+<span id="L240"><span class="lineNum">     240</span>                 : This input calculate the average value of the COORDINATION_MOMENTS parameter for only those atoms that are within a spherical region that is centered on the point</span>
+<span id="L241"><span class="lineNum">     241</span>                 : $(2.5,2.5,2.5)$.</span>
+<span id="L242"><span class="lineNum">     242</span>                 : </span>
+<span id="L243"><span class="lineNum">     243</span>                 : ## Deprecated syntax</span>
+<span id="L244"><span class="lineNum">     244</span>                 : </span>
+<span id="L245"><span class="lineNum">     245</span>                 : More information on the deprecated keywords that are given below is available in the documentation for the [DISTANCES](DISTANCES.md) command.</span>
+<span id="L246"><span class="lineNum">     246</span>                 : </span>
+<span id="L247"><span class="lineNum">     247</span>                 : </span>
+<span id="L248"><span class="lineNum">     248</span>                 : */</span>
+<span id="L249"><span class="lineNum">     249</span>                 : //+ENDPLUMEDOC</span>
+<span id="L250"><span class="lineNum">     250</span>                 : </span>
+<span id="L251"><span class="lineNum">     251</span>                 : </span>
+<span id="L252"><span class="lineNum">     252</span>                 : PLUMED_REGISTER_ACTION(CoordinationNumbers,&quot;COORDINATIONNUMBER&quot;)</span>
+<span id="L253"><span class="lineNum">     253</span>                 : PLUMED_REGISTER_ACTION(CoordinationNumbers,&quot;COORDINATION_MOMENTS&quot;)</span>
+<span id="L254"><span class="lineNum">     254</span>                 : </span>
+<span id="L255"><span class="lineNum">     255</span> <a href="#L302" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         643 : void CoordinationNumbers::shortcutKeywords( Keywords&amp; keys ) {</span></span>
+<span id="L256"><span class="lineNum">     256</span> <span class="tlaGNC">            643 :   ActionShortcut::registerKeywords( keys );</span></span>
+<span id="L257"><span class="lineNum">     257</span> <span class="tlaGNC">            643 :   keys.add(&quot;atoms-3&quot;,&quot;SPECIES&quot;,&quot;the list of atoms for which the symmetry function is being calculated and the atoms that can be in the environments&quot;);</span></span>
+<span id="L258"><span class="lineNum">     258</span> <span class="tlaGNC">            643 :   keys.add(&quot;atoms-4&quot;,&quot;SPECIESA&quot;,&quot;the list of atoms for which the symmetry function is being calculated.  This keyword must be used in conjunction with SPECIESB, which specifies the atoms that are in the environment.&quot;);</span></span>
+<span id="L259"><span class="lineNum">     259</span> <span class="tlaGNC">            643 :   keys.add(&quot;atoms-4&quot;,&quot;SPECIESB&quot;,&quot;the list of atoms that can be in the environments of each of the atoms for which the symmetry function is being calculated.  This keyword must be used in conjunction with SPECIESA, which specifies the atoms for which the symmetry function is being calculated.&quot;);</span></span>
+<span id="L260"><span class="lineNum">     260</span> <span class="tlaGNC">            643 :   keys.add(&quot;compulsory&quot;,&quot;NN&quot;,&quot;6&quot;,&quot;The n parameter of the switching function &quot;);</span></span>
+<span id="L261"><span class="lineNum">     261</span> <span class="tlaGNC">            643 :   keys.add(&quot;compulsory&quot;,&quot;MM&quot;,&quot;0&quot;,&quot;The m parameter of the switching function; 0 implies 2*NN&quot;);</span></span>
+<span id="L262"><span class="lineNum">     262</span> <span class="tlaGNC">            643 :   keys.add(&quot;compulsory&quot;,&quot;D_0&quot;,&quot;0.0&quot;,&quot;The d_0 parameter of the switching function&quot;);</span></span>
+<span id="L263"><span class="lineNum">     263</span> <span class="tlaGNC">            643 :   keys.add(&quot;compulsory&quot;,&quot;R_0&quot;,&quot;The r_0 parameter of the switching function&quot;);</span></span>
+<span id="L264"><span class="lineNum">     264</span> <span class="tlaGNC">            643 :   keys.add(&quot;optional&quot;,&quot;SWITCH&quot;,&quot;the switching function that it used in the construction of the contact matrix&quot;);</span></span>
+<span id="L265"><span class="lineNum">     265</span> <span class="tlaGNC">            643 :   keys.add(&quot;optional&quot;,&quot;MASK&quot;,&quot;the label for a vector that is used to determine which rows of the matrix are computed&quot;);</span></span>
+<span id="L266"><span class="lineNum">     266</span> <span class="tlaGNC">           1286 :   keys.linkActionInDocs(&quot;SWITCH&quot;,&quot;LESS_THAN&quot;);</span></span>
+<span id="L267"><span class="lineNum">     267</span> <span class="tlaGNC">            643 :   multicolvar::MultiColvarShortcuts::shortcutKeywords( keys );</span></span>
+<span id="L268"><span class="lineNum">     268</span> <span class="tlaGNC">            643 :   keys.needsAction(&quot;CONTACT_MATRIX&quot;);</span></span>
+<span id="L269"><span class="lineNum">     269</span> <span class="tlaGNC">            643 :   keys.needsAction(&quot;GROUP&quot;);</span></span>
+<span id="L270"><span class="lineNum">     270</span> <span class="tlaGNC">            643 :   keys.addDOI(&quot;10.1021/ct500320c&quot;);</span></span>
+<span id="L271"><span class="lineNum">     271</span> <span class="tlaGNC">            643 : }</span></span>
+<span id="L272"><span class="lineNum">     272</span>                 : </span>
+<span id="L273"><span class="lineNum">     273</span> <span class="tlaGNC">            186 : std::string CoordinationNumbers::contactMatrixInput( const std::string&amp; lab, const std::string&amp; sp_str,</span></span>
+<span id="L274"><span class="lineNum">     274</span>                 :     const std::string&amp; spa_str, const std::string&amp; spb_str,</span>
+<span id="L275"><span class="lineNum">     275</span>                 :     ActionShortcut* action, std::string&amp; mask ) {</span>
+<span id="L276"><span class="lineNum">     276</span> <span class="tlaGNC">            186 :   if( sp_str.length()==0 &amp;&amp; spa_str.length()==0 ) {</span></span>
+<span id="L277"><span class="lineNum">     277</span> <span class="tlaGNC">              2 :     action-&gt;error(&quot;missing atoms input use SPECIES or SPECIESA/SPECIESB&quot;);</span></span>
+<span id="L278"><span class="lineNum">     278</span>                 :   }</span>
+<span id="L279"><span class="lineNum">     279</span>                 : </span>
+<span id="L280"><span class="lineNum">     280</span>                 :   std::string matinp;</span>
+<span id="L281"><span class="lineNum">     281</span> <span class="tlaGNC">            184 :   if( sp_str.length()&gt;0 ) {</span></span>
+<span id="L282"><span class="lineNum">     282</span> <span class="tlaGNC">            118 :     matinp += &quot; GROUP=&quot; + sp_str;</span></span>
+<span id="L283"><span class="lineNum">     283</span> <span class="tlaGNC">            236 :     action-&gt;readInputLine( lab + &quot;_grp: GROUP ATOMS=&quot; + sp_str );</span></span>
+<span id="L284"><span class="lineNum">     284</span> <span class="tlaGNC">             66 :   } else if( spa_str.length()&gt;0 ) {</span></span>
+<span id="L285"><span class="lineNum">     285</span> <span class="tlaGNC">            132 :     matinp += &quot; GROUPA=&quot; + spa_str + &quot; GROUPB=&quot; + spb_str;</span></span>
+<span id="L286"><span class="lineNum">     286</span> <span class="tlaGNC">            132 :     action-&gt;readInputLine( lab + &quot;_grp: GROUP ATOMS=&quot; + spa_str );</span></span>
+<span id="L287"><span class="lineNum">     287</span>                 :   }</span>
+<span id="L288"><span class="lineNum">     288</span>                 : </span>
+<span id="L289"><span class="lineNum">     289</span>                 :   std::string sw_str;</span>
+<span id="L290"><span class="lineNum">     290</span> <span class="tlaGNC">            368 :   action-&gt;parse(&quot;SWITCH&quot;,sw_str);</span></span>
+<span id="L291"><span class="lineNum">     291</span> <span class="tlaGNC">            184 :   if( sw_str.length()&gt;0 ) {</span></span>
+<span id="L292"><span class="lineNum">     292</span> <span class="tlaGNC">            152 :     matinp += &quot; SWITCH={&quot; + sw_str + &quot;}&quot;;</span></span>
+<span id="L293"><span class="lineNum">     293</span>                 :   } else {</span>
+<span id="L294"><span class="lineNum">     294</span>                 :     std::string r0;</span>
+<span id="L295"><span class="lineNum">     295</span> <span class="tlaGNC">             64 :     action-&gt;parse(&quot;R_0&quot;,r0);</span></span>
+<span id="L296"><span class="lineNum">     296</span>                 :     std::string d0;</span>
+<span id="L297"><span class="lineNum">     297</span> <span class="tlaGNC">             64 :     action-&gt;parse(&quot;D_0&quot;,d0);</span></span>
+<span id="L298"><span class="lineNum">     298</span> <span class="tlaGNC">             32 :     if( r0.length()==0 ) {</span></span>
+<span id="L299"><span class="lineNum">     299</span> <a href="#L316" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       action-&gt;error(&quot;missing switching function parameters use SWITCH/R_0&quot;);</span></span>
+<span id="L300"><span class="lineNum">     300</span>                 :     }</span>
+<span id="L301"><span class="lineNum">     301</span>                 :     std::string nn;</span>
+<span id="L302"><span class="lineNum">     302</span> <a href="#L319" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          64 :     action-&gt;parse(&quot;NN&quot;,nn);</span></span>
+<span id="L303"><span class="lineNum">     303</span>                 :     std::string mm;</span>
+<span id="L304"><span class="lineNum">     304</span> <span class="tlaGNC">             32 :     action-&gt;parse(&quot;MM&quot;,mm);</span></span>
+<span id="L305"><span class="lineNum">     305</span> <span class="tlaGNC">            128 :     matinp += &quot; R_0=&quot; + r0 + &quot; D_0=&quot; + d0 + &quot; NN=&quot; + nn + &quot; MM=&quot; + mm;</span></span>
+<span id="L306"><span class="lineNum">     306</span>                 :   }</span>
+<span id="L307"><span class="lineNum">     307</span> <span class="tlaGNC">            368 :   action-&gt;parse(&quot;MASK&quot;,mask);</span></span>
+<span id="L308"><span class="lineNum">     308</span> <span class="tlaGNC">            184 :   return matinp;</span></span>
+<span id="L309"><span class="lineNum">     309</span> <span class="tlaGNC">            184 : }</span></span>
+<span id="L310"><span class="lineNum">     310</span>                 : </span>
+<span id="L311"><span class="lineNum">     311</span> <span class="tlaGNC">            148 : std::string CoordinationNumbers::fusedAction( const bool usegpu, const std::string&amp; mask, const std::string&amp; base, ActionShortcut* action ) {</span></span>
+<span id="L312"><span class="lineNum">     312</span> <span class="tlaGNC">            148 :   if( mask.length()&gt;0 ) {</span></span>
+<span id="L313"><span class="lineNum">     313</span> <span class="tlaGNC">              2 :     return &quot;&quot;;</span></span>
+<span id="L314"><span class="lineNum">     314</span>                 :   }</span>
+<span id="L315"><span class="lineNum">     315</span> <span class="tlaGNC">            146 :   if( usegpu ) {</span></span>
+<span id="L316"><span class="lineNum">     316</span> <a href="#L364" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     const std::string acc = base + &quot;_SUMSACC&quot;;</span></span>
+<span id="L317"><span class="lineNum">     317</span> <span class="tlaUNC">              0 :     return action-&gt;plumed.resolveAction( acc ) ? acc : &quot;&quot;;</span></span>
+<span id="L318"><span class="lineNum">     318</span>                 :   }</span>
+<span id="L319"><span class="lineNum">     319</span> <a href="#L367" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         146 :   return base + &quot;_SUMS&quot;;</span></span>
+<span id="L320"><span class="lineNum">     320</span>                 : }</span>
+<span id="L321"><span class="lineNum">     321</span>                 : </span>
+<span id="L322"><span class="lineNum">     322</span> <span class="tlaGNC">             35 : void CoordinationNumbers::expandMatrix( const bool&amp; components, const std::string&amp; lab, const std::string&amp; sp_str,</span></span>
+<span id="L323"><span class="lineNum">     323</span>                 :                                         const std::string&amp; spa_str, const std::string&amp; spb_str, ActionShortcut* action,</span>
+<span id="L324"><span class="lineNum">     324</span>                 :                                         const std::string&amp; flags ) {</span>
+<span id="L325"><span class="lineNum">     325</span>                 :   std::string maskstr;</span>
+<span id="L326"><span class="lineNum">     326</span> <span class="tlaGNC">             68 :   std::string matinp = lab  + &quot;_mat: CONTACT_MATRIX&quot; + contactMatrixInput( lab, sp_str, spa_str, spb_str, action, maskstr );</span></span>
+<span id="L327"><span class="lineNum">     327</span> <span class="tlaGNC">             33 :   if( components ) {</span></span>
+<span id="L328"><span class="lineNum">     328</span>                 :     matinp += &quot; COMPONENTS&quot;;</span>
+<span id="L329"><span class="lineNum">     329</span>                 :   }</span>
+<span id="L330"><span class="lineNum">     330</span> <span class="tlaGNC">             33 :   if( maskstr.length()&gt;0 ) {</span></span>
+<span id="L331"><span class="lineNum">     331</span> <span class="tlaGNC">              4 :     matinp += &quot; MASK=&quot; + maskstr;</span></span>
+<span id="L332"><span class="lineNum">     332</span>                 :   }</span>
+<span id="L333"><span class="lineNum">     333</span> <span class="tlaGNC">             66 :   action-&gt;readInputLine( matinp + flags );</span></span>
+<span id="L334"><span class="lineNum">     334</span> <span class="tlaGNC">             33 : }</span></span>
+<span id="L335"><span class="lineNum">     335</span>                 : </span>
+<span id="L336"><span class="lineNum">     336</span> <span class="tlaGNC">            160 : void CoordinationNumbers::registerKeywords( Keywords&amp; keys ) {</span></span>
+<span id="L337"><span class="lineNum">     337</span> <span class="tlaGNC">            160 :   shortcutKeywords( keys );</span></span>
+<span id="L338"><span class="lineNum">     338</span> <span class="tlaGNC">            160 :   if( keys.getDisplayName()==&quot;COORDINATION_MOMENTS&quot; ) {</span></span>
+<span id="L339"><span class="lineNum">     339</span> <span class="tlaGNC">             26 :     keys.add(&quot;compulsory&quot;,&quot;R_POWER&quot;,&quot;the power to which you want to raise the distance&quot;);</span></span>
+<span id="L340"><span class="lineNum">     340</span>                 :   }</span>
+<span id="L341"><span class="lineNum">     341</span> <span class="tlaGNC">            320 :   keys.addDeprecatedFlag(&quot;LOWMEM&quot;,&quot;&quot;);</span></span>
+<span id="L342"><span class="lineNum">     342</span> <span class="tlaGNC">            160 :   keys.add(&quot;optional&quot;,&quot;MOMENTS&quot;,&quot;the list of moments that you would like to calculate&quot;);</span></span>
+<span id="L343"><span class="lineNum">     343</span> <span class="tlaGNC">            320 :   keys.addOutputComponent(&quot;moment&quot;,&quot;MOMENTS&quot;,&quot;scalar&quot;,&quot;the moments of the distribution&quot;);</span></span>
+<span id="L344"><span class="lineNum">     344</span> <span class="tlaGNC">            320 :   keys.reset_style(&quot;MOMENTS&quot;,&quot;deprecated&quot;);</span></span>
+<span id="L345"><span class="lineNum">     345</span> <span class="tlaGNC">            160 :   keys.addFlag(&quot;USEGPU&quot;,false,&quot;compute the contact matrix and the coordination numbers on the GPU&quot;);</span></span>
+<span id="L346"><span class="lineNum">     346</span> <span class="tlaGNC">            320 :   keys.addLinkInDocForFlag(&quot;USEGPU&quot;,&quot;module_gpu_openacc.md&quot;);</span></span>
+<span id="L347"><span class="lineNum">     347</span> <span class="tlaGNC">            160 :   keys.addFlag(&quot;SERIAL&quot;,false,&quot;do the calculation in serial: with MPI only the first process computes (with USEGPU, on its GPU), and the results are shared&quot;);</span></span>
+<span id="L348"><span class="lineNum">     348</span> <span class="tlaGNC">            160 :   keys.addFlag(&quot;MULTIGPU&quot;,false,&quot;with USEGPU and MPI, share the calculation between the processes, each using its own GPU (by default only the first process uses its GPU)&quot;);</span></span>
+<span id="L349"><span class="lineNum">     349</span> <span class="tlaGNC">            160 :   keys.needsAction(&quot;MATRIX_VECTOR_PRODUCT&quot;);</span></span>
+<span id="L350"><span class="lineNum">     350</span> <span class="tlaGNC">            160 :   keys.needsAction(&quot;ONES&quot;);</span></span>
+<span id="L351"><span class="lineNum">     351</span> <span class="tlaGNC">            160 :   keys.needsAction(&quot;MOMENTS&quot;);</span></span>
+<span id="L352"><span class="lineNum">     352</span> <span class="tlaGNC">            320 :   keys.setValueDescription(&quot;vector&quot;,&quot;the coordination numbers of the specified atoms&quot;);</span></span>
+<span id="L353"><span class="lineNum">     353</span>                 :   // without MASK, computed without the contact matrix (on the GPU by the gpu_openacc module)</span>
+<span id="L354"><span class="lineNum">     354</span> <span class="tlaGNC">            160 :   keys.addActionNameSuffix(&quot;_SUMS&quot;);</span></span>
+<span id="L355"><span class="lineNum">     355</span> <span class="tlaGNC">            160 :   keys.addActionNameSuffix(&quot;_SUMSACC&quot;);</span></span>
+<span id="L356"><span class="lineNum">     356</span> <span class="tlaGNC">            160 : }</span></span>
+<span id="L357"><span class="lineNum">     357</span>                 : </span>
+<span id="L358"><span class="lineNum">     358</span> <span class="tlaGNC">             83 : CoordinationNumbers::CoordinationNumbers(const ActionOptions&amp; ao):</span></span>
+<span id="L359"><span class="lineNum">     359</span>                 :   Action(ao),</span>
+<span id="L360"><span class="lineNum">     360</span> <span class="tlaGNC">             83 :   ActionShortcut(ao) {</span></span>
+<span id="L361"><span class="lineNum">     361</span>                 :   bool lowmem;</span>
+<span id="L362"><span class="lineNum">     362</span> <span class="tlaGNC">             83 :   parseFlag(&quot;LOWMEM&quot;,lowmem);</span></span>
+<span id="L363"><span class="lineNum">     363</span> <span class="tlaGNC">             83 :   if( lowmem ) {</span></span>
+<span id="L364"><span class="lineNum">     364</span> <a href="#L378" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     warning(&quot;LOWMEM flag is deprecated and is no longer required for this action&quot;);</span></span>
+<span id="L365"><span class="lineNum">     365</span>                 :   }</span>
+<span id="L366"><span class="lineNum">     366</span>                 :   bool usegpu, serial, multigpu;</span>
+<span id="L367"><span class="lineNum">     367</span> <a href="#L380" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          83 :   parseFlag(&quot;USEGPU&quot;,usegpu);</span></span>
+<span id="L368"><span class="lineNum">     368</span> <span class="tlaGNC">             83 :   parseFlag(&quot;SERIAL&quot;,serial);</span></span>
+<span id="L369"><span class="lineNum">     369</span> <span class="tlaGNC">             83 :   parseFlag(&quot;MULTIGPU&quot;,multigpu);</span></span>
+<span id="L370"><span class="lineNum">     370</span>                 :   // passed to the actions that can run on the GPU</span>
+<span id="L371"><span class="lineNum">     371</span> <span class="tlaGNC">            415 :   const std::string doUSEGPU = std::string(usegpu?&quot; USEGPU&quot;:&quot;&quot;) + (serial?&quot; SERIAL&quot;:&quot;&quot;) + (multigpu?&quot; MULTIGPU&quot;:&quot;&quot;);</span></span>
+<span id="L372"><span class="lineNum">     372</span>                 :   // Setup the contract matrix if that is what is needed</span>
+<span id="L373"><span class="lineNum">     373</span>                 :   std::string sp_str, specA, specB;</span>
+<span id="L374"><span class="lineNum">     374</span> <span class="tlaGNC">             83 :   parse(&quot;SPECIES&quot;,sp_str);</span></span>
+<span id="L375"><span class="lineNum">     375</span> <span class="tlaGNC">             83 :   parse(&quot;SPECIESA&quot;,specA);</span></span>
+<span id="L376"><span class="lineNum">     376</span> <span class="tlaGNC">            166 :   parse(&quot;SPECIESB&quot;,specB);</span></span>
+<span id="L377"><span class="lineNum">     377</span> <span class="tlaGNC">             83 :   if( sp_str.length()==0 &amp;&amp; specA.length()==0 ) {</span></span>
+<span id="L378"><span class="lineNum">     378</span> <a href="#L391" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     error(&quot;missing atoms input use SPECIES or SPECIESA/SPECIESB&quot;);</span></span>
+<span id="L379"><span class="lineNum">     379</span>                 :   }</span>
+<span id="L380"><span class="lineNum">     380</span> <a href="#L393" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          83 :   const bool comp = getName()==&quot;COORDINATION_MOMENTS&quot;;</span></span>
+<span id="L381"><span class="lineNum">     381</span>                 :   std::string mask;</span>
+<span id="L382"><span class="lineNum">     382</span> <span class="tlaGNC">             83 :   const std::string matinp = contactMatrixInput( getShortcutLabel(), sp_str, specA, specB, this, mask );</span></span>
+<span id="L383"><span class="lineNum">     383</span>                 :   // the coordination numbers without the contact matrix, if possible</span>
+<span id="L384"><span class="lineNum">     384</span> <span class="tlaGNC">             83 :   const std::string fused = comp ? &quot;&quot; : fusedAction( usegpu, mask, &quot;COORDINATIONNUMBER&quot;, this );</span></span>
+<span id="L385"><span class="lineNum">     385</span>                 :   // The contact matrix and the vector of ones are created also with the fused action, as inputs</span>
+<span id="L386"><span class="lineNum">     386</span>                 :   // can use their labels: they are computed only if something uses them</span>
+<span id="L387"><span class="lineNum">     387</span> <span class="tlaGNC">             83 :   std::string matlab = getShortcutLabel() + &quot;_mat&quot;;</span></span>
+<span id="L388"><span class="lineNum">     388</span> <span class="tlaGNC">            329 :   readInputLine( matlab + &quot;: CONTACT_MATRIX&quot; + matinp + (comp ? &quot; COMPONENTS&quot; : &quot;&quot;) + (mask.length()&gt;0 ? &quot; MASK=&quot; + mask : &quot;&quot;) + doUSEGPU );</span></span>
+<span id="L389"><span class="lineNum">     389</span> <span class="tlaGNC">             83 :   ActionWithValue* mb=plumed.getActionSet().selectWithLabel&lt;ActionWithValue*&gt;( matlab );</span></span>
+<span id="L390"><span class="lineNum">     390</span> <span class="tlaGNC">             83 :   if( !mb ) {</span></span>
+<span id="L391"><span class="lineNum">     391</span> <a href="#L395" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     error(&quot;could not find action with name &quot; + matlab );</span></span>
+<span id="L392"><span class="lineNum">     392</span>                 :   }</span>
+<span id="L393"><span class="lineNum">     393</span> <a href="#L399" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          83 :   Value*  arg=mb-&gt;copyOutput(0);</span></span>
+<span id="L394"><span class="lineNum">     394</span> <span class="tlaGNC">             83 :   if( arg-&gt;getRank()!=2 || arg-&gt;hasDerivatives() ) {</span></span>
+<span id="L395"><span class="lineNum">     395</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     error(&quot;the input to this action should be a matrix or scalar&quot;);</span></span>
+<span id="L396"><span class="lineNum">     396</span>                 :   }</span>
+<span id="L397"><span class="lineNum">     397</span>                 :   // Create vector of ones to multiply input matrix by</span>
+<span id="L398"><span class="lineNum">     398</span>                 :   std::string nones;</span>
+<span id="L399"><span class="lineNum">     399</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          83 :   Tools::convert( arg-&gt;getShape()[1], nones );</span></span>
+<span id="L400"><span class="lineNum">     400</span> <span class="tlaGNC">            166 :   readInputLine( getShortcutLabel() + &quot;_ones: ONES SIZE=&quot; + nones );</span></span>
+<span id="L401"><span class="lineNum">     401</span> <span class="tlaGNC">             83 :   if( fused.length()&gt;0 ) {</span></span>
+<span id="L402"><span class="lineNum">     402</span>                 :     // on the CPU only SERIAL applies</span>
+<span id="L403"><span class="lineNum">     403</span> <span class="tlaGNC">            234 :     readInputLine( getShortcutLabel() + &quot;: &quot; + fused + matinp + (usegpu ? doUSEGPU : std::string(serial ? &quot; SERIAL&quot; : &quot;&quot;)) );</span></span>
+<span id="L404"><span class="lineNum">     404</span>                 :   } else {</span>
+<span id="L405"><span class="lineNum">     405</span> <span class="tlaGNC">              5 :     if( comp ) {</span></span>
+<span id="L406"><span class="lineNum">     406</span>                 :       // Calculate the lengths of the vectors</span>
+<span id="L407"><span class="lineNum">     407</span>                 :       std::string r_power;</span>
+<span id="L408"><span class="lineNum">     408</span> <span class="tlaGNC">              3 :       parse(&quot;R_POWER&quot;,r_power);</span></span>
+<span id="L409"><span class="lineNum">     409</span> <span class="tlaGNC">             15 :       readInputLine( getShortcutLabel() + &quot;_pow: CUSTOM ARG=&quot; + matlab + &quot;.x,&quot; + matlab + &quot;.y,&quot; + matlab + &quot;.z,&quot; + matlab + &quot;.w VAR=x,y,z,w &quot;</span></span>
+<span id="L410"><span class="lineNum">     410</span> <span class="tlaGNC">              3 :                      + &quot;PERIODIC=NO FUNC=w*(sqrt(x*x+y*y+z*z)^&quot; + r_power +&quot;)&quot;);</span></span>
+<span id="L411"><span class="lineNum">     411</span> <span class="tlaGNC">              6 :       matlab = getShortcutLabel() + &quot;_pow&quot;;</span></span>
+<span id="L412"><span class="lineNum">     412</span>                 :     }</span>
+<span id="L413"><span class="lineNum">     413</span>                 :     // Calcualte coordination numbers as matrix vector times vector of ones</span>
+<span id="L414"><span class="lineNum">     414</span> <span class="tlaGNC">             20 :     readInputLine( getShortcutLabel() + &quot;: MATRIX_VECTOR_PRODUCT  ARG=&quot; + matlab + &quot;,&quot; + getShortcutLabel() + &quot;_ones&quot; + doUSEGPU );</span></span>
+<span id="L415"><span class="lineNum">     415</span>                 :   }</span>
+<span id="L416"><span class="lineNum">     416</span> <span class="tlaGNC">             83 :   std::vector&lt;std::string&gt; moments;</span></span>
+<span id="L417"><span class="lineNum">     417</span> <span class="tlaGNC">             83 :   parseVector(&quot;MOMENTS&quot;,moments);</span></span>
+<span id="L418"><span class="lineNum">     418</span> <span class="tlaGNC">             83 :   Tools::interpretRanges( moments );</span></span>
+<span id="L419"><span class="lineNum">     419</span> <span class="tlaGNC">             83 :   if( moments.size()&gt;0 ) {</span></span>
+<span id="L420"><span class="lineNum">     420</span> <span class="tlaGNC">              2 :     readInputLine( getShortcutLabel() + &quot;_caverage: MEAN ARG=&quot; + getShortcutLabel() + &quot; PERIODIC=NO&quot;);</span></span>
+<span id="L421"><span class="lineNum">     421</span> <span class="tlaGNC">              3 :     for(unsigned i=0; i&lt;moments.size(); ++i) {</span></span>
+<span id="L422"><span class="lineNum">     422</span> <span class="tlaGNC">             10 :       readInputLine( getShortcutLabel() + &quot;_diffpow-&quot; + moments[i] + &quot;: CUSTOM ARG=&quot; + getShortcutLabel() + &quot;,&quot; + getShortcutLabel() + &quot;_caverage PERIODIC=NO FUNC=(x-y)^&quot; + moments[i] );</span></span>
+<span id="L423"><span class="lineNum">     423</span> <span class="tlaGNC">             10 :       readInputLine( getShortcutLabel() + &quot;_moment-&quot; + moments[i] + &quot;: MEAN ARG=&quot; + getShortcutLabel() + &quot;_diffpow-&quot; + moments[i] + &quot; PERIODIC=NO&quot;);</span></span>
+<span id="L424"><span class="lineNum">     424</span>                 :     }</span>
+<span id="L425"><span class="lineNum">     425</span>                 :   }</span>
+<span id="L426"><span class="lineNum">     426</span>                 :   // Read in all the shortcut stuff</span>
+<span id="L427"><span class="lineNum">     427</span>                 :   std::map&lt;std::string,std::string&gt; keymap;</span>
+<span id="L428"><span class="lineNum">     428</span> <span class="tlaGNC">             83 :   multicolvar::MultiColvarShortcuts::readShortcutKeywords( keymap, this );</span></span>
+<span id="L429"><span class="lineNum">     429</span> <span class="tlaGNC">            166 :   multicolvar::MultiColvarShortcuts::expandFunctions( getShortcutLabel(), getShortcutLabel(), &quot;&quot;, keymap, this );</span></span>
+<span id="L430"><span class="lineNum">     430</span> <span class="tlaGNC">            166 : }</span></span>
+<span id="L431"><span class="lineNum">     431</span>                 : </span>
+<span id="L432"><span class="lineNum">     432</span>                 : </span>
+<span id="L433"><span class="lineNum">     433</span>                 : }</span>
+<span id="L434"><span class="lineNum">     434</span>                 : }</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

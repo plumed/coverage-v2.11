@@ -1,0 +1,355 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - colvar/LennardJones.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory colvar">colvar</a> - LennardJones.cpp<span style="font-size: 80%;"> (source / <a href="LennardJones.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">108</td>
+            <td class="headerCovTableEntry"><a href="#L126" title="goto first Hit line">108</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">4</td>
+            <td class="headerCovTableEntry">4</td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #include &quot;CoordinationBase.h&quot;</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #include &quot;core/ActionRegister.h&quot;</span>
+<span id="L24"><span class="lineNum">      24</span>                 : #include &quot;core/ActionSet.h&quot;</span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &quot;core/GenericMolInfo.h&quot;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : #include &quot;core/PlumedMain.h&quot;</span>
+<span id="L27"><span class="lineNum">      27</span>                 : #include &quot;tools/GromacsTopology.h&quot;</span>
+<span id="L28"><span class="lineNum">      28</span>                 : #include &quot;tools/Units.h&quot;</span>
+<span id="L29"><span class="lineNum">      29</span>                 : </span>
+<span id="L30"><span class="lineNum">      30</span>                 : #include &lt;algorithm&gt;</span>
+<span id="L31"><span class="lineNum">      31</span>                 : #include &lt;cmath&gt;</span>
+<span id="L32"><span class="lineNum">      32</span>                 : #include &lt;limits&gt;</span>
+<span id="L33"><span class="lineNum">      33</span>                 : </span>
+<span id="L34"><span class="lineNum">      34</span>                 : namespace PLMD {</span>
+<span id="L35"><span class="lineNum">      35</span>                 : namespace colvar {</span>
+<span id="L36"><span class="lineNum">      36</span>                 : </span>
+<span id="L37"><span class="lineNum">      37</span>                 : //+PLUMEDOC COLVAR LENNARD_JONES</span>
+<span id="L38"><span class="lineNum">      38</span>                 : /*</span>
+<span id="L39"><span class="lineNum">      39</span>                 : Calculate the Lennard-Jones interaction energy between the atoms in GROUPA and GROUPB.</span>
+<span id="L40"><span class="lineNum">      40</span>                 : </span>
+<span id="L41"><span class="lineNum">      41</span>                 : This action calculates</span>
+<span id="L42"><span class="lineNum">      42</span>                 : </span>
+<span id="L43"><span class="lineNum">      43</span>                 : $$</span>
+<span id="L44"><span class="lineNum">      44</span>                 : E = \sum_{i\in A} \sum_{j \in B} \left[ V(r_{ij}) - V(r_c) \right] \quad \textrm{for} \quad r_{ij} \le r_c</span>
+<span id="L45"><span class="lineNum">      45</span>                 : \qquad \textrm{with} \qquad</span>
+<span id="L46"><span class="lineNum">      46</span>                 : V(r) = \frac{C_{12}}{r^{12}} - \frac{C_6}{r^6} = 4\epsilon \left[ \left(\frac{\sigma}{r}\right)^{12} - \left(\frac{\sigma}{r}\right)^6 \right]</span>
+<span id="L47"><span class="lineNum">      47</span>                 : $$</span>
+<span id="L48"><span class="lineNum">      48</span>                 : </span>
+<span id="L49"><span class="lineNum">      49</span>                 : The pairs farther than the cutoff $r_c$ (CUTOFF) do not contribute. With MODIFIER=SHIFT (the default) the potential is shifted</span>
+<span id="L50"><span class="lineNum">      50</span>                 : by $V(r_c)$, so that the energy goes to zero continuously at the cutoff (the forces do not change, and are not zero at the cutoff).</span>
+<span id="L51"><span class="lineNum">      51</span>                 : This is what simplemd does, and what GROMACS does with the Verlet cutoff scheme and its default `vdw-modifier = Potential-shift`.</span>
+<span id="L52"><span class="lineNum">      52</span>                 : With MODIFIER=NONE the potential is not shifted.</span>
+<span id="L53"><span class="lineNum">      53</span>                 : </span>
+<span id="L54"><span class="lineNum">      54</span>                 : The parameters are given either as SIGMA and EPSILON, or as C6 and C12 ($C_6=4\epsilon\sigma^6$ and $C_{12}=4\epsilon\sigma^{12}$),</span>
+<span id="L55"><span class="lineNum">      55</span>                 : in PLUMED units (see [UNITS](UNITS.md)): SIGMA and CUTOFF are lengths, EPSILON is an energy, C6 is an energy times a length to the sixth power</span>
+<span id="L56"><span class="lineNum">      56</span>                 : and C12 an energy times a length to the twelfth power. All the atoms then have the same parameters.</span>
+<span id="L57"><span class="lineNum">      57</span>                 : </span>
+<span id="L58"><span class="lineNum">      58</span>                 : If none of these parameters is given, each pair of atoms has the parameters of its atom types in the GROMACS topology given to [MOLINFO](MOLINFO.md) with TOPOLOGY:</span>
+<span id="L59"><span class="lineNum">      59</span>                 : the topology written by `gmx grompp -pp processed.top`, where the `#include` files are expanded. The parameters are those of `[ nonbond_params ]`</span>
+<span id="L60"><span class="lineNum">      60</span>                 : when the pair of types is there (e.g. the NBFIX corrections of CHARMM, or Martini 3), otherwise they are obtained from those of the two types in `[ atomtypes ]`</span>
+<span id="L61"><span class="lineNum">      61</span>                 : with the combination rule of `[ defaults ]`, as GROMACS does.</span>
+<span id="L62"><span class="lineNum">      62</span>                 : </span>
+<span id="L63"><span class="lineNum">      63</span>                 : The value is an energy, with its derivatives with respect to the positions and to the box: it can be used as a bias with [BIASVALUE](BIASVALUE.md),</span>
+<span id="L64"><span class="lineNum">      64</span>                 : so that the atoms feel the Lennard-Jones forces.</span>
+<span id="L65"><span class="lineNum">      65</span>                 : </span>
+<span id="L66"><span class="lineNum">      66</span>                 : If GROUPB is empty, the energy is calculated over the $\frac{N(N-1)}{2}$ pairs of atoms in GROUPA.</span>
+<span id="L67"><span class="lineNum">      67</span>                 : If there are common atoms between GROUPA and GROUPB, the interaction of an atom with itself is discarded.</span>
+<span id="L68"><span class="lineNum">      68</span>                 : No other pair is excluded: if the atoms of a pair are bonded, or close along a molecule, their interaction is computed anyway.</span>
+<span id="L69"><span class="lineNum">      69</span>                 : This action is thus meant for the interaction between different molecules, or between parts of a system that are far along the chain.</span>
+<span id="L70"><span class="lineNum">      70</span>                 : </span>
+<span id="L71"><span class="lineNum">      71</span>                 : For large groups use a neighbor list (NLIST or NLISTCELLS, see [COORDINATION](COORDINATION.md)). NL_CUTOFF must be larger than CUTOFF:</span>
+<span id="L72"><span class="lineNum">      72</span>                 : the difference is a skin, and the list is exact as long as no pair of atoms gets closer by more than the skin between two updates.</span>
+<span id="L73"><span class="lineNum">      73</span>                 : Without NL_STRIDE the list is updated when an atom has moved by more than half the skin, so that it is always exact.</span>
+<span id="L74"><span class="lineNum">      74</span>                 : </span>
+<span id="L75"><span class="lineNum">      75</span>                 : ## Examples</span>
+<span id="L76"><span class="lineNum">      76</span>                 : </span>
+<span id="L77"><span class="lineNum">      77</span>                 : The following input calculates the Lennard-Jones energy between the oxygens of a box of water molecules,</span>
+<span id="L78"><span class="lineNum">      78</span>                 : with the parameters of the TIP4P oxygens, and prints it</span>
+<span id="L79"><span class="lineNum">      79</span>                 : </span>
+<span id="L80"><span class="lineNum">      80</span>                 : ```plumed</span>
+<span id="L81"><span class="lineNum">      81</span>                 : ow: GROUP ATOMS=1-1152:3</span>
+<span id="L82"><span class="lineNum">      82</span>                 : lj: LENNARD_JONES GROUPA=ow SIGMA=0.315365 EPSILON=0.648520 CUTOFF=0.9 NLISTCELLS NL_CUTOFF=1.0</span>
+<span id="L83"><span class="lineNum">      83</span>                 : PRINT ARG=lj FILE=COLVAR STRIDE=100</span>
+<span id="L84"><span class="lineNum">      84</span>                 : ```</span>
+<span id="L85"><span class="lineNum">      85</span>                 : </span>
+<span id="L86"><span class="lineNum">      86</span>                 : The same parameters can be given as C6 and C12, here between a ligand and a protein, without shifting the potential.</span>
+<span id="L87"><span class="lineNum">      87</span>                 : The energy is then added to the potential energy of the system, so that the atoms feel the corresponding forces</span>
+<span id="L88"><span class="lineNum">      88</span>                 : </span>
+<span id="L89"><span class="lineNum">      89</span>                 : ```plumed</span>
+<span id="L90"><span class="lineNum">      90</span>                 : lj: LENNARD_JONES GROUPA=1-30 GROUPB=31-2000 C6=0.0026 C12=2.6e-6 CUTOFF=1.0 MODIFIER=NONE</span>
+<span id="L91"><span class="lineNum">      91</span>                 : BIASVALUE ARG=lj</span>
+<span id="L92"><span class="lineNum">      92</span>                 : ```</span>
+<span id="L93"><span class="lineNum">      93</span>                 : </span>
+<span id="L94"><span class="lineNum">      94</span>                 : The following input calculates the Lennard-Jones energy between a ligand and the rest of the system with the parameters of the force field,</span>
+<span id="L95"><span class="lineNum">      95</span>                 : read from the processed GROMACS topology, with the cutoff of the simulation and a neighbor list updated when an atom moves by more than half the skin</span>
+<span id="L96"><span class="lineNum">      96</span>                 : </span>
+<span id="L97"><span class="lineNum">      97</span>                 : ```plumed</span>
+<span id="L98"><span class="lineNum">      98</span>                 : #SETTINGS MOLFILE=regtest/basic/rt-lennard-jones-topology/conf.pdb</span>
+<span id="L99"><span class="lineNum">      99</span>                 : MOLINFO STRUCTURE=regtest/basic/rt-lennard-jones-topology/conf.pdb TOPOLOGY=regtest/basic/rt-lennard-jones-topology/processed.top</span>
+<span id="L100"><span class="lineNum">     100</span>                 : lj: LENNARD_JONES GROUPA=1-10 GROUPB=11-108 CUTOFF=2.5 NLISTCELLS NL_CUTOFF=3.0</span>
+<span id="L101"><span class="lineNum">     101</span>                 : PRINT ARG=lj FILE=COLVAR</span>
+<span id="L102"><span class="lineNum">     102</span>                 : ```</span>
+<span id="L103"><span class="lineNum">     103</span>                 : </span>
+<span id="L104"><span class="lineNum">     104</span>                 : */</span>
+<span id="L105"><span class="lineNum">     105</span>                 : //+ENDPLUMEDOC</span>
+<span id="L106"><span class="lineNum">     106</span>                 : </span>
+<span id="L107"><span class="lineNum">     107</span>                 : class LennardJones : public CoordinationBase {</span>
+<span id="L108"><span class="lineNum">     108</span>                 :   double cutoff2=0.0;</span>
+<span id="L109"><span class="lineNum">     109</span>                 : /// The number of atom types: 1 with the parameters given in the input</span>
+<span id="L110"><span class="lineNum">     110</span>                 :   std::size_t ntypes=1;</span>
+<span id="L111"><span class="lineNum">     111</span>                 : /// The type of each atom, by its index in the system (only with more than one type)</span>
+<span id="L112"><span class="lineNum">     112</span>                 :   std::vector&lt;unsigned&gt; typeOf;</span>
+<span id="L113"><span class="lineNum">     113</span>                 : /// C6, C12 and V(cutoff) (subtracted from each pair, zero with MODIFIER=NONE) for each pair of types (ntypes*ntypes)</span>
+<span id="L114"><span class="lineNum">     114</span>                 :   std::vector&lt;double&gt; c6;</span>
+<span id="L115"><span class="lineNum">     115</span>                 :   std::vector&lt;double&gt; c12;</span>
+<span id="L116"><span class="lineNum">     116</span>                 :   std::vector&lt;double&gt; shift;</span>
+<span id="L117"><span class="lineNum">     117</span>                 : public:</span>
+<span id="L118"><span class="lineNum">     118</span>                 :   explicit LennardJones(const ActionOptions&amp;);</span>
+<span id="L119"><span class="lineNum">     119</span>                 :   static void registerKeywords( Keywords&amp; keys );</span>
+<span id="L120"><span class="lineNum">     120</span>                 :   double pairing(double distance2,double&amp;dfunc,unsigned i,unsigned j)const override;</span>
+<span id="L121"><span class="lineNum">     121</span>                 :   double pairCutoff2() const override;</span>
+<span id="L122"><span class="lineNum">     122</span>                 : };</span>
+<span id="L123"><span class="lineNum">     123</span>                 : </span>
+<span id="L124"><span class="lineNum">     124</span>                 : PLUMED_REGISTER_ACTION(LennardJones,&quot;LENNARD_JONES&quot;)</span>
+<span id="L125"><span class="lineNum">     125</span>                 : </span>
+<span id="L126"><span class="lineNum">     126</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          56 : void LennardJones::registerKeywords( Keywords&amp; keys ) {</span></span>
+<span id="L127"><span class="lineNum">     127</span> <span class="tlaGNC">             56 :   CoordinationBase::registerKeywords(keys);</span></span>
+<span id="L128"><span class="lineNum">     128</span> <span class="tlaGNC">             56 :   keys.add(&quot;optional&quot;,&quot;SIGMA&quot;,&quot;The distance at which the potential is zero (use it with EPSILON)&quot;);</span></span>
+<span id="L129"><span class="lineNum">     129</span> <span class="tlaGNC">             56 :   keys.add(&quot;optional&quot;,&quot;EPSILON&quot;,&quot;The depth of the potential well (use it with SIGMA)&quot;);</span></span>
+<span id="L130"><span class="lineNum">     130</span> <span class="tlaGNC">             56 :   keys.add(&quot;optional&quot;,&quot;C6&quot;,&quot;The coefficient of the attractive term, 4*EPSILON*SIGMA^6 (use it with C12)&quot;);</span></span>
+<span id="L131"><span class="lineNum">     131</span> <span class="tlaGNC">             56 :   keys.add(&quot;optional&quot;,&quot;C12&quot;,&quot;The coefficient of the repulsive term, 4*EPSILON*SIGMA^12 (use it with C6)&quot;);</span></span>
+<span id="L132"><span class="lineNum">     132</span> <span class="tlaGNC">             56 :   keys.add(&quot;compulsory&quot;,&quot;CUTOFF&quot;,&quot;The distance beyond which the pairs do not contribute&quot;);</span></span>
+<span id="L133"><span class="lineNum">     133</span> <span class="tlaGNC">             56 :   keys.add(&quot;compulsory&quot;,&quot;MODIFIER&quot;,&quot;SHIFT&quot;,&quot;SHIFT to shift the potential so that it is zero at the cutoff, NONE to leave it as it is&quot;);</span></span>
+<span id="L134"><span class="lineNum">     134</span> <span class="tlaGNC">            112 :   keys.setValueDescription(&quot;scalar&quot;,&quot;the Lennard-Jones energy&quot;);</span></span>
+<span id="L135"><span class="lineNum">     135</span> <span class="tlaGNC">             56 : }</span></span>
+<span id="L136"><span class="lineNum">     136</span>                 : </span>
+<span id="L137"><span class="lineNum">     137</span> <span class="tlaGNC">             35 : LennardJones::LennardJones(const ActionOptions&amp;ao):</span></span>
+<span id="L138"><span class="lineNum">     138</span>                 :   Action(ao),</span>
+<span id="L139"><span class="lineNum">     139</span> <span class="tlaGNC">             35 :   CoordinationBase(ao) {</span></span>
+<span id="L140"><span class="lineNum">     140</span>                 :   // NaN marks the parameters that are not given</span>
+<span id="L141"><span class="lineNum">     141</span>                 :   const double unset=std::numeric_limits&lt;double&gt;::quiet_NaN();</span>
+<span id="L142"><span class="lineNum">     142</span> <span class="tlaGNC">             35 :   double sigma=unset;</span></span>
+<span id="L143"><span class="lineNum">     143</span> <span class="tlaGNC">             35 :   double epsilon=unset;</span></span>
+<span id="L144"><span class="lineNum">     144</span> <span class="tlaGNC">             35 :   double c6Input=unset;</span></span>
+<span id="L145"><span class="lineNum">     145</span> <span class="tlaGNC">             35 :   double c12Input=unset;</span></span>
+<span id="L146"><span class="lineNum">     146</span> <span class="tlaGNC">             35 :   parse(&quot;SIGMA&quot;,sigma);</span></span>
+<span id="L147"><span class="lineNum">     147</span> <span class="tlaGNC">             35 :   parse(&quot;EPSILON&quot;,epsilon);</span></span>
+<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC">             35 :   parse(&quot;C6&quot;,c6Input);</span></span>
+<span id="L149"><span class="lineNum">     149</span> <span class="tlaGNC">             35 :   parse(&quot;C12&quot;,c12Input);</span></span>
+<span id="L150"><span class="lineNum">     150</span> <span class="tlaGNC">             35 :   const bool sigmaEpsilon=!std::isnan(sigma) || !std::isnan(epsilon);</span></span>
+<span id="L151"><span class="lineNum">     151</span> <span class="tlaGNC">             35 :   const bool cCoefficients=!std::isnan(c6Input) || !std::isnan(c12Input);</span></span>
+<span id="L152"><span class="lineNum">     152</span> <span class="tlaGNC">             35 :   if(sigmaEpsilon &amp;&amp; cCoefficients) {</span></span>
+<span id="L153"><span class="lineNum">     153</span> <span class="tlaGNC">              1 :     error(&quot;give either SIGMA and EPSILON or C6 and C12, not both&quot;);</span></span>
+<span id="L154"><span class="lineNum">     154</span>                 :   }</span>
+<span id="L155"><span class="lineNum">     155</span> <span class="tlaGNC">             34 :   if(sigmaEpsilon) {</span></span>
+<span id="L156"><span class="lineNum">     156</span> <span class="tlaGNC">             20 :     if(std::isnan(sigma) || std::isnan(epsilon)) {</span></span>
+<span id="L157"><span class="lineNum">     157</span> <span class="tlaGNC">              1 :       error(&quot;SIGMA and EPSILON should be given together&quot;);</span></span>
+<span id="L158"><span class="lineNum">     158</span>                 :     }</span>
+<span id="L159"><span class="lineNum">     159</span> <span class="tlaGNC">             19 :     if(sigma&lt;=0.0) {</span></span>
+<span id="L160"><span class="lineNum">     160</span> <span class="tlaGNC">              1 :       error(&quot;SIGMA should be positive&quot;);</span></span>
+<span id="L161"><span class="lineNum">     161</span>                 :     }</span>
+<span id="L162"><span class="lineNum">     162</span> <span class="tlaGNC">             18 :     if(epsilon&lt;0.0) {</span></span>
+<span id="L163"><span class="lineNum">     163</span> <span class="tlaGNC">              1 :       error(&quot;EPSILON should not be negative&quot;);</span></span>
+<span id="L164"><span class="lineNum">     164</span>                 :     }</span>
+<span id="L165"><span class="lineNum">     165</span> <span class="tlaGNC">             17 :     const double s6=sigma*sigma*sigma*sigma*sigma*sigma;</span></span>
+<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">             17 :     c6.push_back(4.0*epsilon*s6);</span></span>
+<span id="L167"><span class="lineNum">     167</span> <span class="tlaGNC">             17 :     c12.push_back(4.0*epsilon*s6*s6);</span></span>
+<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">             14 :   } else if(cCoefficients) {</span></span>
+<span id="L169"><span class="lineNum">     169</span> <span class="tlaGNC">              4 :     if(std::isnan(c6Input) || std::isnan(c12Input)) {</span></span>
+<span id="L170"><span class="lineNum">     170</span> <span class="tlaGNC">              1 :       error(&quot;C6 and C12 should be given together&quot;);</span></span>
+<span id="L171"><span class="lineNum">     171</span>                 :     }</span>
+<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">              3 :     if(c12Input&lt;0.0) {</span></span>
+<span id="L173"><span class="lineNum">     173</span> <span class="tlaGNC">              1 :       error(&quot;C12 should not be negative&quot;);</span></span>
+<span id="L174"><span class="lineNum">     174</span>                 :     }</span>
+<span id="L175"><span class="lineNum">     175</span> <span class="tlaGNC">              2 :     c6.push_back(c6Input);</span></span>
+<span id="L176"><span class="lineNum">     176</span> <span class="tlaGNC">              2 :     c12.push_back(c12Input);</span></span>
+<span id="L177"><span class="lineNum">     177</span>                 :   } else {</span>
+<span id="L178"><span class="lineNum">     178</span>                 :     // the parameters of each pair of atom types, from the topology of the MOLINFO</span>
+<span id="L179"><span class="lineNum">     179</span> <span class="tlaGNC">             10 :     auto* moldat=plumed.getActionSet().selectLatest&lt;GenericMolInfo*&gt;(this);</span></span>
+<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">             10 :     if(!moldat || !moldat-&gt;getTopology()) {</span></span>
+<span id="L181"><span class="lineNum">     181</span> <span class="tlaGNC">              2 :       error(&quot;give the parameters, either SIGMA and EPSILON or C6 and C12, or a MOLINFO with a TOPOLOGY before this action&quot;);</span></span>
+<span id="L182"><span class="lineNum">     182</span>                 :     }</span>
+<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">              8 :     if(usingNaturalUnits()) {</span></span>
+<span id="L184"><span class="lineNum">     184</span> <span class="tlaGNC">              1 :       error(&quot;the parameters of the TOPOLOGY are in nm and kJ/mol: they cannot be used with natural units&quot;);</span></span>
+<span id="L185"><span class="lineNum">     185</span>                 :     }</span>
+<span id="L186"><span class="lineNum">     186</span>                 :     const auto &amp; atoms=moldat-&gt;getTopology()-&gt;getAtoms();</span>
+<span id="L187"><span class="lineNum">     187</span>                 :     // the types of the atoms of this action, numbered in the order in which they appear</span>
+<span id="L188"><span class="lineNum">     188</span> <span class="tlaGNC">              7 :     std::vector&lt;std::string&gt; types;</span></span>
+<span id="L189"><span class="lineNum">     189</span> <span class="tlaGNC">              7 :     unsigned maxIndex=0;</span></span>
+<span id="L190"><span class="lineNum">     190</span> <span class="tlaGNC">            763 :     for(const auto &amp; a : getAbsoluteIndexes()) {</span></span>
+<span id="L191"><span class="lineNum">     191</span> <span class="tlaGNC">           1505 :       maxIndex=std::max(maxIndex,a.index());</span></span>
+<span id="L192"><span class="lineNum">     192</span>                 :     }</span>
+<span id="L193"><span class="lineNum">     193</span> <span class="tlaGNC">              7 :     if(maxIndex&gt;=atoms.size()) {</span></span>
+<span id="L194"><span class="lineNum">     194</span> <span class="tlaGNC">              5 :       error(&quot;atom &quot;+std::to_string(maxIndex+1)+&quot; is not in the topology &quot;+moldat-&gt;getTopology()-&gt;getFileName()+&quot;, which has &quot;+std::to_string(atoms.size())+&quot; atoms&quot;);</span></span>
+<span id="L195"><span class="lineNum">     195</span>                 :     }</span>
+<span id="L196"><span class="lineNum">     196</span> <span class="tlaGNC">              6 :     typeOf.assign(maxIndex+1,0);</span></span>
+<span id="L197"><span class="lineNum">     197</span> <span class="tlaGNC">            654 :     for(const auto &amp; a : getAbsoluteIndexes()) {</span></span>
+<span id="L198"><span class="lineNum">     198</span> <span class="tlaGNC">            648 :       const auto &amp; type=atoms[a.index()].type;</span></span>
+<span id="L199"><span class="lineNum">     199</span> <span class="tlaGNC">            648 :       auto t=std::find(types.begin(),types.end(),type);</span></span>
+<span id="L200"><span class="lineNum">     200</span> <span class="tlaGNC">            648 :       typeOf[a.index()]=t-types.begin();</span></span>
+<span id="L201"><span class="lineNum">     201</span> <span class="tlaGNC">            648 :       if(t==types.end()) {</span></span>
+<span id="L202"><span class="lineNum">     202</span> <span class="tlaGNC">             18 :         types.push_back(type);</span></span>
+<span id="L203"><span class="lineNum">     203</span>                 :       }</span>
+<span id="L204"><span class="lineNum">     204</span>                 :     }</span>
+<span id="L205"><span class="lineNum">     205</span> <span class="tlaGNC">              6 :     ntypes=types.size();</span></span>
+<span id="L206"><span class="lineNum">     206</span>                 :     // GROMACS units (nm and kJ/mol) to PLUMED units</span>
+<span id="L207"><span class="lineNum">     207</span> <span class="tlaGNC">              6 :     const double length6=std::pow(getUnits().getLength(),6);</span></span>
+<span id="L208"><span class="lineNum">     208</span> <span class="tlaGNC">              6 :     const double c6Unit=1.0/(getUnits().getEnergy()*length6);</span></span>
+<span id="L209"><span class="lineNum">     209</span> <span class="tlaGNC">              6 :     const double c12Unit=c6Unit/length6;</span></span>
+<span id="L210"><span class="lineNum">     210</span> <span class="tlaGNC">              6 :     c6.resize(ntypes*ntypes);</span></span>
+<span id="L211"><span class="lineNum">     211</span> <span class="tlaGNC">              6 :     c12.resize(ntypes*ntypes);</span></span>
+<span id="L212"><span class="lineNum">     212</span> <span class="tlaGNC">             24 :     for(unsigned t1=0; t1&lt;ntypes; t1++) {</span></span>
+<span id="L213"><span class="lineNum">     213</span> <span class="tlaGNC">             72 :       for(unsigned t2=0; t2&lt;ntypes; t2++) {</span></span>
+<span id="L214"><span class="lineNum">     214</span>                 :         double pc6,pc12;</span>
+<span id="L215"><span class="lineNum">     215</span> <span class="tlaGNC">             54 :         moldat-&gt;getTopology()-&gt;getLennardJones(types[t1],types[t2],pc6,pc12);</span></span>
+<span id="L216"><span class="lineNum">     216</span> <span class="tlaGNC">             54 :         c6[t1*ntypes+t2]=pc6*c6Unit;</span></span>
+<span id="L217"><span class="lineNum">     217</span> <span class="tlaGNC">             54 :         c12[t1*ntypes+t2]=pc12*c12Unit;</span></span>
+<span id="L218"><span class="lineNum">     218</span>                 :       }</span>
+<span id="L219"><span class="lineNum">     219</span>                 :     }</span>
+<span id="L220"><span class="lineNum">     220</span> <span class="tlaGNC">              6 :     log&lt;&lt;&quot;  with the parameters of the topology &quot;&lt;&lt;moldat-&gt;getTopology()-&gt;getFileName()&lt;&lt;&quot; of MOLINFO &quot;&lt;&lt;moldat-&gt;getLabel()</span></span>
+<span id="L221"><span class="lineNum">     221</span> <span class="tlaGNC">              6 :        &lt;&lt;&quot;: &quot;&lt;&lt;ntypes&lt;&lt;&quot; atom types\n&quot;;</span></span>
+<span id="L222"><span class="lineNum">     222</span> <span class="tlaGNC">             24 :     for(unsigned t1=0; t1&lt;ntypes; t1++) {</span></span>
+<span id="L223"><span class="lineNum">     223</span> <span class="tlaGNC">             54 :       for(unsigned t2=t1; t2&lt;ntypes; t2++) {</span></span>
+<span id="L224"><span class="lineNum">     224</span> <span class="tlaGNC">             36 :         log&lt;&lt;&quot;    &quot;&lt;&lt;types[t1]&lt;&lt;&quot; &quot;&lt;&lt;types[t2]&lt;&lt;&quot;: C6 &quot;&lt;&lt;c6[t1*ntypes+t2]&lt;&lt;&quot; C12 &quot;&lt;&lt;c12[t1*ntypes+t2]&lt;&lt;&quot;\n&quot;;</span></span>
+<span id="L225"><span class="lineNum">     225</span>                 :       }</span>
+<span id="L226"><span class="lineNum">     226</span>                 :     }</span>
+<span id="L227"><span class="lineNum">     227</span> <span class="tlaGNC">              7 :   }</span></span>
+<span id="L228"><span class="lineNum">     228</span> <span class="tlaGNC">             25 :   if(ntypes==1) {</span></span>
+<span id="L229"><span class="lineNum">     229</span> <span class="tlaGNC">             19 :     log&lt;&lt;&quot;  with C6 &quot;&lt;&lt;c6[0]&lt;&lt;&quot; and C12 &quot;&lt;&lt;c12[0]&lt;&lt;&quot;\n&quot;;</span></span>
+<span id="L230"><span class="lineNum">     230</span>                 :   }</span>
+<span id="L231"><span class="lineNum">     231</span>                 : </span>
+<span id="L232"><span class="lineNum">     232</span> <span class="tlaGNC">             25 :   double cutoff=0.0;</span></span>
+<span id="L233"><span class="lineNum">     233</span> <span class="tlaGNC">             25 :   parse(&quot;CUTOFF&quot;,cutoff);</span></span>
+<span id="L234"><span class="lineNum">     234</span> <span class="tlaGNC">             25 :   if(cutoff&lt;=0.0) {</span></span>
+<span id="L235"><span class="lineNum">     235</span> <span class="tlaGNC">              1 :     error(&quot;CUTOFF should be positive&quot;);</span></span>
+<span id="L236"><span class="lineNum">     236</span>                 :   }</span>
+<span id="L237"><span class="lineNum">     237</span> <span class="tlaGNC">             24 :   cutoff2=cutoff*cutoff;</span></span>
+<span id="L238"><span class="lineNum">     238</span>                 : </span>
+<span id="L239"><span class="lineNum">     239</span>                 :   std::string modifier;</span>
+<span id="L240"><span class="lineNum">     240</span> <span class="tlaGNC">             24 :   parse(&quot;MODIFIER&quot;,modifier);</span></span>
+<span id="L241"><span class="lineNum">     241</span> <span class="tlaGNC">             24 :   shift.assign(c6.size(),0.0);</span></span>
+<span id="L242"><span class="lineNum">     242</span> <span class="tlaGNC">             24 :   if(modifier==&quot;SHIFT&quot;) {</span></span>
+<span id="L243"><span class="lineNum">     243</span> <span class="tlaGNC">             21 :     const double inv6=1.0/(cutoff2*cutoff2*cutoff2);</span></span>
+<span id="L244"><span class="lineNum">     244</span> <span class="tlaGNC">             82 :     for(unsigned k=0; k&lt;c6.size(); k++) {</span></span>
+<span id="L245"><span class="lineNum">     245</span> <span class="tlaGNC">             61 :       shift[k]=inv6*(c12[k]*inv6-c6[k]);</span></span>
+<span id="L246"><span class="lineNum">     246</span>                 :     }</span>
+<span id="L247"><span class="lineNum">     247</span> <span class="tlaGNC">              3 :   } else if(modifier!=&quot;NONE&quot;) {</span></span>
+<span id="L248"><span class="lineNum">     248</span> <span class="tlaGNC">              2 :     error(&quot;MODIFIER should be SHIFT or NONE&quot;);</span></span>
+<span id="L249"><span class="lineNum">     249</span>                 :   }</span>
+<span id="L250"><span class="lineNum">     250</span> <span class="tlaGNC">             23 :   checkRead();</span></span>
+<span id="L251"><span class="lineNum">     251</span>                 : </span>
+<span id="L252"><span class="lineNum">     252</span> <span class="tlaGNC">             23 :   log&lt;&lt;&quot;  with cutoff &quot;&lt;&lt;cutoff&lt;&lt;&quot;, &quot;;</span></span>
+<span id="L253"><span class="lineNum">     253</span> <span class="tlaGNC">             23 :   if(modifier==&quot;SHIFT&quot;) {</span></span>
+<span id="L254"><span class="lineNum">     254</span> <span class="tlaGNC">             21 :     log&lt;&lt;&quot;the potential is shifted so that it is zero at the cutoff\n&quot;;</span></span>
+<span id="L255"><span class="lineNum">     255</span>                 :   } else {</span>
+<span id="L256"><span class="lineNum">     256</span> <span class="tlaGNC">              2 :     log&lt;&lt;&quot;the potential is not shifted\n&quot;;</span></span>
+<span id="L257"><span class="lineNum">     257</span>                 :   }</span>
+<span id="L258"><span class="lineNum">     258</span> <span class="tlaGNC">             95 : }</span></span>
+<span id="L259"><span class="lineNum">     259</span>                 : </span>
+<span id="L260"><span class="lineNum">     260</span> <span class="tlaGNC">        1416881 : double LennardJones::pairing(double distance2,double&amp;dfunc,unsigned i,unsigned j)const {</span></span>
+<span id="L261"><span class="lineNum">     261</span>                 :   std::size_t k=0;</span>
+<span id="L262"><span class="lineNum">     262</span> <span class="tlaGNC">        1416881 :   if(ntypes&gt;1) {</span></span>
+<span id="L263"><span class="lineNum">     263</span> <span class="tlaGNC">          75803 :     k=typeOf[getAbsoluteIndex(i).index()]*ntypes+typeOf[getAbsoluteIndex(j).index()];</span></span>
+<span id="L264"><span class="lineNum">     264</span>                 :   }</span>
+<span id="L265"><span class="lineNum">     265</span> <span class="tlaGNC">        1416881 :   const double inv2=1.0/distance2;</span></span>
+<span id="L266"><span class="lineNum">     266</span> <span class="tlaGNC">        1416881 :   const double inv6=inv2*inv2*inv2;</span></span>
+<span id="L267"><span class="lineNum">     267</span> <span class="tlaGNC">        1416881 :   const double repulsion=c12[k]*inv6*inv6;</span></span>
+<span id="L268"><span class="lineNum">     268</span> <span class="tlaGNC">        1416881 :   const double attraction=c6[k]*inv6;</span></span>
+<span id="L269"><span class="lineNum">     269</span>                 :   // dfunc is the derivative with respect to the distance, divided by the distance</span>
+<span id="L270"><span class="lineNum">     270</span> <span class="tlaGNC">        1416881 :   dfunc=(6.0*attraction-12.0*repulsion)*inv2;</span></span>
+<span id="L271"><span class="lineNum">     271</span> <span class="tlaGNC">        1416881 :   return repulsion-attraction-shift[k];</span></span>
+<span id="L272"><span class="lineNum">     272</span>                 : }</span>
+<span id="L273"><span class="lineNum">     273</span>                 : </span>
+<span id="L274"><span class="lineNum">     274</span> <span class="tlaGNC">            500 : double LennardJones::pairCutoff2() const {</span></span>
+<span id="L275"><span class="lineNum">     275</span> <span class="tlaGNC">            500 :   return cutoff2;</span></span>
+<span id="L276"><span class="lineNum">     276</span>                 : }</span>
+<span id="L277"><span class="lineNum">     277</span>                 : </span>
+<span id="L278"><span class="lineNum">     278</span>                 : }</span>
+<span id="L279"><span class="lineNum">     279</span>                 : }</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

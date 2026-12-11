@@ -1,0 +1,220 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - symfunc/CylindricalHarmonic.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory symfunc">symfunc</a> - CylindricalHarmonic.cpp<span style="font-size: 80%;"> (source / <a href="CylindricalHarmonic.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">36</td>
+            <td class="headerCovTableEntry"><a href="#L83" title="goto first Hit line">36</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">3</td>
+            <td class="headerCovTableEntry">3</td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2012-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #include &quot;function/FunctionSetup.h&quot;</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #include &quot;function/FunctionShortcut.h&quot;</span>
+<span id="L24"><span class="lineNum">      24</span>                 : #include &quot;function/FunctionOfMatrix.h&quot;</span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &quot;core/ActionRegister.h&quot;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : </span>
+<span id="L27"><span class="lineNum">      27</span>                 : #include &lt;complex&gt;</span>
+<span id="L28"><span class="lineNum">      28</span>                 : </span>
+<span id="L29"><span class="lineNum">      29</span>                 : namespace PLMD {</span>
+<span id="L30"><span class="lineNum">      30</span>                 : namespace symfunc {</span>
+<span id="L31"><span class="lineNum">      31</span>                 : </span>
+<span id="L32"><span class="lineNum">      32</span>                 : //+PLUMEDOC MCOLVAR CYLINDRICAL_HARMONIC</span>
+<span id="L33"><span class="lineNum">      33</span>                 : /*</span>
+<span id="L34"><span class="lineNum">      34</span>                 : Calculate the cylindrical harmonic function</span>
+<span id="L35"><span class="lineNum">      35</span>                 : </span>
+<span id="L36"><span class="lineNum">      36</span>                 : This action allows you to the value of the following complex function.  The action outputs</span>
+<span id="L37"><span class="lineNum">      37</span>                 : two components that are the real and imaginary parts of the following function:</span>
+<span id="L38"><span class="lineNum">      38</span>                 : </span>
+<span id="L39"><span class="lineNum">      39</span>                 : $$</span>
+<span id="L40"><span class="lineNum">      40</span>                 : z = w (\frac{x}{r} + \frac{y}{r} i )^n \qquad \textrm{where} \qquad r = \sqrt(x^2 + y^2}</span>
+<span id="L41"><span class="lineNum">      41</span>                 : $$</span>
+<span id="L42"><span class="lineNum">      42</span>                 : </span>
+<span id="L43"><span class="lineNum">      43</span>                 : In this expression $n$ is a parameter that is specified using the DEGREE keyword. $x$ and $y$ are the input arguments and $w$ is an optional input weight, which is set equal to</span>
+<span id="L44"><span class="lineNum">      44</span>                 : one if only two arguments are provided in input.  At present, the arguments for this action must be matrices.</span>
+<span id="L45"><span class="lineNum">      45</span>                 : These arguments must all have the same shape as the two output components will also be matrices that are</span>
+<span id="L46"><span class="lineNum">      46</span>                 : calculated by applying the function above to each of the elements of the input matrix in turn.</span>
+<span id="L47"><span class="lineNum">      47</span>                 : </span>
+<span id="L48"><span class="lineNum">      48</span>                 : The following input provides an example that demonstrates how this function is used:</span>
+<span id="L49"><span class="lineNum">      49</span>                 : </span>
+<span id="L50"><span class="lineNum">      50</span>                 : ```plumed</span>
+<span id="L51"><span class="lineNum">      51</span>                 : d: DISTANCE_MATRIX GROUP=1-10 COMPONENTS</span>
+<span id="L52"><span class="lineNum">      52</span>                 : c: CYLINDRICAL_HARMONIC DEGREE=6 ARG=d.x,d.y</span>
+<span id="L53"><span class="lineNum">      53</span>                 : PRINT ARG=c.rm FILE=real_part</span>
+<span id="L54"><span class="lineNum">      54</span>                 : PRINT ARG=c.im FILE=imaginary_part</span>
+<span id="L55"><span class="lineNum">      55</span>                 : ```</span>
+<span id="L56"><span class="lineNum">      56</span>                 : </span>
+<span id="L57"><span class="lineNum">      57</span>                 : The DISTANCE_MATRIX command in the above input computes 3 $10\times10$ matrices.  Two of these $10\times10$ matrices are used in the input to the cylindrical harmonic command,</span>
+<span id="L58"><span class="lineNum">      58</span>                 : which in turn outputs two $10\times10$ matrices that contain the real and imaginary parts when the function above is applied element-wise to the above input. These two $10\times10$</span>
+<span id="L59"><span class="lineNum">      59</span>                 : matrices are then output to two separate files.</span>
+<span id="L60"><span class="lineNum">      60</span>                 : </span>
+<span id="L61"><span class="lineNum">      61</span>                 : In the above example the weights for every distance is set equal to one.  The following example shows how an argument can be used to set the $w$ values to use when computing the function</span>
+<span id="L62"><span class="lineNum">      62</span>                 : above.</span>
+<span id="L63"><span class="lineNum">      63</span>                 : </span>
+<span id="L64"><span class="lineNum">      64</span>                 : ```plumed</span>
+<span id="L65"><span class="lineNum">      65</span>                 : s: CONTACT_MATRIX GROUP=1-10 SWITCH={RATIONAL R_0=1.0}</span>
+<span id="L66"><span class="lineNum">      66</span>                 : sc: CONTACT_MATRIX GROUP=1-10 SWITCH={RATIONAL R_0=1.0} COMPONENTS</span>
+<span id="L67"><span class="lineNum">      67</span>                 : c: CYLINDRICAL_HARMONIC DEGREE=6 ARG=sc.x,sc.y,s</span>
+<span id="L68"><span class="lineNum">      68</span>                 : PRINT ARG=c.rm FILE=real_part</span>
+<span id="L69"><span class="lineNum">      69</span>                 : PRINT ARG=c.im FILE=imaginary_part</span>
+<span id="L70"><span class="lineNum">      70</span>                 : ```</span>
+<span id="L71"><span class="lineNum">      71</span>                 : </span>
+<span id="L72"><span class="lineNum">      72</span>                 : */</span>
+<span id="L73"><span class="lineNum">      73</span>                 : //+ENDPLUMEDOC</span>
+<span id="L74"><span class="lineNum">      74</span>                 : </span>
+<span id="L75"><span class="lineNum">      75</span>                 : </span>
+<span id="L76"><span class="lineNum">      76</span>                 : class CylindricalHarmonic {</span>
+<span id="L77"><span class="lineNum">      77</span>                 : public:</span>
+<span id="L78"><span class="lineNum">      78</span>                 :   int tmom=0;</span>
+<span id="L79"><span class="lineNum">      79</span>                 :   static void registerKeywords( Keywords&amp; keys );</span>
+<span id="L80"><span class="lineNum">      80</span>                 :   static void read( CylindricalHarmonic&amp; func, ActionWithArguments* action, function::FunctionOptions&amp; options );</span>
+<span id="L81"><span class="lineNum">      81</span>                 :   static void calc( const CylindricalHarmonic&amp; func, bool noderiv, const View&lt;const double,helpers::dynamic_extent&gt;&amp; args, function::FunctionOutput&amp; funcout );</span>
+<span id="L82"><span class="lineNum">      82</span>                 :   // the assignment is customized (see below): copy construction is the default one</span>
+<span id="L83"><span class="lineNum">      83</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           5 :   CylindricalHarmonic() = default;</span></span>
+<span id="L84"><span class="lineNum">      84</span>                 :   CylindricalHarmonic(const CylindricalHarmonic&amp;) = default;</span>
+<span id="L85"><span class="lineNum">      85</span>                 :   CylindricalHarmonic&amp; operator=(const CylindricalHarmonic&amp; m) {</span>
+<span id="L86"><span class="lineNum">      86</span>                 :     tmom=m.tmom;</span>
+<span id="L87"><span class="lineNum">      87</span>                 :     return *this;</span>
+<span id="L88"><span class="lineNum">      88</span>                 :   }</span>
+<span id="L89"><span class="lineNum">      89</span>                 : };</span>
+<span id="L90"><span class="lineNum">      90</span>                 : </span>
+<span id="L91"><span class="lineNum">      91</span>                 : typedef function::FunctionShortcut&lt;CylindricalHarmonic&gt; CyHarmShortcut;</span>
+<span id="L92"><span class="lineNum">      92</span>                 : PLUMED_REGISTER_ACTION(CyHarmShortcut,&quot;CYLINDRICAL_HARMONIC&quot;)</span>
+<span id="L93"><span class="lineNum">      93</span>                 : typedef function::FunctionOfMatrix&lt;CylindricalHarmonic&gt; MatrixCyHarm;</span>
+<span id="L94"><span class="lineNum">      94</span>                 : PLUMED_REGISTER_ACTION(MatrixCyHarm,&quot;CYLINDRICAL_HARMONIC_MATRIX&quot;)</span>
+<span id="L95"><span class="lineNum">      95</span>                 : </span>
+<span id="L96"><span class="lineNum">      96</span> <span class="tlaGNC">             49 : void CylindricalHarmonic::registerKeywords( Keywords&amp; keys ) {</span></span>
+<span id="L97"><span class="lineNum">      97</span> <span class="tlaGNC">             49 :   keys.add(&quot;compulsory&quot;,&quot;DEGREE&quot;,&quot;the value of the n parameter in the equation above&quot;);</span></span>
+<span id="L98"><span class="lineNum">      98</span> <span class="tlaGNC">             98 :   keys.addOutputComponent(&quot;rm&quot;,&quot;default&quot;,&quot;matrix&quot;,&quot;the real part of the cylindrical harmonic&quot;);</span></span>
+<span id="L99"><span class="lineNum">      99</span> <span class="tlaGNC">             98 :   keys.addOutputComponent(&quot;im&quot;,&quot;default&quot;,&quot;matrix&quot;,&quot;the imaginary part of the cylindrical harmonic&quot;);</span></span>
+<span id="L100"><span class="lineNum">     100</span> <span class="tlaGNC">             49 : }</span></span>
+<span id="L101"><span class="lineNum">     101</span>                 : </span>
+<span id="L102"><span class="lineNum">     102</span> <span class="tlaGNC">              3 : void CylindricalHarmonic::read( CylindricalHarmonic&amp; func, ActionWithArguments* action, function::FunctionOptions&amp; options ) {</span></span>
+<span id="L103"><span class="lineNum">     103</span> <span class="tlaGNC">              3 :   action-&gt;parse(&quot;DEGREE&quot;,func.tmom);</span></span>
+<span id="L104"><span class="lineNum">     104</span> <span class="tlaGNC">              3 :   if( action-&gt;getNumberOfArguments()&lt;2 ) {</span></span>
+<span id="L105"><span class="lineNum">     105</span> <span class="tlaGNC">              1 :     action-&gt;error(&quot;the x and y components of the vectors (and optionally a weight) should be given with ARG&quot;);</span></span>
+<span id="L106"><span class="lineNum">     106</span>                 :   }</span>
+<span id="L107"><span class="lineNum">     107</span> <span class="tlaGNC">              2 :   action-&gt;log.printf(&quot;  calculating %dth order cylindrical harmonic with %s and %s as input \n&quot;, func.tmom, action-&gt;getPntrToArgument(0)-&gt;getName().c_str(), action-&gt;getPntrToArgument(1)-&gt;getName().c_str() );</span></span>
+<span id="L108"><span class="lineNum">     108</span> <span class="tlaGNC">              2 :   if( action-&gt;getNumberOfArguments()==3 ) {</span></span>
+<span id="L109"><span class="lineNum">     109</span> <span class="tlaGNC">              1 :     action-&gt;log.printf(&quot;  multiplying cylindrical harmonic by weight from %s \n&quot;, action-&gt;getPntrToArgument(2)-&gt;getName().c_str() );</span></span>
+<span id="L110"><span class="lineNum">     110</span>                 :   }</span>
+<span id="L111"><span class="lineNum">     111</span> <span class="tlaGNC">              2 :   options.derivativeZeroIfValueIsZero = (action-&gt;getNumberOfArguments()==3 &amp;&amp; (action-&gt;getPntrToArgument(2))-&gt;isDerivativeZeroWhenValueIsZero());</span></span>
+<span id="L112"><span class="lineNum">     112</span> <span class="tlaGNC">              2 : }</span></span>
+<span id="L113"><span class="lineNum">     113</span>                 : </span>
+<span id="L114"><span class="lineNum">     114</span> <span class="tlaGNC">        2318369 : void CylindricalHarmonic::calc( const CylindricalHarmonic&amp; func, bool noderiv, const View&lt;const double,helpers::dynamic_extent&gt;&amp; args, function::FunctionOutput&amp; funcout ) {</span></span>
+<span id="L115"><span class="lineNum">     115</span> <span class="tlaGNC">        2318369 :   double dlen2 = args[0]*args[0] + args[1]*args[1];</span></span>
+<span id="L116"><span class="lineNum">     116</span> <span class="tlaGNC">        2318369 :   double dlen = sqrt( dlen2 );</span></span>
+<span id="L117"><span class="lineNum">     117</span> <span class="tlaGNC">        2318369 :   double dlen3 = dlen2*dlen;</span></span>
+<span id="L118"><span class="lineNum">     118</span> <span class="tlaGNC">        2318369 :   std::complex&lt;double&gt; com1( args[0]/dlen,args[1]/dlen );</span></span>
+<span id="L119"><span class="lineNum">     119</span>                 :   double weight=1;</span>
+<span id="L120"><span class="lineNum">     120</span> <span class="tlaGNC">        2318369 :   if( args.size()==3 ) {</span></span>
+<span id="L121"><span class="lineNum">     121</span> <span class="tlaGNC">        1596000 :     weight=args[2];</span></span>
+<span id="L122"><span class="lineNum">     122</span>                 :   }</span>
+<span id="L123"><span class="lineNum">     123</span> <span class="tlaGNC">        2318369 :   std::complex&lt;double&gt; ppp = pow( com1, func.tmom-1 ), ii( 0, 1 );</span></span>
+<span id="L124"><span class="lineNum">     124</span>                 :   double real_z = real( ppp*com1 ), imag_z = imag( ppp*com1 );</span>
+<span id="L125"><span class="lineNum">     125</span> <span class="tlaGNC">        2318369 :   std::complex&lt;double&gt; dp_x = static_cast&lt;double&gt;(func.tmom)*ppp*( (1.0/dlen)-(args[0]*args[0])/dlen3-ii*(args[0]*args[1])/dlen3 );</span></span>
+<span id="L126"><span class="lineNum">     126</span> <span class="tlaGNC">        2318369 :   std::complex&lt;double&gt; dp_y = static_cast&lt;double&gt;(func.tmom)*ppp*( ii*(1.0/dlen)-(args[0]*args[1])/dlen3-ii*(args[1]*args[1])/dlen3 );</span></span>
+<span id="L127"><span class="lineNum">     127</span> <span class="tlaGNC">        2318369 :   funcout.values[0] = weight*real_z;</span></span>
+<span id="L128"><span class="lineNum">     128</span> <span class="tlaGNC">        2318369 :   funcout.values[1] = weight*imag_z;</span></span>
+<span id="L129"><span class="lineNum">     129</span>                 : </span>
+<span id="L130"><span class="lineNum">     130</span> <span class="tlaGNC">        2318369 :   if( !noderiv ) {</span></span>
+<span id="L131"><span class="lineNum">     131</span> <span class="tlaGNC">         798000 :     funcout.derivs[0][0] = weight*real(dp_x);</span></span>
+<span id="L132"><span class="lineNum">     132</span> <span class="tlaGNC">         798000 :     funcout.derivs[0][1] = weight*real(dp_y);</span></span>
+<span id="L133"><span class="lineNum">     133</span> <span class="tlaGNC">         798000 :     funcout.derivs[1][0] = weight*imag(dp_x);</span></span>
+<span id="L134"><span class="lineNum">     134</span> <span class="tlaGNC">         798000 :     funcout.derivs[1][1] = weight*imag(dp_y);</span></span>
+<span id="L135"><span class="lineNum">     135</span> <span class="tlaGNC">         798000 :     if( args.size()==3 ) {</span></span>
+<span id="L136"><span class="lineNum">     136</span> <span class="tlaGNC">         798000 :       funcout.derivs[0][2] = real_z;</span></span>
+<span id="L137"><span class="lineNum">     137</span> <span class="tlaGNC">         798000 :       funcout.derivs[1][2] = imag_z;</span></span>
+<span id="L138"><span class="lineNum">     138</span>                 :     }</span>
+<span id="L139"><span class="lineNum">     139</span>                 :   }</span>
+<span id="L140"><span class="lineNum">     140</span> <span class="tlaGNC">        2318369 : }</span></span>
+<span id="L141"><span class="lineNum">     141</span>                 : </span>
+<span id="L142"><span class="lineNum">     142</span>                 : }</span>
+<span id="L143"><span class="lineNum">     143</span>                 : }</span>
+<span id="L144"><span class="lineNum">     144</span>                 : </span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

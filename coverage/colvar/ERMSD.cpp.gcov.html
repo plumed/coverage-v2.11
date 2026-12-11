@@ -1,0 +1,363 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - colvar/ERMSD.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory colvar">colvar</a> - ERMSD.cpp<span style="font-size: 80%;"> (source / <a href="ERMSD.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">95.6&nbsp;%</td>
+            <td class="headerCovTableEntry">90</td>
+            <td class="headerCovTableEntry"><a href="#L138" title="goto first Hit line">86</a></td>
+            <td class="headerCovTableEntry"><a href="#L175" title="goto first Missed line">4</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">3</td>
+            <td class="headerCovTableEntry">3</td>
+            <td class="headerCovTableEntry"></td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2016-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : </span>
+<span id="L23"><span class="lineNum">      23</span>                 : /*</span>
+<span id="L24"><span class="lineNum">      24</span>                 :  This vast majority of the source code in this file was written by</span>
+<span id="L25"><span class="lineNum">      25</span>                 :  Sandro Bottaro with some help from Giovanni Bussi</span>
+<span id="L26"><span class="lineNum">      26</span>                 : */</span>
+<span id="L27"><span class="lineNum">      27</span>                 : </span>
+<span id="L28"><span class="lineNum">      28</span>                 : #include &quot;Colvar.h&quot;</span>
+<span id="L29"><span class="lineNum">      29</span>                 : #include &quot;core/PlumedMain.h&quot;</span>
+<span id="L30"><span class="lineNum">      30</span>                 : #include &quot;core/ActionRegister.h&quot;</span>
+<span id="L31"><span class="lineNum">      31</span>                 : #include &quot;tools/PDB.h&quot;</span>
+<span id="L32"><span class="lineNum">      32</span>                 : #include &quot;tools/ERMSD.h&quot;</span>
+<span id="L33"><span class="lineNum">      33</span>                 : #include &lt;cmath&gt;</span>
+<span id="L34"><span class="lineNum">      34</span>                 : </span>
+<span id="L35"><span class="lineNum">      35</span>                 : namespace PLMD {</span>
+<span id="L36"><span class="lineNum">      36</span>                 : namespace colvar {</span>
+<span id="L37"><span class="lineNum">      37</span>                 : </span>
+<span id="L38"><span class="lineNum">      38</span>                 : </span>
+<span id="L39"><span class="lineNum">      39</span>                 : //+PLUMEDOC COLVAR ERMSD</span>
+<span id="L40"><span class="lineNum">      40</span>                 : /*</span>
+<span id="L41"><span class="lineNum">      41</span>                 : Calculate eRMSD with respect to a reference structure.</span>
+<span id="L42"><span class="lineNum">      42</span>                 : </span>
+<span id="L43"><span class="lineNum">      43</span>                 : eRMSD is a metric developed for measuring distances between three-dimensional RNA structures.</span>
+<span id="L44"><span class="lineNum">      44</span>                 : The standard RMSD measure is highly inaccurate when measuring distances among three-dimensional</span>
+<span id="L45"><span class="lineNum">      45</span>                 : structures of nucleic acids.</span>
+<span id="L46"><span class="lineNum">      46</span>                 : It is not unusual, for example, that two RNA structures with low RMSD (i.e. less than 0.4nm) display a completely different network of base-base interactions.</span>
+<span id="L47"><span class="lineNum">      47</span>                 : </span>
+<span id="L48"><span class="lineNum">      48</span>                 : eRMSD measures the distance between structures by considering only the relative positions and orientations of nucleobases. The eRMSD can be considered as a vectorial version of contact maps and it is calculated as follows:</span>
+<span id="L49"><span class="lineNum">      49</span>                 : </span>
+<span id="L50"><span class="lineNum">      50</span>                 : 1. Set up a local reference system in the center of the six-membered ring of each nucleobase in a molecule.</span>
+<span id="L51"><span class="lineNum">      51</span>                 :    The xy plane lies on the plane of the nucleobase, and it is oriented such that the Watson-Crick interaction is always at $\theta\approx 60^{\circ}$.</span>
+<span id="L52"><span class="lineNum">      52</span>                 : </span>
+<span id="L53"><span class="lineNum">      53</span>                 : 2. Calculate all pairwise distance vectors $\vec{r}_{i,j}$ among base centers.</span>
+<span id="L54"><span class="lineNum">      54</span>                 : </span>
+<span id="L55"><span class="lineNum">      55</span>                 : 3. Rescale distance vectors as $\tilde{\vec{r}}_{i,j}=(r_x/a,r_y/a,r_z/b)$, where a=5 Angstrom and b=3 Angstrom. This rescaling has the effect of weighting more deviations on the z-axis with respect to the x/y directions.</span>
+<span id="L56"><span class="lineNum">      56</span>                 : </span>
+<span id="L57"><span class="lineNum">      57</span>                 : 4. Calculate the G vectors</span>
+<span id="L58"><span class="lineNum">      58</span>                 : </span>
+<span id="L59"><span class="lineNum">      59</span>                 : $$</span>
+<span id="L60"><span class="lineNum">      60</span>                 : \vec{G}(\tilde{\vec{r}}) = (\sin(\gamma \tilde{r}) \tilde{r}_x/\tilde{r},\sin(\gamma \tilde{r}) \tilde{r}_y/\tilde{r},\sin(\gamma \tilde{r}) \tilde{r}_z/\tilde{r}, 1+\cos(\gamma \tilde{r})) \times</span>
+<span id="L61"><span class="lineNum">      61</span>                 : \frac{\Theta(\tilde{r}_{cutoff}-\tilde{r})}{\gamma}</span>
+<span id="L62"><span class="lineNum">      62</span>                 : $$</span>
+<span id="L63"><span class="lineNum">      63</span>                 : </span>
+<span id="L64"><span class="lineNum">      64</span>                 : Here, $ \gamma = \pi/\tilde{r}_{cutoff}$ and $ \Theta $ is the Heaviside step function. The default cutoff is set to 2.4.</span>
+<span id="L65"><span class="lineNum">      65</span>                 : </span>
+<span id="L66"><span class="lineNum">      66</span>                 : 5. The eRMSD between two structures $ \alpha $ and $ \beta $ reads</span>
+<span id="L67"><span class="lineNum">      67</span>                 : </span>
+<span id="L68"><span class="lineNum">      68</span>                 : $$</span>
+<span id="L69"><span class="lineNum">      69</span>                 : eRMSD = \sqrt{\frac{1}{N} \sum_{j,k} \vert \vec{G}(\tilde{\vec{r}}_{jk}^{\alpha}) - \vec{G}(\tilde{\vec{r}}_{jk}^{\beta}) \vert^2 }</span>
+<span id="L70"><span class="lineNum">      70</span>                 : $$</span>
+<span id="L71"><span class="lineNum">      71</span>                 : </span>
+<span id="L72"><span class="lineNum">      72</span>                 : Using the default cutoff, two structures with eRMSD of 0.7 or lower can be considered as significantly similar. A full description of the eRMSD can be found in the first paper in the bibliography below.</span>
+<span id="L73"><span class="lineNum">      73</span>                 : </span>
+<span id="L74"><span class="lineNum">      74</span>                 : ERMSD is computed using the position of three atoms on the 6-membered ring of each involved nucleobase. The atoms should be:</span>
+<span id="L75"><span class="lineNum">      75</span>                 : - C2,C4,C6 for pyrimdines</span>
+<span id="L76"><span class="lineNum">      76</span>                 : - C2,C6,C4 for purines</span>
+<span id="L77"><span class="lineNum">      77</span>                 : </span>
+<span id="L78"><span class="lineNum">      78</span>                 : The different order for purines and pyrimidines is fundamental and allows you to compute ERMSD between structures with different</span>
+<span id="L79"><span class="lineNum">      79</span>                 : sequences as well! Notice that the simplest way to avoid mistakes in choosing these atoms is to use the `@lcs-#` strings</span>
+<span id="L80"><span class="lineNum">      80</span>                 : as shown in the examples (see also [MOLINFO](MOLINFO.md)).</span>
+<span id="L81"><span class="lineNum">      81</span>                 : </span>
+<span id="L82"><span class="lineNum">      82</span>                 : !!! caution &quot;ERMSD paths not possible&quot;</span>
+<span id="L83"><span class="lineNum">      83</span>                 : </span>
+<span id="L84"><span class="lineNum">      84</span>                 :     Notice that the ERMSD implemented here is not integrated with the other metrics in plumed. As a consequence, it is not (yet) possible</span>
+<span id="L85"><span class="lineNum">      85</span>                 :     to e.g. build path collective variables using ERMSD</span>
+<span id="L86"><span class="lineNum">      86</span>                 : </span>
+<span id="L87"><span class="lineNum">      87</span>                 : !!! caution &quot;ERMSD with multiple molecules&quot;</span>
+<span id="L88"><span class="lineNum">      88</span>                 : </span>
+<span id="L89"><span class="lineNum">      89</span>                 :     Notice that ERMSD expect a single molecule and makes coordinates whole before anything else. As such, results might be unexpected</span>
+<span id="L90"><span class="lineNum">      90</span>                 :     for a multi molecular system.</span>
+<span id="L91"><span class="lineNum">      91</span>                 : </span>
+<span id="L92"><span class="lineNum">      92</span>                 : ## Pair search</span>
+<span id="L93"><span class="lineNum">      93</span>                 : </span>
+<span id="L94"><span class="lineNum">      94</span>                 : By default, a buffered neighbor list is built using PLUMED linked cells.</span>
+<span id="L95"><span class="lineNum">      95</span>                 : The search sphere encloses the anisotropic cutoff ellipsoid: its radius is</span>
+<span id="L96"><span class="lineNum">      96</span>                 : `CUTOFF/2`, corresponding to the longest semiaxis. The default buffer is one sixth</span>
+<span id="L97"><span class="lineNum">      97</span>                 : of this radius; `NL_BUFFER`, expressed in the selected length unit (nm by default),</span>
+<span id="L98"><span class="lineNum">      98</span>                 : can override it. The list is rebuilt whenever any</span>
+<span id="L99"><span class="lineNum">      99</span>                 : base center moves more than half the buffer from its position at the last build.</span>
+<span id="L100"><span class="lineNum">     100</span>                 : Centers are checked on every evaluation, so no update stride is required.</span>
+<span id="L101"><span class="lineNum">     101</span>                 : Base rotations do not invalidate the enclosing sphere. Reference contacts are</span>
+<span id="L102"><span class="lineNum">     102</span>                 : retained even when the corresponding instantaneous contact disappears.</span>
+<span id="L103"><span class="lineNum">     103</span>                 : </span>
+<span id="L104"><span class="lineNum">     104</span>                 : Use `PAIR_SEARCH=CELLS` to rebuild an unbuffered linked-cell list each evaluation,</span>
+<span id="L105"><span class="lineNum">     105</span>                 : or `PAIR_SEARCH=DIRECT` to visit every pair. These give the same metric and</span>
+<span id="L106"><span class="lineNum">     106</span>                 : analytical derivatives. Pair evaluation uses OpenMP and the action MPI communicator.</span>
+<span id="L107"><span class="lineNum">     107</span>                 : </span>
+<span id="L108"><span class="lineNum">     108</span>                 : ## Examples</span>
+<span id="L109"><span class="lineNum">     109</span>                 : </span>
+<span id="L110"><span class="lineNum">     110</span>                 : Calculate the eRMSD from reference structure reference.pdb using the default cutoff (2.4). The list of residues involved in the calculation has to be specified. In this example, the eRMSD is calculated</span>
+<span id="L111"><span class="lineNum">     111</span>                 : considering residues 1,2,3,4,5,6.</span>
+<span id="L112"><span class="lineNum">     112</span>                 : </span>
+<span id="L113"><span class="lineNum">     113</span>                 : ```plumed</span>
+<span id="L114"><span class="lineNum">     114</span>                 : #SETTINGS MOLFILE=regtest/basic/rt-ermsd/ref.pdb</span>
+<span id="L115"><span class="lineNum">     115</span>                 : MOLINFO STRUCTURE=regtest/basic/rt-ermsd/ref.pdb</span>
+<span id="L116"><span class="lineNum">     116</span>                 : eRMSD1: ERMSD REFERENCE=regtest/basic/rt-ermsd/ref.pdb ATOMS=@lcs-1,@lcs-2,@lcs-3,@lcs-4,@lcs-5,@lcs-6</span>
+<span id="L117"><span class="lineNum">     117</span>                 : ```</span>
+<span id="L118"><span class="lineNum">     118</span>                 : </span>
+<span id="L119"><span class="lineNum">     119</span>                 : */</span>
+<span id="L120"><span class="lineNum">     120</span>                 : //+ENDPLUMEDOC</span>
+<span id="L121"><span class="lineNum">     121</span>                 : </span>
+<span id="L122"><span class="lineNum">     122</span>                 : </span>
+<span id="L123"><span class="lineNum">     123</span>                 : class ERMSD : public Colvar {</span>
+<span id="L124"><span class="lineNum">     124</span>                 : </span>
+<span id="L125"><span class="lineNum">     125</span>                 : </span>
+<span id="L126"><span class="lineNum">     126</span>                 :   std::vector&lt;Vector&gt; derivs;</span>
+<span id="L127"><span class="lineNum">     127</span>                 :   PLMD::ERMSD ermsd;</span>
+<span id="L128"><span class="lineNum">     128</span>                 :   bool pbc;</span>
+<span id="L129"><span class="lineNum">     129</span>                 : </span>
+<span id="L130"><span class="lineNum">     130</span>                 : public:</span>
+<span id="L131"><span class="lineNum">     131</span>                 :   explicit ERMSD(const ActionOptions&amp;);</span>
+<span id="L132"><span class="lineNum">     132</span>                 :   void calculate() override;</span>
+<span id="L133"><span class="lineNum">     133</span>                 :   static void registerKeywords(Keywords&amp; keys);</span>
+<span id="L134"><span class="lineNum">     134</span>                 : };</span>
+<span id="L135"><span class="lineNum">     135</span>                 : </span>
+<span id="L136"><span class="lineNum">     136</span>                 : PLUMED_REGISTER_ACTION(ERMSD,&quot;ERMSD&quot;)</span>
+<span id="L137"><span class="lineNum">     137</span>                 : </span>
+<span id="L138"><span class="lineNum">     138</span> <a href="#L177" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          36 : void ERMSD::registerKeywords(Keywords&amp; keys) {</span></span>
+<span id="L139"><span class="lineNum">     139</span> <span class="tlaGNC">             36 :   Colvar::registerKeywords(keys);</span></span>
+<span id="L140"><span class="lineNum">     140</span>                 : </span>
+<span id="L141"><span class="lineNum">     141</span> <span class="tlaGNC">             36 :   keys.add(&quot;compulsory&quot;,&quot;REFERENCE&quot;,&quot;a file in pdb format containing the reference structure and the atoms involved in the CV.&quot;);</span></span>
+<span id="L142"><span class="lineNum">     142</span> <span class="tlaGNC">             36 :   keys.add(&quot;compulsory&quot;,&quot;CUTOFF&quot;,&quot;2.4&quot;,&quot;dimensionless ellipsoidal cutoff for pairs of base centers.&quot;);</span></span>
+<span id="L143"><span class="lineNum">     143</span> <span class="tlaGNC">             36 :   keys.add(&quot;compulsory&quot;,&quot;PAIR_SEARCH&quot;,&quot;VERLET&quot;,&quot;pair search: DIRECT (all pairs), CELLS (linked cells rebuilt each step), or VERLET (buffered linked-cell list with automatic displacement updates).&quot;);</span></span>
+<span id="L144"><span class="lineNum">     144</span> <span class="tlaGNC">             36 :   keys.add(&quot;optional&quot;,&quot;NL_BUFFER&quot;,&quot;buffer in the selected length unit added to the enclosing sphere radius for VERLET; defaults to one sixth of that radius. No update stride is needed.&quot;);</span></span>
+<span id="L145"><span class="lineNum">     145</span> <span class="tlaGNC">             36 :   keys.add(&quot;atoms&quot;,&quot;ATOMS&quot;,&quot;the list of atoms (use lcs)&quot;);</span></span>
+<span id="L146"><span class="lineNum">     146</span> <span class="tlaGNC">             36 :   keys.add(&quot;optional&quot;,&quot;PAIRS&quot;,&quot;List of pairs considered. All pairs are considered if this value is not specified.&quot;);</span></span>
+<span id="L147"><span class="lineNum">     147</span> <span class="tlaGNC">             72 :   keys.setValueDescription(&quot;scalar&quot;,&quot;the eRMSD between the instantaneous structure and the reference structure that was input&quot;);</span></span>
+<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC">             36 :   keys.addDOI(&quot;10.1093/nar/gku972&quot;);</span></span>
+<span id="L149"><span class="lineNum">     149</span> <span class="tlaGNC">             36 : }</span></span>
+<span id="L150"><span class="lineNum">     150</span>                 : </span>
+<span id="L151"><span class="lineNum">     151</span> <span class="tlaGNC">             15 : ERMSD::ERMSD(const ActionOptions&amp;ao):</span></span>
+<span id="L152"><span class="lineNum">     152</span> <span class="tlaGNC">             15 :   PLUMED_COLVAR_INIT(ao), pbc(true) {</span></span>
+<span id="L153"><span class="lineNum">     153</span>                 :   std::string reference;</span>
+<span id="L154"><span class="lineNum">     154</span> <span class="tlaGNC">             15 :   parse(&quot;REFERENCE&quot;,reference);</span></span>
+<span id="L155"><span class="lineNum">     155</span> <span class="tlaGNC">             15 :   double cutoff=2.4;</span></span>
+<span id="L156"><span class="lineNum">     156</span> <span class="tlaGNC">             15 :   parse(&quot;CUTOFF&quot;,cutoff);</span></span>
+<span id="L157"><span class="lineNum">     157</span>                 : </span>
+<span id="L158"><span class="lineNum">     158</span>                 : </span>
+<span id="L159"><span class="lineNum">     159</span> <span class="tlaGNC">             15 :   bool nopbc(false);</span></span>
+<span id="L160"><span class="lineNum">     160</span> <span class="tlaGNC">             20 :   parseFlag(&quot;NOPBC&quot;,nopbc);</span></span>
+<span id="L161"><span class="lineNum">     161</span> <span class="tlaGNC">             15 :   pbc=!nopbc;</span></span>
+<span id="L162"><span class="lineNum">     162</span>                 : </span>
+<span id="L163"><span class="lineNum">     163</span> <span class="tlaGNC">             15 :   std::vector&lt;AtomNumber&gt; atoms_;</span></span>
+<span id="L164"><span class="lineNum">     164</span> <span class="tlaGNC">             15 :   parseAtomList(&quot;ATOMS&quot;,atoms_);</span></span>
+<span id="L165"><span class="lineNum">     165</span>                 : </span>
+<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">             15 :   std::vector&lt;unsigned&gt; pairs_;</span></span>
+<span id="L167"><span class="lineNum">     167</span> <span class="tlaGNC">             15 :   parseVector(&quot;PAIRS&quot;,pairs_);</span></span>
+<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">             15 :   std::string pairSearch=&quot;VERLET&quot;;</span></span>
+<span id="L169"><span class="lineNum">     169</span> <span class="tlaGNC">             20 :   parse(&quot;PAIR_SEARCH&quot;,pairSearch);</span></span>
+<span id="L170"><span class="lineNum">     170</span> <span class="tlaGNC">             15 :   double buffer=-1.;</span></span>
+<span id="L171"><span class="lineNum">     171</span>                 :   std::string bufferInput;</span>
+<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">             30 :   parse(&quot;NL_BUFFER&quot;,bufferInput);</span></span>
+<span id="L173"><span class="lineNum">     173</span> <span class="tlaGNC">             15 :   const bool haveBuffer=!bufferInput.empty();</span></span>
+<span id="L174"><span class="lineNum">     174</span> <span class="tlaGNC">             15 :   if(haveBuffer &amp;&amp; !Tools::convertNoexcept(bufferInput,buffer)) {</span></span>
+<span id="L175"><span class="lineNum">     175</span> <a href="#L203" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     error(&quot;NL_BUFFER must be a number&quot;);</span></span>
+<span id="L176"><span class="lineNum">     176</span>                 :   }</span>
+<span id="L177"><span class="lineNum">     177</span> <a href="#L205" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          15 :   if(cutoff&lt;=0. || !std::isfinite(cutoff)) {</span></span>
+<span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">              1 :     error(&quot;CUTOFF must be finite and positive&quot;);</span></span>
+<span id="L179"><span class="lineNum">     179</span>                 :   }</span>
+<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">             14 :   if(haveBuffer &amp;&amp; (buffer&lt;=0. || !std::isfinite(buffer))) {</span></span>
+<span id="L181"><span class="lineNum">     181</span> <span class="tlaGNC">              1 :     error(&quot;NL_BUFFER must be finite and positive&quot;);</span></span>
+<span id="L182"><span class="lineNum">     182</span>                 :   }</span>
+<span id="L183"><span class="lineNum">     183</span>                 :   PLMD::ERMSD::PairSearch method;</span>
+<span id="L184"><span class="lineNum">     184</span> <span class="tlaGNC">             13 :   if(pairSearch==&quot;DIRECT&quot;) {</span></span>
+<span id="L185"><span class="lineNum">     185</span>                 :     method=PLMD::ERMSD::PairSearch::Direct;</span>
+<span id="L186"><span class="lineNum">     186</span> <span class="tlaGNC">             11 :   } else if(pairSearch==&quot;CELLS&quot;) {</span></span>
+<span id="L187"><span class="lineNum">     187</span>                 :     method=PLMD::ERMSD::PairSearch::Cells;</span>
+<span id="L188"><span class="lineNum">     188</span> <span class="tlaGNC">             10 :   } else if(pairSearch==&quot;VERLET&quot;) {</span></span>
+<span id="L189"><span class="lineNum">     189</span>                 :     method=PLMD::ERMSD::PairSearch::Verlet;</span>
+<span id="L190"><span class="lineNum">     190</span>                 :   } else {</span>
+<span id="L191"><span class="lineNum">     191</span> <span class="tlaGNC">              1 :     error(&quot;PAIR_SEARCH must be DIRECT, CELLS, or VERLET&quot;);</span></span>
+<span id="L192"><span class="lineNum">     192</span>                 :   }</span>
+<span id="L193"><span class="lineNum">     193</span> <span class="tlaGNC">             12 :   if(haveBuffer &amp;&amp; method!=PLMD::ERMSD::PairSearch::Verlet) {</span></span>
+<span id="L194"><span class="lineNum">     194</span> <span class="tlaGNC">              1 :     error(&quot;NL_BUFFER requires PAIR_SEARCH=VERLET&quot;);</span></span>
+<span id="L195"><span class="lineNum">     195</span>                 :   }</span>
+<span id="L196"><span class="lineNum">     196</span> <span class="tlaGNC">             11 :   ermsd.setPairSearch(method,haveBuffer ? buffer : -1.);</span></span>
+<span id="L197"><span class="lineNum">     197</span> <span class="tlaGNC">             11 :   checkRead();</span></span>
+<span id="L198"><span class="lineNum">     198</span>                 : </span>
+<span id="L199"><span class="lineNum">     199</span> <span class="tlaGNC">             11 :   addValueWithDerivatives();</span></span>
+<span id="L200"><span class="lineNum">     200</span> <span class="tlaGNC">             11 :   setNotPeriodic();</span></span>
+<span id="L201"><span class="lineNum">     201</span>                 : </span>
+<span id="L202"><span class="lineNum">     202</span> <span class="tlaGNC">             11 :   if(atoms_.size()&lt;6) {</span></span>
+<span id="L203"><span class="lineNum">     203</span> <a href="#L206" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     error(&quot;at least six atoms should be specified&quot;);</span></span>
+<span id="L204"><span class="lineNum">     204</span>                 :   }</span>
+<span id="L205"><span class="lineNum">     205</span> <a href="#L208" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          11 :   if(atoms_.size()%3!=0) {</span></span>
+<span id="L206"><span class="lineNum">     206</span> <a href="#L217" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     error(&quot;Atoms are not multiple of 3&quot;);</span></span>
+<span id="L207"><span class="lineNum">     207</span>                 :   }</span>
+<span id="L208"><span class="lineNum">     208</span> <a href="#L220" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          11 :   if(pairs_.size()%2!=0) {</span></span>
+<span id="L209"><span class="lineNum">     209</span> <span class="tlaGNC">              5 :     error(&quot;pairs are not multiple of 2&quot;);</span></span>
+<span id="L210"><span class="lineNum">     210</span>                 :   }</span>
+<span id="L211"><span class="lineNum">     211</span>                 : </span>
+<span id="L212"><span class="lineNum">     212</span>                 : </span>
+<span id="L213"><span class="lineNum">     213</span>                 : </span>
+<span id="L214"><span class="lineNum">     214</span>                 :   // read everything in ang and transform to nm if we are not in natural units</span>
+<span id="L215"><span class="lineNum">     215</span> <span class="tlaGNC">             11 :   PDB pdb;</span></span>
+<span id="L216"><span class="lineNum">     216</span> <span class="tlaGNC">             11 :   if( !pdb.read(reference,usingNaturalUnits(),0.1/getUnits().getLength()) ) {</span></span>
+<span id="L217"><span class="lineNum">     217</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     error(&quot;missing input file &quot; + reference );</span></span>
+<span id="L218"><span class="lineNum">     218</span>                 :   }</span>
+<span id="L219"><span class="lineNum">     219</span>                 :   // store target_ distance</span>
+<span id="L220"><span class="lineNum">     220</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          11 :   std::vector &lt;Vector&gt; reference_positions;</span></span>
+<span id="L221"><span class="lineNum">     221</span> <span class="tlaGNC">             11 :   unsigned natoms = atoms_.size();</span></span>
+<span id="L222"><span class="lineNum">     222</span> <span class="tlaGNC">             11 :   log.printf(&quot;Read %u atoms\n&quot;,natoms);</span></span>
+<span id="L223"><span class="lineNum">     223</span>                 : </span>
+<span id="L224"><span class="lineNum">     224</span> <span class="tlaGNC">             11 :   reference_positions.resize(natoms);</span></span>
+<span id="L225"><span class="lineNum">     225</span> <span class="tlaGNC">            929 :   for(unsigned i=0; i&lt;natoms; i++) {</span></span>
+<span id="L226"><span class="lineNum">     226</span> <span class="tlaGNC">            918 :     reference_positions[i] = pdb.getPosition(atoms_[i]);</span></span>
+<span id="L227"><span class="lineNum">     227</span>                 :   }</span>
+<span id="L228"><span class="lineNum">     228</span>                 : </span>
+<span id="L229"><span class="lineNum">     229</span>                 : // shift to count from zero (pairs are residue indices, 1-based in input)</span>
+<span id="L230"><span class="lineNum">     230</span> <span class="tlaGNC">             42 :   for(unsigned i=0; i&lt;pairs_.size(); ++i) {</span></span>
+<span id="L231"><span class="lineNum">     231</span> <span class="tlaGNC">             32 :     if(pairs_[i]&lt;1 || pairs_[i]&gt;natoms/3) {</span></span>
+<span id="L232"><span class="lineNum">     232</span> <span class="tlaGNC">              2 :       error(&quot;PAIRS should contain residue indices between 1 and the number of residues (&quot; + std::to_string(natoms/3) + &quot;)&quot;);</span></span>
+<span id="L233"><span class="lineNum">     233</span>                 :     }</span>
+<span id="L234"><span class="lineNum">     234</span> <span class="tlaGNC">             31 :     pairs_[i]--;</span></span>
+<span id="L235"><span class="lineNum">     235</span>                 :   }</span>
+<span id="L236"><span class="lineNum">     236</span>                 : </span>
+<span id="L237"><span class="lineNum">     237</span> <span class="tlaGNC">             10 :   ermsd.setCommunicator(comm);</span></span>
+<span id="L238"><span class="lineNum">     238</span> <span class="tlaGNC">             10 :   ermsd.setReference(reference_positions,pairs_,cutoff/getUnits().getLength());</span></span>
+<span id="L239"><span class="lineNum">     239</span>                 : </span>
+<span id="L240"><span class="lineNum">     240</span> <span class="tlaGNC">             10 :   requestAtoms(atoms_);</span></span>
+<span id="L241"><span class="lineNum">     241</span> <span class="tlaGNC">             10 :   derivs.resize(natoms);</span></span>
+<span id="L242"><span class="lineNum">     242</span>                 : </span>
+<span id="L243"><span class="lineNum">     243</span> <span class="tlaGNC">             10 :   log.printf(&quot;  pair search %s; enclosing sphere radius %g\n&quot;,pairSearch.c_str(),cutoff/(2.*getUnits().getLength()));</span></span>
+<span id="L244"><span class="lineNum">     244</span> <span class="tlaGNC">             10 :   if(method==PLMD::ERMSD::PairSearch::Verlet) {</span></span>
+<span id="L245"><span class="lineNum">     245</span> <span class="tlaGNC">             15 :     log.printf(&quot;  neighbor buffer %g; rebuild when a center moves more than half the buffer\n&quot;,</span></span>
+<span id="L246"><span class="lineNum">     246</span> <span class="tlaGNC">              7 :                haveBuffer ? buffer : cutoff/(12.*getUnits().getLength()));</span></span>
+<span id="L247"><span class="lineNum">     247</span>                 :   }</span>
+<span id="L248"><span class="lineNum">     248</span> <span class="tlaGNC">             10 :   log.printf(&quot;  reference from file %s\n&quot;,reference.c_str());</span></span>
+<span id="L249"><span class="lineNum">     249</span> <span class="tlaGNC">             10 :   log.printf(&quot;  which contains %u atoms\n&quot;,natoms);</span></span>
+<span id="L250"><span class="lineNum">     250</span>                 : </span>
+<span id="L251"><span class="lineNum">     251</span> <span class="tlaGNC">             10 :   log&lt;&lt;&quot;  Bibliography &quot;</span></span>
+<span id="L252"><span class="lineNum">     252</span> <span class="tlaGNC">             10 :      &lt;&lt;plumed.cite(&quot;Bottaro, Di Palma, and Bussi, Nucleic Acids Res. 42, 13306 (2014)&quot;)</span></span>
+<span id="L253"><span class="lineNum">     253</span> <span class="tlaGNC">             30 :      &lt;&lt;plumed.cite(&quot;Bottaro, Banas, Sponer, and Bussi, J. Phys. Chem. Lett. 7, 4032 (2016)&quot;)&lt;&lt;&quot;\n&quot;;</span></span>
+<span id="L254"><span class="lineNum">     254</span>                 : </span>
+<span id="L255"><span class="lineNum">     255</span> <span class="tlaGNC">             62 : }</span></span>
+<span id="L256"><span class="lineNum">     256</span>                 : </span>
+<span id="L257"><span class="lineNum">     257</span>                 : // calculator</span>
+<span id="L258"><span class="lineNum">     258</span> <span class="tlaGNC">            272 : void ERMSD::calculate() {</span></span>
+<span id="L259"><span class="lineNum">     259</span>                 : // set derivatives to zero</span>
+<span id="L260"><span class="lineNum">     260</span> <span class="tlaGNC">            272 :   Tools::set_to_zero(derivs);</span></span>
+<span id="L261"><span class="lineNum">     261</span>                 :   double ermsdist;</span>
+<span id="L262"><span class="lineNum">     262</span> <span class="tlaGNC">            272 :   Tensor virial;</span></span>
+<span id="L263"><span class="lineNum">     263</span>                 : // This is a trick to avoid explicit virial calculation</span>
+<span id="L264"><span class="lineNum">     264</span>                 : // 1. we make the molecule whole (unless NOPBC was requested)</span>
+<span id="L265"><span class="lineNum">     265</span> <span class="tlaGNC">            272 :   if(pbc) {</span></span>
+<span id="L266"><span class="lineNum">     266</span> <span class="tlaGNC">            225 :     makeWhole();</span></span>
+<span id="L267"><span class="lineNum">     267</span>                 :   }</span>
+<span id="L268"><span class="lineNum">     268</span>                 : // 2. we ignore pbcs</span>
+<span id="L269"><span class="lineNum">     269</span> <span class="tlaGNC">            272 :   Pbc fake_pbc;</span></span>
+<span id="L270"><span class="lineNum">     270</span>                 : // Notice that this might have problems when having 2 RNA molecules (hybridization).</span>
+<span id="L271"><span class="lineNum">     271</span>                 : </span>
+<span id="L272"><span class="lineNum">     272</span> <span class="tlaGNC">            272 :   ermsdist=ermsd.calculate(getPositions(),fake_pbc,derivs,virial);</span></span>
+<span id="L273"><span class="lineNum">     273</span> <span class="tlaGNC">            272 :   const double scale=getUnits().getLength();</span></span>
+<span id="L274"><span class="lineNum">     274</span> <span class="tlaGNC">            272 :   setValue(ermsdist*scale);</span></span>
+<span id="L275"><span class="lineNum">     275</span>                 : </span>
+<span id="L276"><span class="lineNum">     276</span> <span class="tlaGNC">          48122 :   for(unsigned i=0; i&lt;derivs.size(); ++i) {</span></span>
+<span id="L277"><span class="lineNum">     277</span> <span class="tlaGNC">          47850 :     setAtomsDerivatives(i,derivs[i]*scale);</span></span>
+<span id="L278"><span class="lineNum">     278</span>                 :   }</span>
+<span id="L279"><span class="lineNum">     279</span>                 : </span>
+<span id="L280"><span class="lineNum">     280</span> <span class="tlaGNC">            272 :   setBoxDerivativesNoPbc();</span></span>
+<span id="L281"><span class="lineNum">     281</span> <span class="tlaGNC">            272 : }</span></span>
+<span id="L282"><span class="lineNum">     282</span>                 : </span>
+<span id="L283"><span class="lineNum">     283</span>                 : }</span>
+<span id="L284"><span class="lineNum">     284</span>                 : }</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

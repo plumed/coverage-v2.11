@@ -1,0 +1,389 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - gridtools/Marginal.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory gridtools">gridtools</a> - Marginal.cpp<span style="font-size: 80%;"> (source / <a href="Marginal.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryMed">76.5&nbsp;%</td>
+            <td class="headerCovTableEntry">115</td>
+            <td class="headerCovTableEntry"><a href="#L73" title="goto first Hit line">88</a></td>
+            <td class="headerCovTableEntry"><a href="#L125" title="goto first Missed line">27</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryMed">82.4&nbsp;%</td>
+            <td class="headerCovTableEntry">17</td>
+            <td class="headerCovTableEntry">14</td>
+            <td class="headerCovTableEntry">3</td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2016-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #include &quot;core/ActionRegister.h&quot;</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #include &quot;core/PlumedMain.h&quot;</span>
+<span id="L24"><span class="lineNum">      24</span>                 : #include &quot;core/ParallelTaskManager.h&quot;</span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &quot;core/ActionWithGrid.h&quot;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : </span>
+<span id="L27"><span class="lineNum">      27</span>                 : //+PLUMEDOC GRIDANALYSIS MARGINAL</span>
+<span id="L28"><span class="lineNum">      28</span>                 : /*</span>
+<span id="L29"><span class="lineNum">      29</span>                 : Compute a marginal from the input multi-dimensional function</span>
+<span id="L30"><span class="lineNum">      30</span>                 : </span>
+<span id="L31"><span class="lineNum">      31</span>                 : The marginals of the function $f(x,y)$ are defined as:</span>
+<span id="L32"><span class="lineNum">      32</span>                 : </span>
+<span id="L33"><span class="lineNum">      33</span>                 : $$</span>
+<span id="L34"><span class="lineNum">      34</span>                 : g(y) = \int f(x,y) \textrm{d}x \qquad \textrm{and} \qquad h(x) = \int f(x,y) \textrm{d}y</span>
+<span id="L35"><span class="lineNum">      35</span>                 : $$</span>
+<span id="L36"><span class="lineNum">      36</span>                 : </span>
+<span id="L37"><span class="lineNum">      37</span>                 : This action takes a function of two or more coordinates that is stored on a grid in input.  The marginal</span>
+<span id="L38"><span class="lineNum">      38</span>                 : of the input function is then computed via numerical integration.  To see how this works in practice</span>
+<span id="L39"><span class="lineNum">      39</span>                 : consider the following input:</span>
+<span id="L40"><span class="lineNum">      40</span>                 : </span>
+<span id="L41"><span class="lineNum">      41</span>                 : ```plumed</span>
+<span id="L42"><span class="lineNum">      42</span>                 : d1: DISTANCE ATOMS1=1,3 ATOMS2=1,4 ATOMS3=1,5 ATOMS4=1,6 COMPONENTS</span>
+<span id="L43"><span class="lineNum">      43</span>                 : </span>
+<span id="L44"><span class="lineNum">      44</span>                 : k: KDE ARG=d1.x,d1.y BANDWIDTH=0.02,0.02 KERNEL=gaussian GRID_BIN=50,50 GRID_MIN=0,0 GRID_MAX=1,1</span>
+<span id="L45"><span class="lineNum">      45</span>                 : DUMPGRID ARG=k FILE=func_xy.grid STRIDE=1</span>
+<span id="L46"><span class="lineNum">      46</span>                 : m1: MARGINAL ARG=k DIR=1</span>
+<span id="L47"><span class="lineNum">      47</span>                 : DUMPGRID ARG=m1 FILE=func_x.grid STRIDE=1</span>
+<span id="L48"><span class="lineNum">      48</span>                 : m2: MARGINAL ARG=k DIR=2</span>
+<span id="L49"><span class="lineNum">      49</span>                 : DUMPGRID ARG=m1 FILE=func_y.grid STRIDE=1</span>
+<span id="L50"><span class="lineNum">      50</span>                 : ```</span>
+<span id="L51"><span class="lineNum">      51</span>                 : </span>
+<span id="L52"><span class="lineNum">      52</span>                 : This input uses the [KDE](KDE.md) action to compute a distribution from  the x and y components of the distances</span>
+<span id="L53"><span class="lineNum">      53</span>                 : that were computed using the [DISTANCE](DISTANCE.md) command.  We then output this two dimensional histogram and</span>
+<span id="L54"><span class="lineNum">      54</span>                 : use the MARGINAL command to compute the distributions for the x and y components of the vector separately.</span>
+<span id="L55"><span class="lineNum">      55</span>                 : </span>
+<span id="L56"><span class="lineNum">      56</span>                 : */</span>
+<span id="L57"><span class="lineNum">      57</span>                 : //+ENDPLUMEDOC</span>
+<span id="L58"><span class="lineNum">      58</span>                 : </span>
+<span id="L59"><span class="lineNum">      59</span>                 : namespace PLMD {</span>
+<span id="L60"><span class="lineNum">      60</span>                 : namespace gridtools {</span>
+<span id="L61"><span class="lineNum">      61</span>                 : </span>
+<span id="L62"><span class="lineNum">      62</span>                 : class MarginalInput {</span>
+<span id="L63"><span class="lineNum">      63</span>                 : public:</span>
+<span id="L64"><span class="lineNum">      64</span>                 : /// This is the direction we are calculating the marginal along</span>
+<span id="L65"><span class="lineNum">      65</span>                 :   int dir=0;</span>
+<span id="L66"><span class="lineNum">      66</span>                 : /// This is the function whose marginal we are calculating</span>
+<span id="L67"><span class="lineNum">      67</span>                 :   Value* function=NULL;</span>
+<span id="L68"><span class="lineNum">      68</span>                 : /// This is the action that calculates the function we need</span>
+<span id="L69"><span class="lineNum">      69</span>                 :   const GridOutput* gridact=NULL;</span>
+<span id="L70"><span class="lineNum">      70</span>                 :   static void registerKeywords( Keywords&amp; keys );</span>
+<span id="L71"><span class="lineNum">      71</span>                 :   static void read( MarginalInput&amp; func, ActionWithArguments* action );</span>
+<span id="L72"><span class="lineNum">      72</span>                 :   // the assignment is customized (see below): copy construction is the default one</span>
+<span id="L73"><span class="lineNum">      73</span> <a href="#L127" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           3 :   MarginalInput() = default;</span></span>
+<span id="L74"><span class="lineNum">      74</span>                 :   MarginalInput(const MarginalInput&amp;) = default;</span>
+<span id="L75"><span class="lineNum">      75</span>                 :   MarginalInput&amp; operator=( const MarginalInput&amp; m ) {</span>
+<span id="L76"><span class="lineNum">      76</span>                 :     dir = m.dir;</span>
+<span id="L77"><span class="lineNum">      77</span>                 :     function = m.function;</span>
+<span id="L78"><span class="lineNum">      78</span>                 :     gridact = m.gridact;</span>
+<span id="L79"><span class="lineNum">      79</span>                 :     return *this;</span>
+<span id="L80"><span class="lineNum">      80</span>                 :   }</span>
+<span id="L81"><span class="lineNum">      81</span>                 : /// Get the vector containing the minimum value of the grid in each dimension</span>
+<span id="L82"><span class="lineNum">      82</span>                 :   std::vector&lt;std::string&gt; getMin() const ;</span>
+<span id="L83"><span class="lineNum">      83</span>                 : /// Get the vector containing the maximum value of the grid in each dimension</span>
+<span id="L84"><span class="lineNum">      84</span>                 :   std::vector&lt;std::string&gt; getMax() const ;</span>
+<span id="L85"><span class="lineNum">      85</span>                 : /// Get the periodicity of the grid</span>
+<span id="L86"><span class="lineNum">      86</span>                 :   std::vector&lt;bool&gt; getPbc() const ;</span>
+<span id="L87"><span class="lineNum">      87</span>                 : /// Get the number of grid points in each direction</span>
+<span id="L88"><span class="lineNum">      88</span>                 :   std::vector&lt;std::size_t&gt; getNbin() const ;</span>
+<span id="L89"><span class="lineNum">      89</span>                 : /// This gets the grid object</span>
+<span id="L90"><span class="lineNum">      90</span>                 :   const GridCoordinatesObject &amp; getGridObject() const ;</span>
+<span id="L91"><span class="lineNum">      91</span>                 : };</span>
+<span id="L92"><span class="lineNum">      92</span>                 : </span>
+<span id="L93"><span class="lineNum">      93</span> <span class="tlaGNC">             25 : void MarginalInput::registerKeywords( Keywords&amp; keys ) {</span></span>
+<span id="L94"><span class="lineNum">      94</span> <span class="tlaGNC">             25 :   keys.add(&quot;compulsory&quot;,&quot;DIR&quot;,&quot;the direction along which the marginal is being computed&quot;);</span></span>
+<span id="L95"><span class="lineNum">      95</span> <span class="tlaGNC">             25 : }</span></span>
+<span id="L96"><span class="lineNum">      96</span>                 : </span>
+<span id="L97"><span class="lineNum">      97</span> <span class="tlaGNC">              7 : std::vector&lt;std::string&gt; MarginalInput::getMin() const {</span></span>
+<span id="L98"><span class="lineNum">      98</span> <span class="tlaGNC">              7 :   std::vector&lt;std::string&gt; min(1, (gridact-&gt;getGridCoordinatesObject()).getMin()[dir] );</span></span>
+<span id="L99"><span class="lineNum">      99</span> <span class="tlaGNC">              7 :   return min;</span></span>
+<span id="L100"><span class="lineNum">     100</span>                 : }</span>
+<span id="L101"><span class="lineNum">     101</span>                 : </span>
+<span id="L102"><span class="lineNum">     102</span> <span class="tlaGNC">              7 : std::vector&lt;std::string&gt; MarginalInput::getMax() const {</span></span>
+<span id="L103"><span class="lineNum">     103</span> <span class="tlaGNC">              7 :   std::vector&lt;std::string&gt; max(1, (gridact-&gt;getGridCoordinatesObject()).getMax()[dir] );</span></span>
+<span id="L104"><span class="lineNum">     104</span> <span class="tlaGNC">              7 :   return max;</span></span>
+<span id="L105"><span class="lineNum">     105</span>                 : }</span>
+<span id="L106"><span class="lineNum">     106</span>                 : </span>
+<span id="L107"><span class="lineNum">     107</span> <span class="tlaGNC">              3 : std::vector&lt;bool&gt; MarginalInput::getPbc() const {</span></span>
+<span id="L108"><span class="lineNum">     108</span> <span class="tlaGNC">              3 :   std::vector&lt;bool&gt; pbc(1, (gridact-&gt;getGridCoordinatesObject()).isPeriodic(dir) );</span></span>
+<span id="L109"><span class="lineNum">     109</span> <span class="tlaGNC">              3 :   return pbc;</span></span>
+<span id="L110"><span class="lineNum">     110</span>                 : }</span>
+<span id="L111"><span class="lineNum">     111</span>                 : </span>
+<span id="L112"><span class="lineNum">     112</span> <span class="tlaGNC">              7 : std::vector&lt;std::size_t&gt; MarginalInput::getNbin() const {</span></span>
+<span id="L113"><span class="lineNum">     113</span> <span class="tlaGNC">              7 :   std::vector&lt;std::size_t&gt; nbin(1, (gridact-&gt;getGridCoordinatesObject()).getNbin(false)[dir] );</span></span>
+<span id="L114"><span class="lineNum">     114</span> <span class="tlaGNC">              7 :   return nbin;</span></span>
+<span id="L115"><span class="lineNum">     115</span>                 : }</span>
+<span id="L116"><span class="lineNum">     116</span>                 : </span>
+<span id="L117"><span class="lineNum">     117</span>                 : /// This gets the grid object</span>
+<span id="L118"><span class="lineNum">     118</span> <span class="tlaGNC">            498 : const GridCoordinatesObject &amp; MarginalInput::getGridObject() const {</span></span>
+<span id="L119"><span class="lineNum">     119</span> <span class="tlaGNC">            498 :   return (gridact-&gt;getGridCoordinatesObject());</span></span>
+<span id="L120"><span class="lineNum">     120</span>                 : }</span>
+<span id="L121"><span class="lineNum">     121</span>                 : </span>
+<span id="L122"><span class="lineNum">     122</span> <span class="tlaGNC">              3 : void MarginalInput::read( MarginalInput&amp; func, ActionWithArguments* action ) {</span></span>
+<span id="L123"><span class="lineNum">     123</span> <span class="tlaGNC">              3 :   func.function = action-&gt;getPntrToArgument(0);</span></span>
+<span id="L124"><span class="lineNum">     124</span> <span class="tlaGNC">              3 :   if( func.function-&gt;getRank()==0 || !func.function-&gt;hasDerivatives() ) {</span></span>
+<span id="L125"><span class="lineNum">     125</span> <a href="#L128" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     action-&gt;error(&quot;should have one grid as input to this action&quot;);</span></span>
+<span id="L126"><span class="lineNum">     126</span>                 :   }</span>
+<span id="L127"><span class="lineNum">     127</span> <a href="#L131" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           3 :   if( func.function-&gt;getRank()==1 ) {</span></span>
+<span id="L128"><span class="lineNum">     128</span> <a href="#L134" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     action-&gt;error(&quot;cannot calculate marginal for one dimensional grid&quot;);</span></span>
+<span id="L129"><span class="lineNum">     129</span>                 :   }</span>
+<span id="L130"><span class="lineNum">     130</span>                 :   // Get the input grid</span>
+<span id="L131"><span class="lineNum">     131</span> <a href="#L136" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           3 :   func.gridact = ActionWithGrid::getInputActionWithGrid( func.function-&gt;getPntrToAction() );</span></span>
+<span id="L132"><span class="lineNum">     132</span> <span class="tlaGNC">              3 :   plumed_assert( func.gridact );</span></span>
+<span id="L133"><span class="lineNum">     133</span> <span class="tlaGNC">              3 :   if( func.gridact-&gt;getGridCoordinatesObject().getGridType()!=&quot;flat&quot; ) {</span></span>
+<span id="L134"><span class="lineNum">     134</span> <a href="#L140" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     action-&gt;error(&quot;cannot calculate marginals on fibonacci sphere&quot;);</span></span>
+<span id="L135"><span class="lineNum">     135</span>                 :   }</span>
+<span id="L136"><span class="lineNum">     136</span> <a href="#L142" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           3 :   action-&gt;parse(&quot;DIR&quot;,func.dir);</span></span>
+<span id="L137"><span class="lineNum">     137</span> <span class="tlaGNC">              3 :   action-&gt;log.printf(&quot;  calculating marginal along %dth axis of input grid\n&quot;, func.dir );</span></span>
+<span id="L138"><span class="lineNum">     138</span> <span class="tlaGNC">              3 :   func.dir = func.dir - 1;</span></span>
+<span id="L139"><span class="lineNum">     139</span> <span class="tlaGNC">              3 :   if( func.dir&lt;0 || static_cast&lt;unsigned&gt;(func.dir)&gt;=(action-&gt;getPntrToArgument(0))-&gt;getRank() ) {</span></span>
+<span id="L140"><span class="lineNum">     140</span> <a href="#L196" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     action-&gt;error(&quot;not enough directions in input grid to compute desired marginal&quot;);</span></span>
+<span id="L141"><span class="lineNum">     141</span>                 :   }</span>
+<span id="L142"><span class="lineNum">     142</span> <a href="#L198" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           3 : }</span></span>
+<span id="L143"><span class="lineNum">     143</span>                 : </span>
+<span id="L144"><span class="lineNum">     144</span>                 : class Marginal : public ActionWithGrid {</span>
+<span id="L145"><span class="lineNum">     145</span>                 : public:</span>
+<span id="L146"><span class="lineNum">     146</span>                 :   using input_type = MarginalInput;</span>
+<span id="L147"><span class="lineNum">     147</span>                 :   using PTM = ParallelTaskManager&lt;Marginal&gt;;</span>
+<span id="L148"><span class="lineNum">     148</span>                 :   typedef typename PTM::ParallelActionsInput ParallelActionsInput;</span>
+<span id="L149"><span class="lineNum">     149</span>                 :   typedef typename PTM::ParallelActionsOutput ParallelActionsOutput;</span>
+<span id="L150"><span class="lineNum">     150</span>                 : private:</span>
+<span id="L151"><span class="lineNum">     151</span>                 :   bool firststep;</span>
+<span id="L152"><span class="lineNum">     152</span>                 :   /// the number of points of the input grid when the output was set up (KDE extends its grid)</span>
+<span id="L153"><span class="lineNum">     153</span>                 :   std::size_t ninput=0;</span>
+<span id="L154"><span class="lineNum">     154</span>                 : /// The parallel task manager</span>
+<span id="L155"><span class="lineNum">     155</span>                 :   PTM taskmanager;</span>
+<span id="L156"><span class="lineNum">     156</span>                 :   GridCoordinatesObject output_grid;</span>
+<span id="L157"><span class="lineNum">     157</span>                 : public:</span>
+<span id="L158"><span class="lineNum">     158</span>                 :   static void registerKeywords( Keywords&amp; keys );</span>
+<span id="L159"><span class="lineNum">     159</span>                 :   explicit Marginal(const ActionOptions&amp;ao);</span>
+<span id="L160"><span class="lineNum">     160</span>                 :   unsigned getNumberOfDerivatives() override ;</span>
+<span id="L161"><span class="lineNum">     161</span>                 :   const GridCoordinatesObject&amp; getGridCoordinatesObject() const override ;</span>
+<span id="L162"><span class="lineNum">     162</span>                 :   std::vector&lt;std::string&gt; getGridCoordinateNames() const override ;</span>
+<span id="L163"><span class="lineNum">     163</span>                 :   void calculate() override ;</span>
+<span id="L164"><span class="lineNum">     164</span>                 :   // Calculate the value of the function at a grid point</span>
+<span id="L165"><span class="lineNum">     165</span>                 :   static void performTask( std::size_t task_index,</span>
+<span id="L166"><span class="lineNum">     166</span>                 :                            const MarginalInput&amp; actiondata,</span>
+<span id="L167"><span class="lineNum">     167</span>                 :                            ParallelActionsInput&amp; input,</span>
+<span id="L168"><span class="lineNum">     168</span>                 :                            ParallelActionsOutput&amp; output );</span>
+<span id="L169"><span class="lineNum">     169</span>                 :   void applyNonZeroRankForces( std::vector&lt;double&gt;&amp; outforces ) override ;</span>
+<span id="L170"><span class="lineNum">     170</span>                 :   static int getNumberOfValuesPerTask( std::size_t task_index,</span>
+<span id="L171"><span class="lineNum">     171</span>                 :                                        const MarginalInput&amp; actiondata );</span>
+<span id="L172"><span class="lineNum">     172</span>                 :   static void getForceIndices( std::size_t task_index,</span>
+<span id="L173"><span class="lineNum">     173</span>                 :                                std::size_t colno,</span>
+<span id="L174"><span class="lineNum">     174</span>                 :                                std::size_t ntotal_force,</span>
+<span id="L175"><span class="lineNum">     175</span>                 :                                const MarginalInput&amp; actiondata,</span>
+<span id="L176"><span class="lineNum">     176</span>                 :                                const ParallelActionsInput&amp; input,</span>
+<span id="L177"><span class="lineNum">     177</span>                 :                                ForceIndexHolder force_indices );</span>
+<span id="L178"><span class="lineNum">     178</span>                 : };</span>
+<span id="L179"><span class="lineNum">     179</span>                 : </span>
+<span id="L180"><span class="lineNum">     180</span>                 : PLUMED_REGISTER_ACTION(Marginal,&quot;MARGINAL&quot;)</span>
+<span id="L181"><span class="lineNum">     181</span>                 : </span>
+<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">             25 : void Marginal::registerKeywords( Keywords&amp; keys ) {</span></span>
+<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">             25 :   ActionWithGrid::registerKeywords( keys );</span></span>
+<span id="L184"><span class="lineNum">     184</span> <span class="tlaGNC">             50 :   keys.addInputKeyword(&quot;compulsory&quot;,&quot;ARG&quot;,&quot;grid&quot;,&quot;the label for function on the grid that you would like to interpolate&quot;);</span></span>
+<span id="L185"><span class="lineNum">     185</span> <span class="tlaGNC">             50 :   keys.setValueDescription(&quot;grid&quot;,&quot;the function evaluated onto the interpolated grid&quot;);</span></span>
+<span id="L186"><span class="lineNum">     186</span> <span class="tlaGNC">             25 :   MarginalInput::registerKeywords( keys );</span></span>
+<span id="L187"><span class="lineNum">     187</span> <span class="tlaGNC">             25 :   PTM::registerKeywords( keys );</span></span>
+<span id="L188"><span class="lineNum">     188</span> <span class="tlaGNC">             25 : }</span></span>
+<span id="L189"><span class="lineNum">     189</span>                 : </span>
+<span id="L190"><span class="lineNum">     190</span> <span class="tlaGNC">              3 : Marginal::Marginal(const ActionOptions&amp;ao):</span></span>
+<span id="L191"><span class="lineNum">     191</span>                 :   Action(ao),</span>
+<span id="L192"><span class="lineNum">     192</span>                 :   ActionWithGrid(ao),</span>
+<span id="L193"><span class="lineNum">     193</span> <span class="tlaGNC">              3 :   firststep(true),</span></span>
+<span id="L194"><span class="lineNum">     194</span> <span class="tlaGNC">              3 :   taskmanager(this) {</span></span>
+<span id="L195"><span class="lineNum">     195</span> <span class="tlaGNC">              3 :   if( getNumberOfArguments()!=1 ) {</span></span>
+<span id="L196"><span class="lineNum">     196</span> <a href="#L199" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     error(&quot;should only be one argument to this action&quot;);</span></span>
+<span id="L197"><span class="lineNum">     197</span>                 :   }</span>
+<span id="L198"><span class="lineNum">     198</span> <a href="#L201" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           3 :   if( getPntrToArgument(0)-&gt;getRank()==0 || !getPntrToArgument(0)-&gt;hasDerivatives() ) {</span></span>
+<span id="L199"><span class="lineNum">     199</span> <a href="#L202" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     error(&quot;input to this action should be a grid&quot;);</span></span>
+<span id="L200"><span class="lineNum">     200</span>                 :   }</span>
+<span id="L201"><span class="lineNum">     201</span> <a href="#L206" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           3 :   if( getPntrToArgument(0)-&gt;getRank()==1 ) {</span></span>
+<span id="L202"><span class="lineNum">     202</span> <a href="#L216" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     error(&quot;should have more than one axis in grid to compute a marginal&quot;);</span></span>
+<span id="L203"><span class="lineNum">     203</span>                 :   }</span>
+<span id="L204"><span class="lineNum">     204</span>                 : </span>
+<span id="L205"><span class="lineNum">     205</span>                 :   // Create the input grid</span>
+<span id="L206"><span class="lineNum">     206</span> <a href="#L219" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           3 :   MarginalInput::read( taskmanager.getActionInput(), this );</span></span>
+<span id="L207"><span class="lineNum">     207</span>                 :   // Need this for creation of tasks</span>
+<span id="L208"><span class="lineNum">     208</span> <span class="tlaGNC">              6 :   output_grid.setup( &quot;flat&quot;, taskmanager.getActionInput().getPbc(), 0, 0.0 );</span></span>
+<span id="L209"><span class="lineNum">     209</span>                 : </span>
+<span id="L210"><span class="lineNum">     210</span>                 :   // Now add a value</span>
+<span id="L211"><span class="lineNum">     211</span> <span class="tlaGNC">              3 :   std::vector&lt;std::size_t&gt; shape( 1, getPntrToArgument(0)-&gt;getShape()[taskmanager.getActionInput().dir] );</span></span>
+<span id="L212"><span class="lineNum">     212</span> <span class="tlaGNC">              3 :   addValueWithDerivatives( shape );</span></span>
+<span id="L213"><span class="lineNum">     213</span>                 : </span>
+<span id="L214"><span class="lineNum">     214</span> <span class="tlaGNC">              3 :   if( getPntrToArgument(0)-&gt;isPeriodic() ) {</span></span>
+<span id="L215"><span class="lineNum">     215</span>                 :     std::string min, max;</span>
+<span id="L216"><span class="lineNum">     216</span> <a href="#L237" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     getPntrToArgument(0)-&gt;getDomain( min, max );</span></span>
+<span id="L217"><span class="lineNum">     217</span> <span class="tlaUNC">              0 :     setPeriodic( min, max );</span></span>
+<span id="L218"><span class="lineNum">     218</span>                 :   } else {</span>
+<span id="L219"><span class="lineNum">     219</span> <a href="#L239" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           3 :     setNotPeriodic();</span></span>
+<span id="L220"><span class="lineNum">     220</span>                 :   }</span>
+<span id="L221"><span class="lineNum">     221</span> <span class="tlaGNC">              3 : }</span></span>
+<span id="L222"><span class="lineNum">     222</span>                 : </span>
+<span id="L223"><span class="lineNum">     223</span> <span class="tlaGNC">             36 : unsigned Marginal::getNumberOfDerivatives() {</span></span>
+<span id="L224"><span class="lineNum">     224</span> <span class="tlaGNC">             36 :   return 1;</span></span>
+<span id="L225"><span class="lineNum">     225</span>                 : }</span>
+<span id="L226"><span class="lineNum">     226</span>                 : </span>
+<span id="L227"><span class="lineNum">     227</span> <span class="tlaGNC">             15 : const GridCoordinatesObject&amp; Marginal::getGridCoordinatesObject() const {</span></span>
+<span id="L228"><span class="lineNum">     228</span> <span class="tlaGNC">             15 :   return output_grid;</span></span>
+<span id="L229"><span class="lineNum">     229</span>                 : }</span>
+<span id="L230"><span class="lineNum">     230</span>                 : </span>
+<span id="L231"><span class="lineNum">     231</span> <span class="tlaGNC">              7 : std::vector&lt;std::string&gt; Marginal::getGridCoordinateNames() const {</span></span>
+<span id="L232"><span class="lineNum">     232</span> <span class="tlaGNC">              7 :   const GridOutput* ag=ActionWithGrid::getInputActionWithGrid( getPntrToArgument(0)-&gt;getPntrToAction() );</span></span>
+<span id="L233"><span class="lineNum">     233</span> <span class="tlaGNC">              7 :   plumed_assert( ag );</span></span>
+<span id="L234"><span class="lineNum">     234</span> <span class="tlaGNC">              7 :   std::vector&lt;std::string&gt; gnames(1);</span></span>
+<span id="L235"><span class="lineNum">     235</span> <span class="tlaGNC">             14 :   gnames[0] = ag-&gt;getGridCoordinateNames()[taskmanager.getActionInput().dir];</span></span>
+<span id="L236"><span class="lineNum">     236</span> <span class="tlaGNC">              7 :   return gnames;</span></span>
+<span id="L237"><span class="lineNum">     237</span> <a href="#L279" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 : }</span></span>
+<span id="L238"><span class="lineNum">     238</span>                 : </span>
+<span id="L239"><span class="lineNum">     239</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          11 : void Marginal::calculate() {</span></span>
+<span id="L240"><span class="lineNum">     240</span> <span class="tlaGNC">             11 :   if( firststep || getPntrToArgument(0)-&gt;getNumberOfValues()!=ninput ) {</span></span>
+<span id="L241"><span class="lineNum">     241</span> <span class="tlaGNC">              7 :     ninput=getPntrToArgument(0)-&gt;getNumberOfValues();</span></span>
+<span id="L242"><span class="lineNum">     242</span> <span class="tlaGNC">              7 :     std::vector&lt;double&gt; gspacing;</span></span>
+<span id="L243"><span class="lineNum">     243</span> <span class="tlaGNC">              7 :     output_grid.setBounds( taskmanager.getActionInput().getMin(), taskmanager.getActionInput().getMax(), taskmanager.getActionInput().getNbin(), gspacing );</span></span>
+<span id="L244"><span class="lineNum">     244</span> <span class="tlaGNC">              7 :     getPntrToComponent(0)-&gt;setShape( output_grid.getNbin(true) );</span></span>
+<span id="L245"><span class="lineNum">     245</span> <span class="tlaGNC">              7 :     taskmanager.setupParallelTaskManager( taskmanager.getActionInput().function-&gt;getNumberOfValues()/getPntrToComponent(0)-&gt;getNumberOfValues(), 0 );</span></span>
+<span id="L246"><span class="lineNum">     246</span> <span class="tlaGNC">              7 :     firststep=false;</span></span>
+<span id="L247"><span class="lineNum">     247</span>                 :   }</span>
+<span id="L248"><span class="lineNum">     248</span> <span class="tlaGNC">             11 :   taskmanager.runAllTasks();</span></span>
+<span id="L249"><span class="lineNum">     249</span> <span class="tlaGNC">             11 : }</span></span>
+<span id="L250"><span class="lineNum">     250</span>                 : </span>
+<span id="L251"><span class="lineNum">     251</span> <span class="tlaGNC">            498 : void Marginal::performTask( std::size_t task_index,</span></span>
+<span id="L252"><span class="lineNum">     252</span>                 :                             const MarginalInput&amp; actiondata,</span>
+<span id="L253"><span class="lineNum">     253</span>                 :                             ParallelActionsInput&amp; input,</span>
+<span id="L254"><span class="lineNum">     254</span>                 :                             ParallelActionsOutput&amp; output ) {</span>
+<span id="L255"><span class="lineNum">     255</span> <span class="tlaGNC">            498 :   const GridCoordinatesObject &amp; gridobject = actiondata.getGridObject();</span></span>
+<span id="L256"><span class="lineNum">     256</span> <span class="tlaGNC">            498 :   std::vector&lt;unsigned&gt; indices( gridobject.getDimension() );</span></span>
+<span id="L257"><span class="lineNum">     257</span>                 :   double volelement = 1;</span>
+<span id="L258"><span class="lineNum">     258</span> <span class="tlaGNC">           1494 :   for(unsigned i=0; i&lt;indices.size(); ++i ) {</span></span>
+<span id="L259"><span class="lineNum">     259</span> <span class="tlaGNC">            996 :     if( static_cast&lt;int&gt;(i)==actiondata.dir ) {</span></span>
+<span id="L260"><span class="lineNum">     260</span> <span class="tlaGNC">            498 :       continue;</span></span>
+<span id="L261"><span class="lineNum">     261</span>                 :     }</span>
+<span id="L262"><span class="lineNum">     262</span> <span class="tlaGNC">            498 :     volelement *= gridobject.getGridSpacing()[i];</span></span>
+<span id="L263"><span class="lineNum">     263</span>                 :   }</span>
+<span id="L264"><span class="lineNum">     264</span>                 :   std::size_t k = 0;</span>
+<span id="L265"><span class="lineNum">     265</span> <span class="tlaGNC">         664550 :   for(unsigned i=0; i&lt;actiondata.function-&gt;getNumberOfValues(); ++i) {</span></span>
+<span id="L266"><span class="lineNum">     266</span> <span class="tlaGNC">         664052 :     gridobject.getIndices( i, indices );</span></span>
+<span id="L267"><span class="lineNum">     267</span> <span class="tlaGNC">         664052 :     if( indices[actiondata.dir]!=task_index ) {</span></span>
+<span id="L268"><span class="lineNum">     268</span> <span class="tlaGNC">         652022 :       continue;</span></span>
+<span id="L269"><span class="lineNum">     269</span>                 :     }</span>
+<span id="L270"><span class="lineNum">     270</span> <span class="tlaGNC">          12030 :     output.values[0] += actiondata.function-&gt;get(i);</span></span>
+<span id="L271"><span class="lineNum">     271</span> <span class="tlaGNC">          12030 :     output.values[1] += actiondata.function-&gt;getGridDerivative(i,0);</span></span>
+<span id="L272"><span class="lineNum">     272</span> <span class="tlaGNC">          12030 :     output.derivatives[k] = volelement;</span></span>
+<span id="L273"><span class="lineNum">     273</span> <span class="tlaGNC">          12030 :     k++;</span></span>
+<span id="L274"><span class="lineNum">     274</span>                 :   }</span>
+<span id="L275"><span class="lineNum">     275</span> <span class="tlaGNC">            498 :   output.values[0] *= volelement;</span></span>
+<span id="L276"><span class="lineNum">     276</span> <span class="tlaGNC">            498 :   output.values[1] *= volelement;</span></span>
+<span id="L277"><span class="lineNum">     277</span> <span class="tlaGNC">            498 : }</span></span>
+<span id="L278"><span class="lineNum">     278</span>                 : </span>
+<span id="L279"><span class="lineNum">     279</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 : void Marginal::applyNonZeroRankForces( std::vector&lt;double&gt;&amp; outforces ) {</span></span>
+<span id="L280"><span class="lineNum">     280</span> <span class="tlaUNC">              0 :   taskmanager.applyForces( outforces );</span></span>
+<span id="L281"><span class="lineNum">     281</span> <span class="tlaUNC">              0 : }</span></span>
+<span id="L282"><span class="lineNum">     282</span>                 : </span>
+<span id="L283"><span class="lineNum">     283</span> <span class="tlaUNC">              0 : int Marginal::getNumberOfValuesPerTask( std::size_t task_index,</span></span>
+<span id="L284"><span class="lineNum">     284</span>                 :                                         const MarginalInput&amp; actiondata ) {</span>
+<span id="L285"><span class="lineNum">     285</span> <span class="tlaUNC">              0 :   return 1;</span></span>
+<span id="L286"><span class="lineNum">     286</span>                 : }</span>
+<span id="L287"><span class="lineNum">     287</span>                 : </span>
+<span id="L288"><span class="lineNum">     288</span> <span class="tlaUNC">              0 : void Marginal::getForceIndices( std::size_t task_index,</span></span>
+<span id="L289"><span class="lineNum">     289</span>                 :                                 std::size_t colno,</span>
+<span id="L290"><span class="lineNum">     290</span>                 :                                 std::size_t ntotal_force,</span>
+<span id="L291"><span class="lineNum">     291</span>                 :                                 const MarginalInput&amp; actiondata,</span>
+<span id="L292"><span class="lineNum">     292</span>                 :                                 const ParallelActionsInput&amp; input,</span>
+<span id="L293"><span class="lineNum">     293</span>                 :                                 ForceIndexHolder force_indices ) {</span>
+<span id="L294"><span class="lineNum">     294</span>                 :   std::size_t k = 0;</span>
+<span id="L295"><span class="lineNum">     295</span> <span class="tlaUNC">              0 :   const GridCoordinatesObject &amp; gridobject = actiondata.getGridObject();</span></span>
+<span id="L296"><span class="lineNum">     296</span> <span class="tlaUNC">              0 :   std::vector&lt;unsigned&gt; indices( gridobject.getDimension() );</span></span>
+<span id="L297"><span class="lineNum">     297</span> <span class="tlaUNC">              0 :   for(unsigned i=0; i&lt;actiondata.function-&gt;getNumberOfValues(); ++i) {</span></span>
+<span id="L298"><span class="lineNum">     298</span> <span class="tlaUNC">              0 :     gridobject.getIndices( i, indices );</span></span>
+<span id="L299"><span class="lineNum">     299</span> <span class="tlaUNC">              0 :     if( indices[actiondata.dir]!=task_index ) {</span></span>
+<span id="L300"><span class="lineNum">     300</span> <span class="tlaUNC">              0 :       continue;</span></span>
+<span id="L301"><span class="lineNum">     301</span>                 :     }</span>
+<span id="L302"><span class="lineNum">     302</span> <span class="tlaUNC">              0 :     force_indices.indices[0][k] = i;</span></span>
+<span id="L303"><span class="lineNum">     303</span> <span class="tlaUNC">              0 :     k++;</span></span>
+<span id="L304"><span class="lineNum">     304</span>                 :   }</span>
+<span id="L305"><span class="lineNum">     305</span> <span class="tlaUNC">              0 :   force_indices.threadsafe_derivatives_end[0] = k;</span></span>
+<span id="L306"><span class="lineNum">     306</span> <span class="tlaUNC">              0 :   force_indices.tot_indices[0] = k;</span></span>
+<span id="L307"><span class="lineNum">     307</span> <span class="tlaUNC">              0 : }</span></span>
+<span id="L308"><span class="lineNum">     308</span>                 : </span>
+<span id="L309"><span class="lineNum">     309</span>                 : }</span>
+<span id="L310"><span class="lineNum">     310</span>                 : }</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

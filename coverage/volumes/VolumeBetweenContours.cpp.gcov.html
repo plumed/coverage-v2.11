@@ -1,0 +1,343 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - volumes/VolumeBetweenContours.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory volumes">volumes</a> - VolumeBetweenContours.cpp<span style="font-size: 80%;"> (source / <a href="VolumeBetweenContours.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">95.2&nbsp;%</td>
+            <td class="headerCovTableEntry">104</td>
+            <td class="headerCovTableEntry"><a href="#L110" title="goto first Hit line">99</a></td>
+            <td class="headerCovTableEntry"><a href="#L149" title="goto first Missed line">5</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">7</td>
+            <td class="headerCovTableEntry">7</td>
+            <td class="headerCovTableEntry"></td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2017-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #include &quot;core/ActionRegister.h&quot;</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #include &quot;tools/Pbc.h&quot;</span>
+<span id="L24"><span class="lineNum">      24</span>                 : #include &quot;tools/SwitchingFunction.h&quot;</span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &quot;tools/LinkCells.h&quot;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : #include &quot;ActionVolume.h&quot;</span>
+<span id="L27"><span class="lineNum">      27</span>                 : #include &quot;VolumeShortcut.h&quot;</span>
+<span id="L28"><span class="lineNum">      28</span>                 : #include &lt;memory&gt;</span>
+<span id="L29"><span class="lineNum">      29</span>                 : </span>
+<span id="L30"><span class="lineNum">      30</span>                 : //+PLUMEDOC VOLUMES INENVELOPE</span>
+<span id="L31"><span class="lineNum">      31</span>                 : /*</span>
+<span id="L32"><span class="lineNum">      32</span>                 : This quantity can be used to calculate functions of the distribution of collective variables for the atoms that lie in a region where the density of a certain type of atom is high.</span>
+<span id="L33"><span class="lineNum">      33</span>                 : </span>
+<span id="L34"><span class="lineNum">      34</span>                 : This collective variable can be used to determine whether atoms are within region where the density</span>
+<span id="L35"><span class="lineNum">      35</span>                 : of a particular atom type is high.  This is achieved by calculating the following function at the point where</span>
+<span id="L36"><span class="lineNum">      36</span>                 : each atom is located $(x_i,y_i,z_i)$:</span>
+<span id="L37"><span class="lineNum">      37</span>                 : </span>
+<span id="L38"><span class="lineNum">      38</span>                 : $$</span>
+<span id="L39"><span class="lineNum">      39</span>                 : w_i = 1 - \sigma\left[ \sum_{i=1}^N K\left( \frac{x-x_i}{\sigma_x},\frac{y-y_i}{\sigma_y},\frac{z-z_i}{\sigma_z} \right) \right]</span>
+<span id="L40"><span class="lineNum">      40</span>                 : $$</span>
+<span id="L41"><span class="lineNum">      41</span>                 : </span>
+<span id="L42"><span class="lineNum">      42</span>                 : Here $\sigma$ is one of the switching functions that is discussed in the documentation for the action [LESS_THAN](LESS_THAN.md) and $K$ is</span>
+<span id="L43"><span class="lineNum">      43</span>                 : one of the kernel functions that is discussed in the documentation for the action [BETWEEN](BETWEEN.md).  The sum runs over the atoms</span>
+<span id="L44"><span class="lineNum">      44</span>                 : specified using the FIELD_ATOMS keyword and a $w_j$ value is calculated for each of the central atoms of the input</span>
+<span id="L45"><span class="lineNum">      45</span>                 : multicolvar.</span>
+<span id="L46"><span class="lineNum">      46</span>                 : </span>
+<span id="L47"><span class="lineNum">      47</span>                 : The input below shows how this action works in practise.  This input calculates a density field from the positions of atoms 1-14400. A vector which has</span>
+<span id="L48"><span class="lineNum">      48</span>                 : as many elements as atoms that were specified using the ATOMS keyword.  The $i$th element of this vector is calculated using the expression above with $(x_i,y_i,z_i)$</span>
+<span id="L49"><span class="lineNum">      49</span>                 : being the position of the $i$th atom that was specified using that ATOMS keyword.</span>
+<span id="L50"><span class="lineNum">      50</span>                 : </span>
+<span id="L51"><span class="lineNum">      51</span>                 : ```plumed</span>
+<span id="L52"><span class="lineNum">      52</span>                 : fi: INENVELOPE ...</span>
+<span id="L53"><span class="lineNum">      53</span>                 :   ATOMS=14401-74134:3 FIELD_ATOMS=1-14400</span>
+<span id="L54"><span class="lineNum">      54</span>                 :   CONTOUR={RATIONAL D_0=2.0 R_0=1.0}</span>
+<span id="L55"><span class="lineNum">      55</span>                 :   KERNEL=gaussian BANDWIDTH=0.1,0.1,0.1</span>
+<span id="L56"><span class="lineNum">      56</span>                 :   CUTOFF=6.25</span>
+<span id="L57"><span class="lineNum">      57</span>                 : ...</span>
+<span id="L58"><span class="lineNum">      58</span>                 : PRINT ARG=fi FILE=colvar</span>
+<span id="L59"><span class="lineNum">      59</span>                 : ```</span>
+<span id="L60"><span class="lineNum">      60</span>                 : </span>
+<span id="L61"><span class="lineNum">      61</span>                 : This particular action was developed with the intention of determining whether water molecules had penetrated a membrane or not. The FIELD_ATOMS were thus the atoms of the</span>
+<span id="L62"><span class="lineNum">      62</span>                 : lipid molecules that made up the membrane and the ATOMS were the oxygens of the water molecules. The vector that is output by this action can be used in all the ways that the</span>
+<span id="L63"><span class="lineNum">      63</span>                 : vector that is output by the [AROUND](AROUND.md) action is used.  In other words, this action can be used to calculate the number of water molecules in the membrane or the average</span>
+<span id="L64"><span class="lineNum">      64</span>                 : values for a symmetry function for those atoms that are within the membrane.  You can also use this action to calculate the number of atoms that are not in the membrane by using</span>
+<span id="L65"><span class="lineNum">      65</span>                 : an input like the one shown below:</span>
+<span id="L66"><span class="lineNum">      66</span>                 : </span>
+<span id="L67"><span class="lineNum">      67</span>                 : ```plumed</span>
+<span id="L68"><span class="lineNum">      68</span>                 : fi: INENVELOPE ...</span>
+<span id="L69"><span class="lineNum">      69</span>                 :   ATOMS=14401-74134:3 FIELD_ATOMS=1-14400</span>
+<span id="L70"><span class="lineNum">      70</span>                 :   CONTOUR={RATIONAL D_0=2.0 R_0=1.0}</span>
+<span id="L71"><span class="lineNum">      71</span>                 :   BANDWIDTH=0.1,0.1,0.1</span>
+<span id="L72"><span class="lineNum">      72</span>                 :   OUTSIDE</span>
+<span id="L73"><span class="lineNum">      73</span>                 : ...</span>
+<span id="L74"><span class="lineNum">      74</span>                 : s: SUM ARG=fi PERIODIC=NO</span>
+<span id="L75"><span class="lineNum">      75</span>                 : PRINT ARG=s FILE=colvar</span>
+<span id="L76"><span class="lineNum">      76</span>                 : ```</span>
+<span id="L77"><span class="lineNum">      77</span>                 : </span>
+<span id="L78"><span class="lineNum">      78</span>                 : !!! note &quot;&quot;</span>
+<span id="L79"><span class="lineNum">      79</span>                 : </span>
+<span id="L80"><span class="lineNum">      80</span>                 :     As with [AROUND](AROUND.md) there was syntax for caclulating the average values of order parameters for those atoms that are inside/outside the membrane, which can</span>
+<span id="L81"><span class="lineNum">      81</span>                 :     still be used with this new version of the command.  However, the same calculations can be performed in later versions of the code with a better syntax.  We strongly</span>
+<span id="L82"><span class="lineNum">      82</span>                 :     recommend using the newer syntax but if you are interested in the old syntax you can find more information in the old syntax section of the documentation for [AROUND](AROUND.md).</span>
+<span id="L83"><span class="lineNum">      83</span>                 :     The documentation for that action tells you how that old syntax worked and how you can achieve the same results using the new syntax.</span>
+<span id="L84"><span class="lineNum">      84</span>                 : </span>
+<span id="L85"><span class="lineNum">      85</span>                 : */</span>
+<span id="L86"><span class="lineNum">      86</span>                 : //+ENDPLUMEDOC</span>
+<span id="L87"><span class="lineNum">      87</span>                 : </span>
+<span id="L88"><span class="lineNum">      88</span>                 : namespace PLMD {</span>
+<span id="L89"><span class="lineNum">      89</span>                 : namespace volumes {</span>
+<span id="L90"><span class="lineNum">      90</span>                 : </span>
+<span id="L91"><span class="lineNum">      91</span>                 : class VolumeInEnvelope {</span>
+<span id="L92"><span class="lineNum">      92</span>                 : public:</span>
+<span id="L93"><span class="lineNum">      93</span>                 :   using precision=double;</span>
+<span id="L94"><span class="lineNum">      94</span>                 :   typedef VolumeIn&lt;precision&gt; VolumeInput;</span>
+<span id="L95"><span class="lineNum">      95</span>                 :   typedef VolumeOut&lt;precision&gt; VolumeOutput;</span>
+<span id="L96"><span class="lineNum">      96</span>                 :   double gvol=0.0;</span>
+<span id="L97"><span class="lineNum">      97</span>                 :   double maxs=0.0;</span>
+<span id="L98"><span class="lineNum">      98</span>                 :   std::string kerneltype;</span>
+<span id="L99"><span class="lineNum">      99</span>                 :   std::vector&lt;double&gt; bandwidth;</span>
+<span id="L100"><span class="lineNum">     100</span>                 :   std::string sfunc_str;</span>
+<span id="L101"><span class="lineNum">     101</span>                 :   SwitchingFunction sfunc, switchingFunction;</span>
+<span id="L102"><span class="lineNum">     102</span>                 :   unsigned natoms_in_list=0;</span>
+<span id="L103"><span class="lineNum">     103</span>                 :   unsigned natoms_per_list=0;</span>
+<span id="L104"><span class="lineNum">     104</span>                 :   std::vector&lt;std::size_t&gt; nlist;</span>
+<span id="L105"><span class="lineNum">     105</span>                 :   static void registerKeywords( Keywords&amp; keys );</span>
+<span id="L106"><span class="lineNum">     106</span>                 :   void parseInput( ActionVolume&lt;VolumeInEnvelope&gt;* action );</span>
+<span id="L107"><span class="lineNum">     107</span>                 :   void setupRegions( ActionVolume&lt;VolumeInEnvelope&gt;* action, const Pbc&amp; pbc, const std::vector&lt;Vector&gt;&amp; positions );</span>
+<span id="L108"><span class="lineNum">     108</span>                 :   static void parseAtoms( ActionVolume&lt;VolumeInEnvelope&gt;* action, std::vector&lt;AtomNumber&gt;&amp; atom );</span>
+<span id="L109"><span class="lineNum">     109</span>                 :   // the assignment is customized (see below): copy construction is the default one</span>
+<span id="L110"><span class="lineNum">     110</span> <a href="#L151" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           2 :   VolumeInEnvelope() = default;</span></span>
+<span id="L111"><span class="lineNum">     111</span>                 :   VolumeInEnvelope(const VolumeInEnvelope&amp;) = default;</span>
+<span id="L112"><span class="lineNum">     112</span> <span class="tlaGNC">              1 :   VolumeInEnvelope&amp; operator=( const VolumeInEnvelope&amp; m ) {</span></span>
+<span id="L113"><span class="lineNum">     113</span> <span class="tlaGNC">              1 :     gvol=m.gvol;</span></span>
+<span id="L114"><span class="lineNum">     114</span> <span class="tlaGNC">              1 :     maxs=m.maxs;</span></span>
+<span id="L115"><span class="lineNum">     115</span> <span class="tlaGNC">              1 :     kerneltype=m.kerneltype;</span></span>
+<span id="L116"><span class="lineNum">     116</span> <span class="tlaGNC">              1 :     bandwidth=m.bandwidth;</span></span>
+<span id="L117"><span class="lineNum">     117</span> <span class="tlaGNC">              1 :     sfunc_str=m.sfunc_str;</span></span>
+<span id="L118"><span class="lineNum">     118</span>                 :     std::string errors;</span>
+<span id="L119"><span class="lineNum">     119</span> <span class="tlaGNC">              1 :     sfunc.set(sfunc_str, errors);</span></span>
+<span id="L120"><span class="lineNum">     120</span> <span class="tlaGNC">              1 :     switchingFunction.set(&quot;GAUSSIAN R_0=1.0 NOSTRETCH&quot;, errors );</span></span>
+<span id="L121"><span class="lineNum">     121</span> <span class="tlaGNC">              1 :     natoms_in_list = m.natoms_in_list;</span></span>
+<span id="L122"><span class="lineNum">     122</span> <span class="tlaGNC">              1 :     natoms_per_list = m.natoms_per_list;</span></span>
+<span id="L123"><span class="lineNum">     123</span> <span class="tlaGNC">              1 :     return *this;</span></span>
+<span id="L124"><span class="lineNum">     124</span>                 :   }</span>
+<span id="L125"><span class="lineNum">     125</span>                 :   static void calculateNumberInside( const VolumeInput&amp; input, const VolumeInEnvelope&amp; actioninput, VolumeOutput&amp; output );</span>
+<span id="L126"><span class="lineNum">     126</span>                 : };</span>
+<span id="L127"><span class="lineNum">     127</span>                 : </span>
+<span id="L128"><span class="lineNum">     128</span>                 : typedef ActionVolume&lt;VolumeInEnvelope&gt; volenv;</span>
+<span id="L129"><span class="lineNum">     129</span>                 : PLUMED_REGISTER_ACTION(volenv,&quot;INENVELOPE_CALC&quot;)</span>
+<span id="L130"><span class="lineNum">     130</span>                 : char glob_contours[] = &quot;INENVELOPE&quot;;</span>
+<span id="L131"><span class="lineNum">     131</span>                 : typedef VolumeShortcut&lt;glob_contours&gt; VolumeInEnvelopeShortcut;</span>
+<span id="L132"><span class="lineNum">     132</span>                 : PLUMED_REGISTER_ACTION(VolumeInEnvelopeShortcut,&quot;INENVELOPE&quot;)</span>
+<span id="L133"><span class="lineNum">     133</span>                 : </span>
+<span id="L134"><span class="lineNum">     134</span> <span class="tlaGNC">             45 : void VolumeInEnvelope::registerKeywords( Keywords&amp; keys ) {</span></span>
+<span id="L135"><span class="lineNum">     135</span> <span class="tlaGNC">             90 :   keys.setDisplayName(&quot;INENVELOPE&quot;);</span></span>
+<span id="L136"><span class="lineNum">     136</span> <span class="tlaGNC">             45 :   keys.add(&quot;atoms&quot;,&quot;FIELD_ATOMS&quot;,&quot;the atom whose positions we are constructing a field from&quot;);</span></span>
+<span id="L137"><span class="lineNum">     137</span> <span class="tlaGNC">             45 :   keys.add(&quot;compulsory&quot;,&quot;KERNEL&quot;,&quot;gaussian&quot;,&quot;the type of kernel function to be used&quot;);</span></span>
+<span id="L138"><span class="lineNum">     138</span> <span class="tlaGNC">             45 :   keys.add(&quot;compulsory&quot;,&quot;BANDWIDTH&quot;,&quot;the bandwidths for kernel density esimtation&quot;);</span></span>
+<span id="L139"><span class="lineNum">     139</span> <span class="tlaGNC">             45 :   keys.add(&quot;compulsory&quot;,&quot;CONTOUR&quot;,&quot;a switching function that tells PLUMED how large the density should be&quot;);</span></span>
+<span id="L140"><span class="lineNum">     140</span> <span class="tlaGNC">             45 :   keys.add(&quot;compulsory&quot;,&quot;CUTOFF&quot;,&quot;6.25&quot;,&quot;the cutoff at which to stop evaluating the kernel functions is set equal to sqrt(2*x)*bandwidth in each direction where x is this number&quot;);</span></span>
+<span id="L141"><span class="lineNum">     141</span> <span class="tlaGNC">             45 : }</span></span>
+<span id="L142"><span class="lineNum">     142</span>                 : </span>
+<span id="L143"><span class="lineNum">     143</span> <span class="tlaGNC">              1 : void VolumeInEnvelope::parseInput( ActionVolume&lt;VolumeInEnvelope&gt;* action ) {</span></span>
+<span id="L144"><span class="lineNum">     144</span> <span class="tlaGNC">              2 :   action-&gt;parse(&quot;KERNEL&quot;,kerneltype);</span></span>
+<span id="L145"><span class="lineNum">     145</span>                 : </span>
+<span id="L146"><span class="lineNum">     146</span>                 :   std::string errors;</span>
+<span id="L147"><span class="lineNum">     147</span> <span class="tlaGNC">              2 :   action-&gt;parse(&quot;CONTOUR&quot;,sfunc_str);</span></span>
+<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC">              1 :   if(sfunc_str.length()==0) {</span></span>
+<span id="L149"><span class="lineNum">     149</span> <a href="#L153" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     action-&gt;error(&quot;missing CONTOUR keyword&quot;);</span></span>
+<span id="L150"><span class="lineNum">     150</span>                 :   }</span>
+<span id="L151"><span class="lineNum">     151</span> <a href="#L155" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           1 :   sfunc.set(sfunc_str,errors);</span></span>
+<span id="L152"><span class="lineNum">     152</span> <span class="tlaGNC">              1 :   if( errors.length()!=0 ) {</span></span>
+<span id="L153"><span class="lineNum">     153</span> <a href="#L164" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     action-&gt;error(&quot;problem reading RADIUS keyword : &quot; + errors );</span></span>
+<span id="L154"><span class="lineNum">     154</span>                 :   }</span>
+<span id="L155"><span class="lineNum">     155</span> <a href="#L167" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           1 :   action-&gt;log.printf(&quot;  density at atom must be larger than %s \n&quot;, ( sfunc.description() ).c_str() );</span></span>
+<span id="L156"><span class="lineNum">     156</span>                 : </span>
+<span id="L157"><span class="lineNum">     157</span> <span class="tlaGNC">              1 :   std::vector&lt;double&gt; pp(3,0.0);</span></span>
+<span id="L158"><span class="lineNum">     158</span> <span class="tlaGNC">              1 :   bandwidth.resize(3);</span></span>
+<span id="L159"><span class="lineNum">     159</span> <span class="tlaGNC">              1 :   action-&gt;parseVector(&quot;BANDWIDTH&quot;,bandwidth);</span></span>
+<span id="L160"><span class="lineNum">     160</span> <span class="tlaGNC">              1 :   action-&gt;log.printf(&quot;  using %s kernel with bandwidths %f %f %f \n&quot;,kerneltype.c_str(),bandwidth[0],bandwidth[1],bandwidth[2] );</span></span>
+<span id="L161"><span class="lineNum">     161</span>                 :   std::string errors2;</span>
+<span id="L162"><span class="lineNum">     162</span> <span class="tlaGNC">              2 :   switchingFunction.set(&quot;GAUSSIAN R_0=1.0 NOSTRETCH&quot;, errors2 );</span></span>
+<span id="L163"><span class="lineNum">     163</span> <span class="tlaGNC">              1 :   if( errors2.length()!=0 ) {</span></span>
+<span id="L164"><span class="lineNum">     164</span> <a href="#L174" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     action-&gt;error(&quot;problem reading switching function description &quot; + errors2);</span></span>
+<span id="L165"><span class="lineNum">     165</span>                 :   }</span>
+<span id="L166"><span class="lineNum">     166</span>                 :   double det=1;</span>
+<span id="L167"><span class="lineNum">     167</span> <a href="#L177" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           4 :   for(unsigned i=0; i&lt;bandwidth.size(); ++i) {</span></span>
+<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">              3 :     det*=bandwidth[i]*bandwidth[i];</span></span>
+<span id="L169"><span class="lineNum">     169</span>                 :   }</span>
+<span id="L170"><span class="lineNum">     170</span> <span class="tlaGNC">              1 :   gvol=1.0;</span></span>
+<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">              1 :   if( kerneltype==&quot;gaussian&quot; ) {</span></span>
+<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">              1 :     gvol=pow( 2*pi, 0.5*bandwidth.size() ) * pow( det, 0.5 );</span></span>
+<span id="L173"><span class="lineNum">     173</span>                 :   } else {</span>
+<span id="L174"><span class="lineNum">     174</span> <a href="#L181" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     action-&gt;error(&quot;cannot use kernel other than gaussian&quot;);</span></span>
+<span id="L175"><span class="lineNum">     175</span>                 :   }</span>
+<span id="L176"><span class="lineNum">     176</span>                 :   double dp2cutoff;</span>
+<span id="L177"><span class="lineNum">     177</span> <a href="#L184" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           1 :   action-&gt;parse(&quot;CUTOFF&quot;,dp2cutoff);</span></span>
+<span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">              1 :   maxs = sqrt(2*dp2cutoff)*bandwidth[0];</span></span>
+<span id="L179"><span class="lineNum">     179</span> <span class="tlaGNC">              3 :   for(unsigned j=1; j&lt;bandwidth.size(); ++j) {</span></span>
+<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">              2 :     if( sqrt(2*dp2cutoff)*bandwidth[j]&gt;maxs ) {</span></span>
+<span id="L181"><span class="lineNum">     181</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       maxs=sqrt(2*dp2cutoff)*bandwidth[j];</span></span>
+<span id="L182"><span class="lineNum">     182</span>                 :     }</span>
+<span id="L183"><span class="lineNum">     183</span>                 :   }</span>
+<span id="L184"><span class="lineNum">     184</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           2 : }</span></span>
+<span id="L185"><span class="lineNum">     185</span>                 : </span>
+<span id="L186"><span class="lineNum">     186</span> <span class="tlaGNC">              1 : void VolumeInEnvelope::parseAtoms( ActionVolume&lt;VolumeInEnvelope&gt;* action, std::vector&lt;AtomNumber&gt;&amp; atoms ) {</span></span>
+<span id="L187"><span class="lineNum">     187</span> <span class="tlaGNC">              1 :   action-&gt;parseAtomList(&quot;FIELD_ATOMS&quot;,atoms);</span></span>
+<span id="L188"><span class="lineNum">     188</span> <span class="tlaGNC">              1 :   action-&gt;log.printf(&quot;  creating density field from atoms : &quot;);</span></span>
+<span id="L189"><span class="lineNum">     189</span> <span class="tlaGNC">              9 :   for(unsigned i=0; i&lt;atoms.size(); ++i) {</span></span>
+<span id="L190"><span class="lineNum">     190</span> <span class="tlaGNC">              8 :     action-&gt;log.printf(&quot;%d &quot;,atoms[i].serial() );</span></span>
+<span id="L191"><span class="lineNum">     191</span>                 :   }</span>
+<span id="L192"><span class="lineNum">     192</span> <span class="tlaGNC">              1 :   action-&gt;log.printf(&quot;\n&quot;);</span></span>
+<span id="L193"><span class="lineNum">     193</span> <span class="tlaGNC">              1 : }</span></span>
+<span id="L194"><span class="lineNum">     194</span>                 : </span>
+<span id="L195"><span class="lineNum">     195</span> <span class="tlaGNC">              5 : void VolumeInEnvelope::setupRegions( ActionVolume&lt;VolumeInEnvelope&gt;* action, const Pbc&amp; pbc, const std::vector&lt;Vector&gt;&amp; positions ) {</span></span>
+<span id="L196"><span class="lineNum">     196</span> <span class="tlaGNC">              5 :   LinkCells mylinks(action-&gt;comm);</span></span>
+<span id="L197"><span class="lineNum">     197</span> <span class="tlaGNC">              5 :   mylinks.setCutoff( maxs );</span></span>
+<span id="L198"><span class="lineNum">     198</span> <span class="tlaGNC">              5 :   std::vector&lt;unsigned&gt; ltmp_ind(positions.size());</span></span>
+<span id="L199"><span class="lineNum">     199</span> <span class="tlaGNC">             45 :   for(unsigned i=0; i&lt;ltmp_ind.size(); ++i) {</span></span>
+<span id="L200"><span class="lineNum">     200</span> <span class="tlaGNC">             40 :     ltmp_ind[i]=i;</span></span>
+<span id="L201"><span class="lineNum">     201</span>                 :   }</span>
+<span id="L202"><span class="lineNum">     202</span> <span class="tlaGNC">              5 :   natoms_in_list = (action-&gt;copyOutput(0))-&gt;getShape()[0];</span></span>
+<span id="L203"><span class="lineNum">     203</span> <span class="tlaGNC">              5 :   std::vector&lt;unsigned&gt; ind( natoms_in_list );</span></span>
+<span id="L204"><span class="lineNum">     204</span> <span class="tlaGNC">              5 :   std::vector&lt;unsigned&gt; tind( natoms_in_list );</span></span>
+<span id="L205"><span class="lineNum">     205</span> <span class="tlaGNC">              5 :   std::vector&lt;Vector&gt; volpos( natoms_in_list );</span></span>
+<span id="L206"><span class="lineNum">     206</span> <span class="tlaGNC">            505 :   for(unsigned i=0; i&lt;natoms_in_list; ++i) {</span></span>
+<span id="L207"><span class="lineNum">     207</span> <span class="tlaGNC">            500 :     tind[i] = i;</span></span>
+<span id="L208"><span class="lineNum">     208</span> <span class="tlaGNC">            500 :     ind[i] = positions.size() + i;</span></span>
+<span id="L209"><span class="lineNum">     209</span> <span class="tlaGNC">            500 :     volpos[i] = action-&gt;getPosition(i);</span></span>
+<span id="L210"><span class="lineNum">     210</span>                 :   }</span>
+<span id="L211"><span class="lineNum">     211</span> <span class="tlaGNC">              5 :   mylinks.createNeighborList( natoms_in_list,</span></span>
+<span id="L212"><span class="lineNum">     212</span>                 :                               make_const_view(volpos),</span>
+<span id="L213"><span class="lineNum">     213</span>                 :                               make_const_view(ind),</span>
+<span id="L214"><span class="lineNum">     214</span>                 :                               make_const_view(tind),</span>
+<span id="L215"><span class="lineNum">     215</span>                 :                               make_const_view(positions),</span>
+<span id="L216"><span class="lineNum">     216</span>                 :                               make_const_view(ltmp_ind),</span>
+<span id="L217"><span class="lineNum">     217</span>                 :                               pbc,</span>
+<span id="L218"><span class="lineNum">     218</span> <span class="tlaGNC">              5 :                               natoms_per_list,</span></span>
+<span id="L219"><span class="lineNum">     219</span> <span class="tlaGNC">              5 :                               nlist );</span></span>
+<span id="L220"><span class="lineNum">     220</span> <span class="tlaGNC">              5 : }</span></span>
+<span id="L221"><span class="lineNum">     221</span>                 : </span>
+<span id="L222"><span class="lineNum">     222</span> <span class="tlaGNC">           1000 : void VolumeInEnvelope::calculateNumberInside( const VolumeInput&amp; input, const VolumeInEnvelope&amp; actioninput, VolumeOutput&amp; output ) {</span></span>
+<span id="L223"><span class="lineNum">     223</span>                 :   double value=0, dfunc;</span>
+<span id="L224"><span class="lineNum">     224</span> <span class="tlaGNC">           1000 :   std::vector&lt;double&gt; der(3);</span></span>
+<span id="L225"><span class="lineNum">     225</span> <span class="tlaGNC">           1000 :   Vector tder;</span></span>
+<span id="L226"><span class="lineNum">     226</span>                 : </span>
+<span id="L227"><span class="lineNum">     227</span> <span class="tlaGNC">           1000 :   Tensor vir;</span></span>
+<span id="L228"><span class="lineNum">     228</span>                 :   vir.zero();</span>
+<span id="L229"><span class="lineNum">     229</span> <span class="tlaGNC">           1000 :   output.derivatives[0]=output.derivatives[1]=output.derivatives[2]=0;</span></span>
+<span id="L230"><span class="lineNum">     230</span> <span class="tlaGNC">           1000 :   std::size_t lstart = actioninput.natoms_in_list + input.task_index*(1+actioninput.natoms_per_list);</span></span>
+<span id="L231"><span class="lineNum">     231</span> <span class="tlaGNC">           9000 :   for(unsigned i=1; i&lt;actioninput.nlist[input.task_index]; ++i) {</span></span>
+<span id="L232"><span class="lineNum">     232</span> <span class="tlaGNC">           8000 :     unsigned atno = actioninput.nlist[lstart+i];</span></span>
+<span id="L233"><span class="lineNum">     233</span> <span class="tlaGNC">           8000 :     Vector dist = input.pbc.distance( Vector(input.cpos[0],input.cpos[1],input.cpos[2]), Vector(input.refpos[atno][0], input.refpos[atno][1], input.refpos[atno][2]) );</span></span>
+<span id="L234"><span class="lineNum">     234</span>                 :     double dval=0;</span>
+<span id="L235"><span class="lineNum">     235</span> <span class="tlaGNC">          32000 :     for(unsigned j=0; j&lt;3; ++j) {</span></span>
+<span id="L236"><span class="lineNum">     236</span> <span class="tlaGNC">          24000 :       der[j] = dist[j]/actioninput.bandwidth[j];</span></span>
+<span id="L237"><span class="lineNum">     237</span> <span class="tlaGNC">          24000 :       dval += der[j]*der[j];</span></span>
+<span id="L238"><span class="lineNum">     238</span> <span class="tlaGNC">          24000 :       der[j] = der[j] / actioninput.bandwidth[j];</span></span>
+<span id="L239"><span class="lineNum">     239</span>                 :     }</span>
+<span id="L240"><span class="lineNum">     240</span> <span class="tlaGNC">           8000 :     value += actioninput.switchingFunction.calculateSqr( dval, dfunc ) / actioninput.gvol;</span></span>
+<span id="L241"><span class="lineNum">     241</span> <span class="tlaGNC">           8000 :     double tmp = dfunc / actioninput.gvol;</span></span>
+<span id="L242"><span class="lineNum">     242</span> <span class="tlaGNC">          32000 :     for(unsigned j=0; j&lt;3; ++j) {</span></span>
+<span id="L243"><span class="lineNum">     243</span> <span class="tlaGNC">          24000 :       output.derivatives[j] -= tmp*der[j];</span></span>
+<span id="L244"><span class="lineNum">     244</span> <span class="tlaGNC">          24000 :       output.refders[atno][j] = tmp*der[j];</span></span>
+<span id="L245"><span class="lineNum">     245</span> <span class="tlaGNC">          24000 :       tder[j]=tmp*der[j];</span></span>
+<span id="L246"><span class="lineNum">     246</span>                 :     }</span>
+<span id="L247"><span class="lineNum">     247</span> <span class="tlaGNC">           8000 :     vir -= Tensor( tder, dist );</span></span>
+<span id="L248"><span class="lineNum">     248</span>                 :   }</span>
+<span id="L249"><span class="lineNum">     249</span>                 :   double deriv;</span>
+<span id="L250"><span class="lineNum">     250</span> <span class="tlaGNC">           1000 :   output.values[0] = 1 - actioninput.sfunc.calculate( value, deriv );</span></span>
+<span id="L251"><span class="lineNum">     251</span> <span class="tlaGNC">           1000 :   output.derivatives[0] *= -deriv*value;</span></span>
+<span id="L252"><span class="lineNum">     252</span> <span class="tlaGNC">           1000 :   output.derivatives[1] *= -deriv*value;</span></span>
+<span id="L253"><span class="lineNum">     253</span> <span class="tlaGNC">           1000 :   output.derivatives[2] *= -deriv*value;</span></span>
+<span id="L254"><span class="lineNum">     254</span> <span class="tlaGNC">           1000 :   output.virial.set( 0, -deriv*value*vir );</span></span>
+<span id="L255"><span class="lineNum">     255</span> <span class="tlaGNC">           9000 :   for(unsigned i=1; i&lt;actioninput.nlist[input.task_index]; ++i) {</span></span>
+<span id="L256"><span class="lineNum">     256</span> <span class="tlaGNC">           8000 :     unsigned atno = actioninput.nlist[lstart+i];</span></span>
+<span id="L257"><span class="lineNum">     257</span> <span class="tlaGNC">           8000 :     output.refders[ atno ][0] *= -deriv*value;</span></span>
+<span id="L258"><span class="lineNum">     258</span> <span class="tlaGNC">           8000 :     output.refders[ atno ][1] *= -deriv*value;</span></span>
+<span id="L259"><span class="lineNum">     259</span> <span class="tlaGNC">           8000 :     output.refders[ atno ][2] *= -deriv*value;</span></span>
+<span id="L260"><span class="lineNum">     260</span>                 :   }</span>
+<span id="L261"><span class="lineNum">     261</span> <span class="tlaGNC">           9000 : }</span></span>
+<span id="L262"><span class="lineNum">     262</span>                 : </span>
+<span id="L263"><span class="lineNum">     263</span>                 : }</span>
+<span id="L264"><span class="lineNum">     264</span>                 : }</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

@@ -1,0 +1,435 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - generic/PDB2Constant.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory generic">generic</a> - PDB2Constant.cpp<span style="font-size: 80%;"> (source / <a href="PDB2Constant.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryMed">89.8&nbsp;%</td>
+            <td class="headerCovTableEntry">88</td>
+            <td class="headerCovTableEntry"><a href="#L37" title="goto first Hit line">79</a></td>
+            <td class="headerCovTableEntry"><a href="#L259" title="goto first Missed line">9</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">3</td>
+            <td class="headerCovTableEntry">3</td>
+            <td class="headerCovTableEntry"></td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2012-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #include &quot;core/ActionShortcut.h&quot;</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #include &quot;core/ActionRegister.h&quot;</span>
+<span id="L24"><span class="lineNum">      24</span>                 : #include &quot;core/ActionWithArguments.h&quot;</span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &quot;core/PlumedMain.h&quot;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : #include &quot;tools/PDB.h&quot;</span>
+<span id="L27"><span class="lineNum">      27</span>                 : #include &quot;tools/FileTools.h&quot;</span>
+<span id="L28"><span class="lineNum">      28</span>                 : </span>
+<span id="L29"><span class="lineNum">      29</span>                 : #include &lt;cstdio&gt;</span>
+<span id="L30"><span class="lineNum">      30</span>                 : </span>
+<span id="L31"><span class="lineNum">      31</span>                 : namespace PLMD {</span>
+<span id="L32"><span class="lineNum">      32</span>                 : namespace generic {</span>
+<span id="L33"><span class="lineNum">      33</span>                 : </span>
+<span id="L34"><span class="lineNum">      34</span>                 : namespace {</span>
+<span id="L35"><span class="lineNum">      35</span>                 : // the values are passed to CONSTANT as text: they are written with all their digits,</span>
+<span id="L36"><span class="lineNum">      36</span>                 : // so that they are read back exactly (Tools::convert would only keep 6 digits)</span>
+<span id="L37"><span class="lineNum">      37</span> <a href="#L261" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">       25092 : std::string fullPrecision(double v) {</span></span>
+<span id="L38"><span class="lineNum">      38</span>                 :   char buffer[32];</span>
+<span id="L39"><span class="lineNum">      39</span>                 :   std::snprintf(buffer,sizeof(buffer),&quot;%.17g&quot;,v);</span>
+<span id="L40"><span class="lineNum">      40</span> <span class="tlaGNC">          25092 :   return buffer;</span></span>
+<span id="L41"><span class="lineNum">      41</span>                 : }</span>
+<span id="L42"><span class="lineNum">      42</span>                 : }</span>
+<span id="L43"><span class="lineNum">      43</span>                 : </span>
+<span id="L44"><span class="lineNum">      44</span>                 : //+PLUMEDOC COLVAR PDB2CONSTANT</span>
+<span id="L45"><span class="lineNum">      45</span>                 : /*</span>
+<span id="L46"><span class="lineNum">      46</span>                 : Create a constant value from a PDB input file</span>
+<span id="L47"><span class="lineNum">      47</span>                 : </span>
+<span id="L48"><span class="lineNum">      48</span>                 : This shortcut converts the contents of a PDB file to one or more [CONSTANT](CONSTANT.md) actions.</span>
+<span id="L49"><span class="lineNum">      49</span>                 : Converting PDB files to Values in this way is useful because it means that when we implement methods, like those</span>
+<span id="L50"><span class="lineNum">      50</span>                 : in the [refdist](module_refdist.md) or [mapping](module_mapping.md) modules or the [RMSD](RMSD.md) action, that calculate the distance between two</span>
+<span id="L51"><span class="lineNum">      51</span>                 : configurations those two configurations are both stored in PLUMED values. The same code can thus be used to</span>
+<span id="L52"><span class="lineNum">      52</span>                 : calculate the difference between the instantaneous configuration</span>
+<span id="L53"><span class="lineNum">      53</span>                 : and a constant reference configuration that was read from a file or between two reference configuration.</span>
+<span id="L54"><span class="lineNum">      54</span>                 : </span>
+<span id="L55"><span class="lineNum">      55</span>                 : The following example illustrates how this action can be used to read a set of reference atomic positions</span>
+<span id="L56"><span class="lineNum">      56</span>                 : </span>
+<span id="L57"><span class="lineNum">      57</span>                 : ```plumed</span>
+<span id="L58"><span class="lineNum">      58</span>                 : #SETTINGS INPUTFILES=regtest/basic/rt19/test0.pdb</span>
+<span id="L59"><span class="lineNum">      59</span>                 : ref: PDB2CONSTANT REFERENCE=regtest/basic/rt19/test0.pdb</span>
+<span id="L60"><span class="lineNum">      60</span>                 : ```</span>
+<span id="L61"><span class="lineNum">      61</span>                 : </span>
+<span id="L62"><span class="lineNum">      62</span>                 : You can see how the reference positions are converted to [CONSTANT](CONSTANT.md) action that outputs a vector by expanding the shortcut.</span>
+<span id="L63"><span class="lineNum">      63</span>                 : </span>
+<span id="L64"><span class="lineNum">      64</span>                 : You can also use this command to read in multiple reference positions as illustrated below:</span>
+<span id="L65"><span class="lineNum">      65</span>                 : </span>
+<span id="L66"><span class="lineNum">      66</span>                 : ```plumed</span>
+<span id="L67"><span class="lineNum">      67</span>                 : #SETTINGS INPUTFILES=regtest/mapping/rt-pathtools-3/all.pdb</span>
+<span id="L68"><span class="lineNum">      68</span>                 : ref: PDB2CONSTANT REFERENCE=regtest/mapping/rt-pathtools-3/all.pdb</span>
+<span id="L69"><span class="lineNum">      69</span>                 : ```</span>
+<span id="L70"><span class="lineNum">      70</span>                 : </span>
+<span id="L71"><span class="lineNum">      71</span>                 : The [CONSTANT](CONSTANT.md) that is created by this action is a matrix. Each row of the output matrix contains one set of reference positions.</span>
+<span id="L72"><span class="lineNum">      72</span>                 : Notice also that if you have a PDB input which contains multiple reference configurations you can create a vector constant by using the `NUMBER`</span>
+<span id="L73"><span class="lineNum">      73</span>                 : keyword to specify the particular configuration that you would like to read in as shown below:</span>
+<span id="L74"><span class="lineNum">      74</span>                 : </span>
+<span id="L75"><span class="lineNum">      75</span>                 : ```plumed</span>
+<span id="L76"><span class="lineNum">      76</span>                 : #SETTINGS INPUTFILES=regtest/mapping/rt-pathtools-3/all.pdb</span>
+<span id="L77"><span class="lineNum">      77</span>                 : ref: PDB2CONSTANT REFERENCE=regtest/mapping/rt-pathtools-3/all.pdb NUMBER=4</span>
+<span id="L78"><span class="lineNum">      78</span>                 : ```</span>
+<span id="L79"><span class="lineNum">      79</span>                 : </span>
+<span id="L80"><span class="lineNum">      80</span>                 : The input above will reads in the fourth configuration in the input PDB file only.</span>
+<span id="L81"><span class="lineNum">      81</span>                 : </span>
+<span id="L82"><span class="lineNum">      82</span>                 : ## The PDB file format</span>
+<span id="L83"><span class="lineNum">      83</span>                 : </span>
+<span id="L84"><span class="lineNum">      84</span>                 : PLUMED uses the PDB file format here and in several other places</span>
+<span id="L85"><span class="lineNum">      85</span>                 : </span>
+<span id="L86"><span class="lineNum">      86</span>                 : - To read the molecular structure ([MOLINFO](MOLINFO.md)).</span>
+<span id="L87"><span class="lineNum">      87</span>                 : - To read reference conformations ([RMSD](RMSD.md), but also in methods such as [FIT_TO_TEMPLATE](FIT_TO_TEMPLATE.md), etc).</span>
+<span id="L88"><span class="lineNum">      88</span>                 : </span>
+<span id="L89"><span class="lineNum">      89</span>                 : The implemented PDB reader expects a file formatted correctly according to the</span>
+<span id="L90"><span class="lineNum">      90</span>                 : [PDB standard](http://www.wwpdb.org/documentation/file-format-content/format33/v3.3.html).</span>
+<span id="L91"><span class="lineNum">      91</span>                 : In particular, the following columns are read from ATOM records</span>
+<span id="L92"><span class="lineNum">      92</span>                 : </span>
+<span id="L93"><span class="lineNum">      93</span>                 : ````</span>
+<span id="L94"><span class="lineNum">      94</span>                 : columns | content</span>
+<span id="L95"><span class="lineNum">      95</span>                 : 1-6     | record name (ATOM or HETATM)</span>
+<span id="L96"><span class="lineNum">      96</span>                 : 7-11    | serial number of the atom (starting from 1)</span>
+<span id="L97"><span class="lineNum">      97</span>                 : 13-16   | atom name</span>
+<span id="L98"><span class="lineNum">      98</span>                 : 18-20   | residue name</span>
+<span id="L99"><span class="lineNum">      99</span>                 : 22      | chain id</span>
+<span id="L100"><span class="lineNum">     100</span>                 : 23-26   | residue number</span>
+<span id="L101"><span class="lineNum">     101</span>                 : 31-38   | x coordinate</span>
+<span id="L102"><span class="lineNum">     102</span>                 : 39-46   | y coordinate</span>
+<span id="L103"><span class="lineNum">     103</span>                 : 47-54   | z coordinate</span>
+<span id="L104"><span class="lineNum">     104</span>                 : 55-60   | occupancy</span>
+<span id="L105"><span class="lineNum">     105</span>                 : 61-66   | beta factor</span>
+<span id="L106"><span class="lineNum">     106</span>                 : ````</span>
+<span id="L107"><span class="lineNum">     107</span>                 : </span>
+<span id="L108"><span class="lineNum">     108</span>                 : The PLUMED parser is slightly more permissive than the official PDB format</span>
+<span id="L109"><span class="lineNum">     109</span>                 : in the fact that the format of real numbers is not fixed. In other words,</span>
+<span id="L110"><span class="lineNum">     110</span>                 : any real number that can be parsed is OK and the dot can be placed anywhere. However,</span>
+<span id="L111"><span class="lineNum">     111</span>                 : __columns are interpret strictly__. A sample PDB should look like the following</span>
+<span id="L112"><span class="lineNum">     112</span>                 : </span>
+<span id="L113"><span class="lineNum">     113</span>                 : ````</span>
+<span id="L114"><span class="lineNum">     114</span>                 : ATOM      2  CH3 ACE     1      12.932 -14.718  -6.016  1.00  1.00</span>
+<span id="L115"><span class="lineNum">     115</span>                 : ATOM      5  C   ACE     1      21.312  -9.928  -5.946  1.00  1.00</span>
+<span id="L116"><span class="lineNum">     116</span>                 : ATOM      9  CA  ALA     2      19.462 -11.088  -8.986  1.00  1.00</span>
+<span id="L117"><span class="lineNum">     117</span>                 : ````</span>
+<span id="L118"><span class="lineNum">     118</span>                 : </span>
+<span id="L119"><span class="lineNum">     119</span>                 : Notice that serial numbers need not to be consecutive. In the three-line example above,</span>
+<span id="L120"><span class="lineNum">     120</span>                 : only the coordinates of three atoms are provided. This is perfectly legal and indicates to PLUMED</span>
+<span id="L121"><span class="lineNum">     121</span>                 : that information about these atoms only is available. This could be both for structural</span>
+<span id="L122"><span class="lineNum">     122</span>                 : information in [MOLINFO](MOLINFO.md), where the other atoms would have no name assigned, and for</span>
+<span id="L123"><span class="lineNum">     123</span>                 : reference structures used in [RMSD](RMSD.md), where only the provided atoms would be used to compute RMSD.</span>
+<span id="L124"><span class="lineNum">     124</span>                 : </span>
+<span id="L125"><span class="lineNum">     125</span>                 : ## Including arguments in PDB files</span>
+<span id="L126"><span class="lineNum">     126</span>                 : </span>
+<span id="L127"><span class="lineNum">     127</span>                 : If you wish to specify reference values for PLUMED Values in the REMARKS of a PLUMED input file like this:</span>
+<span id="L128"><span class="lineNum">     128</span>                 : </span>
+<span id="L129"><span class="lineNum">     129</span>                 : ````</span>
+<span id="L130"><span class="lineNum">     130</span>                 : REMARK t1=-4.3345</span>
+<span id="L131"><span class="lineNum">     131</span>                 : REMARK t2=3.4725</span>
+<span id="L132"><span class="lineNum">     132</span>                 : END</span>
+<span id="L133"><span class="lineNum">     133</span>                 : ````</span>
+<span id="L134"><span class="lineNum">     134</span>                 : </span>
+<span id="L135"><span class="lineNum">     135</span>                 : You can read in these reference values by using the PDB2CONSTANT command as follows:</span>
+<span id="L136"><span class="lineNum">     136</span>                 : </span>
+<span id="L137"><span class="lineNum">     137</span>                 : ```plumed</span>
+<span id="L138"><span class="lineNum">     138</span>                 : #SETTINGS INPUTFILES=regtest/mapping/rt-pathtools-4/epath.pdb</span>
+<span id="L139"><span class="lineNum">     139</span>                 : t1: TORSION ATOMS=1,2,3,4</span>
+<span id="L140"><span class="lineNum">     140</span>                 : t2: TORSION ATOMS=5,6,7,8</span>
+<span id="L141"><span class="lineNum">     141</span>                 : t1_ref: PDB2CONSTANT REFERENCE=regtest/mapping/rt-pathtools-4/epath.pdb ARG=t1</span>
+<span id="L142"><span class="lineNum">     142</span>                 : t2_ref: PDB2CONSTANT REFERENCE=regtest/mapping/rt-pathtools-4/epath.pdb ARG=t2</span>
+<span id="L143"><span class="lineNum">     143</span>                 : ```</span>
+<span id="L144"><span class="lineNum">     144</span>                 : </span>
+<span id="L145"><span class="lineNum">     145</span>                 : In this case the input must define values with the labels that are being read in from the reference file</span>
+<span id="L146"><span class="lineNum">     146</span>                 : and separate PDB2CONSTANT commands are required for reading in `t1` and `t2`.  Furthermore, because the</span>
+<span id="L147"><span class="lineNum">     147</span>                 : input PDB file contains multiple frames vectors containing all the values for `t1` and `t2` are output from</span>
+<span id="L148"><span class="lineNum">     148</span>                 : the constant commands that are created by the shortcuts in the above input.  If you want to read only one of the</span>
+<span id="L149"><span class="lineNum">     149</span>                 : configurations in the input PDB file you can use a pdb with a single frame or the `NUMBER` keyword described above.</span>
+<span id="L150"><span class="lineNum">     150</span>                 : </span>
+<span id="L151"><span class="lineNum">     151</span>                 : If, for any reason, you want to read data from a PDB file that is not a reference value for one of the values defined in</span>
+<span id="L152"><span class="lineNum">     152</span>                 : your PLUMED input file you use the NOARGS flag as shown below:</span>
+<span id="L153"><span class="lineNum">     153</span>                 : </span>
+<span id="L154"><span class="lineNum">     154</span>                 : ```plumed</span>
+<span id="L155"><span class="lineNum">     155</span>                 : #SETTINGS INPUTFILES=regtest/mapping/rt-pathtools-4/epath.pdb</span>
+<span id="L156"><span class="lineNum">     156</span>                 : t1_ref: PDB2CONSTANT REFERENCE=regtest/mapping/rt-pathtools-4/epath.pdb NOARGS ARG=t1</span>
+<span id="L157"><span class="lineNum">     157</span>                 : t2_ref: PDB2CONSTANT REFERENCE=regtest/mapping/rt-pathtools-4/epath.pdb NOARGS ARG=t2</span>
+<span id="L158"><span class="lineNum">     158</span>                 : ```</span>
+<span id="L159"><span class="lineNum">     159</span>                 : </span>
+<span id="L160"><span class="lineNum">     160</span>                 : ## Occupancy and beta factors</span>
+<span id="L161"><span class="lineNum">     161</span>                 : </span>
+<span id="L162"><span class="lineNum">     162</span>                 : PLUMED also reads the occupancy and beta factors from the input PDB files. However, these columns of data are</span>
+<span id="L163"><span class="lineNum">     163</span>                 : given a very special meaning.</span>
+<span id="L164"><span class="lineNum">     164</span>                 : In cases where the PDB structure is used as a reference for an alignment (that's the case</span>
+<span id="L165"><span class="lineNum">     165</span>                 : for instance in [RMSD](RMSD.md) and in [FIT_TO_TEMPLATE](FIT_TO_TEMPLATE.md)), the occupancy column is used</span>
+<span id="L166"><span class="lineNum">     166</span>                 : to provide the weight of each atom in the alignment. In cases where, perhaps after alignment,</span>
+<span id="L167"><span class="lineNum">     167</span>                 : the displacement between running coordinates and the provided PDB is computed, the beta factors</span>
+<span id="L168"><span class="lineNum">     168</span>                 : are used as weight for the displacement.</span>
+<span id="L169"><span class="lineNum">     169</span>                 : Since setting the weights to zero is the same as __not__ including an atom in the alignment or</span>
+<span id="L170"><span class="lineNum">     170</span>                 : displacement calculation, the two following reference files would be equivalent when used in an [RMSD](RMSD.md)</span>
+<span id="L171"><span class="lineNum">     171</span>                 : calculation. First file:</span>
+<span id="L172"><span class="lineNum">     172</span>                 : </span>
+<span id="L173"><span class="lineNum">     173</span>                 : ````</span>
+<span id="L174"><span class="lineNum">     174</span>                 : ATOM      2  CH3 ACE     1      12.932 -14.718  -6.016  1.00  1.00</span>
+<span id="L175"><span class="lineNum">     175</span>                 : ATOM      5  C   ACE     1      21.312  -9.928  -5.946  1.00  1.00</span>
+<span id="L176"><span class="lineNum">     176</span>                 : ATOM      9  CA  ALA     2      19.462 -11.088  -8.986  0.00  0.00</span>
+<span id="L177"><span class="lineNum">     177</span>                 : ````</span>
+<span id="L178"><span class="lineNum">     178</span>                 : </span>
+<span id="L179"><span class="lineNum">     179</span>                 : Second file:</span>
+<span id="L180"><span class="lineNum">     180</span>                 : </span>
+<span id="L181"><span class="lineNum">     181</span>                 : ````</span>
+<span id="L182"><span class="lineNum">     182</span>                 : ATOM      2  CH3 ACE     1      12.932 -14.718  -6.016  1.00  1.00</span>
+<span id="L183"><span class="lineNum">     183</span>                 : ATOM      5  C   ACE     1      21.312  -9.928  -5.946  1.00  1.00</span>
+<span id="L184"><span class="lineNum">     184</span>                 : ````</span>
+<span id="L185"><span class="lineNum">     185</span>                 : </span>
+<span id="L186"><span class="lineNum">     186</span>                 : However notice that many extra atoms with zero weight might slow down the calculation, so</span>
+<span id="L187"><span class="lineNum">     187</span>                 : removing lines is better than setting their weights to zero.</span>
+<span id="L188"><span class="lineNum">     188</span>                 : In addition, weights for alignment need not to be equivalent to weights for displacement.</span>
+<span id="L189"><span class="lineNum">     189</span>                 : Starting with PLUMED 2.7, if all the weights are set to zero they will be normalized to be equal to the</span>
+<span id="L190"><span class="lineNum">     190</span>                 : inverse of the number of involved atoms. This means that it will be possible to use files with</span>
+<span id="L191"><span class="lineNum">     191</span>                 : the weight columns set to zero obtaining a meaningful result. In previous PLUMED versions,</span>
+<span id="L192"><span class="lineNum">     192</span>                 : setting all weights to zero was resulting in an error instead.</span>
+<span id="L193"><span class="lineNum">     193</span>                 : </span>
+<span id="L194"><span class="lineNum">     194</span>                 : ## Systems with more than 100k atoms</span>
+<span id="L195"><span class="lineNum">     195</span>                 : </span>
+<span id="L196"><span class="lineNum">     196</span>                 : Notice that it very likely does not make any sense to compute the [RMSD](RMSD.md) or any other structural</span>
+<span id="L197"><span class="lineNum">     197</span>                 : deviation __using__ many atoms. However, if the protein for which you want to compute [RMSD](RMSD.md)</span>
+<span id="L198"><span class="lineNum">     198</span>                 : has atoms with large serial numbers (e.g. because it is located __after__ solvent in the sorted list of atoms)</span>
+<span id="L199"><span class="lineNum">     199</span>                 : you might end up with troubles with the limitations of the PDB format. Indeed, since there are 5</span>
+<span id="L200"><span class="lineNum">     200</span>                 : columns available for atom serial number, this number cannot be larger than 99999.</span>
+<span id="L201"><span class="lineNum">     201</span>                 : In addition, providing [MOLINFO](MOLINFO.md) with names associated to atoms with a serial larger than 99999 would be impossible.</span>
+<span id="L202"><span class="lineNum">     202</span>                 : </span>
+<span id="L203"><span class="lineNum">     203</span>                 : Since PLUMED 2.4 we allow the [hybrid 36](http://cci.lbl.gov/hybrid_36/) format to be used to specify atom numbers.</span>
+<span id="L204"><span class="lineNum">     204</span>                 : This format is not particularly widespread, but has the nice feature that it provides a one-to-one mapping</span>
+<span id="L205"><span class="lineNum">     205</span>                 : between numbers up to approximately 80 millions and strings with 5 characters, plus it is backward compatible</span>
+<span id="L206"><span class="lineNum">     206</span>                 : for numbers smaller than 100000. This is not true for notations like the hex notation exported by VMD.</span>
+<span id="L207"><span class="lineNum">     207</span>                 : Using the hybrid 36 format, the ATOM records for atom ranging from 99997 to 100002 would read like these:</span>
+<span id="L208"><span class="lineNum">     208</span>                 : </span>
+<span id="L209"><span class="lineNum">     209</span>                 : ````</span>
+<span id="L210"><span class="lineNum">     210</span>                 : ATOM  99997  Ar      X   1      45.349  38.631  15.116  1.00  1.00</span>
+<span id="L211"><span class="lineNum">     211</span>                 : ATOM  99998  Ar      X   1      46.189  38.631  15.956  1.00  1.00</span>
+<span id="L212"><span class="lineNum">     212</span>                 : ATOM  99999  Ar      X   1      46.189  39.471  15.116  1.00  1.00</span>
+<span id="L213"><span class="lineNum">     213</span>                 : ATOM  A0000  Ar      X   1      45.349  39.471  15.956  1.00  1.00</span>
+<span id="L214"><span class="lineNum">     214</span>                 : ATOM  A0000  Ar      X   1      45.349  38.631  16.796  1.00  1.00</span>
+<span id="L215"><span class="lineNum">     215</span>                 : ATOM  A0001  Ar      X   1      46.189  38.631  17.636  1.00  1.00</span>
+<span id="L216"><span class="lineNum">     216</span>                 : ````</span>
+<span id="L217"><span class="lineNum">     217</span>                 : </span>
+<span id="L218"><span class="lineNum">     218</span>                 : There are tools that can be found to translate from integers to strings and back using hybrid 36 format</span>
+<span id="L219"><span class="lineNum">     219</span>                 : (a simple python script can be found [here](https://sourceforge.net/p/cctbx/code/HEAD/tree/trunk/iotbx/pdb/hybrid_36.py)).</span>
+<span id="L220"><span class="lineNum">     220</span>                 : In addition, as of PLUMED 2.5, we provide a command line tool that can be used to renumber atoms in a PDB file.</span>
+<span id="L221"><span class="lineNum">     221</span>                 : </span>
+<span id="L222"><span class="lineNum">     222</span>                 : */</span>
+<span id="L223"><span class="lineNum">     223</span>                 : //+ENDPLUMEDOC</span>
+<span id="L224"><span class="lineNum">     224</span>                 : </span>
+<span id="L225"><span class="lineNum">     225</span>                 : class PDB2Constant : public ActionShortcut {</span>
+<span id="L226"><span class="lineNum">     226</span>                 : public:</span>
+<span id="L227"><span class="lineNum">     227</span>                 :   static void registerKeywords(Keywords&amp; keys);</span>
+<span id="L228"><span class="lineNum">     228</span>                 :   explicit PDB2Constant(const ActionOptions&amp;);</span>
+<span id="L229"><span class="lineNum">     229</span>                 : };</span>
+<span id="L230"><span class="lineNum">     230</span>                 : </span>
+<span id="L231"><span class="lineNum">     231</span>                 : PLUMED_REGISTER_ACTION(PDB2Constant,&quot;PDB2CONSTANT&quot;)</span>
+<span id="L232"><span class="lineNum">     232</span>                 : </span>
+<span id="L233"><span class="lineNum">     233</span> <span class="tlaGNC">            285 : void PDB2Constant::registerKeywords(Keywords&amp; keys) {</span></span>
+<span id="L234"><span class="lineNum">     234</span> <span class="tlaGNC">            285 :   ActionShortcut::registerKeywords( keys );</span></span>
+<span id="L235"><span class="lineNum">     235</span> <span class="tlaGNC">            285 :   keys.add(&quot;compulsory&quot;,&quot;REFERENCE&quot;,&quot;a file in pdb format containing the reference structure&quot;);</span></span>
+<span id="L236"><span class="lineNum">     236</span> <span class="tlaGNC">            285 :   keys.add(&quot;compulsory&quot;,&quot;NUMBER&quot;,&quot;0&quot;,&quot;if there are multiple structures in the pdb file you can specify that you want the RMSD from a specific structure by specifying its place in the file here. If NUMBER=0 then the RMSD from all structures are computed&quot;);</span></span>
+<span id="L237"><span class="lineNum">     237</span> <span class="tlaGNC">            285 :   keys.addFlag(&quot;NOARGS&quot;,false,&quot;the arguments that are being read from the PDB file are not in the plumed input&quot;);</span></span>
+<span id="L238"><span class="lineNum">     238</span> <span class="tlaGNC">            570 :   keys.addInputKeyword(&quot;optional&quot;,&quot;ARG&quot;,&quot;scalar/vector&quot;,&quot;read this single argument from the input rather than the atomic structure&quot;);</span></span>
+<span id="L239"><span class="lineNum">     239</span> <span class="tlaGNC">            570 :   keys.setValueDescription(&quot;scalar/vector/matrix&quot;,&quot;a value that is constructed from the information in the PDB file&quot;);</span></span>
+<span id="L240"><span class="lineNum">     240</span> <span class="tlaGNC">            285 :   keys.needsAction(&quot;CONSTANT&quot;);</span></span>
+<span id="L241"><span class="lineNum">     241</span> <span class="tlaGNC">            285 : }</span></span>
+<span id="L242"><span class="lineNum">     242</span>                 : </span>
+<span id="L243"><span class="lineNum">     243</span> <span class="tlaGNC">            164 : PDB2Constant::PDB2Constant(const ActionOptions&amp; ao):</span></span>
+<span id="L244"><span class="lineNum">     244</span>                 :   Action(ao),</span>
+<span id="L245"><span class="lineNum">     245</span> <span class="tlaGNC">            164 :   ActionShortcut(ao) {</span></span>
+<span id="L246"><span class="lineNum">     246</span>                 :   std::string input;</span>
+<span id="L247"><span class="lineNum">     247</span> <span class="tlaGNC">            164 :   parse(&quot;REFERENCE&quot;,input);</span></span>
+<span id="L248"><span class="lineNum">     248</span>                 :   unsigned frame;</span>
+<span id="L249"><span class="lineNum">     249</span> <span class="tlaGNC">            164 :   parse(&quot;NUMBER&quot;,frame);</span></span>
+<span id="L250"><span class="lineNum">     250</span> <span class="tlaGNC">            164 :   bool noargs=false;</span></span>
+<span id="L251"><span class="lineNum">     251</span> <span class="tlaGNC">            164 :   std::vector&lt;std::string&gt; argn;</span></span>
+<span id="L252"><span class="lineNum">     252</span> <span class="tlaGNC">            164 :   parseVector(&quot;ARG&quot;,argn);</span></span>
+<span id="L253"><span class="lineNum">     253</span> <span class="tlaGNC">            164 :   std::vector&lt;Value*&gt; theargs;</span></span>
+<span id="L254"><span class="lineNum">     254</span> <span class="tlaGNC">            164 :   if( argn.size()&gt;0 ) {</span></span>
+<span id="L255"><span class="lineNum">     255</span> <span class="tlaGNC">            112 :     parseFlag(&quot;NOARGS&quot;,noargs);</span></span>
+<span id="L256"><span class="lineNum">     256</span> <span class="tlaGNC">            112 :     if( !noargs ) {</span></span>
+<span id="L257"><span class="lineNum">     257</span> <span class="tlaGNC">            110 :       ActionWithArguments::interpretArgumentList( argn, plumed.getActionSet(), this, theargs );</span></span>
+<span id="L258"><span class="lineNum">     258</span> <span class="tlaGNC">              2 :     } else if( argn.size()&gt;1 ) {</span></span>
+<span id="L259"><span class="lineNum">     259</span> <a href="#L265" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       error(&quot;can only read one argument at a time from input pdb file&quot;);</span></span>
+<span id="L260"><span class="lineNum">     260</span>                 :     } else {</span>
+<span id="L261"><span class="lineNum">     261</span> <a href="#L268" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           2 :       log.printf(&quot;  reading argument %s from file \n&quot;, argn[0].c_str() );</span></span>
+<span id="L262"><span class="lineNum">     262</span>                 :     }</span>
+<span id="L263"><span class="lineNum">     263</span>                 :   }</span>
+<span id="L264"><span class="lineNum">     264</span> <span class="tlaGNC">            164 :   if( theargs.size()&gt;1 ) {</span></span>
+<span id="L265"><span class="lineNum">     265</span> <a href="#L272" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     error(&quot;can only read one argument at a time from input pdb file&quot;);</span></span>
+<span id="L266"><span class="lineNum">     266</span>                 :   }</span>
+<span id="L267"><span class="lineNum">     267</span>                 : </span>
+<span id="L268"><span class="lineNum">     268</span> <a href="#L274" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         164 :   FILE* fp=fopenUTF8(input,&quot;r&quot;);</span></span>
+<span id="L269"><span class="lineNum">     269</span>                 :   bool do_read=true;</span>
+<span id="L270"><span class="lineNum">     270</span> <span class="tlaGNC">            164 :   std::vector&lt;double&gt; vals;</span></span>
+<span id="L271"><span class="lineNum">     271</span> <span class="tlaGNC">            164 :   if(!fp) {</span></span>
+<span id="L272"><span class="lineNum">     272</span> <a href="#L286" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     plumed_merror(&quot;could not open reference file &quot; + input);</span></span>
+<span id="L273"><span class="lineNum">     273</span>                 :   }</span>
+<span id="L274"><span class="lineNum">     274</span> <a href="#L289" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         164 :   unsigned natoms=0, nframes=0;</span></span>
+<span id="L275"><span class="lineNum">     275</span>                 : </span>
+<span id="L276"><span class="lineNum">     276</span> <span class="tlaGNC">           2594 :   while ( do_read ) {</span></span>
+<span id="L277"><span class="lineNum">     277</span> <span class="tlaGNC">           2594 :     PDB mypdb;</span></span>
+<span id="L278"><span class="lineNum">     278</span> <span class="tlaGNC">           2594 :     do_read=mypdb.readFromFilepointer(fp,plumed.usingNaturalUnits(),0.1/plumed.getUnits().getLength());</span></span>
+<span id="L279"><span class="lineNum">     279</span> <span class="tlaGNC">           2594 :     if( !do_read &amp;&amp; nframes&gt;0 ) {</span></span>
+<span id="L280"><span class="lineNum">     280</span>                 :       break ;</span>
+<span id="L281"><span class="lineNum">     281</span>                 :     }</span>
+<span id="L282"><span class="lineNum">     282</span>                 : </span>
+<span id="L283"><span class="lineNum">     283</span> <span class="tlaGNC">           2430 :     if( natoms==0 ) {</span></span>
+<span id="L284"><span class="lineNum">     284</span> <span class="tlaGNC">           1499 :       natoms = mypdb.getPositions().size();</span></span>
+<span id="L285"><span class="lineNum">     285</span> <span class="tlaGNC">            931 :     } else if( mypdb.getPositions().size()!=natoms ) {</span></span>
+<span id="L286"><span class="lineNum">     286</span> <a href="#L301" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       plumed_merror(&quot;mismatch between sizes of reference configurations&quot;);</span></span>
+<span id="L287"><span class="lineNum">     287</span>                 :     }</span>
+<span id="L288"><span class="lineNum">     288</span>                 : </span>
+<span id="L289"><span class="lineNum">     289</span> <a href="#L306" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">        2430 :     if( nframes+1==frame || frame==0 ) {</span></span>
+<span id="L290"><span class="lineNum">     290</span> <span class="tlaGNC">           1943 :       std::vector&lt;double&gt; align( mypdb.getOccupancy() );</span></span>
+<span id="L291"><span class="lineNum">     291</span>                 :       double asum=0;</span>
+<span id="L292"><span class="lineNum">     292</span> <span class="tlaGNC">          13140 :       for(unsigned i=0; i&lt;align.size(); ++i) {</span></span>
+<span id="L293"><span class="lineNum">     293</span> <span class="tlaGNC">          11197 :         asum += align[i];</span></span>
+<span id="L294"><span class="lineNum">     294</span>                 :       }</span>
+<span id="L295"><span class="lineNum">     295</span> <span class="tlaGNC">           1943 :       if( asum&gt;epsilon ) {</span></span>
+<span id="L296"><span class="lineNum">     296</span> <span class="tlaGNC">            868 :         double iasum = 1 / asum;</span></span>
+<span id="L297"><span class="lineNum">     297</span> <span class="tlaGNC">          12065 :         for(unsigned i=0; i&lt;align.size(); ++i) {</span></span>
+<span id="L298"><span class="lineNum">     298</span> <span class="tlaGNC">          11197 :           align[i] *= iasum;</span></span>
+<span id="L299"><span class="lineNum">     299</span>                 :         }</span>
+<span id="L300"><span class="lineNum">     300</span> <span class="tlaGNC">           1075 :       } else if( mypdb.size()&gt;0 ) {</span></span>
+<span id="L301"><span class="lineNum">     301</span> <a href="#L321" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :         double iasum = 1 / mypdb.size();</span></span>
+<span id="L302"><span class="lineNum">     302</span> <span class="tlaUNC">              0 :         for(unsigned i=0; i&lt;align.size(); ++i) {</span></span>
+<span id="L303"><span class="lineNum">     303</span> <span class="tlaUNC">              0 :           align[i] = iasum;</span></span>
+<span id="L304"><span class="lineNum">     304</span>                 :         }</span>
+<span id="L305"><span class="lineNum">     305</span>                 :       }</span>
+<span id="L306"><span class="lineNum">     306</span> <a href="#L323" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">        1943 :       Vector center;</span></span>
+<span id="L307"><span class="lineNum">     307</span>                 :       center.zero();</span>
+<span id="L308"><span class="lineNum">     308</span> <span class="tlaGNC">          13140 :       for(unsigned i=0; i&lt;mypdb.getPositions().size(); ++i) {</span></span>
+<span id="L309"><span class="lineNum">     309</span> <span class="tlaGNC">          11197 :         center += align[i]*mypdb.getPositions()[i];</span></span>
+<span id="L310"><span class="lineNum">     310</span>                 :       }</span>
+<span id="L311"><span class="lineNum">     311</span>                 : </span>
+<span id="L312"><span class="lineNum">     312</span> <span class="tlaGNC">           1943 :       if( theargs.size()==0 &amp;&amp; argn.size()==0 ) {</span></span>
+<span id="L313"><span class="lineNum">     313</span> <span class="tlaGNC">           2464 :         for(unsigned j=0; j&lt;3; ++j) {</span></span>
+<span id="L314"><span class="lineNum">     314</span> <span class="tlaGNC">          25611 :           for(unsigned i=0; i&lt;mypdb.getPositions().size(); ++i) {</span></span>
+<span id="L315"><span class="lineNum">     315</span> <span class="tlaGNC">          23763 :             vals.push_back( mypdb.getPositions()[i][j] - center[j] );</span></span>
+<span id="L316"><span class="lineNum">     316</span>                 :           }</span>
+<span id="L317"><span class="lineNum">     317</span>                 :         }</span>
+<span id="L318"><span class="lineNum">     318</span> <span class="tlaGNC">           1327 :       } else if( noargs ) {</span></span>
+<span id="L319"><span class="lineNum">     319</span> <span class="tlaGNC">             20 :         std::vector&lt;double&gt; argvals( 1 );</span></span>
+<span id="L320"><span class="lineNum">     320</span> <span class="tlaGNC">             20 :         if( !mypdb.getArgumentValue(argn[0], argvals ) ) {</span></span>
+<span id="L321"><span class="lineNum">     321</span> <a href="#L327" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :           error(&quot;argument &quot; + argn[0] + &quot; was not set in pdb input&quot;);</span></span>
+<span id="L322"><span class="lineNum">     322</span>                 :         }</span>
+<span id="L323"><span class="lineNum">     323</span> <a href="#L329" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          20 :         vals.push_back( argvals[0] );</span></span>
+<span id="L324"><span class="lineNum">     324</span> <span class="tlaGNC">             20 :       } else {</span></span>
+<span id="L325"><span class="lineNum">     325</span> <span class="tlaGNC">           1307 :         std::vector&lt;double&gt; argvals( theargs[0]-&gt;getNumberOfValues() );</span></span>
+<span id="L326"><span class="lineNum">     326</span> <span class="tlaGNC">           1307 :         if( !mypdb.getArgumentValue(theargs[0]-&gt;getName(), argvals ) ) {</span></span>
+<span id="L327"><span class="lineNum">     327</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :           error(&quot;argument &quot; + theargs[0]-&gt;getName() + &quot; was not set in pdb input&quot;);</span></span>
+<span id="L328"><span class="lineNum">     328</span>                 :         }</span>
+<span id="L329"><span class="lineNum">     329</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">        2616 :         for(unsigned i=0; i&lt;argvals.size(); ++i) {</span></span>
+<span id="L330"><span class="lineNum">     330</span> <span class="tlaGNC">           1309 :           vals.push_back( argvals[i] );</span></span>
+<span id="L331"><span class="lineNum">     331</span>                 :         }</span>
+<span id="L332"><span class="lineNum">     332</span> <span class="tlaGNC">           1307 :       }</span></span>
+<span id="L333"><span class="lineNum">     333</span> <span class="tlaGNC">           1943 :     }</span></span>
+<span id="L334"><span class="lineNum">     334</span> <span class="tlaGNC">           2430 :     nframes++;</span></span>
+<span id="L335"><span class="lineNum">     335</span> <span class="tlaGNC">           2594 :   }</span></span>
+<span id="L336"><span class="lineNum">     336</span> <span class="tlaGNC">            164 :   if( frame&gt;0 ) {</span></span>
+<span id="L337"><span class="lineNum">     337</span> <span class="tlaGNC">             75 :     nframes=1;</span></span>
+<span id="L338"><span class="lineNum">     338</span>                 :   }</span>
+<span id="L339"><span class="lineNum">     339</span> <span class="tlaGNC">            164 :   std::fclose(fp);</span></span>
+<span id="L340"><span class="lineNum">     340</span> <span class="tlaGNC">            164 :   plumed_assert( vals.size()&gt;0 );</span></span>
+<span id="L341"><span class="lineNum">     341</span> <span class="tlaGNC">            164 :   std::string valstr = &quot; VALUES=&quot; + fullPrecision( vals[0] );</span></span>
+<span id="L342"><span class="lineNum">     342</span> <span class="tlaGNC">          25092 :   for(unsigned i=1; i&lt;vals.size(); ++i) {</span></span>
+<span id="L343"><span class="lineNum">     343</span> <span class="tlaGNC">          49856 :     valstr += &quot;,&quot; + fullPrecision( vals[i] );</span></span>
+<span id="L344"><span class="lineNum">     344</span>                 :   }</span>
+<span id="L345"><span class="lineNum">     345</span> <span class="tlaGNC">            164 :   if( vals.size()&gt;nframes ) {</span></span>
+<span id="L346"><span class="lineNum">     346</span>                 :     std::string nc, nr;</span>
+<span id="L347"><span class="lineNum">     347</span> <span class="tlaGNC">             53 :     Tools::convert( nframes, nr );</span></span>
+<span id="L348"><span class="lineNum">     348</span> <span class="tlaGNC">             53 :     Tools::convert( vals.size()/nframes, nc );</span></span>
+<span id="L349"><span class="lineNum">     349</span> <span class="tlaGNC">            159 :     readInputLine( getShortcutLabel() + &quot;: CONSTANT NROWS=&quot; + nr + &quot; NCOLS=&quot; + nc + valstr );</span></span>
+<span id="L350"><span class="lineNum">     350</span>                 :   } else {</span>
+<span id="L351"><span class="lineNum">     351</span> <span class="tlaGNC">            222 :     readInputLine( getShortcutLabel() + &quot;: CONSTANT&quot; + valstr );</span></span>
+<span id="L352"><span class="lineNum">     352</span>                 :   }</span>
+<span id="L353"><span class="lineNum">     353</span> <span class="tlaGNC">            492 : }</span></span>
+<span id="L354"><span class="lineNum">     354</span>                 : </span>
+<span id="L355"><span class="lineNum">     355</span>                 : }</span>
+<span id="L356"><span class="lineNum">     356</span>                 : }</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

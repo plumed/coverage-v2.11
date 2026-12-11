@@ -1,0 +1,513 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - mapping/PCAVars.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory mapping">mapping</a> - PCAVars.cpp<span style="font-size: 80%;"> (source / <a href="PCAVars.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryMed">89.4&nbsp;%</td>
+            <td class="headerCovTableEntry">179</td>
+            <td class="headerCovTableEntry"><a href="#L173" title="goto first Hit line">160</a></td>
+            <td class="headerCovTableEntry"><a href="#L205" title="goto first Missed line">19</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">2</td>
+            <td class="headerCovTableEntry">2</td>
+            <td class="headerCovTableEntry"></td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2013-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #include &quot;core/ActionShortcut.h&quot;</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #include &quot;core/ActionRegister.h&quot;</span>
+<span id="L24"><span class="lineNum">      24</span>                 : #include &quot;core/PlumedMain.h&quot;</span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &quot;core/ActionWithArguments.h&quot;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : #include &quot;tools/PDB.h&quot;</span>
+<span id="L27"><span class="lineNum">      27</span>                 : #include &quot;tools/RMSD.h&quot;</span>
+<span id="L28"><span class="lineNum">      28</span>                 : #include &lt;memory&gt;</span>
+<span id="L29"><span class="lineNum">      29</span>                 : #include &quot;Path.h&quot;</span>
+<span id="L30"><span class="lineNum">      30</span>                 : </span>
+<span id="L31"><span class="lineNum">      31</span>                 : namespace PLMD {</span>
+<span id="L32"><span class="lineNum">      32</span>                 : namespace mapping {</span>
+<span id="L33"><span class="lineNum">      33</span>                 : </span>
+<span id="L34"><span class="lineNum">      34</span>                 : //+PLUMEDOC COLVAR PCAVARS</span>
+<span id="L35"><span class="lineNum">      35</span>                 : /*</span>
+<span id="L36"><span class="lineNum">      36</span>                 : Projection on principal component eigenvectors or other high dimensional linear subspace</span>
+<span id="L37"><span class="lineNum">      37</span>                 : </span>
+<span id="L38"><span class="lineNum">      38</span>                 : As discussed in the documentation for [RMSD](RMSD.md) and [the refdist module](module_refdist.md) there are various different ways</span>
+<span id="L39"><span class="lineNum">      39</span>                 : of calculating the distance between the instantaneous structure adopted by the system and some high-dimensional, reference configuration.  The</span>
+<span id="L40"><span class="lineNum">      40</span>                 : problem with all these methods, as one gets further and further from the reference configuration, the</span>
+<span id="L41"><span class="lineNum">      41</span>                 : distance from it becomes a progressively poorer and poorer collective variable.  This happens because</span>
+<span id="L42"><span class="lineNum">      42</span>                 : the ``number&quot; of structures at a distance $d$ from a reference configuration is proportional to $d^N$ in</span>
+<span id="L43"><span class="lineNum">      43</span>                 : an $N$ dimensional space.  Consequently, when $d$ is small the distance from the reference configuration</span>
+<span id="L44"><span class="lineNum">      44</span>                 : may well be a good collective variable.  However, when $d$ is large it is unlikely that the distance from the reference</span>
+<span id="L45"><span class="lineNum">      45</span>                 : structure is a good CV.  When the distance is large there will almost certainly be markedly different</span>
+<span id="L46"><span class="lineNum">      46</span>                 : configurations that have the same CV value and hence barriers in transverse degrees of</span>
+<span id="L47"><span class="lineNum">      47</span>                 : freedom.</span>
+<span id="L48"><span class="lineNum">      48</span>                 : </span>
+<span id="L49"><span class="lineNum">      49</span>                 : For these reasons dimensionality reduction is often employed so a projection $\mathbf{s}$ of a high-dimensional configuration</span>
+<span id="L50"><span class="lineNum">      50</span>                 : $\mathbf{X}$ in a lower dimensionality space is found using a function:</span>
+<span id="L51"><span class="lineNum">      51</span>                 : </span>
+<span id="L52"><span class="lineNum">      52</span>                 : $$</span>
+<span id="L53"><span class="lineNum">      53</span>                 : \mathbf{s} = F(\mathbf{X}-\mathbf{X}^{ref})</span>
+<span id="L54"><span class="lineNum">      54</span>                 : $$</span>
+<span id="L55"><span class="lineNum">      55</span>                 : </span>
+<span id="L56"><span class="lineNum">      56</span>                 : where here we have introduced some high-dimensional reference configuration $\mathbf{X}^{ref}$. By far the simplest way to</span>
+<span id="L57"><span class="lineNum">      57</span>                 : do this is to use some linear operator for $F$.  That is to say we find a low-dimensional projection</span>
+<span id="L58"><span class="lineNum">      58</span>                 : by rotating the basis vectors using some linear algebra:</span>
+<span id="L59"><span class="lineNum">      59</span>                 : </span>
+<span id="L60"><span class="lineNum">      60</span>                 : $$</span>
+<span id="L61"><span class="lineNum">      61</span>                 : \mathbf{s}_i = \sum_k A_{ik} ( X_{k} - X_{k}^{ref} )</span>
+<span id="L62"><span class="lineNum">      62</span>                 : $$</span>
+<span id="L63"><span class="lineNum">      63</span>                 : </span>
+<span id="L64"><span class="lineNum">      64</span>                 : Here $\mathbf{X}-\mathbf{X}^{ref}$ is the displacement from the refernece configuration in the high dimenisonal space, which you can</span>
+<span id="L65"><span class="lineNum">      65</span>                 : calculate using the [RMSD](RMSD.md) action or by simply calculating difference between the instantaneous values for a collection of variables</span>
+<span id="L66"><span class="lineNum">      66</span>                 : and the values of the variables for a particular reference configuration.  $A$ is then a $d$ by $D$ matrix where $D$ is the dimensionality</span>
+<span id="L67"><span class="lineNum">      67</span>                 : of the high dimensional space and $d$ is the dimensionality of the lower dimensional subspace.   This matrix, $A$,</span>
+<span id="L68"><span class="lineNum">      68</span>                 : can be found by various means including principal component analysis ([PCA](PCA.md)) and normal mode analysis.  In both these methods the</span>
+<span id="L69"><span class="lineNum">      69</span>                 : rows of $A$ would be the principle eigenvectors of a square matrix.  For PCA the covariance while for normal modes the Hessian.</span>
+<span id="L70"><span class="lineNum">      70</span>                 : </span>
+<span id="L71"><span class="lineNum">      71</span>                 : ## Examples</span>
+<span id="L72"><span class="lineNum">      72</span>                 : </span>
+<span id="L73"><span class="lineNum">      73</span>                 : The following input calculates a projection on a linear subspace where the displacements</span>
+<span id="L74"><span class="lineNum">      74</span>                 : from the reference configuration are calculated using [RMSD](RMSD.md) and TYPE=OPTIMAL.  Consequently,</span>
+<span id="L75"><span class="lineNum">      75</span>                 : both translation of the center of mass of the atoms and rotation of the reference</span>
+<span id="L76"><span class="lineNum">      76</span>                 : frame are removed from the displacements that appear in the equatiosn above.  The matrix $A$ and the reference</span>
+<span id="L77"><span class="lineNum">      77</span>                 : configuration $R^{ref}$ are specified in the pdb input file reference.pdb and the</span>
+<span id="L78"><span class="lineNum">      78</span>                 : value of all projections (and the residual) are output to a file called colvar2.</span>
+<span id="L79"><span class="lineNum">      79</span>                 : </span>
+<span id="L80"><span class="lineNum">      80</span>                 : ```plumed</span>
+<span id="L81"><span class="lineNum">      81</span>                 : #SETTINGS INPUTFILES=regtest/mapping/rt-pca/reference.pdb</span>
+<span id="L82"><span class="lineNum">      82</span>                 : pca2: PCAVARS REFERENCE=regtest/mapping/rt-pca/reference.pdb TYPE=OPTIMAL</span>
+<span id="L83"><span class="lineNum">      83</span>                 : PRINT ARG=pca2.* FILE=colvar2</span>
+<span id="L84"><span class="lineNum">      84</span>                 : ```</span>
+<span id="L85"><span class="lineNum">      85</span>                 : </span>
+<span id="L86"><span class="lineNum">      86</span>                 : As you can see from the example above, the reference configurations are specified using a pdb file.  The first configuration that you provide is the reference configuration,</span>
+<span id="L87"><span class="lineNum">      87</span>                 : which is referred to in the above expressions as $X^{ref}$.  Subsequent configurations give the directions of row vectors that are contained in</span>
+<span id="L88"><span class="lineNum">      88</span>                 : the matrix $A$ above.  These directions are specified by giving a second configuration that describes the components of $A$ explicitly.</span>
+<span id="L89"><span class="lineNum">      89</span>                 : </span>
+<span id="L90"><span class="lineNum">      90</span>                 : When you use an input like the one in the example above PLUMED assumes that the atoms for which RMSD displacements are being computed together form a molecule.</span>
+<span id="L91"><span class="lineNum">      91</span>                 : A procedure akin to that in [WHOLEMOLECULES](WHOLEMOLECULES.md) is thus performed to ensure that any bonds that are broken by the periodic boundary conditions are</span>
+<span id="L92"><span class="lineNum">      92</span>                 : reformed.  If you would like to turn this feature off for any reason you add the NOPBC flag to the input line as shown below:</span>
+<span id="L93"><span class="lineNum">      93</span>                 : </span>
+<span id="L94"><span class="lineNum">      94</span>                 : ```plumed</span>
+<span id="L95"><span class="lineNum">      95</span>                 : #SETTINGS INPUTFILES=regtest/mapping/rt-pca/reference.pdb</span>
+<span id="L96"><span class="lineNum">      96</span>                 : pca2: PCAVARS REFERENCE=regtest/mapping/rt-pca/reference.pdb NOPBC TYPE=OPTIMAL</span>
+<span id="L97"><span class="lineNum">      97</span>                 : PRINT ARG=pca2.* FILE=colvar2</span>
+<span id="L98"><span class="lineNum">      98</span>                 : ```</span>
+<span id="L99"><span class="lineNum">      99</span>                 : </span>
+<span id="L100"><span class="lineNum">     100</span>                 : Notice that the PCAVARS command is a shortcut.  If you look at how the shortcut in the above input is expanded you should be able to see how the command works</span>
+<span id="L101"><span class="lineNum">     101</span>                 : by calculating the RMSD displacement between the instantaneous and reference configuration and how those displacements are then projected on the eigenvector that</span>
+<span id="L102"><span class="lineNum">     102</span>                 : was specified in the second frame of the pdb input above. Understanding the expanded version of this shortcut command allows you to recognise that you can project</span>
+<span id="L103"><span class="lineNum">     103</span>                 : the displacement vector on any arbitrary vector.  For example in the input below two reference structures are provided in the pdb file. PLUMED calculates the RMSD</span>
+<span id="L104"><span class="lineNum">     104</span>                 : distance between these two reference configurations during setup and sets up a unit vector called eig that points along the director connecting the two RMSD structure.</span>
+<span id="L105"><span class="lineNum">     105</span>                 : During the calculation the vector connecting the instantaneous configuration and the first of the two reference configurations in computed.  This vector is then projected</span>
+<span id="L106"><span class="lineNum">     106</span>                 : on the unit vector connecting the two initial structures:</span>
+<span id="L107"><span class="lineNum">     107</span>                 : </span>
+<span id="L108"><span class="lineNum">     108</span>                 : ```plumed</span>
+<span id="L109"><span class="lineNum">     109</span>                 : #SETTINGS INPUTFILES=regtest/mapping/rt-pca-two-frames/two-frames.pdb</span>
+<span id="L110"><span class="lineNum">     110</span>                 : </span>
+<span id="L111"><span class="lineNum">     111</span>                 : # Read in two reference configuratioms from PDB file</span>
+<span id="L112"><span class="lineNum">     112</span>                 : ref1: PDB2CONSTANT REFERENCE=regtest/mapping/rt-pca-two-frames/two-frames.pdb NUMBER=1</span>
+<span id="L113"><span class="lineNum">     113</span>                 : ref1T: TRANSPOSE ARG=ref1</span>
+<span id="L114"><span class="lineNum">     114</span>                 : ref2: PDB2CONSTANT REFERENCE=regtest/mapping/rt-pca-two-frames/two-frames.pdb NUMBER=2</span>
+<span id="L115"><span class="lineNum">     115</span>                 : # Calculate the displacement vector that takes you from ref1 to ref2</span>
+<span id="L116"><span class="lineNum">     116</span>                 : eigu: RMSD ARG=ref1T,ref2 DISPLACEMENT TYPE=OPTIMAL</span>
+<span id="L117"><span class="lineNum">     117</span>                 : # Normalise the reference vector</span>
+<span id="L118"><span class="lineNum">     118</span>                 : eigu2: CUSTOM ARG=eigu.disp FUNC=x*x PERIODIC=NO</span>
+<span id="L119"><span class="lineNum">     119</span>                 : eign2: SUM ARG=eigu2 PERIODIC=NO</span>
+<span id="L120"><span class="lineNum">     120</span>                 : eig: CUSTOM ARG=eigu.disp,eign2 FUNC=x/sqrt(y) PERIODIC=NO</span>
+<span id="L121"><span class="lineNum">     121</span>                 : eigT: TRANSPOSE ARG=eig</span>
+<span id="L122"><span class="lineNum">     122</span>                 : # Everything prior to this point is only done in setup.  From here onwards we have the commands that are done during the main calculate loop.</span>
+<span id="L123"><span class="lineNum">     123</span>                 : </span>
+<span id="L124"><span class="lineNum">     124</span>                 : # Calculate the RMSD displacement between the instantaneous structure and the first reference structure</span>
+<span id="L125"><span class="lineNum">     125</span>                 : rmsd: RMSD REFERENCE=regtest/mapping/rt-pca-two-frames/two-frames.pdb NUMBER=1 TYPE=OPTIMAL DISPLACEMENT SQUARED</span>
+<span id="L126"><span class="lineNum">     126</span>                 : # Project the displacement computed above on the director of the vector that connects reference structure ref1 to refeference structure ref2</span>
+<span id="L127"><span class="lineNum">     127</span>                 : pca: MATRIX_VECTOR_PRODUCT ARG=eigT,rmsd.disp</span>
+<span id="L128"><span class="lineNum">     128</span>                 : </span>
+<span id="L129"><span class="lineNum">     129</span>                 : # Print the final CV to a file</span>
+<span id="L130"><span class="lineNum">     130</span>                 : PRINT ARG=pca FILE=colvar</span>
+<span id="L131"><span class="lineNum">     131</span>                 : ```</span>
+<span id="L132"><span class="lineNum">     132</span>                 : </span>
+<span id="L133"><span class="lineNum">     133</span>                 : You can also project vectors of differences of arguments on reference vectors.  For example, the input below can be used to look at the projection</span>
+<span id="L134"><span class="lineNum">     134</span>                 : of the vector connecting the instantanous configuraiton to a reference point in CV on a reference vector that has been specified in the PDB file.</span>
+<span id="L135"><span class="lineNum">     135</span>                 : </span>
+<span id="L136"><span class="lineNum">     136</span>                 : ```plumed</span>
+<span id="L137"><span class="lineNum">     137</span>                 : #SETTINGS INPUTFILES=regtest/mapping/rt-pca-args/epath.pdb</span>
+<span id="L138"><span class="lineNum">     138</span>                 : </span>
+<span id="L139"><span class="lineNum">     139</span>                 : d1: DISTANCE ATOMS=1,2</span>
+<span id="L140"><span class="lineNum">     140</span>                 : d2: DISTANCE ATOMS=3,4</span>
+<span id="L141"><span class="lineNum">     141</span>                 : d3: DISTANCE ATOMS=5,6</span>
+<span id="L142"><span class="lineNum">     142</span>                 : pca: PCAVARS ARG=d1,d2,d3 REFERENCE=regtest/mapping/rt-pca-args/epath.pdb</span>
+<span id="L143"><span class="lineNum">     143</span>                 : PRINT ARG=pca_eig-1,pca_residual FILE=colvar</span>
+<span id="L144"><span class="lineNum">     144</span>                 : ```</span>
+<span id="L145"><span class="lineNum">     145</span>                 : </span>
+<span id="L146"><span class="lineNum">     146</span>                 : The first set of argument values in this input file are the reference values for the arguments.  The second any subsquent sets of arguments give the</span>
+<span id="L147"><span class="lineNum">     147</span>                 : coefficients that should be used when constructing linear combinations.</span>
+<span id="L148"><span class="lineNum">     148</span>                 : </span>
+<span id="L149"><span class="lineNum">     149</span>                 : Notice, lastly, that you can also use a combination of argument values and atomic positions when specifying the reference configuration and the reference</span>
+<span id="L150"><span class="lineNum">     150</span>                 : directions.  If you are doing something this complicated, however, you are perhaps better working with the PLUMED input directly rather than this shortcut</span>
+<span id="L151"><span class="lineNum">     151</span>                 : as you will need to take special measures to ensure that all your CVs are in the same units.</span>
+<span id="L152"><span class="lineNum">     152</span>                 : </span>
+<span id="L153"><span class="lineNum">     153</span>                 : </span>
+<span id="L154"><span class="lineNum">     154</span>                 : When a subsequent PDB frame explicitly specifies `REMARK TYPE=OPTIMAL` (or `SIMPLE`),</span>
+<span id="L155"><span class="lineNum">     155</span>                 : it is interpreted as an endpoint configuration, as in PLUMED 2.9. The normalized</span>
+<span id="L156"><span class="lineNum">     156</span>                 : displacement of the first reference aligned into that endpoint frame defines the</span>
+<span id="L157"><span class="lineNum">     157</span>                 : projection direction. Frames without a TYPE remark and frames with TYPE=DIRECTION</span>
+<span id="L158"><span class="lineNum">     158</span>                 : continue to give literal direction vectors. For argument-only endpoints, use</span>
+<span id="L159"><span class="lineNum">     159</span>                 : TYPE=EUCLIDEAN. Endpoint atom lists must match the first reference frame.</span>
+<span id="L160"><span class="lineNum">     160</span>                 : </span>
+<span id="L161"><span class="lineNum">     161</span>                 : */</span>
+<span id="L162"><span class="lineNum">     162</span>                 : //+ENDPLUMEDOC</span>
+<span id="L163"><span class="lineNum">     163</span>                 : </span>
+<span id="L164"><span class="lineNum">     164</span>                 : class PCAVars : public ActionShortcut {</span>
+<span id="L165"><span class="lineNum">     165</span>                 : public:</span>
+<span id="L166"><span class="lineNum">     166</span>                 :   static void registerKeywords(Keywords&amp; keys);</span>
+<span id="L167"><span class="lineNum">     167</span>                 :   explicit PCAVars(const ActionOptions&amp;);</span>
+<span id="L168"><span class="lineNum">     168</span>                 : };</span>
+<span id="L169"><span class="lineNum">     169</span>                 : </span>
+<span id="L170"><span class="lineNum">     170</span>                 : </span>
+<span id="L171"><span class="lineNum">     171</span>                 : PLUMED_REGISTER_ACTION(PCAVars,&quot;PCAVARS&quot;)</span>
+<span id="L172"><span class="lineNum">     172</span>                 : </span>
+<span id="L173"><span class="lineNum">     173</span> <a href="#L208" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          39 : void PCAVars::registerKeywords( Keywords&amp; keys ) {</span></span>
+<span id="L174"><span class="lineNum">     174</span> <span class="tlaGNC">             39 :   ActionShortcut::registerKeywords( keys );</span></span>
+<span id="L175"><span class="lineNum">     175</span> <span class="tlaGNC">             39 :   keys.add(&quot;compulsory&quot;,&quot;REFERENCE&quot;,&quot;a pdb file containing the set of reference configurations&quot;);</span></span>
+<span id="L176"><span class="lineNum">     176</span> <span class="tlaGNC">             39 :   keys.add(&quot;compulsory&quot;,&quot;TYPE&quot;,&quot;OPTIMAL-FAST&quot;,&quot;the manner in which distances are calculated. More information on the different &quot;</span></span>
+<span id="L177"><span class="lineNum">     177</span>                 :            &quot;metrics that are available in PLUMED can be found in the documentation for RMSD&quot;);</span>
+<span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">             78 :   keys.addInputKeyword(&quot;optional&quot;,&quot;ARG&quot;,&quot;scalar/vector&quot;,&quot;if there are arguments to be used specify them here&quot;);</span></span>
+<span id="L179"><span class="lineNum">     179</span> <span class="tlaGNC">             39 :   keys.addFlag(&quot;NOPBC&quot;,false,&quot;do not use periodic boundary conditions when computing this quantity&quot;);</span></span>
+<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">             78 :   keys.addOutputComponent(&quot;eig&quot;,&quot;default&quot;,&quot;vector&quot;,&quot;the projections on the eigenvalues&quot;);</span></span>
+<span id="L181"><span class="lineNum">     181</span> <span class="tlaGNC">             78 :   keys.addOutputComponent(&quot;residual&quot;,&quot;default&quot;,&quot;scalar&quot;,&quot;the residual distance that is not projected on any of the eigenvalues&quot;);</span></span>
+<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">             39 :   keys.needsAction(&quot;RMSD&quot;);</span></span>
+<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">             39 :   keys.needsAction(&quot;PDB2CONSTANT&quot;);</span></span>
+<span id="L184"><span class="lineNum">     184</span> <span class="tlaGNC">             39 :   keys.needsAction(&quot;TRANSPOSE&quot;);</span></span>
+<span id="L185"><span class="lineNum">     185</span> <span class="tlaGNC">             39 :   keys.needsAction(&quot;EUCLIDEAN_DISTANCE&quot;);</span></span>
+<span id="L186"><span class="lineNum">     186</span> <span class="tlaGNC">             39 :   keys.needsAction(&quot;CONCATENATE&quot;);</span></span>
+<span id="L187"><span class="lineNum">     187</span> <span class="tlaGNC">             39 :   keys.needsAction(&quot;COMBINE&quot;);</span></span>
+<span id="L188"><span class="lineNum">     188</span> <span class="tlaGNC">             39 :   keys.needsAction(&quot;CONSTANT&quot;);</span></span>
+<span id="L189"><span class="lineNum">     189</span> <span class="tlaGNC">             39 :   keys.needsAction(&quot;COMBINE&quot;);</span></span>
+<span id="L190"><span class="lineNum">     190</span> <span class="tlaGNC">             39 :   keys.needsAction(&quot;MATRIX_VECTOR_PRODUCT&quot;);</span></span>
+<span id="L191"><span class="lineNum">     191</span> <span class="tlaGNC">             39 :   keys.needsAction(&quot;CUSTOM&quot;);</span></span>
+<span id="L192"><span class="lineNum">     192</span> <span class="tlaGNC">             39 :   keys.needsAction(&quot;SUM&quot;);</span></span>
+<span id="L193"><span class="lineNum">     193</span> <span class="tlaGNC">             39 :   keys.needsAction(&quot;SELECT_COMPONENTS&quot;);</span></span>
+<span id="L194"><span class="lineNum">     194</span> <span class="tlaGNC">             39 : }</span></span>
+<span id="L195"><span class="lineNum">     195</span>                 : </span>
+<span id="L196"><span class="lineNum">     196</span> <span class="tlaGNC">             11 : PCAVars::PCAVars( const ActionOptions&amp; ao ):</span></span>
+<span id="L197"><span class="lineNum">     197</span>                 :   Action(ao),</span>
+<span id="L198"><span class="lineNum">     198</span> <span class="tlaGNC">             11 :   ActionShortcut(ao) {</span></span>
+<span id="L199"><span class="lineNum">     199</span>                 :   std::string reference;</span>
+<span id="L200"><span class="lineNum">     200</span> <span class="tlaGNC">             22 :   parse(&quot;REFERENCE&quot;,reference);</span></span>
+<span id="L201"><span class="lineNum">     201</span>                 :   // Create the object that holds the atomic positions by reading the first frame</span>
+<span id="L202"><span class="lineNum">     202</span> <span class="tlaGNC">             11 :   FILE* fp=std::fopen(reference.c_str(),&quot;r&quot;);</span></span>
+<span id="L203"><span class="lineNum">     203</span> <span class="tlaGNC">             11 :   PDB pdb;</span></span>
+<span id="L204"><span class="lineNum">     204</span> <span class="tlaGNC">             11 :   if(!fp) {</span></span>
+<span id="L205"><span class="lineNum">     205</span> <a href="#L213" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     error(&quot;could not open reference file &quot; + reference );</span></span>
+<span id="L206"><span class="lineNum">     206</span>                 :   }</span>
+<span id="L207"><span class="lineNum">     207</span>                 :   auto close_reference = [](FILE* file) {</span>
+<span id="L208"><span class="lineNum">     208</span> <a href="#L216" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          11 :     std::fclose(file);</span></span>
+<span id="L209"><span class="lineNum">     209</span>                 :   };</span>
+<span id="L210"><span class="lineNum">     210</span>                 :   std::unique_ptr&lt;FILE, decltype(close_reference)&gt; reference_file(fp, close_reference);</span>
+<span id="L211"><span class="lineNum">     211</span> <span class="tlaGNC">             11 :   bool do_read=pdb.readFromFilepointer(fp,plumed.usingNaturalUnits(),0.1/plumed.getUnits().getLength());</span></span>
+<span id="L212"><span class="lineNum">     212</span> <span class="tlaGNC">             11 :   if( !do_read ) {</span></span>
+<span id="L213"><span class="lineNum">     213</span> <a href="#L258" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     plumed_merror(&quot;missing file &quot; + reference );</span></span>
+<span id="L214"><span class="lineNum">     214</span>                 :   }</span>
+<span id="L215"><span class="lineNum">     215</span>                 :   std::string mtype;</span>
+<span id="L216"><span class="lineNum">     216</span> <a href="#L263" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          11 :   parse(&quot;TYPE&quot;,mtype);</span></span>
+<span id="L217"><span class="lineNum">     217</span>                 : </span>
+<span id="L218"><span class="lineNum">     218</span> <span class="tlaGNC">             11 :   if( pdb.getPositions().size()&gt;0 ) {</span></span>
+<span id="L219"><span class="lineNum">     219</span>                 :     // And now create the rmsd object</span>
+<span id="L220"><span class="lineNum">     220</span> <span class="tlaGNC">              8 :     std::string rmsd_line =  getShortcutLabel() + &quot;_at: RMSD DISPLACEMENT SQUARED NUMBER=1 REFERENCE=&quot; + reference;</span></span>
+<span id="L221"><span class="lineNum">     221</span>                 :     bool nopbc;</span>
+<span id="L222"><span class="lineNum">     222</span> <span class="tlaGNC">              8 :     parseFlag(&quot;NOPBC&quot;,nopbc);</span></span>
+<span id="L223"><span class="lineNum">     223</span> <span class="tlaGNC">              8 :     if(nopbc) {</span></span>
+<span id="L224"><span class="lineNum">     224</span>                 :       rmsd_line += &quot; NOPBC&quot;;</span>
+<span id="L225"><span class="lineNum">     225</span>                 :     }</span>
+<span id="L226"><span class="lineNum">     226</span>                 :     // Now create the RMSD object</span>
+<span id="L227"><span class="lineNum">     227</span> <span class="tlaGNC">             16 :     readInputLine( rmsd_line + &quot; TYPE=&quot; + mtype );</span></span>
+<span id="L228"><span class="lineNum">     228</span>                 :   }</span>
+<span id="L229"><span class="lineNum">     229</span> <span class="tlaGNC">             11 :   std::vector&lt;std::string&gt; argnames;</span></span>
+<span id="L230"><span class="lineNum">     230</span> <span class="tlaGNC">             22 :   parseVector(&quot;ARG&quot;,argnames);</span></span>
+<span id="L231"><span class="lineNum">     231</span>                 :   unsigned nargs=0;</span>
+<span id="L232"><span class="lineNum">     232</span>                 :   std::string instargs, refargs;</span>
+<span id="L233"><span class="lineNum">     233</span> <span class="tlaGNC">             11 :   std::vector&lt;Value*&gt; theargs;</span></span>
+<span id="L234"><span class="lineNum">     234</span> <span class="tlaGNC">             11 :   if( argnames.size()&gt;0 ) {</span></span>
+<span id="L235"><span class="lineNum">     235</span> <span class="tlaGNC">              3 :     ActionWithArguments::interpretArgumentList( argnames, plumed.getActionSet(), this, theargs );</span></span>
+<span id="L236"><span class="lineNum">     236</span>                 :   }</span>
+<span id="L237"><span class="lineNum">     237</span> <span class="tlaGNC">             17 :   for(unsigned i=0; i&lt;theargs.size(); ++i) {</span></span>
+<span id="L238"><span class="lineNum">     238</span> <span class="tlaGNC">              6 :     std::string iargn = Path::fixArgumentName( theargs[i]-&gt;getName() );</span></span>
+<span id="L239"><span class="lineNum">     239</span> <span class="tlaGNC">              6 :     nargs += theargs[i]-&gt;getNumberOfValues();</span></span>
+<span id="L240"><span class="lineNum">     240</span> <span class="tlaGNC">              6 :     if( theargs[i]-&gt;getNumberOfValues()&gt;1 ) {</span></span>
+<span id="L241"><span class="lineNum">     241</span> <span class="tlaGNC">              3 :       readInputLine( getShortcutLabel() + &quot;_ref_&quot; + iargn + &quot;T: PDB2CONSTANT NUMBER=1 REFERENCE=&quot; + reference + &quot; ARG=&quot; + theargs[i]-&gt;getName() );</span></span>
+<span id="L242"><span class="lineNum">     242</span> <span class="tlaGNC">              5 :       readInputLine( getShortcutLabel() + &quot;_ref_&quot; + iargn + &quot;: TRANSPOSE ARG=&quot; + getShortcutLabel() + &quot;_ref_&quot; + iargn + &quot;T&quot;);</span></span>
+<span id="L243"><span class="lineNum">     243</span>                 :     } else {</span>
+<span id="L244"><span class="lineNum">     244</span> <span class="tlaGNC">             20 :       readInputLine( getShortcutLabel() + &quot;_ref_&quot; + iargn + &quot;: PDB2CONSTANT NUMBER=1 REFERENCE=&quot; + reference + &quot; ARG=&quot; + theargs[i]-&gt;getName() );</span></span>
+<span id="L245"><span class="lineNum">     245</span>                 :     }</span>
+<span id="L246"><span class="lineNum">     246</span> <span class="tlaGNC">              6 :     if( i==0 ) {</span></span>
+<span id="L247"><span class="lineNum">     247</span> <span class="tlaGNC">              3 :       instargs=&quot; ARG1=&quot; + theargs[i]-&gt;getName();</span></span>
+<span id="L248"><span class="lineNum">     248</span> <span class="tlaGNC">              9 :       refargs=&quot; ARG2=&quot; + getShortcutLabel() + &quot;_ref_&quot; + iargn;</span></span>
+<span id="L249"><span class="lineNum">     249</span>                 :     } else {</span>
+<span id="L250"><span class="lineNum">     250</span> <span class="tlaGNC">              3 :       instargs +=&quot;,&quot; + theargs[i]-&gt;getName();</span></span>
+<span id="L251"><span class="lineNum">     251</span> <span class="tlaGNC">              9 :       refargs +=&quot;,&quot; + getShortcutLabel() + &quot;_ref_&quot; + iargn;</span></span>
+<span id="L252"><span class="lineNum">     252</span>                 :     }</span>
+<span id="L253"><span class="lineNum">     253</span>                 :   }</span>
+<span id="L254"><span class="lineNum">     254</span> <span class="tlaGNC">             11 :   if( theargs.size()&gt;0 ) {</span></span>
+<span id="L255"><span class="lineNum">     255</span> <span class="tlaGNC">              6 :     readInputLine( getShortcutLabel() + &quot;_argdist: EUCLIDEAN_DISTANCE SQUARED&quot; + instargs + refargs );</span></span>
+<span id="L256"><span class="lineNum">     256</span>                 :   }</span>
+<span id="L257"><span class="lineNum">     257</span> <span class="tlaGNC">             11 :   if( pdb.getPositions().size()&gt;0 &amp;&amp; theargs.size()&gt;0 ) {</span></span>
+<span id="L258"><span class="lineNum">     258</span> <a href="#L288" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     readInputLine( getShortcutLabel() + &quot;: CONCATENATE ARG=&quot; + getShortcutLabel() + &quot;_at.disp,&quot; + getShortcutLabel() + &quot;_argdist_diffT&quot;);</span></span>
+<span id="L259"><span class="lineNum">     259</span> <span class="tlaUNC">              0 :     readInputLine( getShortcutLabel() + &quot;_dist: COMBINE ARG=&quot; + getShortcutLabel() + &quot;_at.dist,&quot; + getShortcutLabel() + &quot;_argdist PERIODIC=NO&quot;);</span></span>
+<span id="L260"><span class="lineNum">     260</span>                 :   }</span>
+<span id="L261"><span class="lineNum">     261</span>                 : </span>
+<span id="L262"><span class="lineNum">     262</span>                 :   // Get the displace stuff</span>
+<span id="L263"><span class="lineNum">     263</span> <a href="#L290" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          11 :   std::vector&lt;double&gt; displace( pdb.getBeta() );</span></span>
+<span id="L264"><span class="lineNum">     264</span>                 :   double dtot = 0;</span>
+<span id="L265"><span class="lineNum">     265</span> <span class="tlaGNC">             91 :   for(unsigned i=0; i&lt;displace.size(); ++i) {</span></span>
+<span id="L266"><span class="lineNum">     266</span> <span class="tlaGNC">             80 :     dtot += displace[i];</span></span>
+<span id="L267"><span class="lineNum">     267</span>                 :   }</span>
+<span id="L268"><span class="lineNum">     268</span> <span class="tlaGNC">             91 :   for(unsigned i=0; i&lt;displace.size(); ++i) {</span></span>
+<span id="L269"><span class="lineNum">     269</span> <span class="tlaGNC">             80 :     displace[i] = dtot&gt;0 ? displace[i] / dtot : 1.0/displace.size();</span></span>
+<span id="L270"><span class="lineNum">     270</span>                 :   }</span>
+<span id="L271"><span class="lineNum">     271</span>                 : </span>
+<span id="L272"><span class="lineNum">     272</span>                 :   // Now read in the directions and create matheval objects to compute the pca components</span>
+<span id="L273"><span class="lineNum">     273</span> <span class="tlaGNC">             11 :   unsigned nfram=0, ncomp=0;</span></span>
+<span id="L274"><span class="lineNum">     274</span>                 :   std::string pvec;</span>
+<span id="L275"><span class="lineNum">     275</span> <span class="tlaGNC">             27 :   while( do_read ) {</span></span>
+<span id="L276"><span class="lineNum">     276</span> <span class="tlaGNC">             27 :     std::vector&lt;double&gt; argdir(nargs);</span></span>
+<span id="L277"><span class="lineNum">     277</span> <span class="tlaGNC">             27 :     PDB mypdb;</span></span>
+<span id="L278"><span class="lineNum">     278</span> <span class="tlaGNC">             27 :     do_read=mypdb.readFromFilepointer(fp,plumed.usingNaturalUnits(),0.1/plumed.getUnits().getLength());</span></span>
+<span id="L279"><span class="lineNum">     279</span> <span class="tlaGNC">             27 :     if( do_read ) {</span></span>
+<span id="L280"><span class="lineNum">     280</span> <span class="tlaGNC">             16 :       nfram++;</span></span>
+<span id="L281"><span class="lineNum">     281</span>                 :       // Explicit legacy metric tags describe endpoint configurations. Untyped</span>
+<span id="L282"><span class="lineNum">     282</span>                 :       // frames and TYPE=DIRECTION retain the current literal-vector meaning.</span>
+<span id="L283"><span class="lineNum">     283</span> <span class="tlaGNC">             16 :       const std::string frame_type = mypdb.getMtype();</span></span>
+<span id="L284"><span class="lineNum">     284</span> <span class="tlaGNC">             16 :       const bool endpoint = !frame_type.empty() &amp;&amp; frame_type!=&quot;DIRECTION&quot;;</span></span>
+<span id="L285"><span class="lineNum">     285</span> <span class="tlaGNC">             16 :       std::vector&lt;Vector&gt; direction( mypdb.getPositions() );</span></span>
+<span id="L286"><span class="lineNum">     286</span> <span class="tlaGNC">             16 :       if( endpoint ) {</span></span>
+<span id="L287"><span class="lineNum">     287</span> <span class="tlaGNC">              4 :         if( frame_type!=&quot;SIMPLE&quot; &amp;&amp; frame_type!=&quot;OPTIMAL&quot; &amp;&amp; frame_type!=&quot;OPTIMAL-FAST&quot; &amp;&amp; frame_type!=&quot;EUCLIDEAN&quot; ) {</span></span>
+<span id="L288"><span class="lineNum">     288</span> <a href="#L291" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :           error(&quot;unsupported endpoint TYPE=&quot; + frame_type + &quot; in PCAVARS reference&quot;);</span></span>
+<span id="L289"><span class="lineNum">     289</span>                 :         }</span>
+<span id="L290"><span class="lineNum">     290</span> <a href="#L293" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           4 :         if( mypdb.getAtomNumbers()!=pdb.getAtomNumbers() ) {</span></span>
+<span id="L291"><span class="lineNum">     291</span> <a href="#L295" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :           error(&quot;PCAVARS endpoint atoms must match the first reference frame&quot;);</span></span>
+<span id="L292"><span class="lineNum">     292</span>                 :         }</span>
+<span id="L293"><span class="lineNum">     293</span> <a href="#L297" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           4 :         if( !direction.empty() ) {</span></span>
+<span id="L294"><span class="lineNum">     294</span> <span class="tlaGNC">              3 :           if( frame_type==&quot;EUCLIDEAN&quot; ) {</span></span>
+<span id="L295"><span class="lineNum">     295</span> <a href="#L314" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :             error(&quot;use SIMPLE or OPTIMAL for an atomic endpoint reference&quot;);</span></span>
+<span id="L296"><span class="lineNum">     296</span>                 :           }</span>
+<span id="L297"><span class="lineNum">     297</span> <a href="#L317" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           3 :           RMSD metric;</span></span>
+<span id="L298"><span class="lineNum">     298</span> <span class="tlaGNC">              3 :           metric.set( mypdb, frame_type );</span></span>
+<span id="L299"><span class="lineNum">     299</span> <span class="tlaGNC">              3 :           std::vector&lt;double&gt; align_weights = mypdb.getOccupancy();</span></span>
+<span id="L300"><span class="lineNum">     300</span> <span class="tlaGNC">              3 :           std::vector&lt;double&gt; displacement_weights = mypdb.getBeta();</span></span>
+<span id="L301"><span class="lineNum">     301</span> <span class="tlaGNC">             12 :           for( auto* weights : {</span></span>
+<span id="L302"><span class="lineNum">     302</span>                 :                  &amp;align_weights, &amp;displacement_weights</span>
+<span id="L303"><span class="lineNum">     303</span> <span class="tlaGNC">              9 :                } ) {</span></span>
+<span id="L304"><span class="lineNum">     304</span>                 :             double sum=0;</span>
+<span id="L305"><span class="lineNum">     305</span> <span class="tlaGNC">             84 :             for( const auto weight : *weights ) {</span></span>
+<span id="L306"><span class="lineNum">     306</span> <span class="tlaGNC">             78 :               sum+=weight;</span></span>
+<span id="L307"><span class="lineNum">     307</span>                 :             }</span>
+<span id="L308"><span class="lineNum">     308</span> <span class="tlaGNC">             84 :             for( auto&amp; weight : *weights ) {</span></span>
+<span id="L309"><span class="lineNum">     309</span> <span class="tlaGNC">             78 :               weight = sum&gt;0 ? weight/sum : 1.0/weights-&gt;size();</span></span>
+<span id="L310"><span class="lineNum">     310</span>                 :             }</span>
+<span id="L311"><span class="lineNum">     311</span>                 :           }</span>
+<span id="L312"><span class="lineNum">     312</span> <span class="tlaGNC">              3 :           std::vector&lt;Vector&gt; derivatives( direction.size() );</span></span>
+<span id="L313"><span class="lineNum">     313</span> <span class="tlaGNC">              3 :           if( frame_type==&quot;SIMPLE&quot; ) {</span></span>
+<span id="L314"><span class="lineNum">     314</span> <a href="#L343" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :             std::vector&lt;Vector&gt; positions( pdb.getPositions() );</span></span>
+<span id="L315"><span class="lineNum">     315</span> <span class="tlaUNC">              0 :             metric.simpleAlignment( align_weights, displacement_weights, make_view(positions), metric.getReference(), derivatives, direction, true );</span></span>
+<span id="L316"><span class="lineNum">     316</span> <span class="tlaUNC">              0 :           } else {</span></span>
+<span id="L317"><span class="lineNum">     317</span> <a href="#L345" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           3 :             Tensor rotation;</span></span>
+<span id="L318"><span class="lineNum">     318</span> <span class="tlaGNC">              3 :             Matrix&lt;std::vector&lt;Vector&gt; &gt; rotation_derivatives(3,3);</span></span>
+<span id="L319"><span class="lineNum">     319</span> <span class="tlaGNC">              3 :             std::vector&lt;Vector&gt; centered_positions( direction.size() ), centered_reference( direction.size() );</span></span>
+<span id="L320"><span class="lineNum">     320</span> <span class="tlaGNC">              3 :             metric.calc_PCAelements( pdb.getPositions(), derivatives, rotation, rotation_derivatives, direction, centered_positions, centered_reference, true );</span></span>
+<span id="L321"><span class="lineNum">     321</span> <span class="tlaGNC">             42 :             for(unsigned i=0; i&lt;direction.size(); ++i) {</span></span>
+<span id="L322"><span class="lineNum">     322</span> <span class="tlaGNC">             39 :               direction[i] -= metric.getReference()[i];</span></span>
+<span id="L323"><span class="lineNum">     323</span>                 :             }</span>
+<span id="L324"><span class="lineNum">     324</span> <span class="tlaGNC">              3 :           }</span></span>
+<span id="L325"><span class="lineNum">     325</span>                 :           // Match the historical endpoint displacement and orientation before</span>
+<span id="L326"><span class="lineNum">     326</span>                 :           // normalizing the combined atomic/argument direction below.</span>
+<span id="L327"><span class="lineNum">     327</span> <span class="tlaGNC">             42 :           for(unsigned i=0; i&lt;direction.size(); ++i) {</span></span>
+<span id="L328"><span class="lineNum">     328</span> <span class="tlaGNC">             39 :             direction[i] *= displacement_weights[i];</span></span>
+<span id="L329"><span class="lineNum">     329</span>                 :           }</span>
+<span id="L330"><span class="lineNum">     330</span> <span class="tlaGNC">              3 :         }</span></span>
+<span id="L331"><span class="lineNum">     331</span>                 :       }</span>
+<span id="L332"><span class="lineNum">     332</span>                 :       // Normalize the eigenvector in the input</span>
+<span id="L333"><span class="lineNum">     333</span>                 :       double norm=0;</span>
+<span id="L334"><span class="lineNum">     334</span> <span class="tlaGNC">            137 :       for(unsigned i=0; i&lt;mypdb.getPositions().size(); ++i) {</span></span>
+<span id="L335"><span class="lineNum">     335</span> <span class="tlaGNC">            121 :         norm += direction[i][0]*direction[i][0];</span></span>
+<span id="L336"><span class="lineNum">     336</span> <span class="tlaGNC">            121 :         norm += direction[i][1]*direction[i][1];</span></span>
+<span id="L337"><span class="lineNum">     337</span> <span class="tlaGNC">            121 :         norm += direction[i][2]*direction[i][2];</span></span>
+<span id="L338"><span class="lineNum">     338</span>                 :       }</span>
+<span id="L339"><span class="lineNum">     339</span>                 :       unsigned k=0;</span>
+<span id="L340"><span class="lineNum">     340</span> <span class="tlaGNC">             22 :       for(unsigned i=0; i&lt;theargs.size(); ++i) {</span></span>
+<span id="L341"><span class="lineNum">     341</span> <span class="tlaGNC">              6 :         std::vector&lt;double&gt; argval( theargs[i]-&gt;getNumberOfValues() );</span></span>
+<span id="L342"><span class="lineNum">     342</span> <span class="tlaGNC">              6 :         if( !mypdb.getArgumentValue(theargs[i]-&gt;getName(), argval) ) {</span></span>
+<span id="L343"><span class="lineNum">     343</span> <a href="#L347" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :           error(&quot;argument &quot; + theargs[i]-&gt;getName() + &quot; was not set in pdb input&quot;);</span></span>
+<span id="L344"><span class="lineNum">     344</span>                 :         }</span>
+<span id="L345"><span class="lineNum">     345</span> <a href="#L349" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           6 :         std::vector&lt;double&gt; first_value( argval.size() );</span></span>
+<span id="L346"><span class="lineNum">     346</span> <span class="tlaGNC">              6 :         if( endpoint &amp;&amp; !pdb.getArgumentValue(theargs[i]-&gt;getName(), first_value) ) {</span></span>
+<span id="L347"><span class="lineNum">     347</span> <a href="#L357" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :           error(&quot;argument &quot; + theargs[i]-&gt;getName() + &quot; was not set in the first endpoint reference&quot;);</span></span>
+<span id="L348"><span class="lineNum">     348</span>                 :         }</span>
+<span id="L349"><span class="lineNum">     349</span> <a href="#L359" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          14 :         for(unsigned j=0; j&lt;argval.size(); ++j) {</span></span>
+<span id="L350"><span class="lineNum">     350</span> <span class="tlaGNC">              8 :           argdir[k] = endpoint ? theargs[i]-&gt;difference(argval[j],first_value[j]) : argval[j];</span></span>
+<span id="L351"><span class="lineNum">     351</span> <span class="tlaGNC">              8 :           norm += argdir[k]*argdir[k];</span></span>
+<span id="L352"><span class="lineNum">     352</span> <span class="tlaGNC">              8 :           k++;</span></span>
+<span id="L353"><span class="lineNum">     353</span>                 :         }</span>
+<span id="L354"><span class="lineNum">     354</span> <span class="tlaGNC">              6 :       }</span></span>
+<span id="L355"><span class="lineNum">     355</span> <span class="tlaGNC">             16 :       norm = sqrt( norm );</span></span>
+<span id="L356"><span class="lineNum">     356</span> <span class="tlaGNC">             16 :       if( !std::isfinite(norm) || norm==0 ) {</span></span>
+<span id="L357"><span class="lineNum">     357</span> <a href="#L384" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :         error(&quot;PCAVARS reference contains a zero-length or non-finite direction&quot;);</span></span>
+<span id="L358"><span class="lineNum">     358</span>                 :       }</span>
+<span id="L359"><span class="lineNum">     359</span> <a href="#L387" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          16 :       std::vector&lt;double&gt; normed_coeffs( 3*mypdb.getPositions().size() );</span></span>
+<span id="L360"><span class="lineNum">     360</span> <span class="tlaGNC">            137 :       for(unsigned i=0; i&lt;mypdb.getPositions().size(); ++i) {</span></span>
+<span id="L361"><span class="lineNum">     361</span> <span class="tlaGNC">            121 :         if( mtype==&quot;SIMPLE&quot; ) {</span></span>
+<span id="L362"><span class="lineNum">     362</span> <span class="tlaGNC">             28 :           normed_coeffs[0*mypdb.getPositions().size()+i] = direction[i][0] / norm;</span></span>
+<span id="L363"><span class="lineNum">     363</span> <span class="tlaGNC">             28 :           normed_coeffs[1*mypdb.getPositions().size()+i] = direction[i][1] / norm;</span></span>
+<span id="L364"><span class="lineNum">     364</span> <span class="tlaGNC">             28 :           normed_coeffs[2*mypdb.getPositions().size()+i] = direction[i][2] / norm;</span></span>
+<span id="L365"><span class="lineNum">     365</span>                 :         } else {</span>
+<span id="L366"><span class="lineNum">     366</span> <span class="tlaGNC">             93 :           normed_coeffs[0*mypdb.getPositions().size()+i] = sqrt(displace[i])*direction[i][0] / norm;</span></span>
+<span id="L367"><span class="lineNum">     367</span> <span class="tlaGNC">             93 :           normed_coeffs[1*mypdb.getPositions().size()+i] = sqrt(displace[i])*direction[i][1] / norm;</span></span>
+<span id="L368"><span class="lineNum">     368</span> <span class="tlaGNC">             93 :           normed_coeffs[2*mypdb.getPositions().size()+i] = sqrt(displace[i])*direction[i][2] / norm;</span></span>
+<span id="L369"><span class="lineNum">     369</span>                 :         }</span>
+<span id="L370"><span class="lineNum">     370</span>                 :       }</span>
+<span id="L371"><span class="lineNum">     371</span>                 :       std::string coeff1;</span>
+<span id="L372"><span class="lineNum">     372</span> <span class="tlaGNC">             16 :       if( mypdb.getPositions().size()&gt;0 ) {</span></span>
+<span id="L373"><span class="lineNum">     373</span> <span class="tlaGNC">             13 :         if( nfram==1 ) {</span></span>
+<span id="L374"><span class="lineNum">     374</span> <span class="tlaGNC">              8 :           Tools::convert( normed_coeffs[0], pvec );</span></span>
+<span id="L375"><span class="lineNum">     375</span>                 :         } else {</span>
+<span id="L376"><span class="lineNum">     376</span> <span class="tlaGNC">              5 :           Tools::convert( normed_coeffs[0], coeff1 );</span></span>
+<span id="L377"><span class="lineNum">     377</span> <span class="tlaGNC">              5 :           pvec += &quot;,&quot; + coeff1;</span></span>
+<span id="L378"><span class="lineNum">     378</span>                 :         }</span>
+<span id="L379"><span class="lineNum">     379</span> <span class="tlaGNC">            363 :         for(unsigned i=1; i&lt;normed_coeffs.size(); ++i) {</span></span>
+<span id="L380"><span class="lineNum">     380</span> <span class="tlaGNC">            350 :           Tools::convert( normed_coeffs[i], coeff1 );</span></span>
+<span id="L381"><span class="lineNum">     381</span> <span class="tlaGNC">            350 :           pvec += &quot;,&quot; + coeff1;</span></span>
+<span id="L382"><span class="lineNum">     382</span>                 :         }</span>
+<span id="L383"><span class="lineNum">     383</span> <span class="tlaGNC">             13 :         for(unsigned i=0; i&lt;argdir.size(); ++i) {</span></span>
+<span id="L384"><span class="lineNum">     384</span> <a href="#L391" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :           Tools::convert( argdir[i] / norm, coeff1 );</span></span>
+<span id="L385"><span class="lineNum">     385</span> <span class="tlaUNC">              0 :           pvec += &quot;,&quot; + coeff1;</span></span>
+<span id="L386"><span class="lineNum">     386</span>                 :         }</span>
+<span id="L387"><span class="lineNum">     387</span> <a href="#L394" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           3 :       } else if( theargs.size()&gt;0 ) {</span></span>
+<span id="L388"><span class="lineNum">     388</span> <span class="tlaGNC">              3 :         if( nfram==1 ) {</span></span>
+<span id="L389"><span class="lineNum">     389</span> <span class="tlaGNC">              3 :           Tools::convert( argdir[0] / norm, pvec );</span></span>
+<span id="L390"><span class="lineNum">     390</span>                 :         } else {</span>
+<span id="L391"><span class="lineNum">     391</span> <a href="#L409" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :           Tools::convert( argdir[0] / norm, coeff1 );</span></span>
+<span id="L392"><span class="lineNum">     392</span> <span class="tlaUNC">              0 :           pvec += &quot;,&quot; + coeff1;</span></span>
+<span id="L393"><span class="lineNum">     393</span>                 :         }</span>
+<span id="L394"><span class="lineNum">     394</span> <a href="#L410" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           8 :         for(unsigned i=1; i&lt;argdir.size(); ++i) {</span></span>
+<span id="L395"><span class="lineNum">     395</span> <span class="tlaGNC">              5 :           Tools::convert( argdir[i] / norm, coeff1 );</span></span>
+<span id="L396"><span class="lineNum">     396</span> <span class="tlaGNC">              5 :           pvec += &quot;,&quot; + coeff1;</span></span>
+<span id="L397"><span class="lineNum">     397</span>                 :         }</span>
+<span id="L398"><span class="lineNum">     398</span>                 :       }</span>
+<span id="L399"><span class="lineNum">     399</span> <span class="tlaGNC">             16 :       ncomp = 3*mypdb.getPositions().size() + nargs;</span></span>
+<span id="L400"><span class="lineNum">     400</span> <span class="tlaGNC">             16 :     } else {</span></span>
+<span id="L401"><span class="lineNum">     401</span>                 :       break;</span>
+<span id="L402"><span class="lineNum">     402</span>                 :     }</span>
+<span id="L403"><span class="lineNum">     403</span> <span class="tlaGNC">             27 :   }</span></span>
+<span id="L404"><span class="lineNum">     404</span>                 :   std::string neig, ncols;</span>
+<span id="L405"><span class="lineNum">     405</span> <span class="tlaGNC">             11 :   Tools::convert( nfram, neig );</span></span>
+<span id="L406"><span class="lineNum">     406</span> <span class="tlaGNC">             11 :   Tools::convert( ncomp, ncols );</span></span>
+<span id="L407"><span class="lineNum">     407</span> <span class="tlaGNC">             33 :   readInputLine( getShortcutLabel() + &quot;_peig: CONSTANT VALUES=&quot; + pvec + &quot; NROWS=&quot; + neig + &quot; NCOLS=&quot; + ncols );</span></span>
+<span id="L408"><span class="lineNum">     408</span> <span class="tlaGNC">             11 :   if( pdb.getPositions().size()&gt;0 &amp;&amp; theargs.size()&gt;0 ) {</span></span>
+<span id="L409"><span class="lineNum">     409</span> <a href="#L423" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     readInputLine( getShortcutLabel() + &quot;_eig: MATRIX_VECTOR_PRODUCT ARG=&quot; + getShortcutLabel() + &quot;_peig,&quot; + getShortcutLabel() );</span></span>
+<span id="L410"><span class="lineNum">     410</span> <a href="#L424" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          11 :   } else if( pdb.getPositions().size()&gt;0 ) {</span></span>
+<span id="L411"><span class="lineNum">     411</span> <span class="tlaGNC">             32 :     readInputLine( getShortcutLabel() + &quot;_eig: MATRIX_VECTOR_PRODUCT ARG=&quot; + getShortcutLabel() + &quot;_peig,&quot; + getShortcutLabel() + &quot;_at.disp&quot;);</span></span>
+<span id="L412"><span class="lineNum">     412</span> <span class="tlaGNC">              3 :   } else if( theargs.size()&gt;0 ) {</span></span>
+<span id="L413"><span class="lineNum">     413</span> <span class="tlaGNC">             12 :     readInputLine( getShortcutLabel() + &quot;_eig: MATRIX_VECTOR_PRODUCT ARG=&quot; + getShortcutLabel() + &quot;_peig,&quot; + getShortcutLabel() + &quot;_argdist_diffT&quot;);</span></span>
+<span id="L414"><span class="lineNum">     414</span>                 :   }</span>
+<span id="L415"><span class="lineNum">     415</span> <span class="tlaGNC">             27 :   for(unsigned i=0; i&lt;nfram; ++i) {</span></span>
+<span id="L416"><span class="lineNum">     416</span>                 :     std::string num;</span>
+<span id="L417"><span class="lineNum">     417</span> <span class="tlaGNC">             16 :     Tools::convert( i+1, num );</span></span>
+<span id="L418"><span class="lineNum">     418</span> <span class="tlaGNC">             64 :     readInputLine( getShortcutLabel() + &quot;_eig-&quot; + num + &quot;: SELECT_COMPONENTS ARG=&quot; + getShortcutLabel() + &quot;_eig COMPONENTS=&quot; + num );</span></span>
+<span id="L419"><span class="lineNum">     419</span>                 :   }</span>
+<span id="L420"><span class="lineNum">     420</span> <span class="tlaGNC">             22 :   readInputLine( getShortcutLabel() + &quot;_eig2: CUSTOM ARG=&quot; + getShortcutLabel() + &quot;_eig FUNC=x*x PERIODIC=NO&quot;);</span></span>
+<span id="L421"><span class="lineNum">     421</span> <span class="tlaGNC">             22 :   readInputLine( getShortcutLabel() + &quot;_eigsum2: SUM ARG=&quot; +  getShortcutLabel() + &quot;_eig2 PERIODIC=NO&quot;);</span></span>
+<span id="L422"><span class="lineNum">     422</span> <span class="tlaGNC">             11 :   if( pdb.getPositions().size()&gt;0 &amp;&amp; theargs.size()&gt;0 ) {</span></span>
+<span id="L423"><span class="lineNum">     423</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     readInputLine( getShortcutLabel() + &quot;_residual: CUSTOM ARG=&quot; + getShortcutLabel() + &quot;_dist,&quot; + getShortcutLabel() + &quot;_eigsum2 FUNC=sqrt(x-y) PERIODIC=NO&quot;);</span></span>
+<span id="L424"><span class="lineNum">     424</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          11 :   } else if( pdb.getPositions().size()&gt;0 ) {</span></span>
+<span id="L425"><span class="lineNum">     425</span> <span class="tlaGNC">             32 :     readInputLine( getShortcutLabel() + &quot;_residual: CUSTOM ARG=&quot; + getShortcutLabel() + &quot;_at.dist,&quot; + getShortcutLabel() + &quot;_eigsum2 FUNC=sqrt(x-y) PERIODIC=NO&quot;);</span></span>
+<span id="L426"><span class="lineNum">     426</span> <span class="tlaGNC">              3 :   } else if( theargs.size()&gt;0 ) {</span></span>
+<span id="L427"><span class="lineNum">     427</span> <span class="tlaGNC">             12 :     readInputLine( getShortcutLabel() + &quot;_residual: CUSTOM ARG=&quot; + getShortcutLabel() + &quot;_argdist,&quot; + getShortcutLabel() + &quot;_eigsum2 FUNC=sqrt(x-y) PERIODIC=NO&quot;);</span></span>
+<span id="L428"><span class="lineNum">     428</span>                 :   }</span>
+<span id="L429"><span class="lineNum">     429</span> <span class="tlaGNC">            404 : }</span></span>
+<span id="L430"><span class="lineNum">     430</span>                 : </span>
+<span id="L431"><span class="lineNum">     431</span>                 : }</span>
+<span id="L432"><span class="lineNum">     432</span>                 : }</span>
+<span id="L433"><span class="lineNum">     433</span>                 : </span>
+<span id="L434"><span class="lineNum">     434</span>                 : </span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

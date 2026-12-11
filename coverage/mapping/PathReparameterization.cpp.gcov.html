@@ -1,0 +1,403 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - mapping/PathReparameterization.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory mapping">mapping</a> - PathReparameterization.cpp<span style="font-size: 80%;"> (source / <a href="PathReparameterization.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">90.9&nbsp;%</td>
+            <td class="headerCovTableEntry">121</td>
+            <td class="headerCovTableEntry"><a href="#L104" title="goto first Hit line">110</a></td>
+            <td class="headerCovTableEntry"><a href="#L99" title="goto first Missed line">11</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">90.0&nbsp;%</td>
+            <td class="headerCovTableEntry">10</td>
+            <td class="headerCovTableEntry">9</td>
+            <td class="headerCovTableEntry">1</td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2016-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #include &quot;core/ActionWithValue.h&quot;</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #include &quot;core/ActionPilot.h&quot;</span>
+<span id="L24"><span class="lineNum">      24</span>                 : #include &quot;core/ActionRegister.h&quot;</span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &quot;core/PlumedMain.h&quot;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : #include &quot;core/ActionSet.h&quot;</span>
+<span id="L27"><span class="lineNum">      27</span>                 : #include &quot;tools/Pbc.h&quot;</span>
+<span id="L28"><span class="lineNum">      28</span>                 : #include &quot;tools/Matrix.h&quot;</span>
+<span id="L29"><span class="lineNum">      29</span>                 : #include &quot;PathProjectionCalculator.h&quot;</span>
+<span id="L30"><span class="lineNum">      30</span>                 : </span>
+<span id="L31"><span class="lineNum">      31</span>                 : //+PLUMEDOC ANALYSIS REPARAMETERIZE_PATH</span>
+<span id="L32"><span class="lineNum">      32</span>                 : /*</span>
+<span id="L33"><span class="lineNum">      33</span>                 : Take an input path with frames that are not equally spaced and make the frames equally spaced</span>
+<span id="L34"><span class="lineNum">      34</span>                 : </span>
+<span id="L35"><span class="lineNum">      35</span>                 : This action is used by [ADAPTIVE_PATH](ADAPTIVE_PATH.md) and [pathtools](pathtools.md). The algorithm in this action takes</span>
+<span id="L36"><span class="lineNum">      36</span>                 : a set of trajectory frames along a [PATH](PATH.md) in input and adjusts them until they are all are equally spaced.  To call</span>
+<span id="L37"><span class="lineNum">      37</span>                 : this algorithm from [pathtools](pathtools.md) you would use an input like this one:</span>
+<span id="L38"><span class="lineNum">      38</span>                 : </span>
+<span id="L39"><span class="lineNum">      39</span>                 : ```plumed</span>
+<span id="L40"><span class="lineNum">      40</span>                 : plumed pathtools --path in_path.pdb --metric EUCLIDEAN --out final_path.pdb</span>
+<span id="L41"><span class="lineNum">      41</span>                 : ```</span>
+<span id="L42"><span class="lineNum">      42</span>                 : </span>
+<span id="L43"><span class="lineNum">      43</span>                 : If you are using this action directly and not through [pathtools](pathtools.md) or [ADAPTIVE_PATH](ADAPTIVE_PATH.md) you will</span>
+<span id="L44"><span class="lineNum">      44</span>                 : probably be using it in an input something like this if your path is defined using atomic coordinates:</span>
+<span id="L45"><span class="lineNum">      45</span>                 : </span>
+<span id="L46"><span class="lineNum">      46</span>                 : ```plumed</span>
+<span id="L47"><span class="lineNum">      47</span>                 : #SETTINGS INPUTFILES=regtest/trajectories/path_msd/all.pdb</span>
+<span id="L48"><span class="lineNum">      48</span>                 : rmsd: RMSD REFERENCE=regtest/trajectories/path_msd/all.pdb DISPLACEMENT TYPE=OPTIMAL</span>
+<span id="L49"><span class="lineNum">      49</span>                 : # Accumulate the average displacement between the reference path and the trajectories that have sampled the transition</span>
+<span id="L50"><span class="lineNum">      50</span>                 : disp: AVERAGE_PATH_DISPLACEMENT ...</span>
+<span id="L51"><span class="lineNum">      51</span>                 :   ARG=rmsd.disp STRIDE=1</span>
+<span id="L52"><span class="lineNum">      52</span>                 :   METRIC={RMSD DISPLACEMENT TYPE=OPTIMAL ALIGN=1,1,1,1,1,1,1,1,1,1,1,1,1 DISPLACE=1,1,1,1,1,1,1,1,1,1,1,1,1}</span>
+<span id="L53"><span class="lineNum">      53</span>                 :   METRIC_COMPONENT=disp REFERENCE=rmsd_ref</span>
+<span id="L54"><span class="lineNum">      54</span>                 : ...</span>
+<span id="L55"><span class="lineNum">      55</span>                 : # Now displace the original path by the accumulated displacement and reparameterize so that all frames are equally spaced</span>
+<span id="L56"><span class="lineNum">      56</span>                 : REPARAMETERIZE_PATH ...</span>
+<span id="L57"><span class="lineNum">      57</span>                 :   DISPLACE_FRAMES=disp FIXED=1,42</span>
+<span id="L58"><span class="lineNum">      58</span>                 :   METRIC={RMSD DISPLACEMENT TYPE=OPTIMAL ALIGN=1,1,1,1,1,1,1,1,1,1,1,1,1 DISPLACE=1,1,1,1,1,1,1,1,1,1,1,1,1}</span>
+<span id="L59"><span class="lineNum">      59</span>                 :   METRIC_COMPONENT=disp REFERENCE=rmsd_ref</span>
+<span id="L60"><span class="lineNum">      60</span>                 :   MAXCYLES=100 TOL=1E-4 STRIDE=0</span>
+<span id="L61"><span class="lineNum">      61</span>                 : ...</span>
+<span id="L62"><span class="lineNum">      62</span>                 : # And output the final reparameterized path at the end of the simulation</span>
+<span id="L63"><span class="lineNum">      63</span>                 : DUMPPDB DESCRIPTION=PATH STRIDE=0 FILE=outpatb.pdb ATOMS=rmsd_ref ATOM_INDICES=1-13</span>
+<span id="L64"><span class="lineNum">      64</span>                 : ```</span>
+<span id="L65"><span class="lineNum">      65</span>                 : </span>
+<span id="L66"><span class="lineNum">      66</span>                 : The method for reparameterizing paths that is implemented in this input is discussed in the example documentation for</span>
+<span id="L67"><span class="lineNum">      67</span>                 : [AVERAGE_PATH_DISPLACEMENT](AVERAGE_PATH_DISPLACEMENT.md).</span>
+<span id="L68"><span class="lineNum">      68</span>                 : </span>
+<span id="L69"><span class="lineNum">      69</span>                 : */</span>
+<span id="L70"><span class="lineNum">      70</span>                 : //+ENDPLUMEDOC</span>
+<span id="L71"><span class="lineNum">      71</span>                 : </span>
+<span id="L72"><span class="lineNum">      72</span>                 : namespace PLMD {</span>
+<span id="L73"><span class="lineNum">      73</span>                 : namespace mapping {</span>
+<span id="L74"><span class="lineNum">      74</span>                 : </span>
+<span id="L75"><span class="lineNum">      75</span>                 : class PathReparameterization : public ActionPilot {</span>
+<span id="L76"><span class="lineNum">      76</span>                 : private:</span>
+<span id="L77"><span class="lineNum">      77</span>                 : /// Number of cycles of the optimization algorithm to run</span>
+<span id="L78"><span class="lineNum">      78</span>                 :   unsigned maxcycles;</span>
+<span id="L79"><span class="lineNum">      79</span>                 : /// The points on the path to fix</span>
+<span id="L80"><span class="lineNum">      80</span>                 :   unsigned ifix1, ifix2;</span>
+<span id="L81"><span class="lineNum">      81</span>                 : /// Tolerance for the minimization algorithm</span>
+<span id="L82"><span class="lineNum">      82</span>                 :   double TOL;</span>
+<span id="L83"><span class="lineNum">      83</span>                 : /// Value containing amount to displace each reference configuration by</span>
+<span id="L84"><span class="lineNum">      84</span>                 :   Value* displace_value;</span>
+<span id="L85"><span class="lineNum">      85</span>                 : /// The action for calculating the distances between the frames</span>
+<span id="L86"><span class="lineNum">      86</span>                 :   PathProjectionCalculator path_projector;</span>
+<span id="L87"><span class="lineNum">      87</span>                 : /// Used to store current spacing between frames in path</span>
+<span id="L88"><span class="lineNum">      88</span>                 :   std::vector&lt;double&gt; data, len, sumlen, sfrac;</span>
+<span id="L89"><span class="lineNum">      89</span>                 : ///</span>
+<span id="L90"><span class="lineNum">      90</span>                 :   bool loopEnd( int index, int end, int inc ) const;</span>
+<span id="L91"><span class="lineNum">      91</span>                 : ///</span>
+<span id="L92"><span class="lineNum">      92</span>                 :   double computeSpacing( unsigned ifrom, unsigned ito );</span>
+<span id="L93"><span class="lineNum">      93</span>                 : ///</span>
+<span id="L94"><span class="lineNum">      94</span>                 :   void calcCurrentPathSpacings( int istart, int iend );</span>
+<span id="L95"><span class="lineNum">      95</span>                 : ///</span>
+<span id="L96"><span class="lineNum">      96</span>                 :   void reparameterizePart( int istart, int iend, double target );</span>
+<span id="L97"><span class="lineNum">      97</span>                 : public:</span>
+<span id="L98"><span class="lineNum">      98</span>                 :   /// the internal state is not stored in the checkpoint yet: the action is listed in the warning</span>
+<span id="L99"><span class="lineNum">      99</span> <a href="#L138" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :   bool hasCheckpointState() const override {</span></span>
+<span id="L100"><span class="lineNum">     100</span> <span class="tlaUNC">              0 :     return true;</span></span>
+<span id="L101"><span class="lineNum">     101</span>                 :   }</span>
+<span id="L102"><span class="lineNum">     102</span>                 :   static void registerKeywords( Keywords&amp; keys );</span>
+<span id="L103"><span class="lineNum">     103</span>                 :   PathReparameterization(const ActionOptions&amp;);</span>
+<span id="L104"><span class="lineNum">     104</span> <a href="#L143" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">         110 :   void calculate() override {}</span></span>
+<span id="L105"><span class="lineNum">     105</span> <span class="tlaGNC">            110 :   void apply() override {}</span></span>
+<span id="L106"><span class="lineNum">     106</span>                 :   void update() override;</span>
+<span id="L107"><span class="lineNum">     107</span>                 : };</span>
+<span id="L108"><span class="lineNum">     108</span>                 : </span>
+<span id="L109"><span class="lineNum">     109</span>                 : PLUMED_REGISTER_ACTION(PathReparameterization,&quot;REPARAMETERIZE_PATH&quot;)</span>
+<span id="L110"><span class="lineNum">     110</span>                 : </span>
+<span id="L111"><span class="lineNum">     111</span> <span class="tlaGNC">             31 : void PathReparameterization::registerKeywords( Keywords&amp; keys ) {</span></span>
+<span id="L112"><span class="lineNum">     112</span> <span class="tlaGNC">             31 :   Action::registerKeywords( keys );</span></span>
+<span id="L113"><span class="lineNum">     113</span> <span class="tlaGNC">             31 :   ActionPilot::registerKeywords( keys );</span></span>
+<span id="L114"><span class="lineNum">     114</span> <span class="tlaGNC">             31 :   PathProjectionCalculator::registerKeywords(keys);</span></span>
+<span id="L115"><span class="lineNum">     115</span> <span class="tlaGNC">             62 :   keys.remove(&quot;ARG&quot;);</span></span>
+<span id="L116"><span class="lineNum">     116</span> <span class="tlaGNC">             31 :   keys.add(&quot;compulsory&quot;,&quot;STRIDE&quot;,&quot;1&quot;,&quot;the frequency with which to reparameterize the path&quot;);</span></span>
+<span id="L117"><span class="lineNum">     117</span> <span class="tlaGNC">             31 :   keys.add(&quot;compulsory&quot;,&quot;FIXED&quot;,&quot;0&quot;,&quot;the frames in the path to fix&quot;);</span></span>
+<span id="L118"><span class="lineNum">     118</span> <span class="tlaGNC">             31 :   keys.add(&quot;compulsory&quot;,&quot;MAXCYLES&quot;,&quot;100&quot;,&quot;number of cycles of the algorithm to run&quot;);</span></span>
+<span id="L119"><span class="lineNum">     119</span> <span class="tlaGNC">             31 :   keys.add(&quot;compulsory&quot;,&quot;TOL&quot;,&quot;1E-4&quot;,&quot;the tolerance to use for the path reparameterization algorithm&quot;);</span></span>
+<span id="L120"><span class="lineNum">     120</span> <span class="tlaGNC">             31 :   keys.add(&quot;optional&quot;,&quot;DISPLACE_FRAMES&quot;,&quot;label of an action that tells us how to displace the frames.  These displacements are applied before &quot;</span></span>
+<span id="L121"><span class="lineNum">     121</span>                 :            &quot;running the reparameterization algorith&quot;);</span>
+<span id="L122"><span class="lineNum">     122</span> <span class="tlaGNC">             31 : }</span></span>
+<span id="L123"><span class="lineNum">     123</span>                 : </span>
+<span id="L124"><span class="lineNum">     124</span> <span class="tlaGNC">              6 : PathReparameterization::PathReparameterization(const ActionOptions&amp;ao):</span></span>
+<span id="L125"><span class="lineNum">     125</span>                 :   Action(ao),</span>
+<span id="L126"><span class="lineNum">     126</span>                 :   ActionPilot(ao),</span>
+<span id="L127"><span class="lineNum">     127</span> <span class="tlaGNC">              6 :   displace_value(NULL),</span></span>
+<span id="L128"><span class="lineNum">     128</span> <span class="tlaGNC">              6 :   path_projector(this) {</span></span>
+<span id="L129"><span class="lineNum">     129</span> <span class="tlaGNC">              6 :   parse(&quot;MAXCYLES&quot;,maxcycles);</span></span>
+<span id="L130"><span class="lineNum">     130</span> <span class="tlaGNC">              6 :   parse(&quot;TOL&quot;,TOL);</span></span>
+<span id="L131"><span class="lineNum">     131</span> <span class="tlaGNC">              6 :   log.printf(&quot;  running till change is less than %f or until there have been %d optimization cycles \n&quot;, TOL, maxcycles);</span></span>
+<span id="L132"><span class="lineNum">     132</span> <span class="tlaGNC">              6 :   len.resize( path_projector.getNumberOfFrames()  );</span></span>
+<span id="L133"><span class="lineNum">     133</span> <span class="tlaGNC">              6 :   sumlen.resize( path_projector.getNumberOfFrames() );</span></span>
+<span id="L134"><span class="lineNum">     134</span> <span class="tlaGNC">              6 :   sfrac.resize( path_projector.getNumberOfFrames() );</span></span>
+<span id="L135"><span class="lineNum">     135</span> <span class="tlaGNC">              6 :   std::vector&lt;unsigned&gt; fixed;</span></span>
+<span id="L136"><span class="lineNum">     136</span> <span class="tlaGNC">             12 :   parseVector(&quot;FIXED&quot;,fixed);</span></span>
+<span id="L137"><span class="lineNum">     137</span> <span class="tlaGNC">              6 :   if( fixed.size()==1 ) {</span></span>
+<span id="L138"><span class="lineNum">     138</span> <a href="#L145" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     if( fixed[0]!=0 ) {</span></span>
+<span id="L139"><span class="lineNum">     139</span> <span class="tlaUNC">              0 :       error(&quot;input to FIXED should be two integers&quot;);</span></span>
+<span id="L140"><span class="lineNum">     140</span>                 :     }</span>
+<span id="L141"><span class="lineNum">     141</span> <span class="tlaUNC">              0 :     ifix1=0;</span></span>
+<span id="L142"><span class="lineNum">     142</span> <span class="tlaUNC">              0 :     ifix2=path_projector.getNumberOfFrames()-1;</span></span>
+<span id="L143"><span class="lineNum">     143</span> <a href="#L147" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           6 :   } else if( fixed.size()==2 ) {</span></span>
+<span id="L144"><span class="lineNum">     144</span> <span class="tlaGNC">              6 :     if( fixed[0]&lt;1 || fixed[1]&lt;1 || fixed[0]&gt;path_projector.getNumberOfFrames() || fixed[1]&gt;path_projector.getNumberOfFrames() ) {</span></span>
+<span id="L145"><span class="lineNum">     145</span> <a href="#L150" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       error(&quot;input to FIXED should be two numbers between 1 and the number of frames&quot;);</span></span>
+<span id="L146"><span class="lineNum">     146</span>                 :     }</span>
+<span id="L147"><span class="lineNum">     147</span> <a href="#L152" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           6 :     ifix1=fixed[0]-1;</span></span>
+<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC">              6 :     ifix2=fixed[1]-1;</span></span>
+<span id="L149"><span class="lineNum">     149</span>                 :   } else {</span>
+<span id="L150"><span class="lineNum">     150</span> <a href="#L158" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     error(&quot;input to FIXED should be two integers&quot;);</span></span>
+<span id="L151"><span class="lineNum">     151</span>                 :   }</span>
+<span id="L152"><span class="lineNum">     152</span> <a href="#L160" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           6 :   log.printf(&quot;  fixing frames %d and %d when reparameterizing \n&quot;, ifix1, ifix2 );</span></span>
+<span id="L153"><span class="lineNum">     153</span>                 :   std::string dframe;</span>
+<span id="L154"><span class="lineNum">     154</span> <span class="tlaGNC">             12 :   parse(&quot;DISPLACE_FRAMES&quot;,dframe);</span></span>
+<span id="L155"><span class="lineNum">     155</span> <span class="tlaGNC">              6 :   if( dframe.length()&gt;0 ) {</span></span>
+<span id="L156"><span class="lineNum">     156</span> <span class="tlaGNC">              4 :     ActionWithValue* av = plumed.getActionSet().selectWithLabel&lt;ActionWithValue*&gt;( dframe );</span></span>
+<span id="L157"><span class="lineNum">     157</span> <span class="tlaGNC">              4 :     if( !av ) {</span></span>
+<span id="L158"><span class="lineNum">     158</span> <a href="#L161" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       error(&quot;could not find action with label &quot; + dframe + &quot; specified to DISPLACE_FRAMES keyword in input file&quot;);</span></span>
+<span id="L159"><span class="lineNum">     159</span>                 :     }</span>
+<span id="L160"><span class="lineNum">     160</span> <a href="#L163" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           4 :     if( av-&gt;getName()!=&quot;AVERAGE_PATH_DISPLACEMENT&quot; ) {</span></span>
+<span id="L161"><span class="lineNum">     161</span> <a href="#L247" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       error(&quot;displace object is not of correct type&quot;);</span></span>
+<span id="L162"><span class="lineNum">     162</span>                 :     }</span>
+<span id="L163"><span class="lineNum">     163</span> <a href="#L248" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           4 :     displace_value = av-&gt;copyOutput(0);</span></span>
+<span id="L164"><span class="lineNum">     164</span>                 :   }</span>
+<span id="L165"><span class="lineNum">     165</span> <span class="tlaGNC">              6 : }</span></span>
+<span id="L166"><span class="lineNum">     166</span>                 : </span>
+<span id="L167"><span class="lineNum">     167</span> <span class="tlaGNC">          25374 : bool PathReparameterization::loopEnd( const int index, const int end, const int inc ) const {</span></span>
+<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">          25374 :   if( inc&gt;0 &amp;&amp; index&lt;end ) {</span></span>
+<span id="L169"><span class="lineNum">     169</span>                 :     return false;</span>
+<span id="L170"><span class="lineNum">     170</span> <span class="tlaGNC">           2792 :   } else if( inc&lt;0 &amp;&amp; index&gt;end ) {</span></span>
+<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">            311 :     return false;</span></span>
+<span id="L172"><span class="lineNum">     172</span>                 :   }</span>
+<span id="L173"><span class="lineNum">     173</span>                 :   return true;</span>
+<span id="L174"><span class="lineNum">     174</span>                 : }</span>
+<span id="L175"><span class="lineNum">     175</span>                 : </span>
+<span id="L176"><span class="lineNum">     176</span> <span class="tlaGNC">           9139 : double PathReparameterization::computeSpacing( const unsigned ifrom, const unsigned ito ) {</span></span>
+<span id="L177"><span class="lineNum">     177</span> <span class="tlaGNC">           9139 :   path_projector.getDisplaceVector( ifrom, ito, data );</span></span>
+<span id="L178"><span class="lineNum">     178</span>                 :   double length=0;</span>
+<span id="L179"><span class="lineNum">     179</span> <span class="tlaGNC">         357734 :   for(unsigned i=0; i&lt;data.size(); ++i) {</span></span>
+<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">         348595 :     length += data[i]*data[i];</span></span>
+<span id="L181"><span class="lineNum">     181</span>                 :   }</span>
+<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">           9139 :   return sqrt( length );</span></span>
+<span id="L183"><span class="lineNum">     183</span>                 : }</span>
+<span id="L184"><span class="lineNum">     184</span>                 : </span>
+<span id="L185"><span class="lineNum">     185</span> <span class="tlaGNC">            975 : void PathReparameterization::calcCurrentPathSpacings( const int istart, const int iend ) {</span></span>
+<span id="L186"><span class="lineNum">     186</span>                 :   plumed_dbg_assert( static_cast&lt;unsigned&gt;(istart)&lt;len.size() &amp;&amp; static_cast&lt;unsigned&gt;(iend)&lt;len.size() );</span>
+<span id="L187"><span class="lineNum">     187</span> <span class="tlaGNC">            975 :   len[istart] = sumlen[istart]=0;</span></span>
+<span id="L188"><span class="lineNum">     188</span>                 : </span>
+<span id="L189"><span class="lineNum">     189</span>                 :   // Get the spacings given we can go forward and backwards</span>
+<span id="L190"><span class="lineNum">     190</span>                 :   int incr=1;</span>
+<span id="L191"><span class="lineNum">     191</span> <span class="tlaGNC">            975 :   if( istart&gt;iend ) {</span></span>
+<span id="L192"><span class="lineNum">     192</span>                 :     incr=-1;</span>
+<span id="L193"><span class="lineNum">     193</span>                 :   }</span>
+<span id="L194"><span class="lineNum">     194</span>                 : </span>
+<span id="L195"><span class="lineNum">     195</span> <span class="tlaGNC">          10114 :   for(int i=istart+incr; loopEnd(i,iend+incr,incr)==false; i+=incr) {</span></span>
+<span id="L196"><span class="lineNum">     196</span> <span class="tlaGNC">           9139 :     len[i] = computeSpacing( i-incr, i );</span></span>
+<span id="L197"><span class="lineNum">     197</span> <span class="tlaGNC">           9139 :     sumlen[i] = sumlen[i-incr] + len[i];</span></span>
+<span id="L198"><span class="lineNum">     198</span>                 :   }</span>
+<span id="L199"><span class="lineNum">     199</span> <span class="tlaGNC">            975 : }</span></span>
+<span id="L200"><span class="lineNum">     200</span>                 : </span>
+<span id="L201"><span class="lineNum">     201</span> <span class="tlaGNC">            222 : void PathReparameterization::reparameterizePart( const int istart, const int iend, const double target ) {</span></span>
+<span id="L202"><span class="lineNum">     202</span> <span class="tlaGNC">            222 :   calcCurrentPathSpacings( istart, iend );</span></span>
+<span id="L203"><span class="lineNum">     203</span>                 :   int cfin;</span>
+<span id="L204"><span class="lineNum">     204</span>                 :   // If a target separation is set we fix where we want the nodes</span>
+<span id="L205"><span class="lineNum">     205</span>                 :   int incr=1;</span>
+<span id="L206"><span class="lineNum">     206</span> <span class="tlaGNC">            222 :   if( istart&gt;iend ) {</span></span>
+<span id="L207"><span class="lineNum">     207</span>                 :     incr=-1;</span>
+<span id="L208"><span class="lineNum">     208</span>                 :   }</span>
+<span id="L209"><span class="lineNum">     209</span>                 : </span>
+<span id="L210"><span class="lineNum">     210</span> <span class="tlaGNC">            222 :   if( target&gt;0 ) {</span></span>
+<span id="L211"><span class="lineNum">     211</span> <span class="tlaGNC">            114 :     if( iend&gt;istart ) {</span></span>
+<span id="L212"><span class="lineNum">     212</span> <span class="tlaGNC">            181 :       for(int i=istart; i&lt;iend+1; ++i) {</span></span>
+<span id="L213"><span class="lineNum">     213</span> <span class="tlaGNC">            124 :         sfrac[i] = target*(i-istart);</span></span>
+<span id="L214"><span class="lineNum">     214</span>                 :       }</span>
+<span id="L215"><span class="lineNum">     215</span>                 :     } else {</span>
+<span id="L216"><span class="lineNum">     216</span> <span class="tlaGNC">            122 :       for(int i=istart-1; i&gt;iend-1; --i) {</span></span>
+<span id="L217"><span class="lineNum">     217</span> <span class="tlaGNC">             65 :         sfrac[i]=target*(istart-i);</span></span>
+<span id="L218"><span class="lineNum">     218</span>                 :       }</span>
+<span id="L219"><span class="lineNum">     219</span>                 :     }</span>
+<span id="L220"><span class="lineNum">     220</span> <span class="tlaGNC">            114 :     cfin = iend+incr;</span></span>
+<span id="L221"><span class="lineNum">     221</span>                 :   } else {</span>
+<span id="L222"><span class="lineNum">     222</span>                 :     cfin = iend;</span>
+<span id="L223"><span class="lineNum">     223</span>                 :   }</span>
+<span id="L224"><span class="lineNum">     224</span>                 : </span>
+<span id="L225"><span class="lineNum">     225</span>                 :   double prevsum=0.;</span>
+<span id="L226"><span class="lineNum">     226</span> <span class="tlaGNC">            222 :   Matrix&lt;double&gt; newmatrix( path_projector.getNumberOfFrames(), data.size() );</span></span>
+<span id="L227"><span class="lineNum">     227</span> <span class="tlaGNC">            975 :   for(unsigned iter=0; iter&lt;maxcycles; ++iter) {</span></span>
+<span id="L228"><span class="lineNum">     228</span> <span class="tlaGNC">            975 :     if( fabs(sumlen[iend] - prevsum)&lt;=TOL ) {</span></span>
+<span id="L229"><span class="lineNum">     229</span>                 :       break ;</span>
+<span id="L230"><span class="lineNum">     230</span>                 :     }</span>
+<span id="L231"><span class="lineNum">     231</span>                 :     prevsum = sumlen[iend];</span>
+<span id="L232"><span class="lineNum">     232</span>                 :     // If no target is set we redistribute length</span>
+<span id="L233"><span class="lineNum">     233</span> <span class="tlaGNC">            753 :     if( target&lt;0 ) {</span></span>
+<span id="L234"><span class="lineNum">     234</span> <span class="tlaGNC">            615 :       plumed_assert( istart&lt;iend );</span></span>
+<span id="L235"><span class="lineNum">     235</span> <span class="tlaGNC">            615 :       double dr = sumlen[iend] / static_cast&lt;double&gt;( iend - istart );</span></span>
+<span id="L236"><span class="lineNum">     236</span> <span class="tlaGNC">           7933 :       for(int i=istart; i&lt;iend; ++i) {</span></span>
+<span id="L237"><span class="lineNum">     237</span> <span class="tlaGNC">           7318 :         sfrac[i] = dr*(i-istart);</span></span>
+<span id="L238"><span class="lineNum">     238</span>                 :       }</span>
+<span id="L239"><span class="lineNum">     239</span>                 :     }</span>
+<span id="L240"><span class="lineNum">     240</span>                 : </span>
+<span id="L241"><span class="lineNum">     241</span>                 :     // Now compute positions of new nodes in path</span>
+<span id="L242"><span class="lineNum">     242</span> <span class="tlaGNC">           7630 :     for(int i=istart+incr; loopEnd(i,cfin,incr)==false; i+=incr) {</span></span>
+<span id="L243"><span class="lineNum">     243</span>                 :       int k = istart;</span>
+<span id="L244"><span class="lineNum">     244</span> <span class="tlaGNC">          85696 :       while( !((sumlen[k] &lt; sfrac[i]) &amp;&amp; (sumlen[k+incr]&gt;=sfrac[i])) ) {</span></span>
+<span id="L245"><span class="lineNum">     245</span> <span class="tlaGNC">          78949 :         k+=incr;</span></span>
+<span id="L246"><span class="lineNum">     246</span> <span class="tlaGNC">          78949 :         if( cfin==iend &amp;&amp; k&gt;= iend+1 ) {</span></span>
+<span id="L247"><span class="lineNum">     247</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :           plumed_merror(&quot;path reparameterization error&quot;);</span></span>
+<span id="L248"><span class="lineNum">     248</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">       78949 :         } else if( cfin==(iend+1) &amp;&amp; k&gt;=iend ) {</span></span>
+<span id="L249"><span class="lineNum">     249</span> <span class="tlaGNC">             67 :           k=iend-1;</span></span>
+<span id="L250"><span class="lineNum">     250</span> <span class="tlaGNC">             67 :           break;</span></span>
+<span id="L251"><span class="lineNum">     251</span> <span class="tlaGNC">          78882 :         } else if( cfin==(iend-1) &amp;&amp; k&lt;=iend ) {</span></span>
+<span id="L252"><span class="lineNum">     252</span>                 :           k=iend+1;</span>
+<span id="L253"><span class="lineNum">     253</span>                 :           break;</span>
+<span id="L254"><span class="lineNum">     254</span>                 :         }</span>
+<span id="L255"><span class="lineNum">     255</span>                 :       }</span>
+<span id="L256"><span class="lineNum">     256</span> <span class="tlaGNC">           6877 :       double dr = (sfrac[i]-sumlen[k])/len[k+incr];</span></span>
+<span id="L257"><span class="lineNum">     257</span>                 :       // Copy the reference configuration to the row of a matrix</span>
+<span id="L258"><span class="lineNum">     258</span> <span class="tlaGNC">           6877 :       path_projector.getReferenceConfiguration( k, data );</span></span>
+<span id="L259"><span class="lineNum">     259</span> <span class="tlaGNC">         269464 :       for(unsigned j=0; j&lt;data.size(); ++j) {</span></span>
+<span id="L260"><span class="lineNum">     260</span> <span class="tlaGNC">         262587 :         newmatrix(i,j) = data[j];</span></span>
+<span id="L261"><span class="lineNum">     261</span>                 :       }</span>
+<span id="L262"><span class="lineNum">     262</span> <span class="tlaGNC">           6877 :       path_projector.getDisplaceVector( k, k+incr, data );</span></span>
+<span id="L263"><span class="lineNum">     263</span>                 :       // Shift the reference configuration by this amount</span>
+<span id="L264"><span class="lineNum">     264</span> <span class="tlaGNC">         269464 :       for(unsigned j=0; j&lt;data.size(); ++j) {</span></span>
+<span id="L265"><span class="lineNum">     265</span> <span class="tlaGNC">         262587 :         newmatrix(i,j) += dr*data[j];</span></span>
+<span id="L266"><span class="lineNum">     266</span>                 :       }</span>
+<span id="L267"><span class="lineNum">     267</span>                 :     }</span>
+<span id="L268"><span class="lineNum">     268</span>                 : </span>
+<span id="L269"><span class="lineNum">     269</span>                 :     // Copy the positions of the new path to the new paths</span>
+<span id="L270"><span class="lineNum">     270</span> <span class="tlaGNC">           7630 :     for(int i=istart+incr; loopEnd(i,cfin,incr)==false; i+=incr) {</span></span>
+<span id="L271"><span class="lineNum">     271</span> <span class="tlaGNC">         269464 :       for(unsigned j=0; j&lt;data.size(); ++j) {</span></span>
+<span id="L272"><span class="lineNum">     272</span> <span class="tlaGNC">         262587 :         data[j] = newmatrix(i,j);</span></span>
+<span id="L273"><span class="lineNum">     273</span>                 :       }</span>
+<span id="L274"><span class="lineNum">     274</span> <span class="tlaGNC">           6877 :       path_projector.setReferenceConfiguration( i, data );</span></span>
+<span id="L275"><span class="lineNum">     275</span>                 :     }</span>
+<span id="L276"><span class="lineNum">     276</span>                 : </span>
+<span id="L277"><span class="lineNum">     277</span>                 :     // Recompute the separations between frames</span>
+<span id="L278"><span class="lineNum">     278</span> <span class="tlaGNC">            753 :     calcCurrentPathSpacings( istart, iend );</span></span>
+<span id="L279"><span class="lineNum">     279</span>                 :   }</span>
+<span id="L280"><span class="lineNum">     280</span> <span class="tlaGNC">            222 : }</span></span>
+<span id="L281"><span class="lineNum">     281</span>                 : </span>
+<span id="L282"><span class="lineNum">     282</span> <span class="tlaGNC">            112 : void PathReparameterization::update() {</span></span>
+<span id="L283"><span class="lineNum">     283</span>                 :   // We never run this on the first step</span>
+<span id="L284"><span class="lineNum">     284</span> <span class="tlaGNC">            112 :   if( getStep()==0 ) {</span></span>
+<span id="L285"><span class="lineNum">     285</span>                 :     return ;</span>
+<span id="L286"><span class="lineNum">     286</span>                 :   }</span>
+<span id="L287"><span class="lineNum">     287</span>                 : </span>
+<span id="L288"><span class="lineNum">     288</span>                 :   // Shift the frames using the displacements</span>
+<span id="L289"><span class="lineNum">     289</span> <span class="tlaGNC">            108 :   if( displace_value ) {</span></span>
+<span id="L290"><span class="lineNum">     290</span> <span class="tlaGNC">           1841 :     for(unsigned i=0; i&lt;path_projector.getNumberOfFrames(); ++i) {</span></span>
+<span id="L291"><span class="lineNum">     291</span> <span class="tlaGNC">           1735 :       if( i==ifix1 || i==ifix2 ) {</span></span>
+<span id="L292"><span class="lineNum">     292</span> <span class="tlaGNC">            212 :         continue ;</span></span>
+<span id="L293"><span class="lineNum">     293</span>                 :       }</span>
+<span id="L294"><span class="lineNum">     294</span>                 :       // Retrieve the current position of the frame</span>
+<span id="L295"><span class="lineNum">     295</span> <span class="tlaGNC">           1523 :       path_projector.getReferenceConfiguration( i, data );</span></span>
+<span id="L296"><span class="lineNum">     296</span>                 :       // Shift using the averages accumulated in the action that accumulates the displacements</span>
+<span id="L297"><span class="lineNum">     297</span> <span class="tlaGNC">           1523 :       unsigned kstart = i*data.size();</span></span>
+<span id="L298"><span class="lineNum">     298</span> <span class="tlaGNC">          59588 :       for(unsigned j=0; j&lt;data.size(); ++j) {</span></span>
+<span id="L299"><span class="lineNum">     299</span> <span class="tlaGNC">          58065 :         data[j] += displace_value-&gt;get( kstart + j );</span></span>
+<span id="L300"><span class="lineNum">     300</span>                 :       }</span>
+<span id="L301"><span class="lineNum">     301</span>                 :       // And now set the new position of the refernce frame</span>
+<span id="L302"><span class="lineNum">     302</span> <span class="tlaGNC">           1523 :       path_projector.setReferenceConfiguration( i, data );</span></span>
+<span id="L303"><span class="lineNum">     303</span>                 :     }</span>
+<span id="L304"><span class="lineNum">     304</span>                 :   }</span>
+<span id="L305"><span class="lineNum">     305</span>                 : </span>
+<span id="L306"><span class="lineNum">     306</span>                 :   // First reparameterize the part between the fixed frames</span>
+<span id="L307"><span class="lineNum">     307</span> <span class="tlaGNC">            108 :   reparameterizePart( ifix1, ifix2, -1.0 );</span></span>
+<span id="L308"><span class="lineNum">     308</span>                 : </span>
+<span id="L309"><span class="lineNum">     309</span>                 :   // Get the separation between frames which we will use to set the remaining frames</span>
+<span id="L310"><span class="lineNum">     310</span> <span class="tlaGNC">            108 :   double target = sumlen[ifix2] / ( ifix2 - ifix1 );</span></span>
+<span id="L311"><span class="lineNum">     311</span>                 : </span>
+<span id="L312"><span class="lineNum">     312</span>                 :   // And reparameterize the begining and end of the path</span>
+<span id="L313"><span class="lineNum">     313</span> <span class="tlaGNC">            108 :   if( ifix1&gt;0 ) {</span></span>
+<span id="L314"><span class="lineNum">     314</span> <span class="tlaGNC">             57 :     reparameterizePart( ifix1, 0, target );</span></span>
+<span id="L315"><span class="lineNum">     315</span>                 :   }</span>
+<span id="L316"><span class="lineNum">     316</span> <span class="tlaGNC">            108 :   if( ifix2&lt;(path_projector.getNumberOfFrames()-1) ) {</span></span>
+<span id="L317"><span class="lineNum">     317</span> <span class="tlaGNC">             57 :     reparameterizePart( ifix2, path_projector.getNumberOfFrames()-1, target );</span></span>
+<span id="L318"><span class="lineNum">     318</span>                 :   }</span>
+<span id="L319"><span class="lineNum">     319</span>                 :   // And update any RMSD objects that depend on input values</span>
+<span id="L320"><span class="lineNum">     320</span> <span class="tlaGNC">            108 :   path_projector.updateDepedentRMSDObjects();</span></span>
+<span id="L321"><span class="lineNum">     321</span>                 : }</span>
+<span id="L322"><span class="lineNum">     322</span>                 : </span>
+<span id="L323"><span class="lineNum">     323</span>                 : }</span>
+<span id="L324"><span class="lineNum">     324</span>                 : }</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

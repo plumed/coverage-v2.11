@@ -1,0 +1,441 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - bias/MovingRestraint.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory bias">bias</a> - MovingRestraint.cpp<span style="font-size: 80%;"> (source / <a href="MovingRestraint.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">98.0&nbsp;%</td>
+            <td class="headerCovTableEntry">150</td>
+            <td class="headerCovTableEntry"><a href="#L133" title="goto first Hit line">147</a></td>
+            <td class="headerCovTableEntry"><a href="#L196" title="goto first Missed line">3</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">6</td>
+            <td class="headerCovTableEntry">6</td>
+            <td class="headerCovTableEntry"></td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2011-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #include &quot;Bias.h&quot;</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #include &quot;core/ActionRegister.h&quot;</span>
+<span id="L24"><span class="lineNum">      24</span>                 : #include &quot;tools/Checkpoint.h&quot;</span>
+<span id="L25"><span class="lineNum">      25</span>                 : </span>
+<span id="L26"><span class="lineNum">      26</span>                 : namespace PLMD {</span>
+<span id="L27"><span class="lineNum">      27</span>                 : namespace bias {</span>
+<span id="L28"><span class="lineNum">      28</span>                 : </span>
+<span id="L29"><span class="lineNum">      29</span>                 : //+PLUMEDOC BIAS MOVINGRESTRAINT</span>
+<span id="L30"><span class="lineNum">      30</span>                 : /*</span>
+<span id="L31"><span class="lineNum">      31</span>                 : Add a time-dependent, harmonic restraint on one or more variables.</span>
+<span id="L32"><span class="lineNum">      32</span>                 : </span>
+<span id="L33"><span class="lineNum">      33</span>                 : This form of bias can be used to perform the steered MD</span>
+<span id="L34"><span class="lineNum">      34</span>                 : and Jarzynski sampling calculations that are discussed in the papers cited below.</span>
+<span id="L35"><span class="lineNum">      35</span>                 : </span>
+<span id="L36"><span class="lineNum">      36</span>                 : The harmonic restraint on your system is given by:</span>
+<span id="L37"><span class="lineNum">      37</span>                 : </span>
+<span id="L38"><span class="lineNum">      38</span>                 : $$</span>
+<span id="L39"><span class="lineNum">      39</span>                 : V(\vec{s},t) = \frac{1}{2} \kappa(t) ( \vec{s} - \vec{s}_0(t) )^2</span>
+<span id="L40"><span class="lineNum">      40</span>                 : $$</span>
+<span id="L41"><span class="lineNum">      41</span>                 : </span>
+<span id="L42"><span class="lineNum">      42</span>                 : The time dependence of $\kappa$ and $\vec{s}_0$ are specified by a list of</span>
+<span id="L43"><span class="lineNum">      43</span>                 : STEP, KAPPA and AT keywords.  These keywords tell plumed what values $\kappa$ and $\vec{s}_0$</span>
+<span id="L44"><span class="lineNum">      44</span>                 : should have at the time specified by the corresponding STEP keyword.  In between these times</span>
+<span id="L45"><span class="lineNum">      45</span>                 : the values of $\kappa$ and $\vec{s}_0$ are linearly interpolated.</span>
+<span id="L46"><span class="lineNum">      46</span>                 : </span>
+<span id="L47"><span class="lineNum">      47</span>                 : ## Examples</span>
+<span id="L48"><span class="lineNum">      48</span>                 : </span>
+<span id="L49"><span class="lineNum">      49</span>                 : The following input is dragging the distance between atoms 2 and 4</span>
+<span id="L50"><span class="lineNum">      50</span>                 : from 1 to 2 in the first 1000 steps, then back in the next 1000 steps.</span>
+<span id="L51"><span class="lineNum">      51</span>                 : In the following 500 steps the restraint is progressively switched off.</span>
+<span id="L52"><span class="lineNum">      52</span>                 : </span>
+<span id="L53"><span class="lineNum">      53</span>                 : ```plumed</span>
+<span id="L54"><span class="lineNum">      54</span>                 : DISTANCE ATOMS=2,4 LABEL=d</span>
+<span id="L55"><span class="lineNum">      55</span>                 : MOVINGRESTRAINT ...</span>
+<span id="L56"><span class="lineNum">      56</span>                 :   ARG=d</span>
+<span id="L57"><span class="lineNum">      57</span>                 :   STEP0=0    AT0=1.0 KAPPA0=100.0</span>
+<span id="L58"><span class="lineNum">      58</span>                 :   STEP1=1000 AT1=2.0</span>
+<span id="L59"><span class="lineNum">      59</span>                 :   STEP2=2000 AT2=1.0</span>
+<span id="L60"><span class="lineNum">      60</span>                 :   STEP3=2500         KAPPA3=0.0</span>
+<span id="L61"><span class="lineNum">      61</span>                 : ... MOVINGRESTRAINT</span>
+<span id="L62"><span class="lineNum">      62</span>                 : ```</span>
+<span id="L63"><span class="lineNum">      63</span>                 : </span>
+<span id="L64"><span class="lineNum">      64</span>                 : The following input is progressively building restraints</span>
+<span id="L65"><span class="lineNum">      65</span>                 : distances between atoms 1 and 5 and between atoms 2 and 4</span>
+<span id="L66"><span class="lineNum">      66</span>                 : in the first 1000 steps. Afterwards, the restraint is kept</span>
+<span id="L67"><span class="lineNum">      67</span>                 : static.</span>
+<span id="L68"><span class="lineNum">      68</span>                 : </span>
+<span id="L69"><span class="lineNum">      69</span>                 : ```plumed</span>
+<span id="L70"><span class="lineNum">      70</span>                 : DISTANCE ATOMS=1,5 LABEL=d1</span>
+<span id="L71"><span class="lineNum">      71</span>                 : DISTANCE ATOMS=2,4 LABEL=d2</span>
+<span id="L72"><span class="lineNum">      72</span>                 : MOVINGRESTRAINT ...</span>
+<span id="L73"><span class="lineNum">      73</span>                 :   ARG=d1,d2</span>
+<span id="L74"><span class="lineNum">      74</span>                 :   STEP0=0    AT0=1.0,1.5 KAPPA0=0.0,0.0</span>
+<span id="L75"><span class="lineNum">      75</span>                 :   STEP1=1000 AT1=1.0,1.5 KAPPA1=1.0,1.0</span>
+<span id="L76"><span class="lineNum">      76</span>                 : ... MOVINGRESTRAINT</span>
+<span id="L77"><span class="lineNum">      77</span>                 : ```</span>
+<span id="L78"><span class="lineNum">      78</span>                 : </span>
+<span id="L79"><span class="lineNum">      79</span>                 : The following input is progressively bringing atoms 1 and 2</span>
+<span id="L80"><span class="lineNum">      80</span>                 : close to each other with an upper wall</span>
+<span id="L81"><span class="lineNum">      81</span>                 : </span>
+<span id="L82"><span class="lineNum">      82</span>                 : ```plumed</span>
+<span id="L83"><span class="lineNum">      83</span>                 : DISTANCE ATOMS=1,2 LABEL=d1</span>
+<span id="L84"><span class="lineNum">      84</span>                 : MOVINGRESTRAINT ...</span>
+<span id="L85"><span class="lineNum">      85</span>                 :   ARG=d1</span>
+<span id="L86"><span class="lineNum">      86</span>                 :   VERSE=U</span>
+<span id="L87"><span class="lineNum">      87</span>                 :   STEP0=0    AT0=1.0 KAPPA0=10.0</span>
+<span id="L88"><span class="lineNum">      88</span>                 :   STEP1=1000 AT1=0.0</span>
+<span id="L89"><span class="lineNum">      89</span>                 : ... MOVINGRESTRAINT</span>
+<span id="L90"><span class="lineNum">      90</span>                 : ```</span>
+<span id="L91"><span class="lineNum">      91</span>                 : </span>
+<span id="L92"><span class="lineNum">      92</span>                 : By default the Action is issuing some values which are</span>
+<span id="L93"><span class="lineNum">      93</span>                 : the work on each degree of freedom, the center of the harmonic potential,</span>
+<span id="L94"><span class="lineNum">      94</span>                 : the total bias deposited</span>
+<span id="L95"><span class="lineNum">      95</span>                 : </span>
+<span id="L96"><span class="lineNum">      96</span>                 : (See also [DISTANCE](DISTANCE.md)).</span>
+<span id="L97"><span class="lineNum">      97</span>                 : </span>
+<span id="L98"><span class="lineNum">      98</span>                 : !!! attention &quot;&quot;</span>
+<span id="L99"><span class="lineNum">      99</span>                 : </span>
+<span id="L100"><span class="lineNum">     100</span>                 :     Work is not computed properly when KAPPA is time dependent.</span>
+<span id="L101"><span class="lineNum">     101</span>                 : </span>
+<span id="L102"><span class="lineNum">     102</span>                 : ## Restart</span>
+<span id="L103"><span class="lineNum">     103</span>                 : </span>
+<span id="L104"><span class="lineNum">     104</span>                 : The centers and the force constants depend only on the step, so they are the same after a restart.</span>
+<span id="L105"><span class="lineNum">     105</span>                 : With [RESTART](RESTART.md) and no checkpoint the work starts again from zero.</span>
+<span id="L106"><span class="lineNum">     106</span>                 : With [CHECKPOINT](CHECKPOINT.md) the work and the data of the previous step are stored, and the restart is exact.</span>
+<span id="L107"><span class="lineNum">     107</span>                 : </span>
+<span id="L108"><span class="lineNum">     108</span>                 : */</span>
+<span id="L109"><span class="lineNum">     109</span>                 : //+ENDPLUMEDOC</span>
+<span id="L110"><span class="lineNum">     110</span>                 : </span>
+<span id="L111"><span class="lineNum">     111</span>                 : </span>
+<span id="L112"><span class="lineNum">     112</span>                 : class MovingRestraint : public Bias {</span>
+<span id="L113"><span class="lineNum">     113</span>                 :   std::vector&lt;std::vector&lt;double&gt; &gt; at;</span>
+<span id="L114"><span class="lineNum">     114</span>                 :   std::vector&lt;std::vector&lt;double&gt; &gt; kappa;</span>
+<span id="L115"><span class="lineNum">     115</span>                 :   std::vector&lt;long long int&gt; step;</span>
+<span id="L116"><span class="lineNum">     116</span>                 :   std::vector&lt;double&gt; oldaa;</span>
+<span id="L117"><span class="lineNum">     117</span>                 :   std::vector&lt;double&gt; oldk;</span>
+<span id="L118"><span class="lineNum">     118</span>                 :   std::vector&lt;double&gt; olddpotdk;</span>
+<span id="L119"><span class="lineNum">     119</span>                 :   std::vector&lt;double&gt; oldf;</span>
+<span id="L120"><span class="lineNum">     120</span>                 :   std::vector&lt;std::string&gt; verse;</span>
+<span id="L121"><span class="lineNum">     121</span>                 :   std::vector&lt;double&gt; work;</span>
+<span id="L122"><span class="lineNum">     122</span>                 :   //memeber used as temporary working objects</span>
+<span id="L123"><span class="lineNum">     123</span>                 :   std::vector&lt;double&gt; kk,aa,f,dpotdk;</span>
+<span id="L124"><span class="lineNum">     124</span>                 :   std::vector&lt;Value*&gt; valueCntr;</span>
+<span id="L125"><span class="lineNum">     125</span>                 :   std::vector&lt;Value*&gt; valueWork;</span>
+<span id="L126"><span class="lineNum">     126</span>                 :   std::vector&lt;Value*&gt; valueKappa;</span>
+<span id="L127"><span class="lineNum">     127</span>                 :   Value* valueTotWork=nullptr;</span>
+<span id="L128"><span class="lineNum">     128</span>                 :   Value* valueForce2=nullptr;</span>
+<span id="L129"><span class="lineNum">     129</span>                 : public:</span>
+<span id="L130"><span class="lineNum">     130</span>                 :   explicit MovingRestraint(const ActionOptions&amp;);</span>
+<span id="L131"><span class="lineNum">     131</span>                 :   void calculate() override;</span>
+<span id="L132"><span class="lineNum">     132</span>                 :   static void registerKeywords( Keywords&amp; keys );</span>
+<span id="L133"><span class="lineNum">     133</span> <a href="#L199" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          61 :   bool hasCheckpointState() const override {</span></span>
+<span id="L134"><span class="lineNum">     134</span> <span class="tlaGNC">             61 :     return true;</span></span>
+<span id="L135"><span class="lineNum">     135</span>                 :   }</span>
+<span id="L136"><span class="lineNum">     136</span>                 :   void writeCheckpoint(CheckpointWriter&amp; w) override;</span>
+<span id="L137"><span class="lineNum">     137</span>                 :   void readCheckpoint(CheckpointReader&amp; r) override;</span>
+<span id="L138"><span class="lineNum">     138</span>                 : };</span>
+<span id="L139"><span class="lineNum">     139</span>                 : </span>
+<span id="L140"><span class="lineNum">     140</span>                 : PLUMED_REGISTER_ACTION(MovingRestraint,&quot;MOVINGRESTRAINT&quot;)</span>
+<span id="L141"><span class="lineNum">     141</span>                 : </span>
+<span id="L142"><span class="lineNum">     142</span> <span class="tlaGNC">             59 : void MovingRestraint::registerKeywords( Keywords&amp; keys ) {</span></span>
+<span id="L143"><span class="lineNum">     143</span> <span class="tlaGNC">             59 :   Bias::registerKeywords(keys);</span></span>
+<span id="L144"><span class="lineNum">     144</span> <span class="tlaGNC">             59 :   keys.add(&quot;compulsory&quot;,&quot;VERSE&quot;,&quot;B&quot;,&quot;Tells plumed whether the restraint is only acting for CV larger (U) or smaller (L) than &quot;</span></span>
+<span id="L145"><span class="lineNum">     145</span>                 :            &quot;the restraint or whether it is acting on both sides (B)&quot;);</span>
+<span id="L146"><span class="lineNum">     146</span> <span class="tlaGNC">             59 :   keys.add(&quot;numbered&quot;,&quot;STEP&quot;,&quot;This keyword appears multiple times as STEPx with x=0,1,2,...,n. Each value given represents &quot;</span></span>
+<span id="L147"><span class="lineNum">     147</span>                 :            &quot;the MD step at which the restraint parameters take the values KAPPAx and ATx.&quot;);</span>
+<span id="L148"><span class="lineNum">     148</span> <span class="tlaGNC">            118 :   keys.reset_style(&quot;STEP&quot;,&quot;compulsory&quot;);</span></span>
+<span id="L149"><span class="lineNum">     149</span> <span class="tlaGNC">             59 :   keys.add(&quot;numbered&quot;,&quot;AT&quot;,&quot;ATx is equal to the position of the restraint at time STEPx. For intermediate times this parameter &quot;</span></span>
+<span id="L150"><span class="lineNum">     150</span>                 :            &quot;is linearly interpolated. If no ATx is specified for STEPx then the values of AT are kept constant &quot;</span>
+<span id="L151"><span class="lineNum">     151</span>                 :            &quot;during the interval of time between STEP(x-1) and STEPx.&quot;);</span>
+<span id="L152"><span class="lineNum">     152</span> <span class="tlaGNC">            118 :   keys.reset_style(&quot;AT&quot;,&quot;compulsory&quot;);</span></span>
+<span id="L153"><span class="lineNum">     153</span> <span class="tlaGNC">             59 :   keys.add(&quot;numbered&quot;,&quot;KAPPA&quot;,&quot;KAPPAx is equal to the value of the force constants at time STEPx. For intermediate times this &quot;</span></span>
+<span id="L154"><span class="lineNum">     154</span>                 :            &quot;parameter is linearly interpolated.  If no KAPPAx is specified for STEPx then the values of KAPPAx &quot;</span>
+<span id="L155"><span class="lineNum">     155</span>                 :            &quot;are kept constant during the interval of time between STEP(x-1) and STEPx.&quot;);</span>
+<span id="L156"><span class="lineNum">     156</span> <span class="tlaGNC">            118 :   keys.reset_style(&quot;KAPPA&quot;,&quot;compulsory&quot;);</span></span>
+<span id="L157"><span class="lineNum">     157</span> <span class="tlaGNC">            118 :   keys.addOutputComponent(&quot;work&quot;,&quot;default&quot;,&quot;scalar&quot;,&quot;the total work performed changing this restraint&quot;);</span></span>
+<span id="L158"><span class="lineNum">     158</span> <span class="tlaGNC">            118 :   keys.addOutputComponent(&quot;force2&quot;,&quot;default&quot;,&quot;scalar&quot;,&quot;the instantaneous value of the squared force due to this bias potential&quot;);</span></span>
+<span id="L159"><span class="lineNum">     159</span> <span class="tlaGNC">            118 :   keys.addOutputComponent(&quot;_cntr&quot;,&quot;default&quot;,&quot;scalar&quot;,&quot;one or multiple instances of this quantity can be referenced elsewhere in the input file. &quot;</span></span>
+<span id="L160"><span class="lineNum">     160</span>                 :                           &quot;these quantities will named with  the arguments of the bias followed by &quot;</span>
+<span id="L161"><span class="lineNum">     161</span>                 :                           &quot;the character string _cntr. These quantities give the instantaneous position &quot;</span>
+<span id="L162"><span class="lineNum">     162</span>                 :                           &quot;of the center of the harmonic potential.&quot;);</span>
+<span id="L163"><span class="lineNum">     163</span> <span class="tlaGNC">            118 :   keys.addOutputComponent(&quot;_work&quot;,&quot;default&quot;,&quot;scalar&quot;,&quot;one or multiple instances of this quantity can be referenced elsewhere in the input file. &quot;</span></span>
+<span id="L164"><span class="lineNum">     164</span>                 :                           &quot;These quantities will named with the arguments of the bias followed by &quot;</span>
+<span id="L165"><span class="lineNum">     165</span>                 :                           &quot;the character string _work. These quantities tell the user how much work has &quot;</span>
+<span id="L166"><span class="lineNum">     166</span>                 :                           &quot;been done by the potential in dragging the system along the various colvar axis.&quot;);</span>
+<span id="L167"><span class="lineNum">     167</span> <span class="tlaGNC">            118 :   keys.addOutputComponent(&quot;_kappa&quot;,&quot;default&quot;,&quot;scalar&quot;,&quot;one or multiple instances of this quantity can be referenced elsewhere in the input file. &quot;</span></span>
+<span id="L168"><span class="lineNum">     168</span>                 :                           &quot;These quantities will named with the arguments of the bias followed by &quot;</span>
+<span id="L169"><span class="lineNum">     169</span>                 :                           &quot;the character string _kappa. These quantities tell the user the time dependent value of kappa.&quot;);</span>
+<span id="L170"><span class="lineNum">     170</span> <span class="tlaGNC">             59 :   keys.addDOI(&quot;10.1126/science.271.5251.997&quot;);</span></span>
+<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">             59 :   keys.addDOI(&quot;10.1103/PhysRevLett.78.2690&quot;);</span></span>
+<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">             59 : }</span></span>
+<span id="L173"><span class="lineNum">     173</span>                 : </span>
+<span id="L174"><span class="lineNum">     174</span> <span class="tlaGNC">             38 : MovingRestraint::MovingRestraint(const ActionOptions&amp;ao):</span></span>
+<span id="L175"><span class="lineNum">     175</span>                 :   PLUMED_BIAS_INIT(ao),</span>
+<span id="L176"><span class="lineNum">     176</span> <span class="tlaGNC">             40 :   verse(getNumberOfArguments()),</span></span>
+<span id="L177"><span class="lineNum">     177</span> <span class="tlaGNC">             40 :   kk(getNumberOfArguments()),</span></span>
+<span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">             40 :   aa(getNumberOfArguments()),</span></span>
+<span id="L179"><span class="lineNum">     179</span> <span class="tlaGNC">             40 :   f(getNumberOfArguments()),</span></span>
+<span id="L180"><span class="lineNum">     180</span> <span class="tlaGNC">             78 :   dpotdk(getNumberOfArguments()) {</span></span>
+<span id="L181"><span class="lineNum">     181</span> <span class="tlaGNC">             76 :   parseVector(&quot;VERSE&quot;,verse);</span></span>
+<span id="L182"><span class="lineNum">     182</span> <span class="tlaGNC">            100 :   for(const auto &amp; v : verse) {</span></span>
+<span id="L183"><span class="lineNum">     183</span> <span class="tlaGNC">             63 :     if(v!=&quot;U&quot; &amp;&amp; v!=&quot;L&quot; &amp;&amp; v!=&quot;B&quot;) {</span></span>
+<span id="L184"><span class="lineNum">     184</span> <span class="tlaGNC">              2 :       error(&quot;VERSE should be U, L or B, found &quot; + v);</span></span>
+<span id="L185"><span class="lineNum">     185</span>                 :     }</span>
+<span id="L186"><span class="lineNum">     186</span>                 :   }</span>
+<span id="L187"><span class="lineNum">     187</span> <span class="tlaGNC">             39 :   std::vector&lt;long long int&gt; ss(1);</span></span>
+<span id="L188"><span class="lineNum">     188</span> <span class="tlaGNC">             37 :   ss[0]=-1;</span></span>
+<span id="L189"><span class="lineNum">     189</span> <span class="tlaGNC">             75 :   for(int i=0;; i++) {</span></span>
+<span id="L190"><span class="lineNum">     190</span>                 :     // Read in step</span>
+<span id="L191"><span class="lineNum">     191</span> <span class="tlaGNC">            224 :     if( !parseNumberedVector(&quot;STEP&quot;,i,ss) ) {</span></span>
+<span id="L192"><span class="lineNum">     192</span>                 :       break;</span>
+<span id="L193"><span class="lineNum">     193</span>                 :     }</span>
+<span id="L194"><span class="lineNum">     194</span> <span class="tlaGNC">            119 :     for(unsigned j=0; j&lt;step.size(); j++) {</span></span>
+<span id="L195"><span class="lineNum">     195</span> <span class="tlaGNC">             43 :       if(ss[0]&lt;step[j]) {</span></span>
+<span id="L196"><span class="lineNum">     196</span> <a href="#L213" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :         error(&quot;in moving restraint step number must always increase&quot;);</span></span>
+<span id="L197"><span class="lineNum">     197</span>                 :       }</span>
+<span id="L198"><span class="lineNum">     198</span>                 :     }</span>
+<span id="L199"><span class="lineNum">     199</span> <a href="#L215" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          76 :     step.push_back(ss[0]);</span></span>
+<span id="L200"><span class="lineNum">     200</span>                 : </span>
+<span id="L201"><span class="lineNum">     201</span>                 :     // Try to read kappa</span>
+<span id="L202"><span class="lineNum">     202</span> <span class="tlaGNC">            152 :     if( !parseNumberedVector(&quot;KAPPA&quot;,i,kk) ) {</span></span>
+<span id="L203"><span class="lineNum">     203</span> <span class="tlaGNC">              6 :       if(i==0) {</span></span>
+<span id="L204"><span class="lineNum">     204</span> <span class="tlaGNC">              1 :         error(&quot;KAPPA0 is required&quot;);</span></span>
+<span id="L205"><span class="lineNum">     205</span>                 :       }</span>
+<span id="L206"><span class="lineNum">     206</span> <span class="tlaGNC">              5 :       kk=kappa[i-1];</span></span>
+<span id="L207"><span class="lineNum">     207</span>                 :     }</span>
+<span id="L208"><span class="lineNum">     208</span> <span class="tlaGNC">             75 :     kappa.push_back(kk);</span></span>
+<span id="L209"><span class="lineNum">     209</span>                 : </span>
+<span id="L210"><span class="lineNum">     210</span>                 :     // Now read AT</span>
+<span id="L211"><span class="lineNum">     211</span> <span class="tlaGNC">            150 :     if( !parseNumberedVector(&quot;AT&quot;,i,aa) ) {</span></span>
+<span id="L212"><span class="lineNum">     212</span> <span class="tlaGNC">              2 :       if(i==0) {</span></span>
+<span id="L213"><span class="lineNum">     213</span> <a href="#L220" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :         error(&quot;AT0 is required&quot;);</span></span>
+<span id="L214"><span class="lineNum">     214</span>                 :       }</span>
+<span id="L215"><span class="lineNum">     215</span> <a href="#L222" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">           2 :       aa=at[i-1];</span></span>
+<span id="L216"><span class="lineNum">     216</span>                 :     }</span>
+<span id="L217"><span class="lineNum">     217</span> <span class="tlaGNC">             75 :     at.push_back(aa);</span></span>
+<span id="L218"><span class="lineNum">     218</span> <span class="tlaGNC">             75 :   }</span></span>
+<span id="L219"><span class="lineNum">     219</span> <span class="tlaGNC">             36 :   if(step.empty()) {</span></span>
+<span id="L220"><span class="lineNum">     220</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     error(&quot;STEP0 is required&quot;);</span></span>
+<span id="L221"><span class="lineNum">     221</span>                 :   }</span>
+<span id="L222"><span class="lineNum">     222</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          36 :   checkRead();</span></span>
+<span id="L223"><span class="lineNum">     223</span>                 : </span>
+<span id="L224"><span class="lineNum">     224</span> <span class="tlaGNC">            111 :   for(unsigned i=0; i&lt;step.size(); i++) {</span></span>
+<span id="L225"><span class="lineNum">     225</span> <span class="tlaGNC">             75 :     log.printf(&quot;  step%u %lld\n&quot;,i,step[i]);</span></span>
+<span id="L226"><span class="lineNum">     226</span> <span class="tlaGNC">             75 :     log.printf(&quot;  at&quot;);</span></span>
+<span id="L227"><span class="lineNum">     227</span> <span class="tlaGNC">            200 :     for(unsigned j=0; j&lt;at[i].size(); j++) {</span></span>
+<span id="L228"><span class="lineNum">     228</span> <span class="tlaGNC">            125 :       log.printf(&quot; %f&quot;,at[i][j]);</span></span>
+<span id="L229"><span class="lineNum">     229</span>                 :     }</span>
+<span id="L230"><span class="lineNum">     230</span> <span class="tlaGNC">             75 :     log.printf(&quot;\n&quot;);</span></span>
+<span id="L231"><span class="lineNum">     231</span> <span class="tlaGNC">             75 :     log.printf(&quot;  with force constant&quot;);</span></span>
+<span id="L232"><span class="lineNum">     232</span> <span class="tlaGNC">            200 :     for(unsigned j=0; j&lt;kappa[i].size(); j++) {</span></span>
+<span id="L233"><span class="lineNum">     233</span> <span class="tlaGNC">            125 :       log.printf(&quot; %f&quot;,kappa[i][j]);</span></span>
+<span id="L234"><span class="lineNum">     234</span>                 :     }</span>
+<span id="L235"><span class="lineNum">     235</span> <span class="tlaGNC">             75 :     log.printf(&quot;\n&quot;);</span></span>
+<span id="L236"><span class="lineNum">     236</span>                 :   };</span>
+<span id="L237"><span class="lineNum">     237</span>                 : </span>
+<span id="L238"><span class="lineNum">     238</span> <span class="tlaGNC">             72 :   addComponent(&quot;force2&quot;);</span></span>
+<span id="L239"><span class="lineNum">     239</span> <span class="tlaGNC">             36 :   componentIsNotPeriodic(&quot;force2&quot;);</span></span>
+<span id="L240"><span class="lineNum">     240</span> <span class="tlaGNC">             36 :   valueForce2=getPntrToComponent(&quot;force2&quot;);</span></span>
+<span id="L241"><span class="lineNum">     241</span>                 : </span>
+<span id="L242"><span class="lineNum">     242</span>                 :   // add the centers of the restraint as additional components that can be retrieved (useful for debug)</span>
+<span id="L243"><span class="lineNum">     243</span>                 : </span>
+<span id="L244"><span class="lineNum">     244</span>                 :   std::string comp;</span>
+<span id="L245"><span class="lineNum">     245</span> <span class="tlaGNC">             97 :   for(unsigned i=0; i&lt; getNumberOfArguments() ; i++) {</span></span>
+<span id="L246"><span class="lineNum">     246</span> <span class="tlaGNC">            122 :     comp=getPntrToArgument(i)-&gt;getName()+&quot;_cntr&quot;; // each spring has its own center</span></span>
+<span id="L247"><span class="lineNum">     247</span> <span class="tlaGNC">             61 :     addComponent(comp);</span></span>
+<span id="L248"><span class="lineNum">     248</span> <span class="tlaGNC">             61 :     componentIsNotPeriodic(comp);</span></span>
+<span id="L249"><span class="lineNum">     249</span> <span class="tlaGNC">             61 :     valueCntr.push_back(getPntrToComponent(comp));</span></span>
+<span id="L250"><span class="lineNum">     250</span> <span class="tlaGNC">            122 :     comp=getPntrToArgument(i)-&gt;getName()+&quot;_work&quot;; // each spring has its own work</span></span>
+<span id="L251"><span class="lineNum">     251</span> <span class="tlaGNC">             61 :     addComponent(comp);</span></span>
+<span id="L252"><span class="lineNum">     252</span> <span class="tlaGNC">             61 :     componentIsNotPeriodic(comp);</span></span>
+<span id="L253"><span class="lineNum">     253</span> <span class="tlaGNC">             61 :     valueWork.push_back(getPntrToComponent(comp));</span></span>
+<span id="L254"><span class="lineNum">     254</span> <span class="tlaGNC">            122 :     comp=getPntrToArgument(i)-&gt;getName()+&quot;_kappa&quot;; // each spring has its own kappa</span></span>
+<span id="L255"><span class="lineNum">     255</span> <span class="tlaGNC">             61 :     addComponent(comp);</span></span>
+<span id="L256"><span class="lineNum">     256</span> <span class="tlaGNC">             61 :     componentIsNotPeriodic(comp);</span></span>
+<span id="L257"><span class="lineNum">     257</span> <span class="tlaGNC">             61 :     valueKappa.push_back(getPntrToComponent(comp));</span></span>
+<span id="L258"><span class="lineNum">     258</span> <span class="tlaGNC">             61 :     work.push_back(0.); // initialize the work value</span></span>
+<span id="L259"><span class="lineNum">     259</span>                 :   }</span>
+<span id="L260"><span class="lineNum">     260</span> <span class="tlaGNC">             72 :   addComponent(&quot;work&quot;);</span></span>
+<span id="L261"><span class="lineNum">     261</span> <span class="tlaGNC">             36 :   componentIsNotPeriodic(&quot;work&quot;);</span></span>
+<span id="L262"><span class="lineNum">     262</span> <span class="tlaGNC">             36 :   valueTotWork=getPntrToComponent(&quot;work&quot;);</span></span>
+<span id="L263"><span class="lineNum">     263</span>                 : </span>
+<span id="L264"><span class="lineNum">     264</span> <span class="tlaGNC">             36 :   log&lt;&lt;&quot;  Bibliography &quot;;</span></span>
+<span id="L265"><span class="lineNum">     265</span> <span class="tlaGNC">             72 :   log&lt;&lt;cite(&quot;Grubmuller, Heymann, and Tavan, Science 271, 997 (1996)&quot;)&lt;&lt;&quot;\n&quot;;</span></span>
+<span id="L266"><span class="lineNum">     266</span>                 : </span>
+<span id="L267"><span class="lineNum">     267</span> <span class="tlaGNC">             49 : }</span></span>
+<span id="L268"><span class="lineNum">     268</span>                 : </span>
+<span id="L269"><span class="lineNum">     269</span>                 : // the work is accumulated from the previous step, which can only be</span>
+<span id="L270"><span class="lineNum">     270</span>                 : // reproduced after a restart if the previous forces and centres are stored</span>
+<span id="L271"><span class="lineNum">     271</span> <span class="tlaGNC">             54 : void MovingRestraint::writeCheckpoint(CheckpointWriter&amp; w) {</span></span>
+<span id="L272"><span class="lineNum">     272</span> <span class="tlaGNC">            108 :   w.write(&quot;work&quot;,work);</span></span>
+<span id="L273"><span class="lineNum">     273</span> <span class="tlaGNC">            108 :   w.write(&quot;oldaa&quot;,oldaa);</span></span>
+<span id="L274"><span class="lineNum">     274</span> <span class="tlaGNC">            108 :   w.write(&quot;oldk&quot;,oldk);</span></span>
+<span id="L275"><span class="lineNum">     275</span> <span class="tlaGNC">            108 :   w.write(&quot;olddpotdk&quot;,olddpotdk);</span></span>
+<span id="L276"><span class="lineNum">     276</span> <span class="tlaGNC">            108 :   w.write(&quot;oldf&quot;,oldf);</span></span>
+<span id="L277"><span class="lineNum">     277</span> <span class="tlaGNC">             54 : }</span></span>
+<span id="L278"><span class="lineNum">     278</span>                 : </span>
+<span id="L279"><span class="lineNum">     279</span> <span class="tlaGNC">              7 : void MovingRestraint::readCheckpoint(CheckpointReader&amp; r) {</span></span>
+<span id="L280"><span class="lineNum">     280</span> <span class="tlaGNC">              7 :   r.read(&quot;work&quot;,work);</span></span>
+<span id="L281"><span class="lineNum">     281</span> <span class="tlaGNC">              7 :   r.read(&quot;oldaa&quot;,oldaa);</span></span>
+<span id="L282"><span class="lineNum">     282</span> <span class="tlaGNC">              7 :   r.read(&quot;oldk&quot;,oldk);</span></span>
+<span id="L283"><span class="lineNum">     283</span> <span class="tlaGNC">              7 :   r.read(&quot;olddpotdk&quot;,olddpotdk);</span></span>
+<span id="L284"><span class="lineNum">     284</span> <span class="tlaGNC">             14 :   r.read(&quot;oldf&quot;,oldf);</span></span>
+<span id="L285"><span class="lineNum">     285</span> <span class="tlaGNC">              7 :   plumed_massert(work.size()==getNumberOfArguments(),&quot;checkpoint: wrong number of arguments for &quot;+getLabel());</span></span>
+<span id="L286"><span class="lineNum">     286</span> <span class="tlaGNC">              7 : }</span></span>
+<span id="L287"><span class="lineNum">     287</span>                 : </span>
+<span id="L288"><span class="lineNum">     288</span> <span class="tlaGNC">           2521 : void MovingRestraint::calculate() {</span></span>
+<span id="L289"><span class="lineNum">     289</span>                 :   double ene=0.0;</span>
+<span id="L290"><span class="lineNum">     290</span>                 :   double totf2=0.0;</span>
+<span id="L291"><span class="lineNum">     291</span> <span class="tlaGNC">           2521 :   const bool trial=isCalculationOnly();</span></span>
+<span id="L292"><span class="lineNum">     292</span> <span class="tlaGNC">           2521 :   unsigned narg=getNumberOfArguments();</span></span>
+<span id="L293"><span class="lineNum">     293</span> <span class="tlaGNC">           2521 :   long long int now=getStep();</span></span>
+<span id="L294"><span class="lineNum">     294</span> <span class="tlaGNC">           2521 :   if(now&lt;=step[0]) {</span></span>
+<span id="L295"><span class="lineNum">     295</span> <span class="tlaGNC">             30 :     kk=kappa[0];</span></span>
+<span id="L296"><span class="lineNum">     296</span> <span class="tlaGNC">             30 :     aa=at[0];</span></span>
+<span id="L297"><span class="lineNum">     297</span> <span class="tlaGNC">             30 :     if(!trial) {</span></span>
+<span id="L298"><span class="lineNum">     298</span> <span class="tlaGNC">             26 :       oldaa=at[0];</span></span>
+<span id="L299"><span class="lineNum">     299</span> <span class="tlaGNC">             26 :       oldk=kappa[0];</span></span>
+<span id="L300"><span class="lineNum">     300</span> <span class="tlaGNC">             26 :       olddpotdk.resize(narg);</span></span>
+<span id="L301"><span class="lineNum">     301</span> <span class="tlaGNC">             26 :       oldf.resize(narg);</span></span>
+<span id="L302"><span class="lineNum">     302</span>                 :     }</span>
+<span id="L303"><span class="lineNum">     303</span> <span class="tlaGNC">           2491 :   } else if(now&gt;=step[step.size()-1]) {</span></span>
+<span id="L304"><span class="lineNum">     304</span> <span class="tlaGNC">             52 :     kk=kappa[step.size()-1];</span></span>
+<span id="L305"><span class="lineNum">     305</span> <span class="tlaGNC">             52 :     aa=at[step.size()-1];</span></span>
+<span id="L306"><span class="lineNum">     306</span>                 :   } else {</span>
+<span id="L307"><span class="lineNum">     307</span>                 :     unsigned i=0;</span>
+<span id="L308"><span class="lineNum">     308</span> <span class="tlaGNC">           2944 :     for(i=1; i&lt;step.size()-1; i++)</span></span>
+<span id="L309"><span class="lineNum">     309</span> <span class="tlaGNC">           1009 :       if(now&lt;step[i]) {</span></span>
+<span id="L310"><span class="lineNum">     310</span>                 :         break;</span>
+<span id="L311"><span class="lineNum">     311</span>                 :       }</span>
+<span id="L312"><span class="lineNum">     312</span> <span class="tlaGNC">           2439 :     double c2=(now-step[i-1])/double(step[i]-step[i-1]);</span></span>
+<span id="L313"><span class="lineNum">     313</span> <span class="tlaGNC">           2439 :     double c1=1.0-c2;</span></span>
+<span id="L314"><span class="lineNum">     314</span> <span class="tlaGNC">           5603 :     for(unsigned j=0; j&lt;narg; j++) {</span></span>
+<span id="L315"><span class="lineNum">     315</span> <span class="tlaGNC">           3164 :       kk[j]=(c1*kappa[i-1][j]+c2*kappa[i][j]);</span></span>
+<span id="L316"><span class="lineNum">     316</span>                 :     }</span>
+<span id="L317"><span class="lineNum">     317</span> <span class="tlaGNC">           5603 :     for(unsigned j=0; j&lt;narg; j++) {</span></span>
+<span id="L318"><span class="lineNum">     318</span> <span class="tlaGNC">           3164 :       const double a1=at[i-1][j];</span></span>
+<span id="L319"><span class="lineNum">     319</span> <span class="tlaGNC">           3164 :       const double a2=at[i][j];</span></span>
+<span id="L320"><span class="lineNum">     320</span> <span class="tlaGNC">           3164 :       aa[j]=(c1*a1+c2*(a1+difference(j,a1,a2)));</span></span>
+<span id="L321"><span class="lineNum">     321</span>                 :     }</span>
+<span id="L322"><span class="lineNum">     322</span>                 :   }</span>
+<span id="L323"><span class="lineNum">     323</span>                 :   double tot_work=0.0;</span>
+<span id="L324"><span class="lineNum">     324</span> <span class="tlaGNC">           5786 :   for(unsigned i=0; i&lt;narg; ++i) {</span></span>
+<span id="L325"><span class="lineNum">     325</span> <span class="tlaGNC">           3265 :     const double cv=difference(i,aa[i],getArgument(i)); // this gives: getArgument(i) - aa[i]</span></span>
+<span id="L326"><span class="lineNum">     326</span> <span class="tlaGNC">           3265 :     valueCntr[i]-&gt;set(aa[i]);</span></span>
+<span id="L327"><span class="lineNum">     327</span> <span class="tlaGNC">           3265 :     const double k=kk[i];</span></span>
+<span id="L328"><span class="lineNum">     328</span>                 :     // with VERSE=U (L) the restraint acts only when the CV is larger (smaller) than the center:</span>
+<span id="L329"><span class="lineNum">     329</span>                 :     // otherwise the potential, the force and the derivative with respect to kappa are zero</span>
+<span id="L330"><span class="lineNum">     330</span> <span class="tlaGNC">           3265 :     const bool acting=!( (verse[i]==&quot;U&quot; &amp;&amp; cv&lt;0) || (verse[i]==&quot;L&quot; &amp;&amp; cv&gt;0) );</span></span>
+<span id="L331"><span class="lineNum">     331</span>                 :     if(acting) {</span>
+<span id="L332"><span class="lineNum">     332</span> <span class="tlaGNC">           3206 :       f[i]=-k*cv;</span></span>
+<span id="L333"><span class="lineNum">     333</span> <span class="tlaGNC">           3206 :       dpotdk[i]=0.5*cv*cv;</span></span>
+<span id="L334"><span class="lineNum">     334</span> <span class="tlaGNC">           3206 :       ene+=0.5*k*cv*cv;</span></span>
+<span id="L335"><span class="lineNum">     335</span>                 :     } else {</span>
+<span id="L336"><span class="lineNum">     336</span> <span class="tlaGNC">             59 :       f[i]=0.0;</span></span>
+<span id="L337"><span class="lineNum">     337</span> <span class="tlaGNC">             59 :       dpotdk[i]=0.0;</span></span>
+<span id="L338"><span class="lineNum">     338</span>                 :     }</span>
+<span id="L339"><span class="lineNum">     339</span> <span class="tlaGNC">           3265 :     if(!trial &amp;&amp; oldaa.size()==aa.size() &amp;&amp; oldf.size()==f.size()) {</span></span>
+<span id="L340"><span class="lineNum">     340</span> <span class="tlaGNC">           3232 :       work[i]+=0.5*(oldf[i]+f[i])*(aa[i]-oldaa[i]) + 0.5*( dpotdk[i]+olddpotdk[i] )*(kk[i]-oldk[i]);</span></span>
+<span id="L341"><span class="lineNum">     341</span>                 :     }</span>
+<span id="L342"><span class="lineNum">     342</span> <span class="tlaGNC">           3265 :     valueWork[i]-&gt;set(work[i]);</span></span>
+<span id="L343"><span class="lineNum">     343</span> <span class="tlaGNC">           3265 :     valueKappa[i]-&gt;set(kk[i]);</span></span>
+<span id="L344"><span class="lineNum">     344</span> <span class="tlaGNC">           3265 :     tot_work+=work[i];</span></span>
+<span id="L345"><span class="lineNum">     345</span> <span class="tlaGNC">           3265 :     setOutputForce(i,f[i]);</span></span>
+<span id="L346"><span class="lineNum">     346</span> <span class="tlaGNC">           3265 :     totf2+=f[i]*f[i];</span></span>
+<span id="L347"><span class="lineNum">     347</span>                 :   }</span>
+<span id="L348"><span class="lineNum">     348</span> <span class="tlaGNC">           2521 :   valueTotWork-&gt;set(tot_work);</span></span>
+<span id="L349"><span class="lineNum">     349</span> <span class="tlaGNC">           2521 :   if(!trial) {</span></span>
+<span id="L350"><span class="lineNum">     350</span> <span class="tlaGNC">           2489 :     oldf=f;</span></span>
+<span id="L351"><span class="lineNum">     351</span> <span class="tlaGNC">           2489 :     oldaa=aa;</span></span>
+<span id="L352"><span class="lineNum">     352</span> <span class="tlaGNC">           2489 :     oldk=kk;</span></span>
+<span id="L353"><span class="lineNum">     353</span> <span class="tlaGNC">           2489 :     olddpotdk=dpotdk;</span></span>
+<span id="L354"><span class="lineNum">     354</span>                 :   }</span>
+<span id="L355"><span class="lineNum">     355</span> <span class="tlaGNC">           2521 :   setBias(ene);</span></span>
+<span id="L356"><span class="lineNum">     356</span> <span class="tlaGNC">           2521 :   valueForce2-&gt;set(totf2);</span></span>
+<span id="L357"><span class="lineNum">     357</span> <span class="tlaGNC">           2521 : }</span></span>
+<span id="L358"><span class="lineNum">     358</span>                 : </span>
+<span id="L359"><span class="lineNum">     359</span>                 : }</span>
+<span id="L360"><span class="lineNum">     360</span>                 : }</span>
+<span id="L361"><span class="lineNum">     361</span>                 : </span>
+<span id="L362"><span class="lineNum">     362</span>                 : </span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

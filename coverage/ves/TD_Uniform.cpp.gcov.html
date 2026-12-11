@@ -1,0 +1,409 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - ves/TD_Uniform.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory ves">ves</a> - TD_Uniform.cpp<span style="font-size: 80%;"> (source / <a href="TD_Uniform.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">90.6&nbsp;%</td>
+            <td class="headerCovTableEntry">64</td>
+            <td class="headerCovTableEntry"><a href="#L211" title="goto first Hit line">58</a></td>
+            <td class="headerCovTableEntry"><a href="#L232" title="goto first Missed line">6</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">4</td>
+            <td class="headerCovTableEntry">4</td>
+            <td class="headerCovTableEntry"></td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2016-2021 The VES code team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE-VES file at the root of this folder for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.ves-code.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of VES code module.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    The VES code module is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    The VES code module is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with the VES code module.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : </span>
+<span id="L23"><span class="lineNum">      23</span>                 : #include &quot;TargetDistribution.h&quot;</span>
+<span id="L24"><span class="lineNum">      24</span>                 : </span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &quot;core/ActionRegister.h&quot;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : </span>
+<span id="L27"><span class="lineNum">      27</span>                 : </span>
+<span id="L28"><span class="lineNum">      28</span>                 : namespace PLMD {</span>
+<span id="L29"><span class="lineNum">      29</span>                 : namespace ves {</span>
+<span id="L30"><span class="lineNum">      30</span>                 : </span>
+<span id="L31"><span class="lineNum">      31</span>                 : //+PLUMEDOC VES_TARGETDIST TD_UNIFORM</span>
+<span id="L32"><span class="lineNum">      32</span>                 : /*</span>
+<span id="L33"><span class="lineNum">      33</span>                 : Uniform target distribution (static).</span>
+<span id="L34"><span class="lineNum">      34</span>                 : </span>
+<span id="L35"><span class="lineNum">      35</span>                 : Using this keyword you can define a uniform target distribution which is a</span>
+<span id="L36"><span class="lineNum">      36</span>                 : product of one-dimensional distributions $p_{k}(s_{k})$ that are uniform</span>
+<span id="L37"><span class="lineNum">      37</span>                 : over a given interval $[a_{k},b_{k}]$</span>
+<span id="L38"><span class="lineNum">      38</span>                 : </span>
+<span id="L39"><span class="lineNum">      39</span>                 : $$</span>
+<span id="L40"><span class="lineNum">      40</span>                 : p_{k}(s_{k}) =</span>
+<span id="L41"><span class="lineNum">      41</span>                 : \left \{\begin{array}{ll}</span>
+<span id="L42"><span class="lineNum">      42</span>                 : \frac{1}{(b_{k}-a_{k})} &amp; \mathrm{if} \ a_{k} \leq s_{k} \leq b_{k} \\</span>
+<span id="L43"><span class="lineNum">      43</span>                 : &amp;\\</span>
+<span id="L44"><span class="lineNum">      44</span>                 : 0 &amp; \mathrm{otherwise}</span>
+<span id="L45"><span class="lineNum">      45</span>                 : \end{array}\right .</span>
+<span id="L46"><span class="lineNum">      46</span>                 : $$</span>
+<span id="L47"><span class="lineNum">      47</span>                 : </span>
+<span id="L48"><span class="lineNum">      48</span>                 : The overall distribution is then given as</span>
+<span id="L49"><span class="lineNum">      49</span>                 : </span>
+<span id="L50"><span class="lineNum">      50</span>                 : $$</span>
+<span id="L51"><span class="lineNum">      51</span>                 : p(\mathbf{s}) =</span>
+<span id="L52"><span class="lineNum">      52</span>                 : \prod^{d}_{k} p_{k}(s_{k}) =</span>
+<span id="L53"><span class="lineNum">      53</span>                 : \left\{\begin{array}{ll}</span>
+<span id="L54"><span class="lineNum">      54</span>                 : \prod^{d}_{k} \frac{1}{(b_{k}-a_{k})}</span>
+<span id="L55"><span class="lineNum">      55</span>                 : &amp; \mathrm{if} \ a_{k} \leq s_{k} \leq b_{k} \ \mathrm{for\ all}\ k \\</span>
+<span id="L56"><span class="lineNum">      56</span>                 : \\</span>
+<span id="L57"><span class="lineNum">      57</span>                 : 0 &amp; \mathrm{otherwise}</span>
+<span id="L58"><span class="lineNum">      58</span>                 : \end{array}\right.</span>
+<span id="L59"><span class="lineNum">      59</span>                 : $$</span>
+<span id="L60"><span class="lineNum">      60</span>                 : </span>
+<span id="L61"><span class="lineNum">      61</span>                 : The distribution is thus uniform inside a rectangular for two arguments</span>
+<span id="L62"><span class="lineNum">      62</span>                 : and a cube for a three arguments.</span>
+<span id="L63"><span class="lineNum">      63</span>                 : </span>
+<span id="L64"><span class="lineNum">      64</span>                 : The limits of the intervals $ a_{k}$ and $ b_{k}$ are given</span>
+<span id="L65"><span class="lineNum">      65</span>                 : with the MINIMA and MAXIMA keywords, respectively. If one or both of</span>
+<span id="L66"><span class="lineNum">      66</span>                 : these keywords are missing the code should automatically detect the limits.</span>
+<span id="L67"><span class="lineNum">      67</span>                 : </span>
+<span id="L68"><span class="lineNum">      68</span>                 : </span>
+<span id="L69"><span class="lineNum">      69</span>                 : It is also possible to use one-dimensional distributions</span>
+<span id="L70"><span class="lineNum">      70</span>                 : that go smoothly to zero at the boundaries.</span>
+<span id="L71"><span class="lineNum">      71</span>                 : This is done by employing a function with</span>
+<span id="L72"><span class="lineNum">      72</span>                 : Gaussian switching functions at the boundaries $a_{k}$ and $b_{k}$</span>
+<span id="L73"><span class="lineNum">      73</span>                 : </span>
+<span id="L74"><span class="lineNum">      74</span>                 : $$</span>
+<span id="L75"><span class="lineNum">      75</span>                 : f_{k}(s_{k}) =</span>
+<span id="L76"><span class="lineNum">      76</span>                 : \begin{cases}</span>
+<span id="L77"><span class="lineNum">      77</span>                 : \exp\left(-\frac{(s_{k}-a_{k})^2}{2 \sigma^2_{a,k}}\right)</span>
+<span id="L78"><span class="lineNum">      78</span>                 : &amp; \mathrm{if}\, s_{k} &lt; a_{k} \\</span>
+<span id="L79"><span class="lineNum">      79</span>                 : \\</span>
+<span id="L80"><span class="lineNum">      80</span>                 : 1 &amp; \mathrm{if}\, a_{k} \leq s_{k} \leq b_{k} \\</span>
+<span id="L81"><span class="lineNum">      81</span>                 : \\</span>
+<span id="L82"><span class="lineNum">      82</span>                 : \exp\left(-\frac{(s_{k}-b_{k})^2}{2 \sigma^2_{b,k}}\right)</span>
+<span id="L83"><span class="lineNum">      83</span>                 : &amp; \mathrm{if}\, s_{k} &gt; b_{k}</span>
+<span id="L84"><span class="lineNum">      84</span>                 : \end{cases}</span>
+<span id="L85"><span class="lineNum">      85</span>                 : $$</span>
+<span id="L86"><span class="lineNum">      86</span>                 : </span>
+<span id="L87"><span class="lineNum">      87</span>                 : where the standard deviation parameters $\sigma_{a,k}$</span>
+<span id="L88"><span class="lineNum">      88</span>                 : and $\sigma_{b,k}$ determine how quickly the switching functions</span>
+<span id="L89"><span class="lineNum">      89</span>                 : goes to zero.</span>
+<span id="L90"><span class="lineNum">      90</span>                 : The overall distribution is then normalized</span>
+<span id="L91"><span class="lineNum">      91</span>                 : </span>
+<span id="L92"><span class="lineNum">      92</span>                 : $$</span>
+<span id="L93"><span class="lineNum">      93</span>                 : p(\mathbf{s}) =</span>
+<span id="L94"><span class="lineNum">      94</span>                 : \prod^{d}_{k} p_{k}(s_{k}) =</span>
+<span id="L95"><span class="lineNum">      95</span>                 : \prod^{d}_{k} \frac{f(s_{k})}{\int d s_{k} \, f(s_{k})}</span>
+<span id="L96"><span class="lineNum">      96</span>                 : $$</span>
+<span id="L97"><span class="lineNum">      97</span>                 : </span>
+<span id="L98"><span class="lineNum">      98</span>                 : To use this option you need to provide the standard deviation</span>
+<span id="L99"><span class="lineNum">      99</span>                 : parameters $\sigma_{a,k}$ and $\sigma_{b,k}$ by using the</span>
+<span id="L100"><span class="lineNum">     100</span>                 : SIGMA_MINIMA and SIGMA_MAXIMA keywords, respectively. Giving a value of</span>
+<span id="L101"><span class="lineNum">     101</span>                 : 0.0 means that the boundary is sharp, which is the default behavior.</span>
+<span id="L102"><span class="lineNum">     102</span>                 : </span>
+<span id="L103"><span class="lineNum">     103</span>                 : </span>
+<span id="L104"><span class="lineNum">     104</span>                 : </span>
+<span id="L105"><span class="lineNum">     105</span>                 : </span>
+<span id="L106"><span class="lineNum">     106</span>                 : </span>
+<span id="L107"><span class="lineNum">     107</span>                 : </span>
+<span id="L108"><span class="lineNum">     108</span>                 : ## Examples</span>
+<span id="L109"><span class="lineNum">     109</span>                 : </span>
+<span id="L110"><span class="lineNum">     110</span>                 : If one or both of the MINIMA or MAXIMA keywords are missing</span>
+<span id="L111"><span class="lineNum">     111</span>                 : the code should automatically detect the limits not given.</span>
+<span id="L112"><span class="lineNum">     112</span>                 : Therefore, if we consider a target distribution that is</span>
+<span id="L113"><span class="lineNum">     113</span>                 : defined over an interval from 0.0 to 10.0 for the first</span>
+<span id="L114"><span class="lineNum">     114</span>                 : argument and from 0.2 to 1.0 for the second argument are</span>
+<span id="L115"><span class="lineNum">     115</span>                 : the following example</span>
+<span id="L116"><span class="lineNum">     116</span>                 : </span>
+<span id="L117"><span class="lineNum">     117</span>                 : ```plumed</span>
+<span id="L118"><span class="lineNum">     118</span>                 : td: TD_UNIFORM</span>
+<span id="L119"><span class="lineNum">     119</span>                 : ```</span>
+<span id="L120"><span class="lineNum">     120</span>                 : </span>
+<span id="L121"><span class="lineNum">     121</span>                 : is equivalent to this one</span>
+<span id="L122"><span class="lineNum">     122</span>                 : </span>
+<span id="L123"><span class="lineNum">     123</span>                 : ```plumed</span>
+<span id="L124"><span class="lineNum">     124</span>                 : TD_UNIFORM ...</span>
+<span id="L125"><span class="lineNum">     125</span>                 :  MINIMA=0.0,0.2</span>
+<span id="L126"><span class="lineNum">     126</span>                 :  MAXIMA=10.0,1.0</span>
+<span id="L127"><span class="lineNum">     127</span>                 :  LABEL=td</span>
+<span id="L128"><span class="lineNum">     128</span>                 :  ... TD_UNIFORM</span>
+<span id="L129"><span class="lineNum">     129</span>                 : ```</span>
+<span id="L130"><span class="lineNum">     130</span>                 : </span>
+<span id="L131"><span class="lineNum">     131</span>                 : and this one</span>
+<span id="L132"><span class="lineNum">     132</span>                 : </span>
+<span id="L133"><span class="lineNum">     133</span>                 : ```plumed</span>
+<span id="L134"><span class="lineNum">     134</span>                 : td: TD_UNIFORM  MAXIMA=10.0,1.0</span>
+<span id="L135"><span class="lineNum">     135</span>                 : ```</span>
+<span id="L136"><span class="lineNum">     136</span>                 : </span>
+<span id="L137"><span class="lineNum">     137</span>                 : and also this one</span>
+<span id="L138"><span class="lineNum">     138</span>                 : </span>
+<span id="L139"><span class="lineNum">     139</span>                 : ```plumed</span>
+<span id="L140"><span class="lineNum">     140</span>                 : td: TD_UNIFORM MINIMA=0.0,0,2</span>
+<span id="L141"><span class="lineNum">     141</span>                 : ```</span>
+<span id="L142"><span class="lineNum">     142</span>                 : </span>
+<span id="L143"><span class="lineNum">     143</span>                 : </span>
+<span id="L144"><span class="lineNum">     144</span>                 : We can also define a target distribution that goes smoothly to zero</span>
+<span id="L145"><span class="lineNum">     145</span>                 : at the boundaries of the uniform distribution. In the following</span>
+<span id="L146"><span class="lineNum">     146</span>                 : we consider an interval of 0 to 10 for the target distribution.</span>
+<span id="L147"><span class="lineNum">     147</span>                 : The following input would result in a target distribution that</span>
+<span id="L148"><span class="lineNum">     148</span>                 : would be uniform from 2 to 7 and then smoothly go to zero from</span>
+<span id="L149"><span class="lineNum">     149</span>                 : 2 to 0 and from 7 to 10.</span>
+<span id="L150"><span class="lineNum">     150</span>                 : </span>
+<span id="L151"><span class="lineNum">     151</span>                 : ```plumed</span>
+<span id="L152"><span class="lineNum">     152</span>                 : TD_UNIFORM ...</span>
+<span id="L153"><span class="lineNum">     153</span>                 :  MINIMA=2.0</span>
+<span id="L154"><span class="lineNum">     154</span>                 :  MAXIMA=+7.0</span>
+<span id="L155"><span class="lineNum">     155</span>                 :  SIGMA_MINIMA=0.5</span>
+<span id="L156"><span class="lineNum">     156</span>                 :  SIGMA_MAXIMA=1.0</span>
+<span id="L157"><span class="lineNum">     157</span>                 :  LABEL=td</span>
+<span id="L158"><span class="lineNum">     158</span>                 : ... TD_UNIFORM</span>
+<span id="L159"><span class="lineNum">     159</span>                 : ```</span>
+<span id="L160"><span class="lineNum">     160</span>                 : </span>
+<span id="L161"><span class="lineNum">     161</span>                 : It is also possible to employ a smooth switching function for just one</span>
+<span id="L162"><span class="lineNum">     162</span>                 : of the boundaries as shown here where the target distribution</span>
+<span id="L163"><span class="lineNum">     163</span>                 : would be uniform from 0 to 7 and then smoothly go to zero from 7 to 10.</span>
+<span id="L164"><span class="lineNum">     164</span>                 : </span>
+<span id="L165"><span class="lineNum">     165</span>                 : ```plumed</span>
+<span id="L166"><span class="lineNum">     166</span>                 : TD_UNIFORM ...</span>
+<span id="L167"><span class="lineNum">     167</span>                 :  MAXIMA=+7.0</span>
+<span id="L168"><span class="lineNum">     168</span>                 :  SIGMA_MAXIMA=1.0</span>
+<span id="L169"><span class="lineNum">     169</span>                 :  LABEL=td</span>
+<span id="L170"><span class="lineNum">     170</span>                 : ... TD_UNIFORM</span>
+<span id="L171"><span class="lineNum">     171</span>                 : ```</span>
+<span id="L172"><span class="lineNum">     172</span>                 : </span>
+<span id="L173"><span class="lineNum">     173</span>                 : Furthermore, it is possible to employ a sharp boundary by</span>
+<span id="L174"><span class="lineNum">     174</span>                 : using</span>
+<span id="L175"><span class="lineNum">     175</span>                 : </span>
+<span id="L176"><span class="lineNum">     176</span>                 : ```plumed</span>
+<span id="L177"><span class="lineNum">     177</span>                 : TD_UNIFORM ...</span>
+<span id="L178"><span class="lineNum">     178</span>                 :  MAXIMA=+7.0</span>
+<span id="L179"><span class="lineNum">     179</span>                 :  SIGMA_MAXIMA=0.0</span>
+<span id="L180"><span class="lineNum">     180</span>                 :  LABEL=td</span>
+<span id="L181"><span class="lineNum">     181</span>                 : ... TD_UNIFORM</span>
+<span id="L182"><span class="lineNum">     182</span>                 : ```</span>
+<span id="L183"><span class="lineNum">     183</span>                 : </span>
+<span id="L184"><span class="lineNum">     184</span>                 : or</span>
+<span id="L185"><span class="lineNum">     185</span>                 : </span>
+<span id="L186"><span class="lineNum">     186</span>                 : ```plumed</span>
+<span id="L187"><span class="lineNum">     187</span>                 : td: TD_UNIFORM MAXIMA=+7.0</span>
+<span id="L188"><span class="lineNum">     188</span>                 : ```</span>
+<span id="L189"><span class="lineNum">     189</span>                 : </span>
+<span id="L190"><span class="lineNum">     190</span>                 : </span>
+<span id="L191"><span class="lineNum">     191</span>                 : */</span>
+<span id="L192"><span class="lineNum">     192</span>                 : //+ENDPLUMEDOC</span>
+<span id="L193"><span class="lineNum">     193</span>                 : </span>
+<span id="L194"><span class="lineNum">     194</span>                 : class TD_Uniform : public TargetDistribution {</span>
+<span id="L195"><span class="lineNum">     195</span>                 :   std::vector&lt;double&gt; minima_;</span>
+<span id="L196"><span class="lineNum">     196</span>                 :   std::vector&lt;double&gt; maxima_;</span>
+<span id="L197"><span class="lineNum">     197</span>                 :   std::vector&lt;double&gt; sigma_min_;</span>
+<span id="L198"><span class="lineNum">     198</span>                 :   std::vector&lt;double&gt; sigma_max_;</span>
+<span id="L199"><span class="lineNum">     199</span>                 :   double GaussianSwitchingFunc(const double, const double, const double) const;</span>
+<span id="L200"><span class="lineNum">     200</span>                 :   void setupAdditionalGrids(const std::vector&lt;Value*&gt;&amp;, const std::vector&lt;std::string&gt;&amp;, const std::vector&lt;std::string&gt;&amp;, const std::vector&lt;unsigned int&gt;&amp;) override;</span>
+<span id="L201"><span class="lineNum">     201</span>                 : public:</span>
+<span id="L202"><span class="lineNum">     202</span>                 :   static void registerKeywords( Keywords&amp;);</span>
+<span id="L203"><span class="lineNum">     203</span>                 :   explicit TD_Uniform(const ActionOptions&amp; ao);</span>
+<span id="L204"><span class="lineNum">     204</span>                 :   double getValue(const std::vector&lt;double&gt;&amp;) const override;</span>
+<span id="L205"><span class="lineNum">     205</span>                 : };</span>
+<span id="L206"><span class="lineNum">     206</span>                 : </span>
+<span id="L207"><span class="lineNum">     207</span>                 : </span>
+<span id="L208"><span class="lineNum">     208</span>                 : PLUMED_REGISTER_ACTION(TD_Uniform,&quot;TD_UNIFORM&quot;)</span>
+<span id="L209"><span class="lineNum">     209</span>                 : </span>
+<span id="L210"><span class="lineNum">     210</span>                 : </span>
+<span id="L211"><span class="lineNum">     211</span> <a href="#L234" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          95 : void TD_Uniform::registerKeywords(Keywords&amp; keys) {</span></span>
+<span id="L212"><span class="lineNum">     212</span> <span class="tlaGNC">             95 :   TargetDistribution::registerKeywords(keys);</span></span>
+<span id="L213"><span class="lineNum">     213</span> <span class="tlaGNC">             95 :   keys.add(&quot;optional&quot;,&quot;MINIMA&quot;,&quot;The minimum of the intervals where the target distribution is taken as uniform. You should give one value for each argument.&quot;);</span></span>
+<span id="L214"><span class="lineNum">     214</span> <span class="tlaGNC">             95 :   keys.add(&quot;optional&quot;,&quot;MAXIMA&quot;,&quot;The maximum of the intervals where the target distribution is taken as uniform. You should give one value for each argument.&quot;);</span></span>
+<span id="L215"><span class="lineNum">     215</span> <span class="tlaGNC">             95 :   keys.add(&quot;optional&quot;,&quot;SIGMA_MINIMA&quot;,&quot;The standard deviation parameters of the Gaussian switching functions for the minima of the intervals. You should give one value for each argument. Value of 0.0 means that switch is done without a smooth switching function, this is the default behavior.&quot;);</span></span>
+<span id="L216"><span class="lineNum">     216</span> <span class="tlaGNC">             95 :   keys.add(&quot;optional&quot;,&quot;SIGMA_MAXIMA&quot;,&quot;The standard deviation parameters of the Gaussian switching functions for the maximum of the intervals. You should give one value for each argument. Value of 0.0 means that switch is done without a smooth switching function, this is the default behavior.&quot;);</span></span>
+<span id="L217"><span class="lineNum">     217</span> <span class="tlaGNC">             95 : }</span></span>
+<span id="L218"><span class="lineNum">     218</span>                 : </span>
+<span id="L219"><span class="lineNum">     219</span>                 : </span>
+<span id="L220"><span class="lineNum">     220</span> <span class="tlaGNC">             74 : TD_Uniform::TD_Uniform(const ActionOptions&amp; ao):</span></span>
+<span id="L221"><span class="lineNum">     221</span>                 :   PLUMED_VES_TARGETDISTRIBUTION_INIT(ao),</span>
+<span id="L222"><span class="lineNum">     222</span> <span class="tlaGNC">            148 :   minima_(0),</span></span>
+<span id="L223"><span class="lineNum">     223</span> <span class="tlaGNC">             74 :   maxima_(0),</span></span>
+<span id="L224"><span class="lineNum">     224</span> <span class="tlaGNC">             74 :   sigma_min_(0),</span></span>
+<span id="L225"><span class="lineNum">     225</span> <span class="tlaGNC">            148 :   sigma_max_(0) {</span></span>
+<span id="L226"><span class="lineNum">     226</span> <span class="tlaGNC">             74 :   parseVector(&quot;MINIMA&quot;,minima_);</span></span>
+<span id="L227"><span class="lineNum">     227</span> <span class="tlaGNC">             74 :   parseVector(&quot;MAXIMA&quot;,maxima_);</span></span>
+<span id="L228"><span class="lineNum">     228</span>                 : </span>
+<span id="L229"><span class="lineNum">     229</span> <span class="tlaGNC">             74 :   parseVector(&quot;SIGMA_MINIMA&quot;,sigma_min_);</span></span>
+<span id="L230"><span class="lineNum">     230</span> <span class="tlaGNC">            148 :   parseVector(&quot;SIGMA_MAXIMA&quot;,sigma_max_);</span></span>
+<span id="L231"><span class="lineNum">     231</span> <span class="tlaGNC">             74 :   if(minima_.size()==0 &amp;&amp; sigma_min_.size()&gt;0) {</span></span>
+<span id="L232"><span class="lineNum">     232</span> <a href="#L235" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     plumed_merror(getName()+&quot;: you cannot give SIGMA_MINIMA if MINIMA is not given&quot;);</span></span>
+<span id="L233"><span class="lineNum">     233</span>                 :   }</span>
+<span id="L234"><span class="lineNum">     234</span> <a href="#L238" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          74 :   if(maxima_.size()==0 &amp;&amp; sigma_max_.size()&gt;0) {</span></span>
+<span id="L235"><span class="lineNum">     235</span> <a href="#L241" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     plumed_merror(getName()+&quot;: you cannot give SIGMA_MAXIMA if MAXIMA is not given&quot;);</span></span>
+<span id="L236"><span class="lineNum">     236</span>                 :   }</span>
+<span id="L237"><span class="lineNum">     237</span>                 : </span>
+<span id="L238"><span class="lineNum">     238</span> <a href="#L243" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          74 :   if(minima_.size()&gt;0 &amp;&amp; maxima_.size()&gt;0) {</span></span>
+<span id="L239"><span class="lineNum">     239</span>                 :     // both MINIMA and MAXIMA given, do all checks</span>
+<span id="L240"><span class="lineNum">     240</span> <span class="tlaGNC">             58 :     if(minima_.size()!=maxima_.size()) {</span></span>
+<span id="L241"><span class="lineNum">     241</span> <a href="#L246" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       plumed_merror(getName()+&quot;: MINIMA and MAXIMA do not have the same number of values.&quot;);</span></span>
+<span id="L242"><span class="lineNum">     242</span>                 :     }</span>
+<span id="L243"><span class="lineNum">     243</span> <a href="#L249" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          58 :     setDimension(minima_.size());</span></span>
+<span id="L244"><span class="lineNum">     244</span> <span class="tlaGNC">            122 :     for(unsigned int k=0; k&lt;getDimension(); k++) {</span></span>
+<span id="L245"><span class="lineNum">     245</span> <span class="tlaGNC">             64 :       if(minima_[k]&gt;maxima_[k]) {</span></span>
+<span id="L246"><span class="lineNum">     246</span> <a href="#L267" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :         plumed_merror(getName()+&quot;: error in MINIMA and MAXIMA keywords, one of the MINIMA values is larger than the corresponding MAXIMA values&quot;);</span></span>
+<span id="L247"><span class="lineNum">     247</span>                 :       }</span>
+<span id="L248"><span class="lineNum">     248</span>                 :     }</span>
+<span id="L249"><span class="lineNum">     249</span> <a href="#L269" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          16 :   } else if(minima_.size()&gt;0 &amp;&amp; maxima_.size()==0) {</span></span>
+<span id="L250"><span class="lineNum">     250</span>                 :     // only MINIMA given, MAXIMA assigned later on.</span>
+<span id="L251"><span class="lineNum">     251</span> <span class="tlaGNC">              1 :     setDimension(minima_.size());</span></span>
+<span id="L252"><span class="lineNum">     252</span> <span class="tlaGNC">             15 :   } else if(maxima_.size()&gt;0 &amp;&amp; minima_.size()==0) {</span></span>
+<span id="L253"><span class="lineNum">     253</span>                 :     // only MAXIMA given, MINIMA assigned later on.</span>
+<span id="L254"><span class="lineNum">     254</span> <span class="tlaGNC">              1 :     setDimension(maxima_.size());</span></span>
+<span id="L255"><span class="lineNum">     255</span> <span class="tlaGNC">             14 :   } else if(maxima_.size()==0 &amp;&amp; minima_.size()==0) {</span></span>
+<span id="L256"><span class="lineNum">     256</span>                 :     // neither MAXIMA nor MINIMA givenm, both assigned later on.</span>
+<span id="L257"><span class="lineNum">     257</span> <span class="tlaGNC">             14 :     setDimension(0);</span></span>
+<span id="L258"><span class="lineNum">     258</span>                 :   }</span>
+<span id="L259"><span class="lineNum">     259</span>                 : </span>
+<span id="L260"><span class="lineNum">     260</span> <span class="tlaGNC">             74 :   if(sigma_min_.size()==0) {</span></span>
+<span id="L261"><span class="lineNum">     261</span> <span class="tlaGNC">             66 :     sigma_min_.assign(getDimension(),0.0);</span></span>
+<span id="L262"><span class="lineNum">     262</span>                 :   }</span>
+<span id="L263"><span class="lineNum">     263</span> <span class="tlaGNC">             74 :   if(sigma_max_.size()==0) {</span></span>
+<span id="L264"><span class="lineNum">     264</span> <span class="tlaGNC">             66 :     sigma_max_.assign(getDimension(),0.0);</span></span>
+<span id="L265"><span class="lineNum">     265</span>                 :   }</span>
+<span id="L266"><span class="lineNum">     266</span> <span class="tlaGNC">             74 :   if(sigma_min_.size()!=getDimension()) {</span></span>
+<span id="L267"><span class="lineNum">     267</span> <a href="#L270" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     plumed_merror(getName()+&quot;: SIGMA_MINIMA has the wrong number of values&quot;);</span></span>
+<span id="L268"><span class="lineNum">     268</span>                 :   }</span>
+<span id="L269"><span class="lineNum">     269</span> <a href="#L274" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          74 :   if(sigma_max_.size()!=getDimension()) {</span></span>
+<span id="L270"><span class="lineNum">     270</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     plumed_merror(getName()+&quot;: SIGMA_MAXIMA has the wrong number of values&quot;);</span></span>
+<span id="L271"><span class="lineNum">     271</span>                 :   }</span>
+<span id="L272"><span class="lineNum">     272</span>                 :   //</span>
+<span id="L273"><span class="lineNum">     273</span>                 :   setForcedNormalization();</span>
+<span id="L274"><span class="lineNum">     274</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          74 :   checkRead();</span></span>
+<span id="L275"><span class="lineNum">     275</span> <span class="tlaGNC">             74 : }</span></span>
+<span id="L276"><span class="lineNum">     276</span>                 : </span>
+<span id="L277"><span class="lineNum">     277</span>                 : </span>
+<span id="L278"><span class="lineNum">     278</span> <span class="tlaGNC">             74 : void TD_Uniform::setupAdditionalGrids(const std::vector&lt;Value*&gt;&amp; arguments, const std::vector&lt;std::string&gt;&amp; min, const std::vector&lt;std::string&gt;&amp; max, const std::vector&lt;unsigned int&gt;&amp; nbins) {</span></span>
+<span id="L279"><span class="lineNum">     279</span>                 : </span>
+<span id="L280"><span class="lineNum">     280</span> <span class="tlaGNC">             74 :   if(minima_.size()==0) {</span></span>
+<span id="L281"><span class="lineNum">     281</span> <span class="tlaGNC">             15 :     minima_.assign(getDimension(),0.0);</span></span>
+<span id="L282"><span class="lineNum">     282</span> <span class="tlaGNC">             35 :     for(unsigned int k=0; k&lt;getDimension(); k++) {</span></span>
+<span id="L283"><span class="lineNum">     283</span> <span class="tlaGNC">             20 :       Tools::convert(min[k],minima_[k]);</span></span>
+<span id="L284"><span class="lineNum">     284</span>                 :     }</span>
+<span id="L285"><span class="lineNum">     285</span>                 :   }</span>
+<span id="L286"><span class="lineNum">     286</span>                 : </span>
+<span id="L287"><span class="lineNum">     287</span> <span class="tlaGNC">             74 :   if(maxima_.size()==0) {</span></span>
+<span id="L288"><span class="lineNum">     288</span> <span class="tlaGNC">             15 :     maxima_.assign(getDimension(),0.0);</span></span>
+<span id="L289"><span class="lineNum">     289</span> <span class="tlaGNC">             35 :     for(unsigned int k=0; k&lt;getDimension(); k++) {</span></span>
+<span id="L290"><span class="lineNum">     290</span> <span class="tlaGNC">             20 :       Tools::convert(max[k],maxima_[k]);</span></span>
+<span id="L291"><span class="lineNum">     291</span>                 :     }</span>
+<span id="L292"><span class="lineNum">     292</span>                 :   }</span>
+<span id="L293"><span class="lineNum">     293</span>                 : </span>
+<span id="L294"><span class="lineNum">     294</span> <span class="tlaGNC">             74 : }</span></span>
+<span id="L295"><span class="lineNum">     295</span>                 : </span>
+<span id="L296"><span class="lineNum">     296</span>                 : </span>
+<span id="L297"><span class="lineNum">     297</span> <span class="tlaGNC">         119054 : double TD_Uniform::getValue(const std::vector&lt;double&gt;&amp; argument) const {</span></span>
+<span id="L298"><span class="lineNum">     298</span>                 :   //</span>
+<span id="L299"><span class="lineNum">     299</span>                 :   double value = 1.0;</span>
+<span id="L300"><span class="lineNum">     300</span> <span class="tlaGNC">         339519 :   for(unsigned int k=0; k&lt;getDimension(); k++) {</span></span>
+<span id="L301"><span class="lineNum">     301</span>                 :     double tmp;</span>
+<span id="L302"><span class="lineNum">     302</span> <span class="tlaGNC">         220465 :     if(argument[k] &lt; minima_[k]) {</span></span>
+<span id="L303"><span class="lineNum">     303</span> <span class="tlaGNC">          15379 :       tmp = GaussianSwitchingFunc(argument[k],minima_[k],sigma_min_[k]);</span></span>
+<span id="L304"><span class="lineNum">     304</span> <span class="tlaGNC">         205086 :     } else if(argument[k] &gt; maxima_[k]) {</span></span>
+<span id="L305"><span class="lineNum">     305</span> <span class="tlaGNC">          15566 :       tmp = GaussianSwitchingFunc(argument[k],maxima_[k],sigma_max_[k]);</span></span>
+<span id="L306"><span class="lineNum">     306</span>                 :     } else {</span>
+<span id="L307"><span class="lineNum">     307</span>                 :       tmp = 1.0;</span>
+<span id="L308"><span class="lineNum">     308</span>                 :     }</span>
+<span id="L309"><span class="lineNum">     309</span> <span class="tlaGNC">         220465 :     value *= tmp;</span></span>
+<span id="L310"><span class="lineNum">     310</span>                 :   }</span>
+<span id="L311"><span class="lineNum">     311</span> <span class="tlaGNC">         119054 :   return value;</span></span>
+<span id="L312"><span class="lineNum">     312</span>                 : }</span>
+<span id="L313"><span class="lineNum">     313</span>                 : </span>
+<span id="L314"><span class="lineNum">     314</span>                 : inline</span>
+<span id="L315"><span class="lineNum">     315</span>                 : double TD_Uniform::GaussianSwitchingFunc(const double argument, const double center, const double sigma) const {</span>
+<span id="L316"><span class="lineNum">     316</span> <span class="tlaGNC">          30945 :   if(sigma&gt;0.0) {</span></span>
+<span id="L317"><span class="lineNum">     317</span> <span class="tlaGNC">          23278 :     double arg=(argument-center)/sigma;</span></span>
+<span id="L318"><span class="lineNum">     318</span> <span class="tlaGNC">          23278 :     return exp(-0.5*arg*arg);</span></span>
+<span id="L319"><span class="lineNum">     319</span>                 :   } else {</span>
+<span id="L320"><span class="lineNum">     320</span>                 :     return 0.0;</span>
+<span id="L321"><span class="lineNum">     321</span>                 :   }</span>
+<span id="L322"><span class="lineNum">     322</span>                 : }</span>
+<span id="L323"><span class="lineNum">     323</span>                 : </span>
+<span id="L324"><span class="lineNum">     324</span>                 : </span>
+<span id="L325"><span class="lineNum">     325</span>                 : </span>
+<span id="L326"><span class="lineNum">     326</span>                 : </span>
+<span id="L327"><span class="lineNum">     327</span>                 : </span>
+<span id="L328"><span class="lineNum">     328</span>                 : </span>
+<span id="L329"><span class="lineNum">     329</span>                 : }</span>
+<span id="L330"><span class="lineNum">     330</span>                 : }</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

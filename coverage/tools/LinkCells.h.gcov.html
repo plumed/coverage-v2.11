@@ -1,0 +1,367 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - tools/LinkCells.h</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory tools">tools</a> - LinkCells.h<span style="font-size: 80%;"> (source / <a href="LinkCells.h.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">12</td>
+            <td class="headerCovTableEntry"><a href="#L55" title="goto first Hit line">12</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">5</td>
+            <td class="headerCovTableEntry">5</td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2014-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #ifndef __PLUMED_tools_LinkCells_h</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #define __PLUMED_tools_LinkCells_h</span>
+<span id="L24"><span class="lineNum">      24</span>                 : </span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &lt;limits&gt;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : #include &lt;vector&gt;</span>
+<span id="L27"><span class="lineNum">      27</span>                 : #include &lt;array&gt;</span>
+<span id="L28"><span class="lineNum">      28</span>                 : #include &quot;View.h&quot;</span>
+<span id="L29"><span class="lineNum">      29</span>                 : #include &quot;Vector.h&quot;</span>
+<span id="L30"><span class="lineNum">      30</span>                 : #include &quot;Pbc.h&quot;</span>
+<span id="L31"><span class="lineNum">      31</span>                 : #include &quot;LinkCellsView.h&quot;</span>
+<span id="L32"><span class="lineNum">      32</span>                 : </span>
+<span id="L33"><span class="lineNum">      33</span>                 : namespace PLMD {</span>
+<span id="L34"><span class="lineNum">      34</span>                 : </span>
+<span id="L35"><span class="lineNum">      35</span>                 : class Communicator;</span>
+<span id="L36"><span class="lineNum">      36</span>                 : </span>
+<span id="L37"><span class="lineNum">      37</span>                 : /// \ingroup TOOLBOX</span>
+<span id="L38"><span class="lineNum">      38</span>                 : /// A class for doing link cells</span>
+<span id="L39"><span class="lineNum">      39</span>                 : class LinkCells {</span>
+<span id="L40"><span class="lineNum">      40</span>                 : public:</span>
+<span id="L41"><span class="lineNum">      41</span>                 :   ///This struct contains the configuration of cells</span>
+<span id="L42"><span class="lineNum">      42</span>                 :   struct CellCollection {</span>
+<span id="L43"><span class="lineNum">      43</span>                 : /// The start of each block corresponding to each link cell</span>
+<span id="L44"><span class="lineNum">      44</span>                 :     std::vector&lt;unsigned&gt; lcell_starts;</span>
+<span id="L45"><span class="lineNum">      45</span>                 : /// The number of atoms in each link cell</span>
+<span id="L46"><span class="lineNum">      46</span>                 :     std::vector&lt;unsigned&gt; lcell_tots;</span>
+<span id="L47"><span class="lineNum">      47</span>                 : /// The atoms ordered by link cells</span>
+<span id="L48"><span class="lineNum">      48</span>                 :     std::vector&lt;unsigned&gt; lcell_lists;</span>
+<span id="L49"><span class="lineNum">      49</span>                 : /// The positions of the atoms wrapped in the box, in the same order as lcell_lists</span>
+<span id="L50"><span class="lineNum">      50</span>                 : /// (only if they were requested when the collection was built, see resetCollection)</span>
+<span id="L51"><span class="lineNum">      51</span>                 :     std::vector&lt;Vector&gt; lcell_pos;</span>
+<span id="L52"><span class="lineNum">      52</span>                 :     ///return the sum of the number of atoms in the n cells with most atoms</span>
+<span id="L53"><span class="lineNum">      53</span>                 :     unsigned getMaximimumCombination(unsigned numCells=27) const;</span>
+<span id="L54"><span class="lineNum">      54</span>                 :     ///returns a const view of the on indexes the given cell</span>
+<span id="L55"><span class="lineNum">      55</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">      588172 :     inline View&lt;const unsigned&gt; getCellIndexes(const unsigned cellno) const {</span></span>
+<span id="L56"><span class="lineNum">      56</span> <span class="tlaGNC">         588172 :       return {lcell_lists.data()+lcell_starts[cellno],lcell_tots[cellno]};</span></span>
+<span id="L57"><span class="lineNum">      57</span>                 :       // this will make the debug test fail in the case of</span>
+<span id="L58"><span class="lineNum">      58</span>                 :       // a series of empty cells in the end of the array,</span>
+<span id="L59"><span class="lineNum">      59</span>                 :       // because lcell_starts[cellno] will be==cell_lists.size()</span>
+<span id="L60"><span class="lineNum">      60</span>                 :       // the option abuve have the same problem, but it is masked</span>
+<span id="L61"><span class="lineNum">      61</span>                 :       // with pointer arithmetic</span>
+<span id="L62"><span class="lineNum">      62</span>                 :       // and should be ignored by the size passed being 0</span>
+<span id="L63"><span class="lineNum">      63</span>                 :       //return {&amp;lcell_lists[lcell_starts[cellno]],lcell_tots[cellno]};</span>
+<span id="L64"><span class="lineNum">      64</span>                 :     }</span>
+<span id="L65"><span class="lineNum">      65</span>                 :   };</span>
+<span id="L66"><span class="lineNum">      66</span>                 : /// The largest value accepted by setSubdivision</span>
+<span id="L67"><span class="lineNum">      67</span>                 :   static constexpr unsigned maxSubdivision=LinkCellsView::maxSubdivision;</span>
+<span id="L68"><span class="lineNum">      68</span>                 : /// Minimum number of atoms per thread when searching the neighbors of the atoms</span>
+<span id="L69"><span class="lineNum">      69</span>                 : /// (createNeighborList, NeighborList::update): a search costs about a microsecond</span>
+<span id="L70"><span class="lineNum">      70</span>                 :   static constexpr unsigned minAtomsPerThreadNeighborList=16;</span>
+<span id="L71"><span class="lineNum">      71</span>                 : private:</span>
+<span id="L72"><span class="lineNum">      72</span>                 : /// Minimum number of atoms per thread when building the lists of the atoms in the cells</span>
+<span id="L73"><span class="lineNum">      73</span>                 : /// (see resetCollection): finding the cell of an atom costs a few nanoseconds</span>
+<span id="L74"><span class="lineNum">      74</span>                 :   static constexpr unsigned minAtomsPerThread=64;</span>
+<span id="L75"><span class="lineNum">      75</span>                 : /// Minimum number of atoms per range of cells (see resetCollection): each range goes through all the atoms</span>
+<span id="L76"><span class="lineNum">      76</span>                 :   static constexpr unsigned minAtomsPerRange=1024;</span>
+<span id="L77"><span class="lineNum">      77</span>                 : /// Maximum total number of cells</span>
+<span id="L78"><span class="lineNum">      78</span>                 :   static constexpr double maxNumberOfCells=1048576;</span>
+<span id="L79"><span class="lineNum">      79</span>                 : /// With setLimitCellsByAtoms(true) the cells are at most this many times the atoms in them</span>
+<span id="L80"><span class="lineNum">      80</span>                 : /// (but at least minCellsForAtomLimit): building the lists costs time proportional to the</span>
+<span id="L81"><span class="lineNum">      81</span>                 : /// number of cells, and more cells than atoms only add empty cells</span>
+<span id="L82"><span class="lineNum">      82</span>                 :   static constexpr double maxCellsPerAtom=2;</span>
+<span id="L83"><span class="lineNum">      83</span>                 :   static constexpr double minCellsForAtomLimit=64;</span>
+<span id="L84"><span class="lineNum">      84</span>                 : /// Set with setLimitCellsByAtoms</span>
+<span id="L85"><span class="lineNum">      85</span>                 :   bool limitCellsByAtoms=false;</span>
+<span id="L86"><span class="lineNum">      86</span>                 : /// If not zero, the number of atoms that limits the number of cells in createCells</span>
+<span id="L87"><span class="lineNum">      87</span>                 :   std::size_t cellLimitAtoms=0;</span>
+<span id="L88"><span class="lineNum">      88</span>                 : /// Check that the link cells were set up correctly</span>
+<span id="L89"><span class="lineNum">      89</span>                 :   bool cutoffwasset=false;</span>
+<span id="L90"><span class="lineNum">      90</span>                 : /// Are there periodic boundary conditions setup</span>
+<span id="L91"><span class="lineNum">      91</span>                 :   bool nopbc=false;</span>
+<span id="L92"><span class="lineNum">      92</span>                 : /// The cutoff to use for the sizes of the cells</span>
+<span id="L93"><span class="lineNum">      93</span>                 :   double link_cutoff=0.0;</span>
+<span id="L94"><span class="lineNum">      94</span>                 : /// The pbc we are using for link cells</span>
+<span id="L95"><span class="lineNum">      95</span>                 :   Pbc mypbc;</span>
+<span id="L96"><span class="lineNum">      96</span>                 : /// The location of the origin if we are not using periodic boundary conditions</span>
+<span id="L97"><span class="lineNum">      97</span>                 :   Vector origin;</span>
+<span id="L98"><span class="lineNum">      98</span>                 : /// The number of cells per cutoff that was asked for with setSubdivision</span>
+<span id="L99"><span class="lineNum">      99</span>                 :   unsigned requestedSubdivision=1;</span>
+<span id="L100"><span class="lineNum">     100</span>                 : /// The number of cells per cutoff in use: the cells within nsub cells from a cell, in each</span>
+<span id="L101"><span class="lineNum">     101</span>                 : /// direction, contain all the atoms within the cutoff from its atoms. It is the requested one</span>
+<span id="L102"><span class="lineNum">     102</span>                 : /// if there are enough cells (2*nsub+1 in each direction), otherwise 1</span>
+<span id="L103"><span class="lineNum">     103</span>                 :   unsigned nsub=1;</span>
+<span id="L104"><span class="lineNum">     104</span>                 : /// The width of the cells: the distance between their opposite faces</span>
+<span id="L105"><span class="lineNum">     105</span>                 :   std::array&lt;double,3&gt; cellWidth{0.0,0.0,0.0};</span>
+<span id="L106"><span class="lineNum">     106</span>                 : /// Two points whose distances along the normals to the three families of faces of the</span>
+<span id="L107"><span class="lineNum">     107</span>                 : /// cells are (at least) p_k are farther than sqrt(sum_k p_k^2/skewFactor). It is the</span>
+<span id="L108"><span class="lineNum">     108</span>                 : /// largest eigenvalue of the matrix of the cosines of the angles between the normals:</span>
+<span id="L109"><span class="lineNum">     109</span>                 : /// 1 for orthorhombic boxes, and at most 3</span>
+<span id="L110"><span class="lineNum">     110</span>                 :   double skewFactor=1.0;</span>
+<span id="L111"><span class="lineNum">     111</span>                 : /// The lattice vectors of the box (zero without periodic boundary conditions)</span>
+<span id="L112"><span class="lineNum">     112</span>                 :   std::array&lt;Vector,3&gt; lattice;</span>
+<span id="L113"><span class="lineNum">     113</span>                 : /// The number of cells in each direction</span>
+<span id="L114"><span class="lineNum">     114</span>                 :   std::array&lt;unsigned,3&gt; ncells{0,0,0};</span>
+<span id="L115"><span class="lineNum">     115</span>                 : /// The number of cells to stride through to get the link cells</span>
+<span id="L116"><span class="lineNum">     116</span>                 :   std::array&lt;unsigned,3&gt; nstride{1,0,0};</span>
+<span id="L117"><span class="lineNum">     117</span>                 : /// Work vector with the list of cells each atom is inside</span>
+<span id="L118"><span class="lineNum">     118</span>                 :   std::vector&lt;unsigned&gt; allcells;</span>
+<span id="L119"><span class="lineNum">     119</span>                 : /// Work vector with the positions of the atoms wrapped in the box</span>
+<span id="L120"><span class="lineNum">     120</span>                 :   std::vector&lt;Vector&gt; allwrapped;</span>
+<span id="L121"><span class="lineNum">     121</span>                 : /// Work vector with the number of atoms in each range of cells (see resetCollection)</span>
+<span id="L122"><span class="lineNum">     122</span>                 :   std::vector&lt;unsigned&gt; rangetots;</span>
+<span id="L123"><span class="lineNum">     123</span>                 : ///The collection of indexes per cell created by buildCellLists</span>
+<span id="L124"><span class="lineNum">     124</span>                 :   CellCollection innerCollection;</span>
+<span id="L125"><span class="lineNum">     125</span>                 :   void createCells(const PLMD::Tensor&amp; box);</span>
+<span id="L126"><span class="lineNum">     126</span>                 : public:</span>
+<span id="L127"><span class="lineNum">     127</span>                 : /// The communicator is not used: the cells are built locally on every process</span>
+<span id="L128"><span class="lineNum">     128</span>                 : /// (the argument is kept for backward compatibility)</span>
+<span id="L129"><span class="lineNum">     129</span>                 :   explicit LinkCells( Communicator&amp; comm );</span>
+<span id="L130"><span class="lineNum">     130</span>                 : /// The cells are built locally: no communicator is needed</span>
+<span id="L131"><span class="lineNum">     131</span> <span class="tlaGNC">            296 :   LinkCells() = default;</span></span>
+<span id="L132"><span class="lineNum">     132</span>                 : /// Have the link cells been enabled</span>
+<span id="L133"><span class="lineNum">     133</span>                 :   bool enabled() const ;</span>
+<span id="L134"><span class="lineNum">     134</span>                 : /// Set the number of cells per cutoff (1 or 2, the default is 1) used by the next setupCells.</span>
+<span id="L135"><span class="lineNum">     135</span>                 : /// With 2 the cells are smaller and those within two cells are searched: fewer atoms</span>
+<span id="L136"><span class="lineNum">     136</span>                 : /// beyond the cutoff are visited. It is used only if there are at least five cells in</span>
+<span id="L137"><span class="lineNum">     137</span>                 : /// each direction. The functions that work on the neighboring cells (addRequiredCells,</span>
+<span id="L138"><span class="lineNum">     138</span>                 : /// retrieveNeighboringAtoms, and the searches on getView) take it into account</span>
+<span id="L139"><span class="lineNum">     139</span>                 :   void setSubdivision( unsigned n );</span>
+<span id="L140"><span class="lineNum">     140</span>                 : /// If true, the next setupCells with positions uses at most max(64, 2*natoms) cells</span>
+<span id="L141"><span class="lineNum">     141</span>                 : /// (larger cells, still correct). Useful when the lists are rebuilt often and the atoms</span>
+<span id="L142"><span class="lineNum">     142</span>                 : /// are few for the size of the box; createNeighborList always does it</span>
+<span id="L143"><span class="lineNum">     143</span>                 :   void setLimitCellsByAtoms( bool limit );</span>
+<span id="L144"><span class="lineNum">     144</span>                 : /// Set the value of the cutoff</span>
+<span id="L145"><span class="lineNum">     145</span>                 :   void setCutoff( double lcut );</span>
+<span id="L146"><span class="lineNum">     146</span>                 : /// Get the value of the cutoff</span>
+<span id="L147"><span class="lineNum">     147</span>                 :   double getCutoff() const ;</span>
+<span id="L148"><span class="lineNum">     148</span>                 : /// Get the total number of link cells</span>
+<span id="L149"><span class="lineNum">     149</span>                 :   unsigned getNumberOfCells() const ;</span>
+<span id="L150"><span class="lineNum">     150</span>                 : ///Get the number of cells per dimension</span>
+<span id="L151"><span class="lineNum">     151</span>                 :   const std::array&lt;unsigned,3&gt;&amp; getCellLimits() const ;</span>
+<span id="L152"><span class="lineNum">     152</span>                 : /// Sets up the cells ignoring the pbcs</span>
+<span id="L153"><span class="lineNum">     153</span>                 : ///</span>
+<span id="L154"><span class="lineNum">     154</span>                 : /// This creates an orthogonal box that encloses all the atoms</span>
+<span id="L155"><span class="lineNum">     155</span>                 :   void setupCells( View&lt;const Vector&gt; pos);</span>
+<span id="L156"><span class="lineNum">     156</span>                 :   template &lt;typename T&gt;</span>
+<span id="L157"><span class="lineNum">     157</span> <span class="tlaGNC">            150 :   inline void setupCells( const T&amp; pos ) {</span></span>
+<span id="L158"><span class="lineNum">     158</span> <span class="tlaGNC">            150 :     setupCells(make_const_view(pos));</span></span>
+<span id="L159"><span class="lineNum">     159</span> <span class="tlaGNC">            150 :   }</span></span>
+<span id="L160"><span class="lineNum">     160</span>                 : /// Sets up the cells using the box stored in the Pbc object</span>
+<span id="L161"><span class="lineNum">     161</span>                 :   void setupCells( const Pbc&amp; pbc );</span>
+<span id="L162"><span class="lineNum">     162</span>                 : ///setups the cells</span>
+<span id="L163"><span class="lineNum">     163</span>                 : ///</span>
+<span id="L164"><span class="lineNum">     164</span>                 : /// Usually it only uses the pbcs</span>
+<span id="L165"><span class="lineNum">     165</span>                 : /// if the pbc box is  null (three zero vectors) it builds an orthorhombic box from the given positions</span>
+<span id="L166"><span class="lineNum">     166</span>                 :   void setupCells( View&lt;const Vector&gt; pos,</span>
+<span id="L167"><span class="lineNum">     167</span>                 :                    const Pbc&amp; pbc );</span>
+<span id="L168"><span class="lineNum">     168</span>                 :   template &lt;typename T&gt;</span>
+<span id="L169"><span class="lineNum">     169</span> <span class="tlaGNC">            177 :   inline void setupCells( const T&amp; pos,</span></span>
+<span id="L170"><span class="lineNum">     170</span>                 :                           const Pbc&amp; pbc ) {</span>
+<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">            177 :     setupCells(make_const_view(pos),pbc);</span></span>
+<span id="L172"><span class="lineNum">     172</span> <span class="tlaGNC">            177 :   }</span></span>
+<span id="L173"><span class="lineNum">     173</span>                 : /// Build the link cell lists (withPositions: see resetCollection)</span>
+<span id="L174"><span class="lineNum">     174</span>                 :   void buildCellLists( View&lt;const Vector&gt; pos,</span>
+<span id="L175"><span class="lineNum">     175</span>                 :                        View&lt;const unsigned&gt; indices,</span>
+<span id="L176"><span class="lineNum">     176</span>                 :                        const Pbc&amp; pbc,</span>
+<span id="L177"><span class="lineNum">     177</span>                 :                        bool withPositions=false );</span>
+<span id="L178"><span class="lineNum">     178</span>                 :   template &lt;typename T,typename Y&gt;</span>
+<span id="L179"><span class="lineNum">     179</span>                 :   inline void buildCellLists( const T&amp; pos,</span>
+<span id="L180"><span class="lineNum">     180</span>                 :                               const Y&amp; indices,</span>
+<span id="L181"><span class="lineNum">     181</span>                 :                               const Pbc&amp; pbc,</span>
+<span id="L182"><span class="lineNum">     182</span>                 :                               bool withPositions=false ) {</span>
+<span id="L183"><span class="lineNum">     183</span>                 :     buildCellLists(make_const_view(pos), make_const_view(indices),pbc,withPositions);</span>
+<span id="L184"><span class="lineNum">     184</span>                 :   }</span>
+<span id="L185"><span class="lineNum">     185</span>                 : /// Reset the passed collection on the positions and the passed indexes, needs setupCells to be launched in advance.</span>
+<span id="L186"><span class="lineNum">     186</span>                 : /// With withPositions the wrapped positions are also stored (lcell_pos), as needed by getView</span>
+<span id="L187"><span class="lineNum">     187</span>                 :   void resetCollection( CellCollection&amp; collection,</span>
+<span id="L188"><span class="lineNum">     188</span>                 :                         View&lt;const Vector&gt; pos,</span>
+<span id="L189"><span class="lineNum">     189</span>                 :                         View&lt;const unsigned&gt; indices,</span>
+<span id="L190"><span class="lineNum">     190</span>                 :                         bool withPositions=false );</span>
+<span id="L191"><span class="lineNum">     191</span>                 : /// Returns a collection on the positions and the passed indexes, needs setupCells to be launched in advance</span>
+<span id="L192"><span class="lineNum">     192</span>                 :   CellCollection getCollection(View&lt;const Vector&gt; pos,</span>
+<span id="L193"><span class="lineNum">     193</span>                 :                                View&lt;const unsigned&gt; indices,</span>
+<span id="L194"><span class="lineNum">     194</span>                 :                                bool withPositions=false );</span>
+<span id="L195"><span class="lineNum">     195</span>                 :   template &lt;typename T,typename Y&gt;</span>
+<span id="L196"><span class="lineNum">     196</span> <span class="tlaGNC">            150 :   inline CellCollection getCollection(const T&amp; pos,</span></span>
+<span id="L197"><span class="lineNum">     197</span>                 :                                       const Y&amp; indices,</span>
+<span id="L198"><span class="lineNum">     198</span>                 :                                       bool withPositions=false) {</span>
+<span id="L199"><span class="lineNum">     199</span>                 :     return getCollection(make_const_view(pos),</span>
+<span id="L200"><span class="lineNum">     200</span>                 :                          make_const_view(indices),</span>
+<span id="L201"><span class="lineNum">     201</span> <span class="tlaGNC">            150 :                          withPositions);</span></span>
+<span id="L202"><span class="lineNum">     202</span>                 :   }</span>
+<span id="L203"><span class="lineNum">     203</span>                 : /// Take three indices and return the index of the corresponding cell</span>
+<span id="L204"><span class="lineNum">     204</span>                 :   unsigned convertIndicesToIndex( std::array&lt;unsigned,3&gt; cellCoord) const;</span>
+<span id="L205"><span class="lineNum">     205</span>                 : /// Find the cell index in which this position is contained</span>
+<span id="L206"><span class="lineNum">     206</span>                 :   unsigned findCell( const Vector&amp; pos ) const ;</span>
+<span id="L207"><span class="lineNum">     207</span>                 : /// Find the cell in which this position is contained</span>
+<span id="L208"><span class="lineNum">     208</span>                 :   std::array&lt;unsigned,3&gt; findMyCell( Vector pos ) const ;</span>
+<span id="L209"><span class="lineNum">     209</span>                 : /// Returns the &quot;coordinate&quot; of the cell index, assumes that cellIndex &lt; getNumberOfCells()</span>
+<span id="L210"><span class="lineNum">     210</span>                 :   std::array&lt;unsigned,3&gt; findMyCell( unsigned cellIndex ) const ;</span>
+<span id="L211"><span class="lineNum">     211</span>                 : /// Get the list of cells we need to surround the a particular cell</span>
+<span id="L212"><span class="lineNum">     212</span>                 : ///</span>
+<span id="L213"><span class="lineNum">     213</span>                 : /// usePbc toggles the use of pbcs for the input cell (celln)</span>
+<span id="L214"><span class="lineNum">     214</span>                 :   void addRequiredCells( const std::array&lt;unsigned,3&gt;&amp; celn,</span>
+<span id="L215"><span class="lineNum">     215</span>                 :                          unsigned&amp; ncells_required,</span>
+<span id="L216"><span class="lineNum">     216</span>                 :                          std::vector&lt;unsigned&gt;&amp; cells_required,</span>
+<span id="L217"><span class="lineNum">     217</span>                 :                          bool usePbc=true) const ;</span>
+<span id="L218"><span class="lineNum">     218</span>                 : /// Returns true if the periodic image of an atom that is within the cutoff from an atom</span>
+<span id="L219"><span class="lineNum">     219</span>                 : /// of another cell is fixed by the cells of the two atoms. This is the case when the cells</span>
+<span id="L220"><span class="lineNum">     220</span>                 : /// to be searched in each direction are all different (the box is at least three cutoffs</span>
+<span id="L221"><span class="lineNum">     221</span>                 : /// wide), and without periodic boundary conditions. The minimum image can then be found</span>
+<span id="L222"><span class="lineNum">     222</span>                 : /// without Pbc::distance: see getView</span>
+<span id="L223"><span class="lineNum">     223</span>                 :   bool cellsFixImages() const ;</span>
+<span id="L224"><span class="lineNum">     224</span>                 : /// The cells and a collection built with its positions, to be searched with forEachCandidate</span>
+<span id="L225"><span class="lineNum">     225</span>                 : /// or forEachNeighbor (also on a GPU). The cells farther than the cutoff from a position are</span>
+<span id="L226"><span class="lineNum">     226</span>                 : /// not searched, and the vectors to the candidates are found without Pbc::distance: it can</span>
+<span id="L227"><span class="lineNum">     227</span>                 : /// be used only if cellsFixImages() is true. wrapCells is the usePbc of addRequiredCells</span>
+<span id="L228"><span class="lineNum">     228</span>                 :   LinkCellsView getView( const CellCollection&amp; collection, bool wrapCells=true ) const ;</span>
+<span id="L229"><span class="lineNum">     229</span>                 : /// The view of the collection built by buildCellLists</span>
+<span id="L230"><span class="lineNum">     230</span>                 :   LinkCellsView getView( bool wrapCells=true ) const ;</span>
+<span id="L231"><span class="lineNum">     231</span>                 : /// Retrieve the atoms in a list of cells</span>
+<span id="L232"><span class="lineNum">     232</span>                 :   void retrieveAtomsInCells( unsigned ncells_required,</span>
+<span id="L233"><span class="lineNum">     233</span>                 :                              View&lt;const unsigned&gt; cells_required,</span>
+<span id="L234"><span class="lineNum">     234</span>                 :                              unsigned&amp; natomsper,</span>
+<span id="L235"><span class="lineNum">     235</span>                 :                              std::vector&lt;unsigned&gt;&amp; atoms,</span>
+<span id="L236"><span class="lineNum">     236</span>                 :                              unsigned avoidIndex=std::numeric_limits&lt;unsigned&gt;::max()) const ;</span>
+<span id="L237"><span class="lineNum">     237</span>                 : /// Retrieve the atoms we need to consider</span>
+<span id="L238"><span class="lineNum">     238</span>                 :   void retrieveNeighboringAtoms( const Vector&amp; pos,</span>
+<span id="L239"><span class="lineNum">     239</span>                 :                                  std::vector&lt;unsigned&gt;&amp; cell_list,</span>
+<span id="L240"><span class="lineNum">     240</span>                 :                                  unsigned&amp; natomsper,</span>
+<span id="L241"><span class="lineNum">     241</span>                 :                                  std::vector&lt;unsigned&gt;&amp; atoms ) const ;</span>
+<span id="L242"><span class="lineNum">     242</span>                 : /// Create a neighbour list for the specified input atoms</span>
+<span id="L243"><span class="lineNum">     243</span>                 : ///</span>
+<span id="L244"><span class="lineNum">     244</span>                 : /// @param nat number of atoms</span>
+<span id="L245"><span class="lineNum">     245</span>                 : /// @param pos position of the &quot;central atoms&quot;</span>
+<span id="L246"><span class="lineNum">     246</span>                 : /// @param ind indexes of the central atoms</span>
+<span id="L247"><span class="lineNum">     247</span>                 : /// @param tind temporary indexes</span>
+<span id="L248"><span class="lineNum">     248</span>                 : /// @param neigh_pos position of the candidate neighbors</span>
+<span id="L249"><span class="lineNum">     249</span>                 : /// @param neigh_ind indexes of the candidate neighbors</span>
+<span id="L250"><span class="lineNum">     250</span>                 : /// @param pbc</span>
+<span id="L251"><span class="lineNum">     251</span>                 : /// @param natoms_per_list *output* the number of neighbors in the longest list: each list has</span>
+<span id="L252"><span class="lineNum">     252</span>                 : ///        1+natoms_per_list slots in nlist (the first one is for the central atom)</span>
+<span id="L253"><span class="lineNum">     253</span>                 : /// @param nlist *output* the number of atoms in each list, central atom included</span>
+<span id="L254"><span class="lineNum">     254</span>                 : ///        (`nlist[tind[i]]`), followed by the lists: the one of atom i starts at</span>
+<span id="L255"><span class="lineNum">     255</span>                 : ///        `nat+tind[i]*(1+natoms_per_list)`</span>
+<span id="L256"><span class="lineNum">     256</span>                 : /// @param applyCutoff if true only the candidates whose (minimum image) distance from the</span>
+<span id="L257"><span class="lineNum">     257</span>                 : ///        central atom is not larger than the link cell cutoff are kept, and cells of half</span>
+<span id="L258"><span class="lineNum">     258</span>                 : ///        the cutoff are used when the box is large enough (fewer candidates are visited).</span>
+<span id="L259"><span class="lineNum">     259</span>                 : ///        Without it the cells are at least as wide as the cutoff and the lists hold all</span>
+<span id="L260"><span class="lineNum">     260</span>                 : ///        the atoms of the 27 cells around the central atom, up to ~2-3 cutoffs away: with</span>
+<span id="L261"><span class="lineNum">     261</span>                 : ///        a short cutoff in a dense system most of them are beyond it. Use it only when</span>
+<span id="L262"><span class="lineNum">     262</span>                 : ///        the quantity computed from the list is exactly zero beyond the cutoff.</span>
+<span id="L263"><span class="lineNum">     263</span>                 :   void createNeighborList( unsigned nat,</span>
+<span id="L264"><span class="lineNum">     264</span>                 :                            View&lt;const Vector&gt; pos,</span>
+<span id="L265"><span class="lineNum">     265</span>                 :                            View&lt;const unsigned&gt; ind,</span>
+<span id="L266"><span class="lineNum">     266</span>                 :                            View&lt;const unsigned&gt; tind,</span>
+<span id="L267"><span class="lineNum">     267</span>                 :                            View&lt;const Vector&gt; neigh_pos,</span>
+<span id="L268"><span class="lineNum">     268</span>                 :                            View&lt;const unsigned&gt; neigh_ind,</span>
+<span id="L269"><span class="lineNum">     269</span>                 :                            const Pbc&amp; pbc,</span>
+<span id="L270"><span class="lineNum">     270</span>                 :                            unsigned&amp; natoms_per_list,</span>
+<span id="L271"><span class="lineNum">     271</span>                 :                            std::vector&lt;std::size_t&gt;&amp; nlist,</span>
+<span id="L272"><span class="lineNum">     272</span>                 :                            const bool applyCutoff=false ) ;</span>
+<span id="L273"><span class="lineNum">     273</span>                 : };</span>
+<span id="L274"><span class="lineNum">     274</span>                 : </span>
+<span id="L275"><span class="lineNum">     275</span>                 : inline</span>
+<span id="L276"><span class="lineNum">     276</span>                 : bool LinkCells::enabled() const {</span>
+<span id="L277"><span class="lineNum">     277</span>                 :   return cutoffwasset;</span>
+<span id="L278"><span class="lineNum">     278</span>                 : }</span>
+<span id="L279"><span class="lineNum">     279</span>                 : </span>
+<span id="L280"><span class="lineNum">     280</span>                 : inline</span>
+<span id="L281"><span class="lineNum">     281</span>                 : unsigned LinkCells::getNumberOfCells() const {</span>
+<span id="L282"><span class="lineNum">     282</span> <span class="tlaGNC">         525176 :   return ncells[0]*ncells[1]*ncells[2];</span></span>
+<span id="L283"><span class="lineNum">     283</span>                 : }</span>
+<span id="L284"><span class="lineNum">     284</span>                 : </span>
+<span id="L285"><span class="lineNum">     285</span>                 : inline</span>
+<span id="L286"><span class="lineNum">     286</span>                 : const std::array&lt;unsigned,3&gt;&amp; LinkCells::getCellLimits() const {</span>
+<span id="L287"><span class="lineNum">     287</span>                 :   return ncells;</span>
+<span id="L288"><span class="lineNum">     288</span>                 : }</span>
+<span id="L289"><span class="lineNum">     289</span>                 : }</span>
+<span id="L290"><span class="lineNum">     290</span>                 : </span>
+<span id="L291"><span class="lineNum">     291</span>                 : #endif</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>

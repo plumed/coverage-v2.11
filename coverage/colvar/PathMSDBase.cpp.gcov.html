@@ -1,0 +1,466 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - colvar/PathMSDBase.cpp</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory colvar">colvar</a> - PathMSDBase.cpp<span style="font-size: 80%;"> (source / <a href="PathMSDBase.cpp.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">95.4&nbsp;%</td>
+            <td class="headerCovTableEntry">217</td>
+            <td class="headerCovTableEntry"><a href="#L36" title="goto first Hit line">207</a></td>
+            <td class="headerCovTableEntry"><a href="#L72" title="goto first Missed line">10</a></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-11 23:34:43</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">5</td>
+            <td class="headerCovTableEntry">5</td>
+            <td class="headerCovTableEntry"></td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2012-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #include &quot;PathMSDBase.h&quot;</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #include &quot;Colvar.h&quot;</span>
+<span id="L24"><span class="lineNum">      24</span>                 : #include &quot;core/ActionRegister.h&quot;</span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &quot;core/PlumedMain.h&quot;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : #include &quot;tools/Communicator.h&quot;</span>
+<span id="L27"><span class="lineNum">      27</span>                 : #include &quot;tools/PDB.h&quot;</span>
+<span id="L28"><span class="lineNum">      28</span>                 : #include &quot;tools/RMSD.h&quot;</span>
+<span id="L29"><span class="lineNum">      29</span>                 : #include &quot;tools/Tools.h&quot;</span>
+<span id="L30"><span class="lineNum">      30</span>                 : </span>
+<span id="L31"><span class="lineNum">      31</span>                 : #include &lt;algorithm&gt;</span>
+<span id="L32"><span class="lineNum">      32</span>                 : </span>
+<span id="L33"><span class="lineNum">      33</span>                 : namespace PLMD {</span>
+<span id="L34"><span class="lineNum">      34</span>                 : namespace colvar {</span>
+<span id="L35"><span class="lineNum">      35</span>                 : </span>
+<span id="L36"><span class="lineNum">      36</span> <a href="#L74" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          71 : void PathMSDBase::registerKeywords(Keywords&amp; keys) {</span></span>
+<span id="L37"><span class="lineNum">      37</span> <span class="tlaGNC">             71 :   Colvar::registerKeywords(keys);</span></span>
+<span id="L38"><span class="lineNum">      38</span> <span class="tlaGNC">             71 :   keys.add(&quot;compulsory&quot;,&quot;LAMBDA&quot;,&quot;the lambda parameter is needed for smoothing, is in the units of plumed&quot;);</span></span>
+<span id="L39"><span class="lineNum">      39</span> <span class="tlaGNC">             71 :   keys.add(&quot;compulsory&quot;,&quot;REFERENCE&quot;,&quot;the pdb is needed to provide the various milestones&quot;);</span></span>
+<span id="L40"><span class="lineNum">      40</span> <span class="tlaGNC">             71 :   keys.add(&quot;optional&quot;,&quot;NEIGH_SIZE&quot;,&quot;size of the neighbor list&quot;);</span></span>
+<span id="L41"><span class="lineNum">      41</span> <span class="tlaGNC">             71 :   keys.add(&quot;optional&quot;,&quot;NEIGH_STRIDE&quot;,&quot;how often the neighbor list needs to be calculated in time units&quot;);</span></span>
+<span id="L42"><span class="lineNum">      42</span> <span class="tlaGNC">             71 :   keys.add(&quot;optional&quot;, &quot;EPSILON&quot;, &quot;(default=-1) the maximum distance between the close and the current structure, the positive value turn on the close structure method&quot;);</span></span>
+<span id="L43"><span class="lineNum">      43</span> <span class="tlaGNC">             71 :   keys.add(&quot;optional&quot;, &quot;LOG_CLOSE&quot;, &quot;(default=0) value 1 enables logging regarding the close structure&quot;);</span></span>
+<span id="L44"><span class="lineNum">      44</span> <span class="tlaGNC">             71 :   keys.add(&quot;optional&quot;, &quot;DEBUG_CLOSE&quot;, &quot;(default=0) value 1 enables extensive debugging info regarding the close structure, the simulation will run much slower&quot;);</span></span>
+<span id="L45"><span class="lineNum">      45</span> <span class="tlaGNC">             71 : }</span></span>
+<span id="L46"><span class="lineNum">      46</span>                 : </span>
+<span id="L47"><span class="lineNum">      47</span> <span class="tlaGNC">             29 : PathMSDBase::PathMSDBase(const ActionOptions&amp;ao):</span></span>
+<span id="L48"><span class="lineNum">      48</span>                 :   PLUMED_COLVAR_INIT(ao),</span>
+<span id="L49"><span class="lineNum">      49</span> <span class="tlaGNC">             29 :   nopbc(false),</span></span>
+<span id="L50"><span class="lineNum">      50</span> <span class="tlaGNC">             29 :   neigh_size(-1),</span></span>
+<span id="L51"><span class="lineNum">      51</span> <span class="tlaGNC">             29 :   neigh_stride(-1),</span></span>
+<span id="L52"><span class="lineNum">      52</span> <span class="tlaGNC">             29 :   epsilonClose(-1),</span></span>
+<span id="L53"><span class="lineNum">      53</span> <span class="tlaGNC">             29 :   debugClose(0),</span></span>
+<span id="L54"><span class="lineNum">      54</span> <span class="tlaGNC">             29 :   logClose(0),</span></span>
+<span id="L55"><span class="lineNum">      55</span> <span class="tlaGNC">             29 :   computeRefClose(false),</span></span>
+<span id="L56"><span class="lineNum">      56</span> <span class="tlaGNC">             29 :   nframes(0) {</span></span>
+<span id="L57"><span class="lineNum">      57</span> <span class="tlaGNC">             29 :   parse(&quot;LAMBDA&quot;,lambda);</span></span>
+<span id="L58"><span class="lineNum">      58</span> <span class="tlaGNC">             29 :   if( !(lambda&gt;0.0) ) {</span></span>
+<span id="L59"><span class="lineNum">      59</span> <span class="tlaGNC">              1 :     error(&quot;LAMBDA should be positive&quot;);</span></span>
+<span id="L60"><span class="lineNum">      60</span>                 :   }</span>
+<span id="L61"><span class="lineNum">      61</span> <span class="tlaGNC">             28 :   parse(&quot;NEIGH_SIZE&quot;,neigh_size);</span></span>
+<span id="L62"><span class="lineNum">      62</span> <span class="tlaGNC">             28 :   parse(&quot;NEIGH_STRIDE&quot;,neigh_stride);</span></span>
+<span id="L63"><span class="lineNum">      63</span> <span class="tlaGNC">             28 :   if( neigh_size&gt;0 &amp;&amp; neigh_stride==-1 ) {</span></span>
+<span id="L64"><span class="lineNum">      64</span>                 :     // as in v2.10, where NEIGH_STRIDE was not required: the list is rebuilt at every step</span>
+<span id="L65"><span class="lineNum">      65</span> <span class="tlaGNC">              1 :     neigh_stride=1;</span></span>
+<span id="L66"><span class="lineNum">      66</span> <span class="tlaGNC">              2 :     warning(&quot;NEIGH_SIZE is used without NEIGH_STRIDE: the neighbor list is rebuilt at every step (NEIGH_STRIDE=1)&quot;);</span></span>
+<span id="L67"><span class="lineNum">      67</span>                 :   }</span>
+<span id="L68"><span class="lineNum">      68</span> <span class="tlaGNC">             28 :   if( neigh_size&gt;0 &amp;&amp; neigh_stride&lt;=0 ) {</span></span>
+<span id="L69"><span class="lineNum">      69</span> <span class="tlaGNC">              1 :     error(&quot;NEIGH_STRIDE should be positive when NEIGH_SIZE is used&quot;);</span></span>
+<span id="L70"><span class="lineNum">      70</span>                 :   }</span>
+<span id="L71"><span class="lineNum">      71</span> <span class="tlaGNC">             27 :   if( neigh_stride&gt;0 &amp;&amp; neigh_size&lt;=0 ) {</span></span>
+<span id="L72"><span class="lineNum">      72</span> <a href="#L99" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     error(&quot;NEIGH_SIZE should be specified and positive when NEIGH_STRIDE is used&quot;);</span></span>
+<span id="L73"><span class="lineNum">      73</span>                 :   }</span>
+<span id="L74"><span class="lineNum">      74</span> <a href="#L101" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          27 :   parse(&quot;REFERENCE&quot;,reference);</span></span>
+<span id="L75"><span class="lineNum">      75</span> <span class="tlaGNC">             27 :   parse(&quot;EPSILON&quot;, epsilonClose);</span></span>
+<span id="L76"><span class="lineNum">      76</span> <span class="tlaGNC">             27 :   parse(&quot;LOG_CLOSE&quot;, logClose);</span></span>
+<span id="L77"><span class="lineNum">      77</span> <span class="tlaGNC">             27 :   parse(&quot;DEBUG_CLOSE&quot;, debugClose);</span></span>
+<span id="L78"><span class="lineNum">      78</span> <span class="tlaGNC">             27 :   parseFlag(&quot;NOPBC&quot;,nopbc);</span></span>
+<span id="L79"><span class="lineNum">      79</span>                 : </span>
+<span id="L80"><span class="lineNum">      80</span>                 :   // open the file</span>
+<span id="L81"><span class="lineNum">      81</span> <span class="tlaGNC">             27 :   if (FILE* fp=this-&gt;fopen(reference.c_str(),&quot;r&quot;)) {</span></span>
+<span id="L82"><span class="lineNum">      82</span>                 : // call fclose when exiting this block</span>
+<span id="L83"><span class="lineNum">      83</span> <span class="tlaGNC">             27 :     auto deleter=[this](FILE* f) {</span></span>
+<span id="L84"><span class="lineNum">      84</span> <span class="tlaGNC">             27 :       this-&gt;fclose(f);</span></span>
+<span id="L85"><span class="lineNum">      85</span> <span class="tlaGNC">             27 :     };</span></span>
+<span id="L86"><span class="lineNum">      86</span>                 :     std::unique_ptr&lt;FILE,decltype(deleter)&gt; fp_deleter(fp,deleter);</span>
+<span id="L87"><span class="lineNum">      87</span>                 : </span>
+<span id="L88"><span class="lineNum">      88</span> <span class="tlaGNC">             27 :     std::vector&lt;AtomNumber&gt; aaa;</span></span>
+<span id="L89"><span class="lineNum">      89</span> <span class="tlaGNC">             27 :     log&lt;&lt;&quot;Opening reference file &quot;&lt;&lt;reference.c_str()&lt;&lt;&quot;\n&quot;;</span></span>
+<span id="L90"><span class="lineNum">      90</span>                 :     bool do_read=true;</span>
+<span id="L91"><span class="lineNum">      91</span>                 :     unsigned nat=0;</span>
+<span id="L92"><span class="lineNum">      92</span> <span class="tlaGNC">           1115 :     while (do_read) {</span></span>
+<span id="L93"><span class="lineNum">      93</span> <span class="tlaGNC">           1115 :       PDB mypdb;</span></span>
+<span id="L94"><span class="lineNum">      94</span> <span class="tlaGNC">           1115 :       RMSD mymsd;</span></span>
+<span id="L95"><span class="lineNum">      95</span> <span class="tlaGNC">           1115 :       do_read=mypdb.readFromFilepointer(fp,usingNaturalUnits(),0.1/getUnits().getLength());</span></span>
+<span id="L96"><span class="lineNum">      96</span> <span class="tlaGNC">           1115 :       if(do_read) {</span></span>
+<span id="L97"><span class="lineNum">      97</span> <span class="tlaGNC">           1088 :         nframes++;</span></span>
+<span id="L98"><span class="lineNum">      98</span> <span class="tlaGNC">           1088 :         if(mypdb.getAtomNumbers().size()==0) {</span></span>
+<span id="L99"><span class="lineNum">      99</span> <a href="#L105" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :           error(&quot;number of atoms in a frame should be more than zero&quot;);</span></span>
+<span id="L100"><span class="lineNum">     100</span>                 :         }</span>
+<span id="L101"><span class="lineNum">     101</span> <a href="#L107" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">        1088 :         if(nat==0) {</span></span>
+<span id="L102"><span class="lineNum">     102</span> <span class="tlaGNC">             27 :           nat=mypdb.getAtomNumbers().size();</span></span>
+<span id="L103"><span class="lineNum">     103</span>                 :         }</span>
+<span id="L104"><span class="lineNum">     104</span> <span class="tlaGNC">           1088 :         if(nat!=mypdb.getAtomNumbers().size()) {</span></span>
+<span id="L105"><span class="lineNum">     105</span> <a href="#L120" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :           error(&quot;frames should have the same number of atoms&quot;);</span></span>
+<span id="L106"><span class="lineNum">     106</span>                 :         }</span>
+<span id="L107"><span class="lineNum">     107</span> <a href="#L122" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">        1088 :         if(aaa.empty()) {</span></span>
+<span id="L108"><span class="lineNum">     108</span> <span class="tlaGNC">             27 :           aaa=mypdb.getAtomNumbers();</span></span>
+<span id="L109"><span class="lineNum">     109</span> <span class="tlaGNC">             27 :           log.printf(&quot;  found %zu atoms in input \n&quot;,aaa.size());</span></span>
+<span id="L110"><span class="lineNum">     110</span> <span class="tlaGNC">             27 :           log.printf(&quot;  with indices : &quot;);</span></span>
+<span id="L111"><span class="lineNum">     111</span> <span class="tlaGNC">            372 :           for(unsigned i=0; i&lt;aaa.size(); ++i) {</span></span>
+<span id="L112"><span class="lineNum">     112</span> <span class="tlaGNC">            345 :             if(i%25==0) {</span></span>
+<span id="L113"><span class="lineNum">     113</span> <span class="tlaGNC">             27 :               log&lt;&lt;&quot;\n&quot;;</span></span>
+<span id="L114"><span class="lineNum">     114</span>                 :             }</span>
+<span id="L115"><span class="lineNum">     115</span> <span class="tlaGNC">            345 :             log.printf(&quot;%d &quot;,aaa[i].serial());</span></span>
+<span id="L116"><span class="lineNum">     116</span>                 :           }</span>
+<span id="L117"><span class="lineNum">     117</span> <span class="tlaGNC">             27 :           log.printf(&quot;\n&quot;);</span></span>
+<span id="L118"><span class="lineNum">     118</span>                 :         }</span>
+<span id="L119"><span class="lineNum">     119</span> <span class="tlaGNC">           1088 :         if(aaa!=mypdb.getAtomNumbers()) {</span></span>
+<span id="L120"><span class="lineNum">     120</span> <a href="#L134" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :           error(&quot;frames should contain same atoms in same order&quot;);</span></span>
+<span id="L121"><span class="lineNum">     121</span>                 :         }</span>
+<span id="L122"><span class="lineNum">     122</span> <a href="#L137" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">        1088 :         log&lt;&lt;&quot;Found PDB: &quot;&lt;&lt;nframes&lt;&lt;&quot; containing  &quot;&lt;&lt;mypdb.getAtomNumbers().size()&lt;&lt;&quot; atoms\n&quot;;</span></span>
+<span id="L123"><span class="lineNum">     123</span> <span class="tlaGNC">           1088 :         pdbv.push_back(mypdb);</span></span>
+<span id="L124"><span class="lineNum">     124</span> <span class="tlaGNC">           1088 :         derivs_s.resize(mypdb.getAtomNumbers().size());</span></span>
+<span id="L125"><span class="lineNum">     125</span> <span class="tlaGNC">           1088 :         derivs_z.resize(mypdb.getAtomNumbers().size());</span></span>
+<span id="L126"><span class="lineNum">     126</span> <span class="tlaGNC">           1088 :         mymsd.set(mypdb,&quot;OPTIMAL&quot;);</span></span>
+<span id="L127"><span class="lineNum">     127</span> <span class="tlaGNC">           1088 :         msdv.push_back(mymsd); // the vector that stores the frames</span></span>
+<span id="L128"><span class="lineNum">     128</span>                 :       } else {</span>
+<span id="L129"><span class="lineNum">     129</span>                 :         break ;</span>
+<span id="L130"><span class="lineNum">     130</span>                 :       }</span>
+<span id="L131"><span class="lineNum">     131</span> <span class="tlaGNC">           1115 :     }</span></span>
+<span id="L132"><span class="lineNum">     132</span> <span class="tlaGNC">             27 :     log&lt;&lt;&quot;Found TOTAL &quot;&lt;&lt;nframes&lt;&lt; &quot; PDB in the file &quot;&lt;&lt;reference.c_str()&lt;&lt;&quot; \n&quot;;</span></span>
+<span id="L133"><span class="lineNum">     133</span> <span class="tlaGNC">             27 :     if(nframes==0) {</span></span>
+<span id="L134"><span class="lineNum">     134</span> <a href="#L142" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       error(&quot;at least one frame expected&quot;);</span></span>
+<span id="L135"><span class="lineNum">     135</span>                 :     }</span>
+<span id="L136"><span class="lineNum">     136</span>                 :     //set up rmsdRefClose, initialize it to the first structure loaded from reference file</span>
+<span id="L137"><span class="lineNum">     137</span> <a href="#L145" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          27 :     rmsdPosClose.set(pdbv[0], &quot;OPTIMAL&quot;);</span></span>
+<span id="L138"><span class="lineNum">     138</span> <span class="tlaGNC">             27 :     firstPosClose = true;</span></span>
+<span id="L139"><span class="lineNum">     139</span> <span class="tlaGNC">             27 :   }</span></span>
+<span id="L140"><span class="lineNum">     140</span> <span class="tlaGNC">             27 :   if(neigh_stride&gt;0 || neigh_size&gt;0) {</span></span>
+<span id="L141"><span class="lineNum">     141</span> <span class="tlaGNC">             16 :     if(neigh_size&gt;int(nframes)) {</span></span>
+<span id="L142"><span class="lineNum">     142</span> <a href="#L179" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       log.printf(&quot; List size required ( %d ) is too large: resizing to the maximum number of frames required: %u  \n&quot;,neigh_size,nframes);</span></span>
+<span id="L143"><span class="lineNum">     143</span> <span class="tlaUNC">              0 :       neigh_size=nframes;</span></span>
+<span id="L144"><span class="lineNum">     144</span>                 :     }</span>
+<span id="L145"><span class="lineNum">     145</span> <a href="#L183" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">          16 :     log.printf(&quot;  Neighbor list enabled: \n&quot;);</span></span>
+<span id="L146"><span class="lineNum">     146</span> <span class="tlaGNC">             16 :     log.printf(&quot;                size   :  %d elements\n&quot;,neigh_size);</span></span>
+<span id="L147"><span class="lineNum">     147</span> <span class="tlaGNC">             16 :     log.printf(&quot;                stride :  %d timesteps \n&quot;,neigh_stride);</span></span>
+<span id="L148"><span class="lineNum">     148</span>                 :   } else {</span>
+<span id="L149"><span class="lineNum">     149</span> <span class="tlaGNC">             11 :     log.printf(&quot;  Neighbor list NOT enabled \n&quot;);</span></span>
+<span id="L150"><span class="lineNum">     150</span>                 :   }</span>
+<span id="L151"><span class="lineNum">     151</span> <span class="tlaGNC">             27 :   if (epsilonClose &gt; 0) {</span></span>
+<span id="L152"><span class="lineNum">     152</span> <span class="tlaGNC">              2 :     log.printf(&quot; Computing with the close structure, epsilon = %lf\n&quot;, epsilonClose);</span></span>
+<span id="L153"><span class="lineNum">     153</span> <span class="tlaGNC">              4 :     log &lt;&lt; &quot;  Bibliography &quot; &lt;&lt; plumed.cite(&quot;Pazurikova J, Krenek A, Spiwok V, Simkova M J. Chem. Phys. 146, 115101 (2017)&quot;) &lt;&lt; &quot;\n&quot;;</span></span>
+<span id="L154"><span class="lineNum">     154</span>                 :   } else {</span>
+<span id="L155"><span class="lineNum">     155</span> <span class="tlaGNC">             25 :     debugClose = 0;</span></span>
+<span id="L156"><span class="lineNum">     156</span> <span class="tlaGNC">             25 :     logClose = 0;</span></span>
+<span id="L157"><span class="lineNum">     157</span>                 :   }</span>
+<span id="L158"><span class="lineNum">     158</span> <span class="tlaGNC">             27 :   if (debugClose) {</span></span>
+<span id="L159"><span class="lineNum">     159</span> <span class="tlaGNC">              2 :     log.printf(&quot; Extensive debug info regarding close structure turned on\n&quot;);</span></span>
+<span id="L160"><span class="lineNum">     160</span>                 :   }</span>
+<span id="L161"><span class="lineNum">     161</span>                 : </span>
+<span id="L162"><span class="lineNum">     162</span> <span class="tlaGNC">             27 :   rotationRefClose.resize(nframes);</span></span>
+<span id="L163"><span class="lineNum">     163</span> <span class="tlaGNC">             27 :   savedIndices = std::vector&lt;unsigned&gt;(nframes);</span></span>
+<span id="L164"><span class="lineNum">     164</span>                 : </span>
+<span id="L165"><span class="lineNum">     165</span> <span class="tlaGNC">             27 :   if(nopbc) {</span></span>
+<span id="L166"><span class="lineNum">     166</span> <span class="tlaGNC">              1 :     log.printf(&quot;  without periodic boundary conditions\n&quot;);</span></span>
+<span id="L167"><span class="lineNum">     167</span>                 :   } else {</span>
+<span id="L168"><span class="lineNum">     168</span> <span class="tlaGNC">             26 :     log.printf(&quot;  using periodic boundary conditions\n&quot;);</span></span>
+<span id="L169"><span class="lineNum">     169</span>                 :   }</span>
+<span id="L170"><span class="lineNum">     170</span>                 : </span>
+<span id="L171"><span class="lineNum">     171</span> <span class="tlaGNC">             51 : }</span></span>
+<span id="L172"><span class="lineNum">     172</span>                 : </span>
+<span id="L173"><span class="lineNum">     173</span> <span class="tlaGNC">             27 : PathMSDBase::~PathMSDBase() {</span></span>
+<span id="L174"><span class="lineNum">     174</span> <span class="tlaGNC">             27 : }</span></span>
+<span id="L175"><span class="lineNum">     175</span>                 : </span>
+<span id="L176"><span class="lineNum">     176</span> <span class="tlaGNC">          11187 : void PathMSDBase::calculate() {</span></span>
+<span id="L177"><span class="lineNum">     177</span>                 : </span>
+<span id="L178"><span class="lineNum">     178</span> <span class="tlaGNC">          11187 :   if(neigh_size&gt;0 &amp;&amp; getExchangeStep()) {</span></span>
+<span id="L179"><span class="lineNum">     179</span> <a href="#L378" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :     error(&quot;Neighbor lists for this collective variable are not compatible with replica exchange, sorry for that!&quot;);</span></span>
+<span id="L180"><span class="lineNum">     180</span>                 :   }</span>
+<span id="L181"><span class="lineNum">     181</span>                 : </span>
+<span id="L182"><span class="lineNum">     182</span>                 : </span>
+<span id="L183"><span class="lineNum">     183</span> <a href="#L383" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">       11187 :   if(!nopbc) {</span></span>
+<span id="L184"><span class="lineNum">     184</span> <span class="tlaGNC">          11136 :     makeWhole();</span></span>
+<span id="L185"><span class="lineNum">     185</span>                 :   }</span>
+<span id="L186"><span class="lineNum">     186</span>                 : </span>
+<span id="L187"><span class="lineNum">     187</span>                 : </span>
+<span id="L188"><span class="lineNum">     188</span>                 :   // resize the list to full</span>
+<span id="L189"><span class="lineNum">     189</span> <span class="tlaGNC">          11187 :   if(imgVec.empty()) { // this is the signal that means: recalculate all</span></span>
+<span id="L190"><span class="lineNum">     190</span> <span class="tlaGNC">           7172 :     imgVec.resize(nframes);</span></span>
+<span id="L191"><span class="lineNum">     191</span>                 :     // No `omp simd` here: ImagePath::property is a std::vector&lt;double&gt;, so this body performs a</span>
+<span id="L192"><span class="lineNum">     192</span>                 :     // vector copy-assignment, i.e. it allocates. There is nothing for a SIMD unit to do.</span>
+<span id="L193"><span class="lineNum">     193</span> <span class="tlaGNC">         308116 :     for(unsigned i=0; i&lt;nframes; i++) {</span></span>
+<span id="L194"><span class="lineNum">     194</span> <span class="tlaGNC">         300944 :       imgVec[i].property=indexvec[i];</span></span>
+<span id="L195"><span class="lineNum">     195</span> <span class="tlaGNC">         300944 :       imgVec[i].index=i;</span></span>
+<span id="L196"><span class="lineNum">     196</span>                 :     }</span>
+<span id="L197"><span class="lineNum">     197</span>                 :   }</span>
+<span id="L198"><span class="lineNum">     198</span>                 : </span>
+<span id="L199"><span class="lineNum">     199</span>                 : // THIS IS THE HEAVY PART (RMSD STUFF)</span>
+<span id="L200"><span class="lineNum">     200</span> <span class="tlaGNC">          11187 :   unsigned stride=comm.Get_size();</span></span>
+<span id="L201"><span class="lineNum">     201</span> <span class="tlaGNC">          11187 :   unsigned rank=comm.Get_rank();</span></span>
+<span id="L202"><span class="lineNum">     202</span> <span class="tlaGNC">          11187 :   size_t nat=pdbv[0].size();</span></span>
+<span id="L203"><span class="lineNum">     203</span> <span class="tlaGNC">          11187 :   plumed_assert(nat&gt;0);</span></span>
+<span id="L204"><span class="lineNum">     204</span> <span class="tlaGNC">          11187 :   plumed_assert(nframes&gt;0);</span></span>
+<span id="L205"><span class="lineNum">     205</span> <span class="tlaGNC">          11187 :   plumed_assert(imgVec.size()&gt;0);</span></span>
+<span id="L206"><span class="lineNum">     206</span>                 : </span>
+<span id="L207"><span class="lineNum">     207</span> <span class="tlaGNC">          11187 :   std::vector&lt;Tensor&gt; tmp_rotationRefClose(nframes);</span></span>
+<span id="L208"><span class="lineNum">     208</span>                 : </span>
+<span id="L209"><span class="lineNum">     209</span> <span class="tlaGNC">          11187 :   if (epsilonClose &gt; 0) {</span></span>
+<span id="L210"><span class="lineNum">     210</span>                 :     //compute rmsd between positions and close structure, save rotation matrix, drotation_drr01</span>
+<span id="L211"><span class="lineNum">     211</span> <span class="tlaGNC">           1092 :     double posclose = rmsdPosClose.calc_Rot_DRotDRr01(getPositions(), rotationPosClose, drotationPosCloseDrr01, true);</span></span>
+<span id="L212"><span class="lineNum">     212</span>                 :     //if we compute for the first time or the existing close structure is too far from current structure</span>
+<span id="L213"><span class="lineNum">     213</span> <span class="tlaGNC">           1092 :     if (firstPosClose || (posclose &gt; epsilonClose)) {</span></span>
+<span id="L214"><span class="lineNum">     214</span>                 :       //set the current structure as close one for a few next steps</span>
+<span id="L215"><span class="lineNum">     215</span> <span class="tlaGNC">             16 :       if (logClose) {</span></span>
+<span id="L216"><span class="lineNum">     216</span> <span class="tlaGNC">             16 :         log &lt;&lt; &quot;PLUMED_CLOSE: new close structure, rmsd pos close &quot; &lt;&lt; posclose &lt;&lt; &quot;\n&quot;;</span></span>
+<span id="L217"><span class="lineNum">     217</span>                 :       }</span>
+<span id="L218"><span class="lineNum">     218</span> <span class="tlaGNC">             16 :       rmsdPosClose.clear();</span></span>
+<span id="L219"><span class="lineNum">     219</span> <span class="tlaGNC">             16 :       rmsdPosClose.setReference(getPositions());</span></span>
+<span id="L220"><span class="lineNum">     220</span>                 :       //as this is a new close structure, we need to save the rotation matrices fitted to the reference structures</span>
+<span id="L221"><span class="lineNum">     221</span>                 :       // and we need to accurately recalculate for all reference structures</span>
+<span id="L222"><span class="lineNum">     222</span> <span class="tlaGNC">             16 :       computeRefClose = true;</span></span>
+<span id="L223"><span class="lineNum">     223</span> <span class="tlaGNC">             16 :       imgVec.resize(nframes);</span></span>
+<span id="L224"><span class="lineNum">     224</span> <span class="tlaGNC">            688 :       for(unsigned i=0; i&lt;nframes; i++) {</span></span>
+<span id="L225"><span class="lineNum">     225</span> <span class="tlaGNC">            672 :         imgVec[i].property=indexvec[i];</span></span>
+<span id="L226"><span class="lineNum">     226</span> <span class="tlaGNC">            672 :         imgVec[i].index=i;</span></span>
+<span id="L227"><span class="lineNum">     227</span>                 :       }</span>
+<span id="L228"><span class="lineNum">     228</span> <span class="tlaGNC">             16 :       firstPosClose = false;</span></span>
+<span id="L229"><span class="lineNum">     229</span> <span class="tlaGNC">             16 :     } else {</span></span>
+<span id="L230"><span class="lineNum">     230</span>                 :       //the current structure is pretty close to the close structure, so we use saved rotation matrices to decrease the complexity of rmsd comuptation</span>
+<span id="L231"><span class="lineNum">     231</span> <span class="tlaGNC">           1076 :       if (debugClose) {</span></span>
+<span id="L232"><span class="lineNum">     232</span> <span class="tlaGNC">           1076 :         log &lt;&lt; &quot;PLUMED-CLOSE: old close structure, rmsd pos close &quot; &lt;&lt; posclose &lt;&lt; &quot;\n&quot;;</span></span>
+<span id="L233"><span class="lineNum">     233</span>                 :       }</span>
+<span id="L234"><span class="lineNum">     234</span> <span class="tlaGNC">           1076 :       computeRefClose = false;</span></span>
+<span id="L235"><span class="lineNum">     235</span>                 :     }</span>
+<span id="L236"><span class="lineNum">     236</span>                 :   }</span>
+<span id="L237"><span class="lineNum">     237</span>                 : </span>
+<span id="L238"><span class="lineNum">     238</span> <span class="tlaGNC">          11187 :   std::vector&lt;double&gt; tmp_distances(imgVec.size(),0.0);</span></span>
+<span id="L239"><span class="lineNum">     239</span> <span class="tlaGNC">          11187 :   std::vector&lt;Vector&gt; tmp_derivs;</span></span>
+<span id="L240"><span class="lineNum">     240</span>                 : // this array is a merge of all tmp_derivs, so as to allow a single comm.Sum below</span>
+<span id="L241"><span class="lineNum">     241</span> <span class="tlaGNC">          11187 :   std::vector&lt;Vector&gt; tmp_derivs2(imgVec.size()*nat);</span></span>
+<span id="L242"><span class="lineNum">     242</span>                 : </span>
+<span id="L243"><span class="lineNum">     243</span>                 : // if imgVec.size() is less than nframes, it means that only some msd will be calculated</span>
+<span id="L244"><span class="lineNum">     244</span> <span class="tlaGNC">          11187 :   if (epsilonClose &gt; 0) {</span></span>
+<span id="L245"><span class="lineNum">     245</span> <span class="tlaGNC">           1092 :     if (computeRefClose) {</span></span>
+<span id="L246"><span class="lineNum">     246</span>                 :       //recompute rotation matrices accurately</span>
+<span id="L247"><span class="lineNum">     247</span> <span class="tlaGNC">            688 :       for(unsigned i=rank; i&lt;imgVec.size(); i+=stride) {</span></span>
+<span id="L248"><span class="lineNum">     248</span> <span class="tlaGNC">            672 :         tmp_distances[i] = msdv[imgVec[i].index].calc_Rot(getPositions(), tmp_derivs, tmp_rotationRefClose[imgVec[i].index], true);</span></span>
+<span id="L249"><span class="lineNum">     249</span> <span class="tlaGNC">            672 :         plumed_assert(tmp_derivs.size()==nat);</span></span>
+<span id="L250"><span class="lineNum">     250</span> <span class="tlaGNC">            672 :         std::copy_n(tmp_derivs.begin(), nat, tmp_derivs2.begin()+i*nat);</span></span>
+<span id="L251"><span class="lineNum">     251</span>                 :       }</span>
+<span id="L252"><span class="lineNum">     252</span>                 :     } else {</span>
+<span id="L253"><span class="lineNum">     253</span>                 :       //approximate distance with saved rotation matrices</span>
+<span id="L254"><span class="lineNum">     254</span> <span class="tlaGNC">          46268 :       for(unsigned i=rank; i&lt;imgVec.size(); i+=stride) {</span></span>
+<span id="L255"><span class="lineNum">     255</span> <span class="tlaGNC">          45192 :         tmp_distances[i] = msdv[imgVec[i].index].calculateWithCloseStructure(getPositions(), tmp_derivs, rotationPosClose, rotationRefClose[imgVec[i].index], drotationPosCloseDrr01, true);</span></span>
+<span id="L256"><span class="lineNum">     256</span> <span class="tlaGNC">          45192 :         plumed_assert(tmp_derivs.size()==nat);</span></span>
+<span id="L257"><span class="lineNum">     257</span> <span class="tlaGNC">          45192 :         std::copy_n(tmp_derivs.begin(), nat, tmp_derivs2.begin()+i*nat);</span></span>
+<span id="L258"><span class="lineNum">     258</span> <span class="tlaGNC">          45192 :         if (debugClose) {</span></span>
+<span id="L259"><span class="lineNum">     259</span> <span class="tlaGNC">          45192 :           double withclose = tmp_distances[i];</span></span>
+<span id="L260"><span class="lineNum">     260</span> <span class="tlaGNC">          45192 :           RMSD opt;</span></span>
+<span id="L261"><span class="lineNum">     261</span> <span class="tlaGNC">          90384 :           opt.setType(&quot;OPTIMAL&quot;);</span></span>
+<span id="L262"><span class="lineNum">     262</span> <span class="tlaGNC">          45192 :           opt.setReference(msdv[imgVec[i].index].getReference());</span></span>
+<span id="L263"><span class="lineNum">     263</span> <span class="tlaGNC">          45192 :           std::vector&lt;Vector&gt; ders;</span></span>
+<span id="L264"><span class="lineNum">     264</span> <span class="tlaGNC">          45192 :           double withoutclose = opt.calculate(getPositions(), ders, true);</span></span>
+<span id="L265"><span class="lineNum">     265</span> <span class="tlaGNC">          45192 :           float difference = std::abs(withoutclose-withclose);</span></span>
+<span id="L266"><span class="lineNum">     266</span> <span class="tlaGNC">          45192 :           log&lt;&lt;&quot;PLUMED-CLOSE: difference original &quot;&lt;&lt;withoutclose;</span></span>
+<span id="L267"><span class="lineNum">     267</span> <span class="tlaGNC">          45192 :           log&lt;&lt;&quot; - with close &quot;&lt;&lt;withclose&lt;&lt;&quot; = &quot;&lt;&lt;difference&lt;&lt;&quot;, step &quot;&lt;&lt;getStep()&lt;&lt;&quot;, i &quot;&lt;&lt;i&lt;&lt;&quot; imgVec[i].index &quot;&lt;&lt;imgVec[i].index&lt;&lt;&quot;\n&quot;;</span></span>
+<span id="L268"><span class="lineNum">     268</span> <span class="tlaGNC">          45192 :         }</span></span>
+<span id="L269"><span class="lineNum">     269</span>                 :       }</span>
+<span id="L270"><span class="lineNum">     270</span>                 :     }</span>
+<span id="L271"><span class="lineNum">     271</span>                 :   } else {</span>
+<span id="L272"><span class="lineNum">     272</span>                 :     // store temporary local results</span>
+<span id="L273"><span class="lineNum">     273</span> <span class="tlaGNC">         297813 :     for(unsigned i=rank; i&lt;imgVec.size(); i+=stride) {</span></span>
+<span id="L274"><span class="lineNum">     274</span> <span class="tlaGNC">         287718 :       tmp_distances[i]=msdv[imgVec[i].index].calculate(getPositions(),tmp_derivs,true);</span></span>
+<span id="L275"><span class="lineNum">     275</span> <span class="tlaGNC">         287718 :       plumed_assert(tmp_derivs.size()==nat);</span></span>
+<span id="L276"><span class="lineNum">     276</span> <span class="tlaGNC">         287718 :       std::copy_n(tmp_derivs.begin(), nat, tmp_derivs2.begin()+i*nat);</span></span>
+<span id="L277"><span class="lineNum">     277</span>                 :     }</span>
+<span id="L278"><span class="lineNum">     278</span>                 :   }</span>
+<span id="L279"><span class="lineNum">     279</span>                 : </span>
+<span id="L280"><span class="lineNum">     280</span>                 : // reduce over all processors</span>
+<span id="L281"><span class="lineNum">     281</span> <span class="tlaGNC">          11187 :   comm.Sum(tmp_distances);</span></span>
+<span id="L282"><span class="lineNum">     282</span> <span class="tlaGNC">          11187 :   comm.Sum(tmp_derivs2);</span></span>
+<span id="L283"><span class="lineNum">     283</span> <span class="tlaGNC">          11187 :   if (epsilonClose &gt; 0 &amp;&amp; computeRefClose) {</span></span>
+<span id="L284"><span class="lineNum">     284</span> <span class="tlaGNC">             16 :     comm.Sum(tmp_rotationRefClose);</span></span>
+<span id="L285"><span class="lineNum">     285</span> <span class="tlaGNC">            688 :     for (unsigned i=0; i&lt;nframes; i++) {</span></span>
+<span id="L286"><span class="lineNum">     286</span> <span class="tlaGNC">            672 :       rotationRefClose[i] = tmp_rotationRefClose[i];</span></span>
+<span id="L287"><span class="lineNum">     287</span>                 :     }</span>
+<span id="L288"><span class="lineNum">     288</span>                 :   }</span>
+<span id="L289"><span class="lineNum">     289</span>                 : // assign imgVec[i].distance and imgVec[i].distder</span>
+<span id="L290"><span class="lineNum">     290</span> <span class="tlaGNC">         482361 :   for(size_t i=0; i&lt;imgVec.size(); i++) {</span></span>
+<span id="L291"><span class="lineNum">     291</span> <span class="tlaGNC">         471174 :     imgVec[i].distance=tmp_distances[i];</span></span>
+<span id="L292"><span class="lineNum">     292</span> <span class="tlaGNC">         471174 :     imgVec[i].distder.assign(&amp;tmp_derivs2[i*nat],nat+&amp;tmp_derivs2[i*nat]);</span></span>
+<span id="L293"><span class="lineNum">     293</span>                 :   }</span>
+<span id="L294"><span class="lineNum">     294</span>                 : </span>
+<span id="L295"><span class="lineNum">     295</span>                 : // END OF THE HEAVY PART</span>
+<span id="L296"><span class="lineNum">     296</span>                 : </span>
+<span id="L297"><span class="lineNum">     297</span> <span class="tlaGNC">          11187 :   std::vector&lt;Value*&gt; val_s_path;</span></span>
+<span id="L298"><span class="lineNum">     298</span> <span class="tlaGNC">          11187 :   if(labels.size()&gt;0) {</span></span>
+<span id="L299"><span class="lineNum">     299</span> <span class="tlaGNC">          18018 :     for(unsigned i=0; i&lt;labels.size(); i++) {</span></span>
+<span id="L300"><span class="lineNum">     300</span> <span class="tlaGNC">          24024 :       val_s_path.push_back(getPntrToComponent(labels[i].c_str()));</span></span>
+<span id="L301"><span class="lineNum">     301</span>                 :     }</span>
+<span id="L302"><span class="lineNum">     302</span>                 :   } else {</span>
+<span id="L303"><span class="lineNum">     303</span> <span class="tlaGNC">          10362 :     val_s_path.push_back(getPntrToComponent(&quot;sss&quot;));</span></span>
+<span id="L304"><span class="lineNum">     304</span>                 :   }</span>
+<span id="L305"><span class="lineNum">     305</span> <span class="tlaGNC">          22374 :   Value* val_z_path=getPntrToComponent(&quot;zzz&quot;);</span></span>
+<span id="L306"><span class="lineNum">     306</span>                 : </span>
+<span id="L307"><span class="lineNum">     307</span> <span class="tlaGNC">          11187 :   std::vector&lt;double&gt; s_path(val_s_path.size());</span></span>
+<span id="L308"><span class="lineNum">     308</span> <span class="tlaGNC">          28380 :   for(unsigned i=0; i&lt;s_path.size(); i++) {</span></span>
+<span id="L309"><span class="lineNum">     309</span> <span class="tlaGNC">          17193 :     s_path[i]=0.;</span></span>
+<span id="L310"><span class="lineNum">     310</span>                 :   }</span>
+<span id="L311"><span class="lineNum">     311</span>                 :   double min_distance=1e10;</span>
+<span id="L312"><span class="lineNum">     312</span> <span class="tlaGNC">         482361 :   for(auto &amp; it : imgVec) {</span></span>
+<span id="L313"><span class="lineNum">     313</span> <span class="tlaGNC">         471174 :     if(it.distance &lt; min_distance) {</span></span>
+<span id="L314"><span class="lineNum">     314</span>                 :       min_distance=it.distance;</span>
+<span id="L315"><span class="lineNum">     315</span>                 :     }</span>
+<span id="L316"><span class="lineNum">     316</span>                 :   }</span>
+<span id="L317"><span class="lineNum">     317</span>                 : </span>
+<span id="L318"><span class="lineNum">     318</span>                 :   double partition=0.;</span>
+<span id="L319"><span class="lineNum">     319</span> <span class="tlaGNC">         482361 :   for(auto &amp; it : imgVec) {</span></span>
+<span id="L320"><span class="lineNum">     320</span> <span class="tlaGNC">         471174 :     it.similarity=std::exp(-lambda*(it.distance - min_distance));</span></span>
+<span id="L321"><span class="lineNum">     321</span> <span class="tlaGNC">        1194600 :     for(unsigned i=0; i&lt;s_path.size(); i++) {</span></span>
+<span id="L322"><span class="lineNum">     322</span> <span class="tlaGNC">         723426 :       s_path[i]+=(it.property[i])*it.similarity;</span></span>
+<span id="L323"><span class="lineNum">     323</span>                 :     }</span>
+<span id="L324"><span class="lineNum">     324</span> <span class="tlaGNC">         471174 :     partition+=it.similarity;</span></span>
+<span id="L325"><span class="lineNum">     325</span>                 :   }</span>
+<span id="L326"><span class="lineNum">     326</span> <span class="tlaGNC">          28380 :   for(unsigned i=0; i&lt;s_path.size(); i++) {</span></span>
+<span id="L327"><span class="lineNum">     327</span> <span class="tlaGNC">          17193 :     s_path[i]/=partition;</span></span>
+<span id="L328"><span class="lineNum">     328</span> <span class="tlaGNC">          17193 :     val_s_path[i]-&gt;set(s_path[i]) ;</span></span>
+<span id="L329"><span class="lineNum">     329</span>                 :   }</span>
+<span id="L330"><span class="lineNum">     330</span> <span class="tlaGNC">          11187 :   val_z_path-&gt;set(-(1./lambda)*std::log(partition) + min_distance);</span></span>
+<span id="L331"><span class="lineNum">     331</span>                 : </span>
+<span id="L332"><span class="lineNum">     332</span>                 :   // clean vector</span>
+<span id="L333"><span class="lineNum">     333</span> <span class="tlaGNC">          11187 :   Tools::set_to_zero(derivs_z);</span></span>
+<span id="L334"><span class="lineNum">     334</span>                 :   double tmp;</span>
+<span id="L335"><span class="lineNum">     335</span> <span class="tlaGNC">          28380 :   for(unsigned j=0; j&lt;s_path.size(); j++) {</span></span>
+<span id="L336"><span class="lineNum">     336</span>                 :     // clean up</span>
+<span id="L337"><span class="lineNum">     337</span> <span class="tlaGNC">          17193 :     Tools::set_to_zero(derivs_s);</span></span>
+<span id="L338"><span class="lineNum">     338</span>                 :     // do the derivative</span>
+<span id="L339"><span class="lineNum">     339</span> <span class="tlaGNC">         740619 :     for(const auto &amp; it : imgVec) {</span></span>
+<span id="L340"><span class="lineNum">     340</span> <span class="tlaGNC">         723426 :       double expval=it.similarity;</span></span>
+<span id="L341"><span class="lineNum">     341</span> <span class="tlaGNC">         723426 :       tmp=lambda*expval*(s_path[j]-it.property[j])/partition;</span></span>
+<span id="L342"><span class="lineNum">     342</span>                 :       #pragma omp simd</span>
+<span id="L343"><span class="lineNum">     343</span> <span class="tlaGNC">         723426 :       for(unsigned i=0; i&lt; derivs_s.size(); i++) {</span></span>
+<span id="L344"><span class="lineNum">     344</span> <span class="tlaGNC">        9394314 :         derivs_s[i]+=tmp*it.distder[i] ;</span></span>
+<span id="L345"><span class="lineNum">     345</span>                 :       }</span>
+<span id="L346"><span class="lineNum">     346</span> <span class="tlaGNC">         723426 :       if(j==0) {</span></span>
+<span id="L347"><span class="lineNum">     347</span>                 :         #pragma omp simd</span>
+<span id="L348"><span class="lineNum">     348</span> <span class="tlaGNC">         471174 :         for(unsigned i=0; i&lt; derivs_z.size(); i++) {</span></span>
+<span id="L349"><span class="lineNum">     349</span> <span class="tlaGNC">        6115038 :           derivs_z[i]+=it.distder[i]*expval/partition;</span></span>
+<span id="L350"><span class="lineNum">     350</span>                 :         }</span>
+<span id="L351"><span class="lineNum">     351</span>                 :       }</span>
+<span id="L352"><span class="lineNum">     352</span>                 :     }</span>
+<span id="L353"><span class="lineNum">     353</span> <span class="tlaGNC">         240490 :     for(unsigned i=0; i&lt; derivs_s.size(); i++) {</span></span>
+<span id="L354"><span class="lineNum">     354</span> <span class="tlaGNC">         223297 :       setAtomsDerivatives (val_s_path[j],i,derivs_s[i]);</span></span>
+<span id="L355"><span class="lineNum">     355</span> <span class="tlaGNC">         223297 :       if(j==0) {</span></span>
+<span id="L356"><span class="lineNum">     356</span> <span class="tlaGNC">         145219 :         setAtomsDerivatives (val_z_path,i,derivs_z[i]);</span></span>
+<span id="L357"><span class="lineNum">     357</span>                 :       }</span>
+<span id="L358"><span class="lineNum">     358</span>                 :     }</span>
+<span id="L359"><span class="lineNum">     359</span>                 :   }</span>
+<span id="L360"><span class="lineNum">     360</span> <span class="tlaGNC">          28380 :   for(unsigned i=0; i&lt;val_s_path.size(); ++i) {</span></span>
+<span id="L361"><span class="lineNum">     361</span> <span class="tlaGNC">          17193 :     setBoxDerivativesNoPbc(val_s_path[i]);</span></span>
+<span id="L362"><span class="lineNum">     362</span>                 :   }</span>
+<span id="L363"><span class="lineNum">     363</span> <span class="tlaGNC">          11187 :   setBoxDerivativesNoPbc(val_z_path);</span></span>
+<span id="L364"><span class="lineNum">     364</span>                 :   //</span>
+<span id="L365"><span class="lineNum">     365</span>                 :   //  here set next round neighbors</span>
+<span id="L366"><span class="lineNum">     366</span>                 :   //</span>
+<span id="L367"><span class="lineNum">     367</span> <span class="tlaGNC">          11187 :   if (neigh_size&gt;0) {</span></span>
+<span id="L368"><span class="lineNum">     368</span>                 :     //if( int(getStep())%int(neigh_stride/getTimeStep())==0 ){</span>
+<span id="L369"><span class="lineNum">     369</span>                 :     // enforce consistency: the stride is in time steps</span>
+<span id="L370"><span class="lineNum">     370</span> <span class="tlaGNC">           7161 :     if( int(getStep())%int(neigh_stride)==0 ) {</span></span>
+<span id="L371"><span class="lineNum">     371</span>                 : </span>
+<span id="L372"><span class="lineNum">     372</span>                 :       // next round do it all:empty the vector</span>
+<span id="L373"><span class="lineNum">     373</span> <span class="tlaGNC">           7161 :       imgVec.clear();</span></span>
+<span id="L374"><span class="lineNum">     374</span>                 :     }</span>
+<span id="L375"><span class="lineNum">     375</span>                 :     // time to analyze the results:</span>
+<span id="L376"><span class="lineNum">     376</span> <span class="tlaGNC">           7161 :     if(imgVec.size()==nframes) {</span></span>
+<span id="L377"><span class="lineNum">     377</span>                 :       //sort by msd</span>
+<span id="L378"><span class="lineNum">     378</span> <a href="#top" class="tlaBgUNC"  title="Next MIS group">MIS</a><span class="tlaUNC tlaBgUNC">           0 :       sort(imgVec.begin(), imgVec.end(), imgOrderByDist());</span></span>
+<span id="L379"><span class="lineNum">     379</span>                 :       //resize</span>
+<span id="L380"><span class="lineNum">     380</span> <span class="tlaUNC">              0 :       imgVec.resize(neigh_size);</span></span>
+<span id="L381"><span class="lineNum">     381</span>                 :     }</span>
+<span id="L382"><span class="lineNum">     382</span>                 :   }</span>
+<span id="L383"><span class="lineNum">     383</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">       22374 : }</span></span>
+<span id="L384"><span class="lineNum">     384</span>                 : </span>
+<span id="L385"><span class="lineNum">     385</span>                 : }</span>
+<span id="L386"><span class="lineNum">     386</span>                 : </span>
+<span id="L387"><span class="lineNum">     387</span>                 : }</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>
