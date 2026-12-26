@@ -1,0 +1,463 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>LCOV - plumed test coverage - tools/OpenMP.h</title>
+  <link rel="stylesheet" type="text/css" href="../gcov.css">
+</head>
+
+<body>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="title">LCOV - code coverage report</td></tr>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+
+            <tr>
+              <td width="100%">
+                <table cellpadding=1 border=0 width="100%">
+          <tr>
+            <td width="10%" class="headerItem">Current view:</td>
+            <td width="10%" class="headerValue"><a href="../index.html" title="Click to go to top-level">top level</a> - <a href="index.html" title="Click to go to directory tools">tools</a> - OpenMP.h<span style="font-size: 80%;"> (source / <a href="OpenMP.h.func-c.html" title="Click to go to function table">functions</a>)</span></td>
+            <td width="5%"></td>
+            <td width="5%"></td>
+            <td width="5%" class="headerCovTableHead">Coverage</td>
+            <td width="5%" class="headerCovTableHead" title="Covered + Uncovered code">Total</td>
+            <td width="5%" class="headerCovTableHead">Hit</td>
+            <td width="5%" class="headerCovTableHead">Missed</td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test:</td>
+            <td class="headerValue">plumed test coverage</td>
+            <td></td>
+            <td class="headerItem">Lines:</td>
+            <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
+            <td class="headerCovTableEntry">76</td>
+            <td class="headerCovTableEntry"><a href="#L44" title="goto first Hit line">76</a></td>
+            <td class="headerCovTableEntry"></td>
+          </tr>
+          <tr>
+            <td class="headerItem">Test Date:</td>
+            <td class="headerValue">2026-12-26 11:09:12</td>
+            <td></td>
+            <td class="headerItem">Functions:</td>
+            <td class="headerCovTableEntryHi">93.0&nbsp;%</td>
+            <td class="headerCovTableEntry">284</td>
+            <td class="headerCovTableEntry">264</td>
+            <td class="headerCovTableEntry">20</td>
+          </tr>
+                  <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+          </table>
+
+          <table cellpadding=0 cellspacing=0 border=0>
+            <tr>
+              <td><br></td>
+            </tr>
+            <tr>
+              <td>
+<pre class="sourceHeading">           TLA  Line data    Source code</pre>
+<pre class="source">
+<span id="L1"><span class="lineNum">       1</span>                 : /* +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++</span>
+<span id="L2"><span class="lineNum">       2</span>                 :    Copyright (c) 2014-2026 The plumed team</span>
+<span id="L3"><span class="lineNum">       3</span>                 :    (see the PEOPLE file at the root of the distribution for a list of names)</span>
+<span id="L4"><span class="lineNum">       4</span>                 : </span>
+<span id="L5"><span class="lineNum">       5</span>                 :    See http://www.plumed.org for more information.</span>
+<span id="L6"><span class="lineNum">       6</span>                 : </span>
+<span id="L7"><span class="lineNum">       7</span>                 :    This file is part of plumed, version 2.</span>
+<span id="L8"><span class="lineNum">       8</span>                 : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :    plumed is free software: you can redistribute it and/or modify</span>
+<span id="L10"><span class="lineNum">      10</span>                 :    it under the terms of the GNU Lesser General Public License as published by</span>
+<span id="L11"><span class="lineNum">      11</span>                 :    the Free Software Foundation, either version 3 of the License, or</span>
+<span id="L12"><span class="lineNum">      12</span>                 :    (at your option) any later version.</span>
+<span id="L13"><span class="lineNum">      13</span>                 : </span>
+<span id="L14"><span class="lineNum">      14</span>                 :    plumed is distributed in the hope that it will be useful,</span>
+<span id="L15"><span class="lineNum">      15</span>                 :    but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span id="L16"><span class="lineNum">      16</span>                 :    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span id="L17"><span class="lineNum">      17</span>                 :    GNU Lesser General Public License for more details.</span>
+<span id="L18"><span class="lineNum">      18</span>                 : </span>
+<span id="L19"><span class="lineNum">      19</span>                 :    You should have received a copy of the GNU Lesser General Public License</span>
+<span id="L20"><span class="lineNum">      20</span>                 :    along with plumed.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span id="L21"><span class="lineNum">      21</span>                 : +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */</span>
+<span id="L22"><span class="lineNum">      22</span>                 : #ifndef __PLUMED_tools_OpenMP_h</span>
+<span id="L23"><span class="lineNum">      23</span>                 : #define __PLUMED_tools_OpenMP_h</span>
+<span id="L24"><span class="lineNum">      24</span>                 : </span>
+<span id="L25"><span class="lineNum">      25</span>                 : #include &lt;vector&gt;</span>
+<span id="L26"><span class="lineNum">      26</span>                 : </span>
+<span id="L27"><span class="lineNum">      27</span>                 : #include &lt;algorithm&gt;</span>
+<span id="L28"><span class="lineNum">      28</span>                 : #include &lt;chrono&gt;</span>
+<span id="L29"><span class="lineNum">      29</span>                 : #include &lt;cstddef&gt;</span>
+<span id="L30"><span class="lineNum">      30</span>                 : #include &lt;mutex&gt;</span>
+<span id="L31"><span class="lineNum">      31</span>                 : </span>
+<span id="L32"><span class="lineNum">      32</span>                 : #ifdef _OPENMP</span>
+<span id="L33"><span class="lineNum">      33</span>                 : #include &lt;omp.h&gt;</span>
+<span id="L34"><span class="lineNum">      34</span>                 : #endif</span>
+<span id="L35"><span class="lineNum">      35</span>                 : </span>
+<span id="L36"><span class="lineNum">      36</span>                 : namespace PLMD {</span>
+<span id="L37"><span class="lineNum">      37</span>                 : </span>
+<span id="L38"><span class="lineNum">      38</span>                 : #ifdef _OPENMP</span>
+<span id="L39"><span class="lineNum">      39</span>                 : /// Construct one lock for the workers of a parallel invocation.</span>
+<span id="L40"><span class="lineNum">      40</span>                 : class OpenMPLock {</span>
+<span id="L41"><span class="lineNum">      41</span>                 :   omp_lock_t lock_;</span>
+<span id="L42"><span class="lineNum">      42</span>                 : </span>
+<span id="L43"><span class="lineNum">      43</span>                 : public:</span>
+<span id="L44"><span class="lineNum">      44</span> <a href="#top" class="tlaBgGNC"  title="Next HIT group">HIT</a><span class="tlaGNC tlaBgGNC">      316857 :   OpenMPLock() noexcept {</span></span>
+<span id="L45"><span class="lineNum">      45</span> <span class="tlaGNC">         316857 :     omp_init_lock(&amp;lock_);</span></span>
+<span id="L46"><span class="lineNum">      46</span>                 :   }</span>
+<span id="L47"><span class="lineNum">      47</span>                 : </span>
+<span id="L48"><span class="lineNum">      48</span>                 :   ~OpenMPLock() {</span>
+<span id="L49"><span class="lineNum">      49</span> <span class="tlaGNC">         316857 :     omp_destroy_lock(&amp;lock_);</span></span>
+<span id="L50"><span class="lineNum">      50</span> <span class="tlaGNC">         316857 :   }</span></span>
+<span id="L51"><span class="lineNum">      51</span>                 : </span>
+<span id="L52"><span class="lineNum">      52</span>                 :   OpenMPLock(const OpenMPLock&amp;) = delete;</span>
+<span id="L53"><span class="lineNum">      53</span>                 :   OpenMPLock&amp; operator=(const OpenMPLock&amp;) = delete;</span>
+<span id="L54"><span class="lineNum">      54</span>                 : </span>
+<span id="L55"><span class="lineNum">      55</span>                 :   void lock() noexcept {</span>
+<span id="L56"><span class="lineNum">      56</span> <span class="tlaGNC">          12362 :     omp_set_lock(&amp;lock_);</span></span>
+<span id="L57"><span class="lineNum">      57</span>                 :   }</span>
+<span id="L58"><span class="lineNum">      58</span>                 : </span>
+<span id="L59"><span class="lineNum">      59</span>                 :   void unlock() noexcept {</span>
+<span id="L60"><span class="lineNum">      60</span> <span class="tlaGNC">          12362 :     omp_unset_lock(&amp;lock_);</span></span>
+<span id="L61"><span class="lineNum">      61</span>                 :   }</span>
+<span id="L62"><span class="lineNum">      62</span>                 : };</span>
+<span id="L63"><span class="lineNum">      63</span>                 : #else</span>
+<span id="L64"><span class="lineNum">      64</span>                 : // Use a distinct type so a serial build cannot supply the threaded lock's</span>
+<span id="L65"><span class="lineNum">      65</span>                 : // implementation when both builds are loaded in a process.</span>
+<span id="L66"><span class="lineNum">      66</span>                 : class SerialOpenMPLock {</span>
+<span id="L67"><span class="lineNum">      67</span>                 : public:</span>
+<span id="L68"><span class="lineNum">      68</span>                 :   void lock() noexcept {}</span>
+<span id="L69"><span class="lineNum">      69</span>                 :   void unlock() noexcept {}</span>
+<span id="L70"><span class="lineNum">      70</span>                 : };</span>
+<span id="L71"><span class="lineNum">      71</span>                 : </span>
+<span id="L72"><span class="lineNum">      72</span>                 : using OpenMPLock = SerialOpenMPLock;</span>
+<span id="L73"><span class="lineNum">      73</span>                 : #endif</span>
+<span id="L74"><span class="lineNum">      74</span>                 : </span>
+<span id="L75"><span class="lineNum">      75</span>                 : namespace OpenMP {</span>
+<span id="L76"><span class="lineNum">      76</span>                 : </span>
+<span id="L77"><span class="lineNum">      77</span>                 : /// Keep a dynamically linked OpenMP runtime resident when the kernel is unloaded.</span>
+<span id="L78"><span class="lineNum">      78</span>                 : /// Currently needed on Linux, where runtime worker threads can outlive dlclose().</span>
+<span id="L79"><span class="lineNum">      79</span>                 : /// Set PLUMED_OPENMP_RETAIN_RUNTIME=no before constructing any PLUMED instance</span>
+<span id="L80"><span class="lineNum">      80</span>                 : /// to disable retention. Once retained, a runtime cannot be made unloadable again.</span>
+<span id="L81"><span class="lineNum">      81</span>                 : void retainRuntime();</span>
+<span id="L82"><span class="lineNum">      82</span>                 : </span>
+<span id="L83"><span class="lineNum">      83</span>                 : /// Set number of threads that can be used by openMP.</span>
+<span id="L84"><span class="lineNum">      84</span>                 : /// While an initialized PLUMED instance exists (see lockNumThreads()) the number can only be decreased:</span>
+<span id="L85"><span class="lineNum">      85</span>                 : /// a larger value is ignored and false is returned.</span>
+<span id="L86"><span class="lineNum">      86</span>                 : bool setNumThreads(const unsigned nt);</span>
+<span id="L87"><span class="lineNum">      87</span>                 : </span>
+<span id="L88"><span class="lineNum">      88</span>                 : /// Called when a PLUMED instance is initialized: until the matching unlockNumThreads() the number of threads</span>
+<span id="L89"><span class="lineNum">      89</span>                 : /// cannot grow. The actions size their per-thread storage when they are created, so more threads later</span>
+<span id="L90"><span class="lineNum">      90</span>                 : /// would access it out of bounds. The limit is process-wide, as the number of threads is shared by all</span>
+<span id="L91"><span class="lineNum">      91</span>                 : /// the PLUMED instances in the process.</span>
+<span id="L92"><span class="lineNum">      92</span>                 : void lockNumThreads();</span>
+<span id="L93"><span class="lineNum">      93</span>                 : </span>
+<span id="L94"><span class="lineNum">      94</span>                 : /// Called when a PLUMED instance that called lockNumThreads() is destroyed</span>
+<span id="L95"><span class="lineNum">      95</span>                 : void unlockNumThreads();</span>
+<span id="L96"><span class="lineNum">      96</span>                 : </span>
+<span id="L97"><span class="lineNum">      97</span>                 : /// Get number of threads that can be used by openMP</span>
+<span id="L98"><span class="lineNum">      98</span>                 : unsigned getNumThreads();</span>
+<span id="L99"><span class="lineNum">      99</span>                 : </span>
+<span id="L100"><span class="lineNum">     100</span>                 : /// Returns a unique thread identification number within the current team</span>
+<span id="L101"><span class="lineNum">     101</span>                 : unsigned getThreadNum();</span>
+<span id="L102"><span class="lineNum">     102</span>                 : </span>
+<span id="L103"><span class="lineNum">     103</span>                 : /// Whether the caller is inside an active parallel region (false without OpenMP)</span>
+<span id="L104"><span class="lineNum">     104</span>                 : bool inParallel();</span>
+<span id="L105"><span class="lineNum">     105</span>                 : </span>
+<span id="L106"><span class="lineNum">     106</span>                 : /// get cacheline size</span>
+<span id="L107"><span class="lineNum">     107</span>                 : unsigned getCachelineSize();</span>
+<span id="L108"><span class="lineNum">     108</span>                 : </span>
+<span id="L109"><span class="lineNum">     109</span>                 : /*</span>
+<span id="L110"><span class="lineNum">     110</span>                 : How many threads a parallel loop uses.</span>
+<span id="L111"><span class="lineNum">     111</span>                 : </span>
+<span id="L112"><span class="lineNum">     112</span>                 : All the threads (getNumThreads()) or one, never a number in between. With the GNU</span>
+<span id="L113"><span class="lineNum">     113</span>                 : OpenMP runtime a region with fewer threads than the previous one (but more than one)</span>
+<span id="L114"><span class="lineNum">     114</span>                 : destroys the threads that are not needed, and the next larger region creates new ones</span>
+<span id="L115"><span class="lineNum">     115</span>                 : (issue #415). When PLUMED runs inside an MD code these are the threads of the MD code:</span>
+<span id="L116"><span class="lineNum">     116</span>                 : the new ones lose the core the MD code had assigned to each of them and all run on the</span>
+<span id="L117"><span class="lineNum">     117</span>                 : core of the calling thread. The functions below return getNumThreads() or 1.</span>
+<span id="L118"><span class="lineNum">     118</span>                 : </span>
+<span id="L119"><span class="lineNum">     119</span>                 : A parallel region costs 1 to 6 microseconds (4 to 32 threads), so a loop uses the threads only</span>
+<span id="L120"><span class="lineNum">     120</span>                 : if each thread gets about 10 microseconds of serial work, or more. Measured with GROMACS</span>
+<span id="L121"><span class="lineNum">     121</span>                 : (GPU-resident, 4 threads, Leonardo): copy loops with 1 kB per thread made an input with many</span>
+<span id="L122"><span class="lineNum">     122</span>                 : small actions 6% slower, 8 kB per thread made an input copying 6829 atoms 16% faster and left</span>
+<span id="L123"><span class="lineNum">     123</span>                 : the first unchanged.</span>
+<span id="L124"><span class="lineNum">     124</span>                 : </span>
+<span id="L125"><span class="lineNum">     125</span>                 : These thresholds assume that the threads are awake. Inside an MD code that calls PLUMED at</span>
+<span id="L126"><span class="lineNum">     126</span>                 : every step they are: the OpenMP runtime keeps them spinning for about a millisecond after a</span>
+<span id="L127"><span class="lineNum">     127</span>                 : region (OMP_WAIT_POLICY=active, which never lets them sleep, changed nothing in the runs above).</span>
+<span id="L128"><span class="lineNum">     128</span>                 : If PLUMED is called after a longer idle time, waking them costs 20 to 45 microseconds per</span>
+<span id="L129"><span class="lineNum">     129</span>                 : thread, and an input with small actions is faster with one thread (PLUMED_NUM_THREADS=1).</span>
+<span id="L130"><span class="lineNum">     130</span>                 : </span>
+<span id="L131"><span class="lineNum">     131</span>                 : - Loops that do a few operations for each element of an array (copy, zero, sum, scale)</span>
+<span id="L132"><span class="lineNum">     132</span>                 :   use getGoodNumThreads(array): at least 2*PLUMED_CACHELINE_SIZE bytes per thread, 8 kB</span>
+<span id="L133"><span class="lineNum">     133</span>                 :   with the default.</span>
+<span id="L134"><span class="lineNum">     134</span>                 : - Loops whose elements cost much more than reading them (a pair with a switching</span>
+<span id="L135"><span class="lineNum">     135</span>                 :   function, a link of a molecule, the search of the neighbors of an atom) use</span>
+<span id="L136"><span class="lineNum">     136</span>                 :   getGoodNumThreads(n,minPerThread) with the number of elements each thread needs.</span>
+<span id="L137"><span class="lineNum">     137</span>                 : - Loops whose elements have a cost that is not known in advance (the tasks of an action,</span>
+<span id="L138"><span class="lineNum">     138</span>                 :   from a fraction of a microsecond to milliseconds) use a TimedLoop.</span>
+<span id="L139"><span class="lineNum">     139</span>                 : </span>
+<span id="L140"><span class="lineNum">     140</span>                 : With one thread no parallel region is opened: with the GNU runtime a region costs about</span>
+<span id="L141"><span class="lineNum">     141</span>                 : 0.2 microseconds also with num_threads(1) (the if clause does not avoid it), which was 4% of</span>
+<span id="L142"><span class="lineNum">     142</span>                 : a small PBMETAD run. The loops are written with parallelFor or parallel (below), which call</span>
+<span id="L143"><span class="lineNum">     143</span>                 : the loop directly when nt==1.</span>
+<span id="L144"><span class="lineNum">     144</span>                 : */</span>
+<span id="L145"><span class="lineNum">     145</span>                 : </span>
+<span id="L146"><span class="lineNum">     146</span>                 : /// for(i=0;i&lt;n;++i) body(i) on nt threads (static schedule), or a plain loop when nt==1.</span>
+<span id="L147"><span class="lineNum">     147</span>                 : /// The iterations must be independent. Without OpenMP it is the plain loop.</span>
+<span id="L148"><span class="lineNum">     148</span>                 : /// \code</span>
+<span id="L149"><span class="lineNum">     149</span>                 : /// OpenMP::parallelFor(n,OpenMP::getGoodNumThreads(v),[&amp;](std::size_t i) { v[i]=0.0; });</span>
+<span id="L150"><span class="lineNum">     150</span>                 : /// \endcode</span>
+<span id="L151"><span class="lineNum">     151</span>                 : template&lt;class F&gt;</span>
+<span id="L152"><span class="lineNum">     152</span> <span class="tlaGNC">        2922137 : void parallelFor(const std::size_t n,[[maybe_unused]] const unsigned nt,F&amp;&amp; body) {</span></span>
+<span id="L153"><span class="lineNum">     153</span>                 : #ifdef _OPENMP</span>
+<span id="L154"><span class="lineNum">     154</span> <span class="tlaGNC">        2922137 :   if(nt&gt;1) {</span></span>
+<span id="L155"><span class="lineNum">     155</span> <span class="tlaGNC">          30715 :     #pragma omp parallel for num_threads(nt) schedule(static)</span></span>
+<span id="L156"><span class="lineNum">     156</span>                 :     for(std::size_t i=0; i&lt;n; ++i) {</span>
+<span id="L157"><span class="lineNum">     157</span>                 :       body(i);</span>
+<span id="L158"><span class="lineNum">     158</span>                 :     }</span>
+<span id="L159"><span class="lineNum">     159</span> <span class="tlaGNC">          30715 :     return;</span></span>
+<span id="L160"><span class="lineNum">     160</span>                 :   }</span>
+<span id="L161"><span class="lineNum">     161</span>                 : #endif</span>
+<span id="L162"><span class="lineNum">     162</span> <span class="tlaGNC">       28372332 :   for(std::size_t i=0; i&lt;n; ++i) {</span></span>
+<span id="L163"><span class="lineNum">     163</span> <span class="tlaGNC">       25480910 :     body(i);</span></span>
+<span id="L164"><span class="lineNum">     164</span>                 :   }</span>
+<span id="L165"><span class="lineNum">     165</span>                 : }</span>
+<span id="L166"><span class="lineNum">     166</span>                 : </span>
+<span id="L167"><span class="lineNum">     167</span>                 : /// body() run by each thread of a parallel region of nt threads, or called directly when nt==1.</span>
+<span id="L168"><span class="lineNum">     168</span>                 : /// Inside body use orphaned constructs (omp for, barrier, single): called outside</span>
+<span id="L169"><span class="lineNum">     169</span>                 : /// a region they run as a team of one thread, with the iterations in the same order. Called inside</span>
+<span id="L170"><span class="lineNum">     170</span>                 : /// an active region (by one of its threads) the region is opened anyway, as a team of one, so that</span>
+<span id="L171"><span class="lineNum">     171</span>                 : /// the constructs of body do not bind to the outer team. A variable of the caller cannot appear in a</span>
+<span id="L172"><span class="lineNum">     172</span>                 : /// reduction clause inside body (clang rejects it).</span>
+<span id="L173"><span class="lineNum">     173</span>                 : ///</span>
+<span id="L174"><span class="lineNum">     174</span>                 : /// Floating-point sums over the threads must not depend on the order in which the threads finish</span>
+<span id="L175"><span class="lineNum">     175</span>                 : /// (an atomic, a lock, a critical section or a reduction clause), or the results change from run to</span>
+<span id="L176"><span class="lineNum">     176</span>                 : /// run. Sum the scalars (a value, an energy, a virial, a few derivatives) with a ChunkedSum, which also</span>
+<span id="L177"><span class="lineNum">     177</span>                 : /// makes them independent of the number of threads, and long arrays (the derivatives with respect to</span>
+<span id="L178"><span class="lineNum">     178</span>                 : /// the atoms) with per-thread buffers and addThreadBuffers, which adds them in thread order:</span>
+<span id="L179"><span class="lineNum">     179</span>                 : /// \code</span>
+<span id="L180"><span class="lineNum">     180</span>                 : /// ChunkedSum&lt;double&gt; sum(ntasks,256);</span>
+<span id="L181"><span class="lineNum">     181</span>                 : /// std::vector&lt;std::vector&lt;double&gt;&gt; buffers(nt);</span>
+<span id="L182"><span class="lineNum">     182</span>                 : /// OpenMP::parallel(nt,[&amp;]() {</span>
+<span id="L183"><span class="lineNum">     183</span>                 : ///   auto &amp; mine=buffers[OpenMP::getThreadNum()];</span>
+<span id="L184"><span class="lineNum">     184</span>                 : ///   mine.assign(n,0.0);</span>
+<span id="L185"><span class="lineNum">     185</span>                 : ///   #pragma omp for schedule(static) nowait</span>
+<span id="L186"><span class="lineNum">     186</span>                 : ///   for(std::size_t c=0; c&lt;sum.chunks(); ++c) {</span>
+<span id="L187"><span class="lineNum">     187</span>                 : ///     double s=0.0;</span>
+<span id="L188"><span class="lineNum">     188</span>                 : ///     for(std::size_t i=sum.begin(c); i&lt;sum.end(c); ++i) { ... s+=...; mine[...]+=...; }</span>
+<span id="L189"><span class="lineNum">     189</span>                 : ///     sum[c]=s;</span>
+<span id="L190"><span class="lineNum">     190</span>                 : ///   }</span>
+<span id="L191"><span class="lineNum">     191</span>                 : ///   OpenMP::addThreadBuffers(buffers,merged.data(),n);</span>
+<span id="L192"><span class="lineNum">     192</span>                 : /// });</span>
+<span id="L193"><span class="lineNum">     193</span>                 : /// const double total=sum.total();</span>
+<span id="L194"><span class="lineNum">     194</span>                 : /// \endcode</span>
+<span id="L195"><span class="lineNum">     195</span>                 : /// Merges that are exact (integers, max, min, a logical or) can use omp atomic or an OpenMPLock local</span>
+<span id="L196"><span class="lineNum">     196</span>                 : /// to the call (an unnamed critical region can serialize unrelated teams in the same process).</span>
+<span id="L197"><span class="lineNum">     197</span>                 : template&lt;class F&gt;</span>
+<span id="L198"><span class="lineNum">     198</span> <span class="tlaGNC">         755882 : void parallel([[maybe_unused]] const unsigned nt,F&amp;&amp; body) {</span></span>
+<span id="L199"><span class="lineNum">     199</span>                 : #ifdef _OPENMP</span>
+<span id="L200"><span class="lineNum">     200</span> <span class="tlaGNC">         755882 :   if(nt&gt;1 || inParallel()) {</span></span>
+<span id="L201"><span class="lineNum">     201</span> <span class="tlaGNC">          84409 :     #pragma omp parallel num_threads(nt)</span></span>
+<span id="L202"><span class="lineNum">     202</span>                 :     body();</span>
+<span id="L203"><span class="lineNum">     203</span> <span class="tlaGNC">          84409 :     return;</span></span>
+<span id="L204"><span class="lineNum">     204</span>                 :   }</span>
+<span id="L205"><span class="lineNum">     205</span>                 : #endif</span>
+<span id="L206"><span class="lineNum">     206</span> <span class="tlaGNC">         671473 :   body();</span></span>
+<span id="L207"><span class="lineNum">     207</span>                 : }</span>
+<span id="L208"><span class="lineNum">     208</span>                 : </span>
+<span id="L209"><span class="lineNum">     209</span>                 : /// All the threads for an array of n elements of type T (the first argument only gives the</span>
+<span id="L210"><span class="lineNum">     210</span>                 : /// type) with at least 2*getCachelineSize() bytes per thread, else one.</span>
+<span id="L211"><span class="lineNum">     211</span>                 : template&lt;typename T&gt;</span>
+<span id="L212"><span class="lineNum">     212</span> <span class="tlaGNC">        7191477 : unsigned getGoodNumThreads(const T* /*getTheType*/,unsigned n) {</span></span>
+<span id="L213"><span class="lineNum">     213</span> <span class="tlaGNC">        7191477 :   const unsigned numThreads=getNumThreads();</span></span>
+<span id="L214"><span class="lineNum">     214</span> <span class="tlaGNC">        7191477 :   return std::size_t(n)*sizeof(T)/(2*getCachelineSize())&gt;=numThreads ? numThreads : 1;</span></span>
+<span id="L215"><span class="lineNum">     215</span>                 : }</span>
+<span id="L216"><span class="lineNum">     216</span>                 : </span>
+<span id="L217"><span class="lineNum">     217</span>                 : /// All the threads if each of them gets at least minPerThread of the n elements of a loop, else one.</span>
+<span id="L218"><span class="lineNum">     218</span>                 : /// For loops whose elements cost much more than reading them, see above.</span>
+<span id="L219"><span class="lineNum">     219</span>                 : inline unsigned getGoodNumThreads(const std::size_t n,const std::size_t minPerThread) {</span>
+<span id="L220"><span class="lineNum">     220</span> <span class="tlaGNC">         587947 :   const unsigned numThreads=getNumThreads();</span></span>
+<span id="L221"><span class="lineNum">     221</span> <span class="tlaGNC">         610157 :   return n/(minPerThread&gt;0 ? minPerThread : 1)&gt;=numThreads ? numThreads : 1;</span></span>
+<span id="L222"><span class="lineNum">     222</span>                 : }</span>
+<span id="L223"><span class="lineNum">     223</span>                 : </span>
+<span id="L224"><span class="lineNum">     224</span>                 : /// All the threads or one for a loop whose cost per element is not known in advance: it is</span>
+<span id="L225"><span class="lineNum">     225</span>                 : /// measured. The first calibrationRuns runs are serial and timed. Then the loop uses all the</span>
+<span id="L226"><span class="lineNum">     226</span>                 : /// threads if its elements give each thread at least minMicrosecondsPerThread of serial work,</span>
+<span id="L227"><span class="lineNum">     227</span>                 : /// estimated with the fastest serial run per element. The serial runs are always timed.</span>
+<span id="L228"><span class="lineNum">     228</span>                 : /// \code</span>
+<span id="L229"><span class="lineNum">     229</span>                 : /// const unsigned nt=timedLoop.getNumThreads(n);</span>
+<span id="L230"><span class="lineNum">     230</span>                 : /// const auto start=OpenMP::TimedLoop::now();</span>
+<span id="L231"><span class="lineNum">     231</span>                 : /// #pragma omp parallel for num_threads(nt)</span>
+<span id="L232"><span class="lineNum">     232</span>                 : /// ...</span>
+<span id="L233"><span class="lineNum">     233</span>                 : /// timedLoop.record(start,n,nt);</span>
+<span id="L234"><span class="lineNum">     234</span>                 : /// \endcode</span>
+<span id="L235"><span class="lineNum">     235</span> <span class="tlaGNC">           7318 : class TimedLoop {</span></span>
+<span id="L236"><span class="lineNum">     236</span>                 : public:</span>
+<span id="L237"><span class="lineNum">     237</span>                 :   using Clock=std::chrono::steady_clock;</span>
+<span id="L238"><span class="lineNum">     238</span>                 : /// Serial work each thread needs (see above)</span>
+<span id="L239"><span class="lineNum">     239</span>                 :   static constexpr double minMicrosecondsPerThread=10.0;</span>
+<span id="L240"><span class="lineNum">     240</span>                 : /// Serial runs before the threads can be used</span>
+<span id="L241"><span class="lineNum">     241</span>                 :   static constexpr unsigned calibrationRuns=2;</span>
+<span id="L242"><span class="lineNum">     242</span>                 : /// Number of threads for a run of n elements</span>
+<span id="L243"><span class="lineNum">     243</span> <span class="tlaGNC">         477581 :   unsigned getNumThreads(const std::size_t n) const {</span></span>
+<span id="L244"><span class="lineNum">     244</span> <span class="tlaGNC">         477581 :     const unsigned all=OpenMP::getNumThreads();</span></span>
+<span id="L245"><span class="lineNum">     245</span> <span class="tlaGNC">         477581 :     if( all==1 || n==0 || serialRuns&lt;calibrationRuns ) {</span></span>
+<span id="L246"><span class="lineNum">     246</span>                 :       return 1;</span>
+<span id="L247"><span class="lineNum">     247</span>                 :     }</span>
+<span id="L248"><span class="lineNum">     248</span> <span class="tlaGNC">         434514 :     return microsecondsPerElement*n&gt;=minMicrosecondsPerThread*all ? all : 1;</span></span>
+<span id="L249"><span class="lineNum">     249</span>                 :   }</span>
+<span id="L250"><span class="lineNum">     250</span>                 : /// The start of a run</span>
+<span id="L251"><span class="lineNum">     251</span>                 :   static Clock::time_point now() {</span>
+<span id="L252"><span class="lineNum">     252</span> <span class="tlaGNC">         477581 :     return Clock::now();</span></span>
+<span id="L253"><span class="lineNum">     253</span>                 :   }</span>
+<span id="L254"><span class="lineNum">     254</span>                 : /// Record a run of n elements with nt threads that began at start: only the serial runs are used</span>
+<span id="L255"><span class="lineNum">     255</span> <span class="tlaGNC">         477581 :   void record(const Clock::time_point start,const std::size_t n,const unsigned nt) {</span></span>
+<span id="L256"><span class="lineNum">     256</span> <span class="tlaGNC">         477581 :     if( nt!=1 || n==0 ) {</span></span>
+<span id="L257"><span class="lineNum">     257</span>                 :       return;</span>
+<span id="L258"><span class="lineNum">     258</span>                 :     }</span>
+<span id="L259"><span class="lineNum">     259</span> <span class="tlaGNC">         430751 :     const double us=std::chrono::duration&lt;double,std::micro&gt;(Clock::now()-start).count()/n;</span></span>
+<span id="L260"><span class="lineNum">     260</span> <span class="tlaGNC">         430751 :     if( serialRuns==0 || us&lt;microsecondsPerElement ) {</span></span>
+<span id="L261"><span class="lineNum">     261</span> <span class="tlaGNC">          15734 :       microsecondsPerElement=us;</span></span>
+<span id="L262"><span class="lineNum">     262</span>                 :     }</span>
+<span id="L263"><span class="lineNum">     263</span> <span class="tlaGNC">         430751 :     if( serialRuns&lt;calibrationRuns ) {</span></span>
+<span id="L264"><span class="lineNum">     264</span> <span class="tlaGNC">          11303 :       serialRuns++;</span></span>
+<span id="L265"><span class="lineNum">     265</span>                 :     }</span>
+<span id="L266"><span class="lineNum">     266</span>                 :   }</span>
+<span id="L267"><span class="lineNum">     267</span>                 : private:</span>
+<span id="L268"><span class="lineNum">     268</span>                 :   unsigned serialRuns=0;</span>
+<span id="L269"><span class="lineNum">     269</span>                 :   double microsecondsPerElement=0.0;</span>
+<span id="L270"><span class="lineNum">     270</span>                 : };</span>
+<span id="L271"><span class="lineNum">     271</span>                 : </span>
+<span id="L272"><span class="lineNum">     272</span>                 : /// Get a reasonable number of threads so as to access to vector v</span>
+<span id="L273"><span class="lineNum">     273</span>                 : template&lt;typename T&gt;</span>
+<span id="L274"><span class="lineNum">     274</span> <span class="tlaGNC">         716081 : unsigned getGoodNumThreads(const std::vector&lt;T&gt; &amp; v) {</span></span>
+<span id="L275"><span class="lineNum">     275</span> <span class="tlaGNC">         716081 :   if(v.size()==0) {</span></span>
+<span id="L276"><span class="lineNum">     276</span>                 :     return 1;</span>
+<span id="L277"><span class="lineNum">     277</span>                 :   } else {</span>
+<span id="L278"><span class="lineNum">     278</span> <span class="tlaGNC">         716049 :     return getGoodNumThreads(&amp;v[0],v.size());</span></span>
+<span id="L279"><span class="lineNum">     279</span>                 :   }</span>
+<span id="L280"><span class="lineNum">     280</span>                 : }</span>
+<span id="L281"><span class="lineNum">     281</span>                 : </span>
+<span id="L282"><span class="lineNum">     282</span>                 : /// Partial sums of a loop over fixed chunks of its n elements, added in chunk order (see parallel()).</span>
+<span id="L283"><span class="lineNum">     283</span>                 : /// The chunks are filled by any thread in any order. The total depends neither on the number of</span>
+<span id="L284"><span class="lineNum">     284</span>                 : /// threads nor on the order in which they finish, and with one chunk (n&lt;=chunkSize) it is the plain</span>
+<span id="L285"><span class="lineNum">     285</span>                 : /// serial sum (unless the compiler reassociates floating-point sums, as with -ffast-math or the default</span>
+<span id="L286"><span class="lineNum">     286</span>                 : /// floating-point model of icpx). Each chunk holds width values of type T (e.g. a bias and its</span>
+<span id="L287"><span class="lineNum">     287</span>                 : /// derivatives), zeroed at construction. The chunk size must not depend on the number of threads.</span>
+<span id="L288"><span class="lineNum">     288</span>                 : template&lt;typename T&gt;</span>
+<span id="L289"><span class="lineNum">     289</span> <span class="tlaGNC">         197888 : class ChunkedSum {</span></span>
+<span id="L290"><span class="lineNum">     290</span>                 :   std::size_t n_;</span>
+<span id="L291"><span class="lineNum">     291</span>                 :   std::size_t chunkSize_;</span>
+<span id="L292"><span class="lineNum">     292</span>                 :   std::size_t width_;</span>
+<span id="L293"><span class="lineNum">     293</span>                 :   std::vector&lt;T&gt; partial_;</span>
+<span id="L294"><span class="lineNum">     294</span>                 : public:</span>
+<span id="L295"><span class="lineNum">     295</span> <span class="tlaGNC">         226335 :   ChunkedSum(const std::size_t n,const std::size_t chunkSize,const std::size_t width=1):</span></span>
+<span id="L296"><span class="lineNum">     296</span> <span class="tlaGNC">         226335 :     n_(n),</span></span>
+<span id="L297"><span class="lineNum">     297</span> <span class="tlaGNC">         226335 :     chunkSize_(chunkSize&gt;0 ? chunkSize : 1),</span></span>
+<span id="L298"><span class="lineNum">     298</span> <span class="tlaGNC">         226335 :     width_(width),</span></span>
+<span id="L299"><span class="lineNum">     299</span> <span class="tlaGNC">         226335 :     partial_(((n+chunkSize_-1)/chunkSize_)*width,T()) {}</span></span>
+<span id="L300"><span class="lineNum">     300</span>                 : /// Number of chunks</span>
+<span id="L301"><span class="lineNum">     301</span>                 :   std::size_t chunks() const {</span>
+<span id="L302"><span class="lineNum">     302</span> <span class="tlaGNC">        1407439 :     return width_&gt;0 ? partial_.size()/width_ : 0;</span></span>
+<span id="L303"><span class="lineNum">     303</span>                 :   }</span>
+<span id="L304"><span class="lineNum">     304</span>                 : /// First element of chunk c</span>
+<span id="L305"><span class="lineNum">     305</span>                 :   std::size_t begin(const std::size_t c) const {</span>
+<span id="L306"><span class="lineNum">     306</span> <span class="tlaGNC">         482531 :     return c*chunkSize_;</span></span>
+<span id="L307"><span class="lineNum">     307</span>                 :   }</span>
+<span id="L308"><span class="lineNum">     308</span>                 : /// One past the last element of chunk c</span>
+<span id="L309"><span class="lineNum">     309</span>                 :   std::size_t end(const std::size_t c) const {</span>
+<span id="L310"><span class="lineNum">     310</span> <span class="tlaGNC">      527490185 :     return std::min(n_,(c+1)*chunkSize_);</span></span>
+<span id="L311"><span class="lineNum">     311</span>                 :   }</span>
+<span id="L312"><span class="lineNum">     312</span>                 : /// The (first) value of chunk c</span>
+<span id="L313"><span class="lineNum">     313</span>                 :   T &amp; operator[](const std::size_t c) {</span>
+<span id="L314"><span class="lineNum">     314</span> <span class="tlaGNC">         246377 :     return partial_[c*width_];</span></span>
+<span id="L315"><span class="lineNum">     315</span>                 :   }</span>
+<span id="L316"><span class="lineNum">     316</span>                 : /// The width values of chunk c</span>
+<span id="L317"><span class="lineNum">     317</span>                 :   T* data(const std::size_t c) {</span>
+<span id="L318"><span class="lineNum">     318</span> <span class="tlaGNC">         236154 :     return partial_.data()+c*width_;</span></span>
+<span id="L319"><span class="lineNum">     319</span>                 :   }</span>
+<span id="L320"><span class="lineNum">     320</span>                 : /// The sum of the (first) values of the chunks, in chunk order</span>
+<span id="L321"><span class="lineNum">     321</span> <span class="tlaGNC">          91273 :   T total() const {</span></span>
+<span id="L322"><span class="lineNum">     322</span> <span class="tlaGNC">           6237 :     T t=T();</span></span>
+<span id="L323"><span class="lineNum">     323</span> <span class="tlaGNC">         441721 :     for(std::size_t c=0; c&lt;chunks(); ++c) {</span></span>
+<span id="L324"><span class="lineNum">     324</span> <span class="tlaGNC">         252776 :       t+=partial_[c*width_];</span></span>
+<span id="L325"><span class="lineNum">     325</span>                 :     }</span>
+<span id="L326"><span class="lineNum">     326</span> <span class="tlaGNC">          91273 :     return t;</span></span>
+<span id="L327"><span class="lineNum">     327</span>                 :   }</span>
+<span id="L328"><span class="lineNum">     328</span>                 : /// out[j]+= the sum of the values j of the chunks, in chunk order, for j&lt;width</span>
+<span id="L329"><span class="lineNum">     329</span> <span class="tlaGNC">         135062 :   void addTotal(T* out) const {</span></span>
+<span id="L330"><span class="lineNum">     330</span> <span class="tlaGNC">         436916 :     for(std::size_t j=0; j&lt;width_; ++j) {</span></span>
+<span id="L331"><span class="lineNum">     331</span>                 :       T t=T();</span>
+<span id="L332"><span class="lineNum">     332</span> <span class="tlaGNC">         825793 :       for(std::size_t c=0; c&lt;chunks(); ++c) {</span></span>
+<span id="L333"><span class="lineNum">     333</span> <span class="tlaGNC">         523939 :         t+=partial_[c*width_+j];</span></span>
+<span id="L334"><span class="lineNum">     334</span>                 :       }</span>
+<span id="L335"><span class="lineNum">     335</span> <span class="tlaGNC">         301854 :       out[j]+=t;</span></span>
+<span id="L336"><span class="lineNum">     336</span>                 :     }</span>
+<span id="L337"><span class="lineNum">     337</span> <span class="tlaGNC">         135062 :   }</span></span>
+<span id="L338"><span class="lineNum">     338</span>                 : };</span>
+<span id="L339"><span class="lineNum">     339</span>                 : </span>
+<span id="L340"><span class="lineNum">     340</span>                 : /// The sum over i&lt;n of what body(i,acc) adds to acc, a T that is zero at the start of each chunk.</span>
+<span id="L341"><span class="lineNum">     341</span>                 : /// It is a ChunkedSum with chunks of chunkSize elements, on getGoodNumThreads(n,chunkSize) threads.</span>
+<span id="L342"><span class="lineNum">     342</span>                 : /// body may also write the data of element i.</span>
+<span id="L343"><span class="lineNum">     343</span>                 : /// \code</span>
+<span id="L344"><span class="lineNum">     344</span>                 : /// const double energy=OpenMP::chunkedSum(n,256,[&amp;](std::size_t i,double&amp; e) { e+=term(i); });</span>
+<span id="L345"><span class="lineNum">     345</span>                 : /// \endcode</span>
+<span id="L346"><span class="lineNum">     346</span>                 : template&lt;typename T=double,class F&gt;</span>
+<span id="L347"><span class="lineNum">     347</span> <span class="tlaGNC">          76187 : T chunkedSum(const std::size_t n,const std::size_t chunkSize,F&amp;&amp; body) {</span></span>
+<span id="L348"><span class="lineNum">     348</span> <span class="tlaGNC">          76187 :   ChunkedSum&lt;T&gt; sums(n,chunkSize);</span></span>
+<span id="L349"><span class="lineNum">     349</span> <span class="tlaGNC">         260328 :   parallel(getGoodNumThreads(n,chunkSize),[&amp;]() {</span></span>
+<span id="L350"><span class="lineNum">     350</span>                 :     #pragma omp for schedule(static)</span>
+<span id="L351"><span class="lineNum">     351</span> <span class="tlaGNC">          79000 :     for(std::size_t c=0; c&lt;sums.chunks(); ++c) {</span></span>
+<span id="L352"><span class="lineNum">     352</span> <span class="tlaGNC">          96748 :       T acc=T();</span></span>
+<span id="L353"><span class="lineNum">     353</span> <span class="tlaGNC">      104359840 :       for(std::size_t i=sums.begin(c); i&lt;sums.end(c); ++i) {</span></span>
+<span id="L354"><span class="lineNum">     354</span> <span class="tlaGNC">       61624479 :         body(i,acc);</span></span>
+<span id="L355"><span class="lineNum">     355</span>                 :       }</span>
+<span id="L356"><span class="lineNum">     356</span> <span class="tlaGNC">          96748 :       sums[c]=acc;</span></span>
+<span id="L357"><span class="lineNum">     357</span>                 :     }</span>
+<span id="L358"><span class="lineNum">     358</span>                 :   });</span>
+<span id="L359"><span class="lineNum">     359</span> <span class="tlaGNC">         152374 :   return sums.total();</span></span>
+<span id="L360"><span class="lineNum">     360</span>                 : }</span>
+<span id="L361"><span class="lineNum">     361</span>                 : </span>
+<span id="L362"><span class="lineNum">     362</span>                 : /// out[i]+= the sum over k of buffers[k][i], in the order of k, for i&lt;n, in parallel over i.</span>
+<span id="L363"><span class="lineNum">     363</span>                 : /// Called by every thread of a region (as an orphaned construct) after the loop that fills the</span>
+<span id="L364"><span class="lineNum">     364</span>                 : /// buffer of each thread: it begins with a barrier and ends with the one of its loop.</span>
+<span id="L365"><span class="lineNum">     365</span>                 : /// The buffers of the threads that are not in the team (a smaller team) are left empty and skipped.</span>
+<span id="L366"><span class="lineNum">     366</span>                 : template&lt;typename T&gt;</span>
+<span id="L367"><span class="lineNum">     367</span> <span class="tlaGNC">          10527 : void addThreadBuffers(const std::vector&lt;std::vector&lt;T&gt;&gt; &amp; buffers,T* out,const std::size_t n) {</span></span>
+<span id="L368"><span class="lineNum">     368</span> <span class="tlaGNC">          10527 :   #pragma omp barrier</span></span>
+<span id="L369"><span class="lineNum">     369</span>                 :   #pragma omp for schedule(static)</span>
+<span id="L370"><span class="lineNum">     370</span>                 :   for(std::size_t i=0; i&lt;n; ++i) {</span>
+<span id="L371"><span class="lineNum">     371</span>                 :     T s=T();</span>
+<span id="L372"><span class="lineNum">     372</span> <span class="tlaGNC">       22534198 :     for(const auto &amp; b : buffers) {</span></span>
+<span id="L373"><span class="lineNum">     373</span> <span class="tlaGNC">       15013688 :       if(!b.empty()) {</span></span>
+<span id="L374"><span class="lineNum">     374</span> <span class="tlaGNC">       14895730 :         s+=b[i];</span></span>
+<span id="L375"><span class="lineNum">     375</span>                 :       }</span>
+<span id="L376"><span class="lineNum">     376</span>                 :     }</span>
+<span id="L377"><span class="lineNum">     377</span> <span class="tlaGNC">        7520510 :     out[i]+=s;</span></span>
+<span id="L378"><span class="lineNum">     378</span>                 :   }</span>
+<span id="L379"><span class="lineNum">     379</span> <span class="tlaGNC">          10527 : }</span></span>
+<span id="L380"><span class="lineNum">     380</span>                 : </span>
+<span id="L381"><span class="lineNum">     381</span>                 : }//namespace OpenMP</span>
+<span id="L382"><span class="lineNum">     382</span>                 : }//namespace PLMD</span>
+<span id="L383"><span class="lineNum">     383</span>                 : </span>
+<span id="L384"><span class="lineNum">     384</span>                 : #endif</span>
+        </pre>
+              </td>
+            </tr>
+          </table>
+          <br>
+
+          <table width="100%" border=0 cellspacing=0 cellpadding=0>
+            <tr><td class="ruler"><img src="../glass.png" width=3 height=3 alt=""></td></tr>
+            <tr><td class="versionInfo">Generated by: <a href="https://github.com/linux-test-project/lcov" target="_parent">LCOV version 2.6-beta</a></td></tr>
+          </table>
+          <br>
+
+</body>
+</html>
